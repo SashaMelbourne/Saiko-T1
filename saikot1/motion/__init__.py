@@ -6,6 +6,7 @@ import subprocess
 import warnings
 import time
 
+QDBUS = shutil.which("qdbus6") or shutil.which("qdbus-qt6") or "qdbus6"
 # One effect per exclusive family. Other desktop animations keep their
 # existing direction and configuration, and follow the same time factor.
 MINIMIZE = "saikot1minimize"
@@ -75,7 +76,7 @@ def _configured(name):
 
 
 def _effect(method, *args):
-    return _call("qdbus6", "org.kde.KWin", "/Effects", "org.kde.kwin.Effects."+method, *args)
+    return _call(QDBUS, "org.kde.KWin", "/Effects", "org.kde.kwin.Effects."+method, *args)
 
 
 def _load(name):

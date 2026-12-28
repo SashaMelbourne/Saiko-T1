@@ -8,13 +8,15 @@ Item {
     property rect bounds
     readonly property bool occupied: bounds.width > 0 && bounds.height > 0 && windows.count > 0
     Tasks.ActivityInfo { id: activities }
+    Tasks.VirtualDesktopInfo { id: desktops }
     Tasks.TasksModel {
         id: windows
         groupMode: Tasks.TasksModel.GroupDisabled
         sortMode: Tasks.TasksModel.SortDisabled
         activity: activities.currentActivity
         filterByActivity: !!activity
-        filterByCurrentVirtualDesktop: true
+        virtualDesktop: desktops.currentDesktop
+        filterByVirtualDesktop: true
         filterMinimized: true
         filterHidden: true
         filterByRegion: Tasks.RegionFilterMode.Intersect

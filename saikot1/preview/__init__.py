@@ -14,7 +14,7 @@ def install(data):
     dest.mkdir(parents=True, exist_ok=True)
     if not shutil.which("g++") or not shutil.which("pkg-config"):
         return False
-    for root in (Path("/usr/include/KF6"), Path("/usr/local/include/KF6"), Path("/usr/include/kf6")):
+    for root in (Path(os.environ.get("SAIKOT1_NIX_TOOLS", "/usr"))/"include/KF6", Path("/usr/local/include/KF6"), Path("/usr/include/kf6")):
         if (root/"KIOCore/KFileItem").is_file():
             break
     else:

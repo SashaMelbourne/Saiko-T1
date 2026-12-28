@@ -1,4 +1,5 @@
 """Optional, locally compiled KWin optics for both Saiko T1 variants."""
+from functools import cache
 import hashlib
 import os
 from pathlib import Path
@@ -64,13 +65,44 @@ def paths(home, data):
     return root/"kwin/effects/plugins/saikot1glass.so", Path(data)/"saiko-t1/glass.sha256"
 
 
+@cache
+def library_dirs():
+    """Cache only the Qt search path. KWin can change while the service runs."""
+    roots = []
+    if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+        roots.append(Path(tools)/"lib")
+    for tool, option in (("qtpaths6", "--query"), ("qmake6", "-query")):
+        try:
+            path = subprocess.check_output([tool, option, "QT_INSTALL_LIBS"], text=True,
+                                           stderr=subprocess.DEVNULL, timeout=3).strip()
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if Path(path).is_absolute():
+            roots.append(Path(path))
+            break
+    # Keep identifying managed effects if development tools were removed.
+    return tuple(dict.fromkeys([*roots, Path("/usr/lib64"), Path("/usr/lib")]))
+
+
+@cache
+def _immutable_digest(target, inode, changed):
+    # Image builders normalize mtimes. Cache the hash until the file changes.
+    return hashlib.sha256(target.read_bytes()).hexdigest()
+
+
 def kwin_build():
-    lib = Path("/usr/lib/libkwin.so.6")
-    if not lib.is_file():
-        return None
-    target = lib.resolve()
-    stat = target.stat()
-    return f"{target.name}:{stat.st_size}:{stat.st_mtime_ns}"
+    for root in library_dirs():
+        try:
+            lib = root/"libkwin.so.6"
+            if lib.is_file():
+                target = lib.resolve(strict=True)
+                stat = target.stat()
+                if stat.st_mtime_ns <= 1_000_000_000:
+                    return target.name + ":" + _immutable_digest(target, stat.st_ino, stat.st_ctime_ns)
+                return f"{target.name}:{stat.st_size}:{stat.st_mtime_ns}"
+        except (OSError, RuntimeError):
+            continue
+    return None
 
 
 def managed(home, data, current=True):
@@ -91,9 +123,10 @@ def install(home, data):
             (plugin.exists() and not managed(home, data, current=False))):
         return False
     version = kwin_build()
-    if not version or not Path("/usr/include/kwin/config-kwin.h").exists():
+    include = Path(os.environ.get("SAIKOT1_NIX_TOOLS", "/usr"))/"include"
+    if not version or not (include/"kwin/config-kwin.h").exists():
         return False
-    includes = [Path("/usr/include"), Path("/usr/local/include")]
+    includes = [include, Path("/usr/local/include")]
     for name in ("CPLUS_INCLUDE_PATH", "CPATH"):
         includes.extend(Path(entry) for entry in os.environ.get(name, "").split(os.pathsep) if entry)
     if not any((d/"vulkan/vulkan_core.h").is_file() for d in includes):

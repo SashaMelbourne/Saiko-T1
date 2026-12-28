@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import tempfile
 
-from accent import CONFIG, DATA, HERE, SCHEME, TOKENS, load_config, sync_blur
+from accent import QDBUS, CONFIG, DATA, HERE, SCHEME, TOKENS, load_config, sync_blur
 from gtk_accent import sync_gtk
 from windows import window_settings
 from windows import decoration, widgets
@@ -23,7 +23,8 @@ STATE = Path(os.environ.get("XDG_STATE_HOME", HOME/".local/state"))/"saiko-t1-de
 BACKUP = STATE/"before.json"
 LOCAL = DATA/"saiko-t1"
 PACKAGE = "org.saiko.t1.dark"
-UNION_BASE = Path("/usr/share/union/styles/breeze")
+PREFIX = Path(os.environ.get("SAIKOT1_NIX_TOOLS", "/usr"))
+UNION_BASE = PREFIX/"share/union/styles/breeze"
 STYLES = decoration.PLUGIN_ROOT/"styles"
 HAS_UNION = (STYLES/"UnionWidgetsStyle.so").is_file() and all(
     (UNION_BASE/p).is_file() for p in ("metadata.json", "contents/css/style.css"))
@@ -41,7 +42,7 @@ def run(*args):
 
 
 def plasma(script):
-    return run("qdbus6", "org.kde.plasmashell", "/PlasmaShell",
+    return run(QDBUS, "org.kde.plasmashell", "/PlasmaShell",
                "org.kde.PlasmaShell.evaluateScript", script)
 
 
@@ -241,7 +242,23 @@ def install_union():
         return
     base = UNION_BASE
     target = DATA/"union/styles/saiko-t1"
-    shutil.copytree(base,target,dirs_exist_ok=True)
+    # Do not inherit the Nix store's read-only modes. A failed earlier install
+    # may also have left the private CSS tree unwritable.
+    for folder, dirs, filenames in os.walk(base, followlinks=True):
+        dest = target / Path(folder).relative_to(base)
+        if dest.is_symlink():
+            raise ValueError(f"Existing style link preserved: {dest}")
+        dest.mkdir(parents=True, exist_ok=True)
+        if not dest.stat().st_mode & 0o200:
+            dest.chmod(dest.stat().st_mode | 0o200)
+        for filename in filenames:
+            path = dest/filename
+            if path.is_symlink():
+                raise ValueError(f"Existing style link preserved: {path}")
+            with tempfile.NamedTemporaryFile(dir=dest, delete=False) as copy:
+                with (Path(folder)/filename).open("rb") as source:
+                    shutil.copyfileobj(source, copy)
+            os.replace(copy.name, path)
     # Remove just Breeze's extra stripe fill in our private copy. A matching
     # solid colour still obscures glass on list delegates with no normal fill.
     for filename in ("delegate.css", "tables.css"):
@@ -270,12 +287,8 @@ def corners_path():
 
 def kwin_build():
     """Track the installed KWin library even if development files are removed."""
-    for lib in (decoration.PLUGIN_ROOT.parent.parent/"libkwin.so.6", Path("/usr/lib/libkwin.so.6")):
-        if lib.is_file():
-            native = lib.resolve()
-            info = native.stat()
-            return f"{native.name}:{info.st_size}:{info.st_mtime_ns}"
-    return None
+    from desktop.optics import kwin_build as identify
+    return identify()
 
 
 def managed_corners(*, require_current=True):
@@ -301,7 +314,7 @@ def install_corners():
     if dest.is_symlink() or stamp.is_symlink() or (dest.exists() and not managed_corners(require_current=False)):
         return
     version = kwin_build()
-    if not version or not decoration.PLUGIN.is_file() or not Path("/usr/include/kwin/config-kwin.h").is_file():
+    if not version or not decoration.PLUGIN.is_file() or not (PREFIX/"include/kwin/config-kwin.h").is_file():
         return
     if subprocess.call(["pkg-config", "--exists", "Qt6Quick", "Qt6DBus", "Qt6Widgets",
                         "epoxy", "libdrm", "wayland-server"]):
@@ -323,18 +336,17 @@ def install_window_theme():
     if not decoration.install(TOKENS, DATA):
         contents = contents.replace(decoration.LIBRARY, "org.kde.breeze").replace(decoration.THEME, "Breeze")
     ready = False
-    if HAS_UNION:
-        try:
-            widgets.compile_style(TOKENS, widgets.plugin_path(HOME))
-            widgets.install_label(DATA, TOKENS)
-            widgets.plugin_environment(CONFIG, True)
-            path = str(widgets.plugin_path(HOME).parent.parent)
-            parts = os.environ.get("QT_PLUGIN_PATH", "").split(os.pathsep)
-            if path not in parts:
-                os.environ["QT_PLUGIN_PATH"] = os.pathsep.join([path, *filter(None,parts)])
-            ready = True
-        except (OSError, ValueError, subprocess.CalledProcessError) as error:
-            print(f"Qt glass unavailable, keeping the KDE base. {error}")
+    try:
+        widgets.compile_style(TOKENS, widgets.plugin_path(HOME))
+        widgets.install_label(DATA, TOKENS)
+        widgets.plugin_environment(CONFIG, True)
+        path = str(widgets.plugin_path(HOME).parent.parent)
+        parts = os.environ.get("QT_PLUGIN_PATH", "").split(os.pathsep)
+        if path not in parts:
+            os.environ["QT_PLUGIN_PATH"] = os.pathsep.join([path, *filter(None,parts)])
+        ready = True
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"Qt glass unavailable, keeping the KDE base. {error}")
     if not ready:
         contents = contents.replace("widgetStyle="+widgets.KEY, "widgetStyle=Breeze")
     defaults.write_text(contents)
@@ -343,11 +355,11 @@ def install_window_theme():
 
 
 def refresh(*, reload_custom=False):
-    run("qdbus6","org.kde.KWin","/KWin","reconfigure")
+    run(QDBUS,"org.kde.KWin","/KWin","reconfigure")
     refresh_motion(reload_custom=reload_custom)
     if managed_corners():
         # A KWin reconfigure alone need not load a newly installed plugin.
-        bus = ("qdbus6", "org.kde.KWin", "/Effects")
+        bus = (QDBUS, "org.kde.KWin", "/Effects")
         api = "org.kde.kwin.Effects."
         plugin = "saikot1corners"
         if plugin in run(*bus, api+"listOfEffects").split():
@@ -355,7 +367,7 @@ def refresh(*, reload_custom=False):
             loaded = run(*bus, api+"isEffectLoaded", plugin) == "true"
             if loaded != enabled:
                 run(*bus, api+("loadEffect" if enabled else "unloadEffect"), plugin)
-    run("qdbus6","org.kde.KWin","/Effects","org.kde.kwin.Effects.reconfigureEffect","blur")
+    run(QDBUS,"org.kde.KWin","/Effects","org.kde.kwin.Effects.reconfigureEffect","blur")
     run("dbus-send","--session","--type=signal","/KGlobalSettings",
         "org.kde.KGlobalSettings.notifyChange","int32:0","int32:0")
 
@@ -415,6 +427,14 @@ def install_runtime():
         text=unit.read_text().replace("%h/.config/", str(CONFIG)+"/").replace(
             "%h/.local/share/",str(DATA)+"/")
         (user/unit.name).write_text(text)
+    if "SAIKOT1_NIX_TOOLS" in os.environ:
+        # KDE starts these outside the original shell. Use the GC-rooted Python
+        # wrapper rather than inheriting the caller's PATH or virtualenv.
+        for service in (WATCH.replace(".path", ".service"), desktop.UNIT, game_icons.SERVICE,
+                        "saiko-t1-boost.service", "saiko-t1-gpu.service"):
+            unit = user/service
+            unit.write_text(unit.read_text().replace("/usr/bin/python3", str(PREFIX/"bin/saiko-t1-python"))
+                            .replace("/usr/bin/sleep", str(PREFIX/"bin/sleep")))
 
 
 def watch():
@@ -534,32 +554,40 @@ def install_assets(*, updating=False):
 
 
 def preflight():
-    required = ("kwriteconfig6","kreadconfig6","qdbus6","dbus-send","systemctl",
+    required = ("kwriteconfig6","kreadconfig6",QDBUS,"dbus-send","systemctl",
                 "krunner","qmake6",
                 "plasma-apply-lookandfeel","kbuildsycoca6","g++","pkg-config","kcmshell6","notify-send")
     missing = [v for v in required if not shutil.which(v)]
-    if not missing:
-        for lib in ("Qt6Widgets","Qt6QuickWidgets","KF6WindowSystem","Qt6Qml"):
-            if subprocess.call(["pkg-config","--exists",lib]):
-                missing.append(lib + " development files")
-        if not missing:
-            flags = run("pkg-config", "--cflags", "Qt6Qml", "KF6WindowSystem").split()
+    # Report independent requirements in one pass on a clean desktop.
+    if "pkg-config" not in missing:
+        libs = ("Qt6Core","Qt6Widgets","Qt6QuickWidgets","KF6WindowSystem","Qt6Qml","Qt6Quick","Qt6DBus")
+        absent = [lib for lib in libs if subprocess.call(["pkg-config","--exists",lib])]
+        missing.extend(lib + " development files" for lib in absent)
+        if "g++" not in missing and not absent:
+            import shlex
+            flags = shlex.split(run("pkg-config", "--cflags", "Qt6Qml", "KF6WindowSystem"))
             if subprocess.run(["g++", "-std=c++20", "-fPIC", "-x", "c++", *flags, "-",
                                "-lLayerShellQtInterface", "-lQt6Core", "-o", os.devnull],
                               input="#include <LayerShellQt/Window>\nint main() {}\n",
                               text=True, capture_output=True).returncode:
                 missing.append("LayerShellQt development files")
-        libexec = run("pkg-config","--variable=libexecdir","Qt6Core")
-        if not (Path(libexec)/"moc").is_file():
-            missing.append("Qt 6 moc")
-        if not (Path(libexec)/"rcc").is_file():
-            missing.append("Qt 6 rcc")
-        qml = Path(run("pkg-config","--variable=prefix","Qt6Core"))/"lib/qt6/qml"
-        if shutil.which("qtpaths6"):
-            qml = Path(run("qtpaths6","--query","QT_INSTALL_QML"))
-        for folder in ("kirigamiaddons/formcard","kcmutils","plasma/workspace/dbus","plasma/extras","layershell"):
-            if not (qml/"org/kde"/folder/"qmldir").is_file():
-                missing.append("org.kde."+folder.replace("/","."))
+        if "Qt6Core" not in absent:
+            libexec = run("pkg-config","--variable=libexecdir","Qt6Core")
+            for tool in ("moc", "rcc"):
+                if not libexec or not (Path(libexec)/tool).is_file():
+                    missing.append("Qt 6 " + tool)
+    if "qmake6" not in missing:
+        from runner.install import plasma_extras
+        try:
+            qml = (PREFIX/"lib/qt-6/qml" if "SAIKOT1_NIX_TOOLS" in os.environ else
+                   Path(run("qmake6","-query","QT_INSTALL_QML")))
+            for folder in ("kirigamiaddons/formcard","kcmutils","plasma/workspace/dbus","plasma/extras","layershell"):
+                if not (qml/"org/kde"/folder/"qmldir").is_file():
+                    missing.append("org.kde."+folder.replace("/","."))
+            if "org.kde.plasma.extras" not in missing:
+                plasma_extras(qml)
+        except (OSError, RuntimeError, subprocess.CalledProcessError):
+            missing.append("Qt 6 QML and compatible Plasma Extras (SearchField)")
     try:
         import desktop
         desktop.kf6()
@@ -569,8 +597,6 @@ def preflight():
         from gi.repository import GLib
     except ImportError:
         missing.append("python-gobject")
-    if not HAS_UNION:
-        missing.append("KDE Union plugin + Breeze CSS")
     if not any(path.is_file() for path in STYLES.glob("*breeze*.so")):
         missing.append("Qt 6 Breeze widget style")
     if not decoration.PLUGIN.is_file():
@@ -581,29 +607,43 @@ def preflight():
         missing.append("python-dbus")
     if missing:
         raise SystemExit("Установите недостающие зависимости — " + ", ".join(missing))
+    check_session()
+    style = "Union" if HAS_UNION else "Breeze (KDE Union unavailable)"
+    print(f"Qt, {style}, KWin и сеанс Plasma доступны.")
+
+
+def check_session():
     try:
         run("systemctl", "--user", "show", "-p", "Version")
-        run("qdbus6", "org.kde.plasmashell", "/PlasmaShell",
+        run(QDBUS, "org.kde.plasmashell", "/PlasmaShell",
             "org.freedesktop.DBus.Properties.Get", "org.kde.PlasmaShell", "shell")
     except subprocess.CalledProcessError:
         raise SystemExit("Запустите установщик из сеанса KDE Plasma 6 с пользовательским systemd.")
-    print("Qt, Union, KWin и сеанс Plasma доступны.")
+    # A running plasmashell can have no compositor. The accent service needs /Effects.
+    try:
+        run(QDBUS, "org.kde.KWin", "/Effects",
+            "org.freedesktop.DBus.Properties.Get", "org.kde.kwin.Effects", "listOfEffects")
+    except subprocess.CalledProcessError:
+        raise SystemExit("Эффекты KWin недоступны. Проверьте работу композитора и повторите установку.")
 
 
 def check_plasma_dialog():
     """Probe the system QML type without loading the user's theme or session."""
-    qml = shutil.which("qml6")
+    qml = shutil.which("qml6") or shutil.which("qml-qt6")
     if not qml:
-        return "libplasma — для проверки Dialog.visible нужна утилита qml6."
+        return "libplasma — для проверки Dialog.visible нужна утилита qml6 или qml-qt6."
+    paths = {}
+    if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+        paths = {"QML_IMPORT_PATH": tools + "/lib/qt-6/qml", "QT_PLUGIN_PATH": tools + "/lib/qt-6/plugins"}
     try:
         with tempfile.TemporaryDirectory(prefix="saikot1-dialog-") as work:
             result = subprocess.run(
                 [qml, HERE/"distribution/check-dialog.qml"], cwd=work, timeout=6,
                 env=dict(HOME=work, XDG_RUNTIME_DIR=work, PATH="/usr/bin", LANG="C.UTF-8",
                          QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software",
-                         QT_FORCE_STDERR_LOGGING="1", QT_LOGGING_RULES="qt.qml.propertyCache.append.warning=true",
+                         QT_FORCE_STDERR_LOGGING="1", QT_LOGGING_RULES="qml.debug=true;qt.qml.propertyCache.append.warning=true",
                          DBUS_SESSION_BUS_ADDRESS="unix:path=/no-session",
-                         DBUS_SYSTEM_BUS_ADDRESS="unix:path=/no-system"),
+                         DBUS_SYSTEM_BUS_ADDRESS="unix:path=/no-system", **paths),
                 text=True, errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except subprocess.TimeoutExpired:
         return "libplasma — проверка Dialog.visible не завершилась за 6 секунд."
@@ -643,17 +683,38 @@ def apply_theme(name):
 
 def restore():
     """Explicitly disable integration. Normal switching never calls this."""
+    # Stop the trigger before the theme change can queue another worker.
+    watch = ["systemctl", "--user"]
+    active = subprocess.call([*watch, "is-active", "--quiet", WATCH]) == 0
+    if active:
+        run(*watch, "stop", WATCH)
+    try:
+        _restore()
+    except BaseException:
+        if active and subprocess.call([*watch, "is-enabled", "--quiet", WATCH]) == 0:
+            run(*watch, "start", WATCH)
+        raise
+
+
+def _restore():
     import profile_switch as profile
     worker = WATCH.removesuffix(".path")+".service"
     with profile.locked():
         state = profile.read(profile.ACTIVE)
         name = profile.selected()
+        icons = ("kdeglobals", "Icons", "Theme")
+        chosen = None
         if name in profile.THEMES:
             # Plasma can switch before the delayed worker creates active.json.
             previous = state["previous"] if state else profile.read(profile.OUTSIDE, {})
             target = previous.get("package")
             if not target or target in profile.THEMES:
                 target = "org.kde.breeze.desktop"
+            # Plasma clears explicit icon overrides on a global switch. Keep a
+            # later user choice, including an independently installed icon pack.
+            current = profile.values([icons])[icons]
+            if current and current not in {profile.palette(t)["icons"] for t in profile.THEMES}:
+                chosen = current
             run("plasma-apply-lookandfeel","--keep-auto","--apply",target)
             name = profile.selected()
             if not name or name in profile.THEMES:
@@ -663,9 +724,13 @@ def restore():
         profile.runner.sync(DATA, CONFIG, False)
         if state:
             profile.leave(state, name)
+        if chosen and profile.values([icons])[icons] != chosen:
+            set_values({icons: chosen})
+            profile.notify_icons()
         # A failed transition must leave the worker and Qt discovery intact.
         run("systemctl","--user","disable","--now",WATCH,worker)
         if (CONFIG/"systemd/user"/game_icons.WATCH).is_file():
+            run("systemctl","--user","stop",game_icons.WATCH)
             run("systemctl","--user","disable","--now",game_icons.WATCH,game_icons.SERVICE)
         if (CONFIG/"systemd/user/saiko-t1-boost.service").is_file():
             run("systemctl", "--user", "stop", "saiko-t1-boost.service")

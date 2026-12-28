@@ -2,10 +2,12 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import time
 
+QDBUS = shutil.which("qdbus6") or shutil.which("qdbus-qt6") or "qdbus6"
 HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME/".config"))
 DATA = Path(os.environ.get("XDG_DATA_HOME", HOME/".local/share"))
@@ -151,7 +153,7 @@ class Changes:
         if enabled and optics and prefs["opticalGlass"]:
             wanted["kwinrc/Plugins/saikot1glassEnabled"] = "true"
         if self.sync("config", wanted, config_get, config_set):
-            call("qdbus6", "org.kde.KWin", "/KWin", "org.kde.KWin.reconfigure")
+            call(QDBUS, "org.kde.KWin", "/KWin", "org.kde.KWin.reconfigure")
             subprocess.run(["dbus-send", "--session", "--type=signal", "/KGlobalSettings",
                             "org.kde.KGlobalSettings.notifyChange", "int32:3", "int32:0"], check=False)
 

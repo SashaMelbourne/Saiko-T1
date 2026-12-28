@@ -75,10 +75,25 @@ def plugin_environment(config, enable):
     env = config/"environment.d/65-saiko-t1.conf"
     snippet = ('# Saiko T1 Qt 6 widget style\n'
                'QT_PLUGIN_PATH=${HOME}/.local/lib/qt6/plugins:${QT_PLUGIN_PATH:-/usr/lib/qt6/plugins}\n')
-    if env.is_symlink() or (env.exists() and env.read_text() != snippet):
-        raise ValueError(f"Existing {env} preserved")
+    files = {env: snippet}
+    if "SAIKOT1_NIX_TOOLS" in os.environ:
+        # NixOS rebuilds the plugin path when Plasma Login starts the session.
+        files[config/"plasma-workspace/env/65-saiko-t1.sh"] = (
+            '#!/bin/sh\n# Saiko T1 Qt 6 widget style\n'
+            'export QT_PLUGIN_PATH="$HOME/.local/lib/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"\n')
+    for path, content in files.items():
+        if path.is_symlink() or (path.exists() and (not path.is_file() or path.read_bytes() != content.encode())):
+            if enable:
+                raise ValueError(f"Existing {path} preserved")
+            print(f"Keeping custom Qt environment: {path}")
+            continue
+        if not enable:
+            path.unlink(missing_ok=True)
     if enable:
-        env.parent.mkdir(parents=True, exist_ok=True)
-        env.write_text(snippet)
-    else:
-        env.unlink(missing_ok=True)
+        for path, content in files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if not path.exists():
+                with path.open("x") as stream:
+                    stream.write(content)
+                    if path.suffix == ".sh":
+                        os.fchmod(stream.fileno(), 0o700)

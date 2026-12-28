@@ -1,45 +1,74 @@
-# Saiko T1 for KDE Plasma 6
+# Install Saiko T1 for KDE Plasma 6
 
-**Platform support.** Saiko T1 targets CachyOS and Arch Linux with KDE Plasma 6. Ubuntu and other distributions are unsupported. The installer warns you before installation. Passing `--check` on another distribution does not guarantee compatibility.
+Use a Wayland session with Plasma, KWin and a systemd user manager. The tested systems below are x86-64. The Ubuntu target is **Kubuntu 26.04 LTS** with Plasma. GNOME and Plasma 5 are unsupported.
 
-## Install
+Download [Saiko-T1-Setup.sh](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh). Run it as your regular user from the download folder. For the extracted Desktop archive or source ZIP, use `bash install.sh` with the same options. Keep split archive parts and `SHA256SUMS` together.
 
-Download [Saiko-T1-Setup.sh](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh). In the download folder, run the installer as your regular user.
+## Prepare your system
+
+### Arch Linux and CachyOS
+
+The graphical installer can offer to install missing packages through pacman. Only the package manager needs administrator privileges.
+
+### Fedora KDE 45
+
+Install the development tools on a standard KDE desktop.
+
+```bash
+sudo dnf install gcc-c++ pkgconf-pkg-config qt6-qtbase-devel qt6-qtdeclarative-devel \
+  qt6-qttools qt6-qtshadertools qt6-qtshadertools-devel kf6-kcmutils-devel \
+  kf6-kwindowsystem-devel kf6-kio-devel kf6-kcoreaddons-devel kf6-ki18n-devel \
+  layer-shell-qt-devel libepoxy-devel libdrm-devel wayland-devel vulkan-headers \
+  kwin-devel kdecoration-devel
+```
+
+### Kubuntu 26.04 LTS
+
+Use the main and universe repositories. Menus and tooltips use Breeze when KDE Union is unavailable.
+
+```bash
+sudo apt update
+sudo apt install g++ pkgconf qt6-base-dev qt6-declarative-dev libkf6windowsystem-dev \
+  libkf6kcmutils-dev liblayershellqtinterface-dev qt6-shader-baker \
+  qt6-image-formats-plugins qml-qt6 libvulkan-dev libkf6kio-dev kwin-dev \
+  libkdecorations3-dev libepoxy-dev libdrm-dev libwayland-dev
+```
+
+### Bazzite KDE 45
+
+Use `bash Saiko-T1-Setup.sh --bazzite --check` and then `bash Saiko-T1-Setup.sh --bazzite`. For updates use `bash Saiko-T1-Setup.sh --bazzite --update`.
+
+Each run downloads Fedora build packages, verifies their signatures and mounts them temporarily with bubblewrap. This needs network access and unprivileged user namespaces. The system image stays unchanged. If package versions conflict, update Bazzite and reboot first. A plain `--check` skips the download.
+
+### NixOS 26.11 with Plasma
+
+Use `bash Saiko-T1-Setup.sh --nixos --check` and then `bash Saiko-T1-Setup.sh --nixos`. For updates use `bash Saiko-T1-Setup.sh --nixos --update`.
+
+The first command uses `nix-build` and keeps the tools available for user services through a Nix store link in `$XDG_DATA_HOME/saiko-t1/nix-tools` (normally under `~/.local/share`). Set `<nixpkgs>` to the same revision as your running desktop. If you use flakes without a channel, set `export NIX_PATH=nixpkgs=/path/to/matching/nixpkgs` first. Rerun the update after changing KDE versions.
+
+## Install and update
+
+On Arch, CachyOS, Fedora and Kubuntu run the following commands. For Bazzite and NixOS use the commands above.
 
 ```bash
 bash Saiko-T1-Setup.sh --check
 bash Saiko-T1-Setup.sh
 ```
 
-If you downloaded the Desktop archive or a source ZIP, extract it and run `bash install.sh` instead. For a split archive, keep all `saiko-t1.partNNN` files and `SHA256SUMS` next to `install.sh`.
+Choose Dark or Light. The installer adds both themes and keeps your wallpaper and pinned apps. Choose the existing panels or the Saiko T1 layout on a stock desktop. Sign out and back in to load the Qt plugins.
 
-Choose Dark or Light. Both themes are installed. You can keep your current panels or switch to the dock and three top panels on a standard Plasma layout. The installer preserves your wallpaper and pinned apps. Sign out and back in after installation so Qt and Plasma can load the new components.
+For an existing installation, download the latest installer and choose **Update** or run `bash Saiko-T1-Setup.sh --update`. This preserves your active theme, icons, panels and settings. Repeat the update to repair the same version. Downgrades are blocked.
 
-## Update an existing installation
+From 1.6.2 you can also open **System Settings → Saiko T1 → Appearance → Check for updates**. The updater contacts GitHub on request, checks the download size and SHA-256 digest and asks you to confirm installation.
 
-Download the new installer and open it. Leave the theme selection unchanged and choose **Update**. For a terminal update, run `bash Saiko-T1-Setup.sh --update` or `bash install.sh --update` from the new extracted package. An older installer only contains its own release.
-
-Starting with 1.6.2, open **System Settings → Saiko T1 → Appearance → Check for updates**. GitHub is contacted only when you request it. Choose the new version to download it. The updater verifies the file size and SHA-256 digest before opening the installer. Confirm the update there.
-
-Both methods update Dark and Light together. Your current theme, panel layout, pinned apps, wallpaper, and settings stay in place. Sign out and back in to reload Qt and Plasma. To repair the same version, run the update again. Downgrades are blocked.
-
-## Options
-
-Both scripts accept the same options.
+## Other options
 
 | Option | Action |
 | --- | --- |
-| `--check` | Identify the distribution and check dependencies, the Plasma session, and the Qt dialog warning without installing. |
-| `--update` | Update both installed themes from this package without changing the active theme or layout. |
-| `--install-only` | Install or update both themes without switching themes. |
-| `--dark` or `--light` | Install both themes and apply the selected one. |
+| `--check` | Check dependencies, the active session and the Qt dialog warning without installing themes. |
+| `--install-only` | Install both themes without switching. |
+| `--dark` or `--light` | Install both themes and apply one. |
 | `--keep-layout` | Keep the stock panel on first activation. |
-| `--restore` | Disable the integration and restore managed settings. Theme files remain available. |
+| `--restore` | Disable integration and restore managed settings. Theme files remain available. No build flags are required. |
 
-## Requirements
-
-Tested on CachyOS with Plasma 6.8 and Qt 6.12 on Wayland. Run `--check` for the dependencies needed on your system. On Arch and CachyOS, the graphical installer can offer to install missing packages through pacman. Only the package manager needs administrator privileges.
-
-The optional dialog check uses `qml6` to open a hidden KDE dialog. A warning about `PlasmaQuick::Dialog.visible` does not prevent installation. The Desktop archive includes `saikot1/distribution/libplasma-6.8.4-visible.patch` for developers rebuilding libplasma 6.8.4 with Qt 6.12. The installer never applies the patch or replaces libplasma.
-
-Login and boot themes are separate from the desktop installation.
+The optional glass effect requires compatible KWin development files and hardware acceleration. A `PlasmaQuick::Dialog.visible` warning does not block installation. The archive includes a source patch for developers using libplasma 6.8.4 and Qt 6.12. The installer never replaces libplasma. Login and boot themes are separate.

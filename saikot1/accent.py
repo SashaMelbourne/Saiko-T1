@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 
 from gtk_accent import gtk_stamp, sync_gtk
 
+QDBUS = shutil.which("qdbus6") or shutil.which("qdbus-qt6") or "qdbus6"
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("XDG_DATA_HOME", Path.home()/".local/share"))
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home()/".config"))
@@ -400,7 +401,7 @@ def sync_blur(value):
         return
     subprocess.run(["kwriteconfig6","--file","kwinrc","--group","Effect-blur","--key",
                     "Saturation",target or "--delete"],check=True)
-    subprocess.run(["qdbus6","org.kde.KWin","/Effects","org.kde.kwin.Effects.reconfigureEffect",
+    subprocess.run([QDBUS,"org.kde.KWin","/Effects","org.kde.kwin.Effects.reconfigureEffect",
                     "blur"],check=False)
 
 

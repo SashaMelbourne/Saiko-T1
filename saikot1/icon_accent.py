@@ -591,8 +591,9 @@ def refresh_panel(theme):
         return
     # Give the shell a synchronous turn to process the icon change before
     # KService asks its task model to fetch the new launcher images.
-    if shutil.which("qdbus6"):
-        subprocess.run(["qdbus6","org.kde.plasmashell","/PlasmaShell",
+    qdbus = next((name for name in ("qdbus6", "qdbus-qt6") if shutil.which(name)), None)
+    if qdbus:
+        subprocess.run([qdbus,"org.kde.plasmashell","/PlasmaShell",
                         "org.kde.PlasmaShell.evaluateScript",menu_refresh_script(theme)],check=False)
     if shutil.which("kbuildsycoca6"):
         # The .desktop files themselves didn't change. An incremental run can

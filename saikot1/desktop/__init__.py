@@ -14,7 +14,7 @@ LOG_COMMAND = "saiko-t1-log"
 
 
 def kf6():
-    for root in (Path("/usr/include/KF6"), Path("/usr/local/include/KF6"), Path("/usr/include/kf6")):
+    for root in (Path(os.environ.get("SAIKOT1_NIX_TOOLS", "/usr"))/"include/KF6", Path("/usr/local/include/KF6"), Path("/usr/include/kf6")):
         if (root/"KCMUtilsQuick/KQuickConfigModule").exists():
             return root
     raise FileNotFoundError("KF6 KCMUtils Quick")
@@ -24,7 +24,7 @@ def compile_preview(source, build):
     """Bake the same edge profile as KWin. Keep settings usable without Qt Shader Tools."""
     shader = build/"preview.frag.qsb"
     shader.touch()
-    qsb = next((shutil.which(cmd) for cmd in ("qsb6", "/usr/lib/qt6/bin/qsb", "qsb")
+    qsb = next((shutil.which(cmd) for cmd in ("qsb6", "qsb-qt6", "/usr/lib/qt6/bin/qsb", "qsb")
                 if shutil.which(cmd)), None)
     if not qsb:
         return
@@ -47,6 +47,10 @@ def compile_module(home, source=HERE):
         compile_preview(source, build)
         for file in ("module.cpp", "settings.qrc", "main.qml", "Dark.jpg", "Light.jpg", KCM+".json"):
             shutil.copyfile(source/file,build/file)
+        if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+            source_file = build/"module.cpp"
+            source_file.write_text(source_file.read_text().replace("/usr/bin/python3", tools+"/bin/saiko-t1-python")
+                                   .replace("/usr/bin/bash", tools+"/bin/bash"))
         subprocess.run([libexec/"moc",*includes,*(s for s in flags if s.startswith(("-I","-D"))),
                         "module.cpp","-o","module.moc"],cwd=build,check=True)
         subprocess.run([libexec/"rcc","--name",KCM,"settings.qrc","-o","resources.cpp"],cwd=build,check=True)

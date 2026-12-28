@@ -3,6 +3,7 @@
 """Install the Saiko T1 search row in KRunner's private QML import path."""
 import argparse
 import json
+import os
 from copy import deepcopy
 from pathlib import Path
 import shlex
@@ -76,13 +77,21 @@ def build_motion(qml):
     (module / "qmldir").write_text("module SaikoT1.Runner\nplugin runner\n")
 
 
-def build(qml):
-    qt = subprocess.check_output(["qmake6", "-query", "QT_INSTALL_QML"], text=True).strip()
+def plasma_extras(qt):
+    """Validate the native SearchField interface before installing any assets."""
     native = Path(qt) / MODULE
     lines = (native / "qmldir").read_text().splitlines()
     if "prefer :/qt/qml/org/kde/plasma/extras/" not in lines or not any(
             row.startswith("SearchField ") for row in lines):
         raise RuntimeError("Unsupported Plasma Extras module")
+    return native, lines
+
+
+def build(qml):
+    qt = subprocess.check_output(["qmake6", "-query", "QT_INSTALL_QML"], text=True).strip()
+    if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+        qt = Path(tools)/"lib/qt-6/qml"
+    native, lines = plasma_extras(qt)
     target = qml / MODULE
     target.mkdir(parents=True)
     for entry in native.iterdir():

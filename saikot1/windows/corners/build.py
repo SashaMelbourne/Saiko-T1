@@ -27,6 +27,8 @@ def build_plugin(plugin_root, directory, name, defines=(), libraries=()):
     libexec = subprocess.check_output(["pkg-config", "--variable=libexecdir", "Qt6Core"], text=True).strip()
     include = Path(subprocess.check_output(
         ["pkg-config", "--variable=prefix", "Qt6Core"], text=True).strip())/"include"
+    if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+        include = Path(tools)/"include"
     headers = ("kwin", "KDecoration3", "KF6", "KF6/KConfig", "KF6/KConfigCore",
                "KF6/KCoreAddons", "KF6/KWindowSystem")
     flags = shlex.split(subprocess.check_output(["pkg-config", "--cflags", *pkg], text=True))

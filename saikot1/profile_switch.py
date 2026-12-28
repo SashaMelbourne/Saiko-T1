@@ -172,10 +172,10 @@ def refresh_icon_pack():
     # Plasma a turn to load the theme before refreshing KService, then
     # invalidate the textures after its coalesced model change.
     notify_icons()
-    app.run("qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.freedesktop.DBus.Peer.Ping")
+    app.run(app.QDBUS, "org.kde.plasmashell", "/PlasmaShell", "org.freedesktop.DBus.Peer.Ping")
     app.run("kbuildsycoca6", "--noincremental")
     time.sleep(.2)
-    app.run("qdbus6", "org.kde.plasmashell", "/PlasmaShell", "org.freedesktop.DBus.Peer.Ping")
+    app.run(app.QDBUS, "org.kde.plasmashell", "/PlasmaShell", "org.freedesktop.DBus.Peer.Ping")
     notify_icons()
 
 
@@ -452,7 +452,7 @@ def leave(state, name):
     # and panel layout with their pre-theme values.
     if (CONFIG/"systemd/user/saiko-t1-desktop.service").is_file():
         try:
-            subprocess.run(["qdbus6","org.saiko.T1","/SaikoT1","org.saiko.T1.Reconcile"],
+            subprocess.run([app.QDBUS,"org.saiko.T1","/SaikoT1","org.saiko.T1.Reconcile"],
                            check=False, capture_output=True, timeout=9)
         except subprocess.TimeoutExpired:
             pass

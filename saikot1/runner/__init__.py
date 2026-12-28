@@ -12,7 +12,11 @@ def paths(data, config):
     qml = data / "saiko-t1/runner/qml"
     drop = config / "systemd/user" / (UNIT + ".d") / "65-saiko-t1-search.conf"
     path = str(qml).replace("%", "%%").replace("\\", "\\\\").replace('"', '\\"')
-    return qml, drop, f'[Service]\nEnvironment="QML_IMPORT_PATH={path}"\n'
+    contents = f'[Service]\nEnvironment="QML_IMPORT_PATH={path}"\n'
+    if "SAIKOT1_NIX_TOOLS" in os.environ:
+        # NixOS loads QML2_IMPORT_PATH ahead of the wrapped Plasma modules.
+        contents += f'Environment="QML2_IMPORT_PATH={path}"\n'
+    return qml, drop, contents
 
 
 def owned(drop, contents):

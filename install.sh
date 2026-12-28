@@ -14,14 +14,33 @@ fail() {
     exit 1
 }
 
+bootstrap=
+case ${1:-} in
+    --bazzite|--nixos) bootstrap=${1#--}; shift ;;
+esac
 gui=no
 notice=
 if (( $# == 0 )) || [[ $# == 1 && $1 == --gui ]]; then gui=yes; fi
 [[ $EUID -ne 0 ]] || fail 'Запустите установщик из своего сеанса Plasma без sudo.'
 [[ -f saikot1/install.py ]] || fail 'Распакуйте весь архив перед запуском install.sh.'
-[[ -x /usr/bin/python3 ]] || fail 'Saiko T1 requires /usr/bin/python3.'
+python=/usr/bin/python3
+if [[ $bootstrap == nixos || -e /etc/NIXOS || -e /run/current-system/nixos-version ]]; then
+    source saikot1/distribution/nixos.sh
+else
+    unset SAIKOT1_NIX_TOOLS
+fi
+[[ -x $python ]] || fail 'Saiko T1 requires Python 3.'
+if [[ $bootstrap == bazzite && ${1:-} != --restore ]]; then
+    exec bash saikot1/distribution/bazzite.sh "$@"
+fi
 if [[ ${1:-} != --restore ]]; then
-    notice=$(/usr/bin/python3 -B saikot1/distribution/compatibility.py)
+    notice=$("$python" -B saikot1/distribution/compatibility.py)
+fi
+if [[ $gui == yes && ${SAIKOT1_BAZZITE_BUILD:-} != 1 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] &&
+   "$python" -c 'import platform,sys; sys.exit(platform.freedesktop_os_release().get("ID")!="bazzite")'; then
+    command -v kdialog >/dev/null || fail 'Run the installer with --bazzite to download the temporary build tools.'
+    kdialog --title 'Saiko T1' --yesno 'Download signed Fedora build tools for this installation? The temporary files will be removed afterwards. The system image will stay unchanged.' || exit 1
+    exec bash saikot1/distribution/bazzite.sh "$@"
 fi
 if [[ $gui == yes && -z ${DISPLAY:-}${WAYLAND_DISPLAY:-} && ${QT_QPA_PLATFORM:-} != offscreen ]]; then
     fail 'Откройте установщик в сеансе Plasma 6. Для проверки в терминале используйте bash install.sh --check.'
@@ -52,27 +71,27 @@ ${missing[*]}
     fi
 fi
 # Use the interpreter that will run the installed user services, even in a venv.
-if ! /usr/bin/python3 -c 'import PIL, dbus' 2>/dev/null; then
-    fail 'Нужны Python 3, Pillow и dbus-python для /usr/bin/python3.
-В CachyOS и Arch установите пакеты python, python-pillow и python-dbus.'
+if ! "$python" -c 'import PIL, dbus' 2>/dev/null; then
+    fail 'Saiko T1 needs Python 3, Pillow and dbus-python. See the packages for your desktop at
+https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/distribution/README.md'
 fi
 cache=${XDG_CACHE_HOME:-"$HOME/.cache"}
 mkdir -p -- "$cache"
 work=$(mktemp -d -- "$cache/saikot1-install.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 if [[ -f saiko-t1-links.json && ${1:-} != --restore ]]; then
-    /usr/bin/python3 -B saikot1/distribution/links.py "$work/tree" ||
+    "$python" -B saikot1/distribution/links.py "$work/tree" ||
         fail 'Повреждены ссылки в архиве. Скачайте полный архив Desktop.tar.gz и распакуйте его заново.'
     if [[ -d "$work/tree" ]]; then cd -- "$work/tree"; fi
 fi
 if [[ $gui == no ]]; then
-    /usr/bin/python3 -B saikot1/install.py "$@"
+    "$python" -B saikot1/install.py "$@"
 else
     if ! command -v g++ >/dev/null || ! pkg-config --exists Qt6Widgets; then
-        fail 'Нужны компилятор C++, pkg-config и Qt 6 Widgets.
-В CachyOS и Arch установите пакеты gcc, pkgconf и qt6-base.'
+        fail 'Saiko T1 needs g++, pkg-config and Qt 6 Widgets development files. See the packages for your desktop at
+https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/distribution/README.md'
     fi
-    versions=$(/usr/bin/python3 -B saikot1/distribution/update.py --local) ||
+    versions=$("$python" -B saikot1/distribution/update.py --local) ||
         fail 'Cannot read Saiko T1 versions. Check the package metadata.'
     printf '%s\n' 'Запускаю установщик Saiko T1…'
     g++ -std=c++20 -fPIC saikot1/distribution/setup.cpp -o "$work/setup" $(pkg-config --cflags --libs Qt6Widgets) ||

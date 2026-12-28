@@ -7,6 +7,10 @@
 #include <opengl/glutils.h>
 #include <wayland/layershell_v1.h>
 #include <wayland/surface.h>
+#if __has_include(<wayland/blur.h>)
+#include <wayland/blur.h>
+#define SAIKOT1_KWIN_LEGACY_BLUR
+#endif
 #include <window.h>
 #include <KDecoration3/Decoration>
 #include <algorithm>
@@ -15,6 +19,7 @@
 #include <utility>
 #include <QCache>
 #include <QHash>
+#include <QScopeGuard>
 #include <QUuid>
 #include <QDBusConnection>
 #include <QDBusPendingCallWatcher>
@@ -29,6 +34,34 @@ namespace KWin
 class SaikoT1Glass final : public Effect
 {
     Q_OBJECT
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+    // Plasma 6.6 stores masks in integer surface coordinates. Keep the
+    // fractional window position separate until mapping to output pixels.
+    using MaskRegion = Region;
+    using PaintResult = void;
+
+    static Region surfaceMask(SurfaceInterface *surface)
+    {
+        auto *blur = surface->blur();
+        if (!blur) return {};
+        const Region region = blur->region();
+        // An explicitly empty Wayland blur request covers the whole surface.
+        return region.isEmpty() ? Region(Rect(QPoint(), surface->size().toSize())) : region;
+    }
+
+    static Region scaledMask(const Region &mask, qreal scale)
+    {
+        Region result;
+        for (const Rect &rect : mask.rects()) result |= rect.scaled(scale).rounded();
+        return result;
+    }
+#else
+    using MaskRegion = RegionF;
+    using PaintResult = bool;
+
+    static RegionF surfaceMask(SurfaceInterface *surface) { return surface->blurRegion(); }
+    static Region scaledMask(const auto &mask, qreal scale) { return mask.scaled(scale).rounded(); }
+#endif
     struct Layer {
         std::unique_ptr<GLTexture> tex;
         std::unique_ptr<GLFramebuffer> fbo;
@@ -77,7 +110,7 @@ class SaikoT1Glass final : public Effect
     // Wayland may destroy a surface before KWin finishes animating it.
     // Keep only its local blur request, never a frozen copy of the scene.
     struct Mask {
-        RegionF area;
+        MaskRegion area;
         bool browser;
     };
     QHash<EffectWindow *, Mask> masks;
@@ -260,7 +293,7 @@ public:
         return QStringLiteral("Firefox chrome cached: %1").arg(cached);
     }
 
-    bool paintScreen(const RenderTarget &target, const RenderViewport &view, int mask,
+    PaintResult paintScreen(const RenderTarget &target, const RenderViewport &view, int mask,
                      const Region &damage, LogicalOutput *screen) override
     {
         previousPopup = {};
@@ -313,7 +346,7 @@ public:
 
     // paintWindow wraps the drawWindow chain. Copy the original scene before
     // KWin blur, then blend the optical layer before the client is drawn.
-    bool paintWindow(const RenderTarget &target, const RenderViewport &view, EffectWindow *window,
+    PaintResult paintWindow(const RenderTarget &target, const RenderViewport &view, EffectWindow *window,
                      int mask, const Region &damage, WindowPaintData &data) override
     {
         pending = nullptr;
@@ -324,7 +357,7 @@ public:
                 const auto last = masks.constFind(window);
                 prepare(target, view, window, damage, last->area, last->browser, data);
             } else if (window->surface()) {
-                RegionF area = window->surface()->blurRegion();
+                MaskRegion area = surfaceMask(window->surface());
                 const bool browser = area.isEmpty() && !window->decoration();
                 if (browser) area = firefoxChrome(window);
                 if (!area.isEmpty() || (window->decoration() && window->decorationHasAlpha())) {
@@ -340,12 +373,11 @@ public:
             && view.mapToDeviceCoordinatesAligned(window->frameGeometry()).intersects(previousPopup.face)) {
             previousPopup = {};
         }
-        const bool result = effects->paintWindow(target, view, window, mask, damage, data);
-        pending = nullptr;
-        return result;
+        const auto clearPending = qScopeGuard([this] { pending = nullptr; });
+        return effects->paintWindow(target, view, window, mask, damage, data);
     }
 
-    bool drawWindow(const RenderTarget &target, const RenderViewport &view, EffectWindow *window,
+    PaintResult drawWindow(const RenderTarget &target, const RenderViewport &view, EffectWindow *window,
                     int mask, const Region &damage, WindowPaintData &data) override
     {
         if (window == pending && supportedTransform(window, mask, data)) {
@@ -536,7 +568,7 @@ private:
     // GTK Firefox can paint translucent toolbars without a Wayland blur
     // request. Its opaque page is in surface coordinates, including the CSD
     // shadow. Follow the page when the tab strip moves, resizes or collapses.
-    static RegionF firefoxChrome(EffectWindow *w)
+    static MaskRegion firefoxChrome(EffectWindow *w)
     {
         if (!w->isWaylandClient() || !w->isNormalWindow() || w->isPopupWindow() || w->isDialog()
             || !w->window() || w->window()->isPictureInPicture()) return {};
@@ -546,7 +578,7 @@ private:
             && id != QLatin1String("firefox-nightly")) return {};
         const RectF client = w->contentsRect();
         const auto offset = w->bufferGeometry().topLeft() - w->frameGeometry().topLeft();
-        auto page = w->surface()->opaque().boundingRect().translated(offset).intersected(client);
+        auto page = RectF(w->surface()->opaque().boundingRect()).translated(offset).intersected(client);
         if (page.isEmpty()) return {};
         // Ignore small gaps left by rounded corners, and never blur the
         // bottom edge of the page. At most three rectangular strips remain.
@@ -555,30 +587,46 @@ private:
         if (client.right() - page.right() < margin) page.setRight(client.right());
         if (page.top() - client.top() < margin) page.setTop(client.top());
         page.setBottom(client.bottom());
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+        return Region(client.rounded()) - page.rounded();
+#else
         return RegionF(client) - page;
+#endif
     }
 
     void prepare(const RenderTarget &target, const RenderViewport &view, EffectWindow *w, const Region &damage,
-                 RegionF area, bool browser, const WindowPaintData &data)
+                 MaskRegion area, bool browser, const WindowPaintData &data)
     {
         const bool popup = w->isPopupWindow() || w->isAppletPopup() || w->isNotification() || w->isCriticalNotification()
             || w->isMenu() || w->isPopupMenu() || w->isDropdownMenu() || w->isTooltip() || w->isOnScreenDisplay() || w->isComboBox();
         if (!w->isDock() && !popup && !w->isDialog() && !w->isNormalWindow()) return;
-        if (w->decoration()) area.translate(w->contentsRect().topLeft());
-        area = area.intersected(w->contentsRect());
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+        const Rect client = RectF(w->contentsRect()).rounded();
+#else
+        const RectF client = w->contentsRect();
+#endif
+        if (w->decoration()) area.translate(client.topLeft());
+        area = area.intersected(client);
         if (w->decoration() && w->decorationHasAlpha()) {
-            const RegionF decoration(w->decoration()->blurRegion());
-            area += decoration - w->contentsRect();
+            const MaskRegion decoration(w->decoration()->blurRegion());
+            area += decoration - client;
         }
         if (area.isEmpty()) return;
-        area.translate(w->pos());
         // Bend the outer silhouette, never the seam between a title bar and
         // its client. Keep arbitrary blur masks intact.
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+        const QPoint localOrigin = w->decoration() ? QPoint() : area.boundingRect().topLeft();
+        const RectF bounds = w->decoration() ? RectF(w->frameGeometry())
+                                             : RectF(area.boundingRect()).translated(w->pos());
+        const Region logical = area.translated(-localOrigin);
+#else
+        area.translate(w->pos());
         const RectF bounds = w->decoration() ? w->frameGeometry() : area.boundingRect();
+        const Region logical = area.translated(-bounds.topLeft()).rounded();
+#endif
         const auto size = bounds.size().toSize();
         const int W = size.width(), H = size.height();
         if (W < 12 || H < 12 || W > 8192 || H > 8192) return;
-        const Region logical = area.translated(-bounds.topLeft()).rounded();
         // The Saiko T1 KRunner row keeps its dock corners as the results
         // open. Check the actual mask to exclude stock KRunner and dialogs.
         constexpr float runnerRadius = 36.f;
@@ -753,7 +801,11 @@ private:
         const int halo = shellGlass && !dock ? 8 : 0;
         if (browser) {
             if (rows.size() > 3) return;
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+            area = w->window()->borderRadius().clip(area, RectF(w->frameGeometry()).translated(-w->pos()));
+#else
             area = w->window()->borderRadius().clip(area, w->frameGeometry());
+#endif
             // No compositor blur pass behind this client. Diffuse text even
             // in the middle of a wide sidebar, respecting zero blur.
             blur += 7.f * std::min(amount, 1.f);
@@ -764,7 +816,7 @@ private:
         // neither the wallpaper nor the sampling phase zooms with the menu.
         const qreal scale = data.xScale();
         RectF face = bounds;
-        RectF capture = dock ? w->frameGeometry() : bounds;
+        RectF capture = dock ? RectF(w->frameGeometry()) : bounds;
         if (moving) {
             face = bounds.translated(-w->pos()).scaled(scale)
                 .translated(data.xTranslation(),data.yTranslation()).translated(w->pos());
@@ -780,11 +832,15 @@ private:
         const auto anchor = view.mapToDeviceCoordinates(face).rounded().topLeft();
         plateSize = (face.size() * view.scale()).toSize();
         plateOffset = anchor - view.mapToDeviceCoordinates(box).rounded().topLeft();
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+        const Region localMask = area.translated(-localOrigin);
+#else
         const RegionF localMask = area.translated(-bounds.topLeft());
+#endif
         // Cover both sides of the true edge. The shader restores the pre-blur
         // scene where the integer mask extended past it.
         const Region contour = smoothPlate ? Region(Rect(QPoint(),plateSize))
-                                           : localMask.scaled(view.scale() * scale).rounded();
+                                           : scaledMask(localMask, view.scale() * scale);
         const Region clip = contour.translated(anchor) & damage & view.deviceRect();
         if (clip.isEmpty()) return;
         if (tip) ++tipFrames;
@@ -820,14 +876,20 @@ private:
         const Region changed = sourceView.mapFromDeviceCoordinatesContained(damage & view.deviceRect());
         const auto &cs = *target.colorDescription();
         const auto curve = cs.transferFunction();
+#ifdef SAIKOT1_KWIN_LEGACY_BLUR
+        white = curve.nitsToEncoded(cs.referenceLuminance());
+        constexpr bool hlg = false;
+#else
         white = curve.whiteNitsToEncoded(cs.referenceLuminance());
+        const bool hlg = curve.type == TransferFunction::HLG;
+#endif
         if (!std::isfinite(white) || white <= 0) return;
         const bool extended = curve.type == TransferFunction::linear || curve.type == TransferFunction::PerceptualQuantizer
-            || curve.type == TransferFunction::HLG || white > 1.001;
+            || hlg || white > 1.001;
         const GLenum format = extended ? GL_RGBA16F : GL_RGBA8;
         // Capture just the bounding box of the glass, not a terminal's
         // opaque text area. Firefox already provides disjoint strips.
-        const Region pieces = browser ? logical.scaled(view.scale() * scale).rounded()
+        const Region pieces = browser ? scaledMask(logical, view.scale() * scale)
                               : (widget || dock || moving) ? Region(Rect(QPoint(), (capture.size() * view.scale()).toSize()))
                                        : Region(contour.boundingRect());
         if (pieces.isEmpty() || pieces.rects().size() > 3) return;

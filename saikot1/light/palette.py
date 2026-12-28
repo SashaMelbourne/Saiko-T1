@@ -79,7 +79,7 @@ def build(project: Path, tokens: dict):
     metadata = {
         "KPackageStructure": "Plasma/LookAndFeel",
         "KPlugin": {
-            "Id": PACKAGE, "Name": tokens["name"], "Version": "1.6.2",
+            "Id": PACKAGE, "Name": tokens["name"], "Version": "1.6.3",
             "License": "LGPL-2.0-or-later",
             "Description": "Frosted glass, dark text and matte icons for Plasma 6",
             "Description[ru]": "Молочное стекло, тёмный текст и матовые значки для Plasma 6",
@@ -200,7 +200,7 @@ Window {
 
 def _previews(project: Path, contents: Path, tokens: dict):
     # Package-only builds can use the checked-in previews without Qt or artwork.
-    runner = shutil.which("qml6") or shutil.which("/usr/lib/qt6/bin/qml")
+    runner = shutil.which("qml6") or shutil.which("qml-qt6") or shutil.which("/usr/lib/qt6/bin/qml")
     wallpaper = project / "wallpapers/Still/04-Turquoise.png"
     icons = project / tokens["icons"] / "96x96/apps"
     if not (icons / "cachyos.png").is_file():

@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -128,6 +129,43 @@ class GlassTest(unittest.TestCase):
             self.assertTrue(optics.managed(self.root, self.root, current=False))
         plugin.write_bytes(b"replacement")
         self.assertFalse(optics.managed(self.root, self.root, current=False))
+
+    def test_kwin_build_follows_native_qt_directory_and_upgrades(self):
+        qt = self.root/"usr/lib64"
+        qt.mkdir(parents=True)
+        link = qt/"libkwin.so.6"
+        self.addCleanup(optics.library_dirs.cache_clear)
+        optics.library_dirs.cache_clear()
+        with patch.object(optics.subprocess, "check_output", return_value=str(qt)+"\n") as query:
+            for name in ("libkwin.so.6.8.1", "libkwin.so.6.8.4"):
+                target = qt/name
+                target.write_bytes(b"kwin")
+                link.unlink(missing_ok=True)
+                link.symlink_to(name)
+                self.assertEqual(optics.kwin_build(), f"{name}:4:{target.stat().st_mtime_ns}")
+            query.assert_called_once()
+
+    def test_kwin_rebuild_in_immutable_image(self):
+        lib = self.root/"libkwin.so.6"
+        with patch.object(optics, "library_dirs", return_value=(self.root,)):
+            stamps = []
+            for contents in (b"build1", b"build2"):
+                replacement = self.root/"replacement"
+                replacement.write_bytes(contents)
+                os.utime(replacement, ns=(0, 0))
+                replacement.replace(lib)
+                stamps.append(optics.kwin_build())
+                self.assertEqual(stamps[-1], optics.kwin_build())
+            self.assertNotEqual(*stamps)
+
+    def test_kwin_paths_without_qt_tools(self):
+        self.addCleanup(optics.library_dirs.cache_clear)
+        optics.library_dirs.cache_clear()
+        with patch.object(optics.subprocess, "check_output", side_effect=FileNotFoundError):
+            self.assertIn(Path("/usr/lib"), optics.library_dirs())
+            self.assertIn(Path("/usr/lib64"), optics.library_dirs())
+        with patch.object(optics, "library_dirs", return_value=(self.root,)):
+            self.assertIsNone(optics.kwin_build())
 
     def test_discovery_requires_complete_module(self):
         root = self.root/"saiko-t1/discovery"

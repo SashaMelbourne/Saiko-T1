@@ -1065,14 +1065,17 @@ public:
         if (key.compare(QLatin1StringView(theme::key), Qt::CaseInsensitive)) return nullptr;
         // These Qt Quick hosts have incompatible Union delegates. Keep the KDE base there.
         const auto host = QCoreApplication::applicationName();
-        if (host == "systemsettings") {
-            auto *base = QStyleFactory::create(QStringLiteral("Breeze"));
-            return base ? new SaikoT1(base, false) : nullptr;
-        }
         if (host == "filelight" || host.startsWith("kwin_"))
             return QStyleFactory::create(QStringLiteral("Breeze"));
-        QStyle *base = QStyleFactory::create(QStringLiteral("Union"));
-        return base ? new SaikoT1(base) : QStyleFactory::create(QStringLiteral("Breeze"));
+        const auto css = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
+                                                QStringLiteral("union/styles/breeze/contents/css/style.css"));
+        if (host != "systemsettings" && !css.isEmpty()) {
+            if (auto *base = QStyleFactory::create(QStringLiteral("Union")))
+                return new SaikoT1(base);
+        }
+        // Keep Saiko window chrome and let Breeze draw standard menus and tooltips.
+        auto *base = QStyleFactory::create(QStringLiteral("Breeze"));
+        return base ? new SaikoT1(base, false) : nullptr;
     }
 };
 #include "style.moc"

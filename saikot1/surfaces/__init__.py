@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 from urllib.parse import unquote, urlsplit
 
+QDBUS = shutil.which("qdbus6") or shutil.which("qdbus-qt6") or "qdbus6"
 HERE = Path(__file__).resolve().parent
 SWITCHER = "org.saiko.t1"
 GLASS = "org.saiko.t1.glass"
@@ -39,6 +40,10 @@ def _atomic(path, text):
 
 
 def _native():
+    if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+        folder = Path(tools)/"lib/qt-6/qml"/MODULE
+        if all((folder/file).is_file() for file in ("libplasmashell_osd.so", "OsdItem.qml", "qmldir")):
+            return folder
     for tool in ("qtpaths6", "/usr/lib/qt6/bin/qtpaths", "qtpaths"):
         if shutil.which(tool):
             base = subprocess.run([tool, "--query", "QT_INSTALL_QML"], text=True,
@@ -57,7 +62,7 @@ def _install_glass(local, data):
     if notice.is_file():
         shutil.copyfile(notice, dest/"LICENSE.cutefish")
     ui = dest/"contents/ui"
-    qsb = next((shutil.which(cmd) for cmd in ("qsb6", "/usr/lib/qt6/bin/qsb", "qsb")
+    qsb = next((shutil.which(cmd) for cmd in ("qsb6", "qsb-qt6", "/usr/lib/qt6/bin/qsb", "qsb")
                 if shutil.which(cmd)), None)
     if not qsb:
         return False
@@ -288,8 +293,8 @@ def sync(data, config, *, enabled=True, osd=True, switcher=True, lockScreen=True
             state.unlink(missing_ok=True)
         kwin = {"switcher", "unlockDuration", "loginDuration"}
         if _live(config) and changed & kwin:
-            _call("qdbus6", "org.kde.KWin", "/KWin", "reconfigure")
+            _call(QDBUS, "org.kde.KWin", "/KWin", "reconfigure")
         if _live(config) and changed - kwin:
-            _call("qdbus6", "org.kde.screensaver", "/ScreenSaver", "configure")
+            _call(QDBUS, "org.kde.screensaver", "/ScreenSaver", "configure")
         return {"switcher": "switcher" in desired and not entries["switcher"].get("manual", False),
                 "lockScreen": "clock" in desired, "osd": _osd(data, config, enabled, osd), "splash": startup}

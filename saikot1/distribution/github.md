@@ -1,37 +1,37 @@
 # Saiko T1 for KDE Plasma 6
 
-Saiko T1 pairs Dark and Light themes with matching icons, window decorations, and a glass effect for KWin. Keep your existing panels or switch to a floating dock and three top panels. The installer keeps your wallpaper and pinned apps.
+Saiko T1 pairs Dark and Light themes with matching icons, window decorations and optional glass for KWin. Keep your panels or use a floating dock and three top panels. Both layouts keep your wallpaper and pinned apps.
 
-**Compatibility.** Saiko T1 targets **CachyOS and Arch Linux** with KDE Plasma 6. Ubuntu and other distributions are unsupported. The installer warns you on these systems and lets you check dependencies with `--check`.
+**[Download the installer](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh)** · [Release notes](https://github.com/SashaMelbourne/Saiko-T1/releases/latest) · [Dependencies and removal](saikot1/distribution/README.md)
 
-**[Download the installer](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh)** · [Release notes](https://github.com/SashaMelbourne/Saiko-T1/releases/latest) · [Installation and removal](https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/distribution/README.md)
+## New in 1.6.3
+
+The installer now supports four more KDE desktops, checks that KWin is running before installation and preserves custom icons when restoring your previous theme.
+
+| Tested on x86-64 Wayland | Plasma | Installation |
+| --- | --- | --- |
+| Arch Linux and CachyOS | 6.8.4 | The installer can offer missing packages through pacman. |
+| Fedora KDE 45 | 6.8.1 | Install the [Fedora build tools](saikot1/distribution/README.md#fedora-kde-45). |
+| Kubuntu 26.04 LTS | 6.6.6 | Install the [Ubuntu packages](saikot1/distribution/README.md#kubuntu-2604-lts). Menus use Breeze. |
+| Bazzite KDE 45 | 6.8.4 | Add `--bazzite` to use temporary signed Fedora packages. |
+| NixOS 26.11 with Plasma | 6.8.4 | Add `--nixos` to build the tools with your system’s nixpkgs. |
 
 ## On the desktop
 
-- **Glass.** Adjust blur and refraction separately for windows and panels in System Settings → Saiko T1. Turn off optical glass to use KWin’s built-in blur.
-- **Wallpaper accents.** Change the wallpaper and Saiko T1 updates selection colors, links, and icon details.
-- **Panels.** The left panel shows system temperatures, gaming controls, and media playback. Weather and the clock sit in the center. The right panel holds the system tray and Control Center.
-- **Dolphin.** Select a local file and press **Space** to preview it. Press **Esc** to close the preview.
+- **Glass** — Adjust blur and refraction for windows and panels in System Settings → Saiko T1. The [C++ KWin effect](saikot1/optics/saikot1glass.cpp) adapts [Cutefish’s OpenGL shader](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/render/shaders/glass_fragment_shader.glsl). KWin’s built-in blur is the fallback.
+- **Wallpaper accents** — A [Python service](saikot1/profile_switch.py) updates selection colors, links and icon details when your wallpaper changes.
+- **Panels** — Qt Quick and Kirigami widgets show temperatures, gaming controls, media, weather and the system tray. Aurorae draws title bars and KDE Union styles menus where available.
+- **Dolphin** — Select a local file and press **Space** to preview it. Press **Esc** to close it.
 
-## How it works
+## Install or update
 
-The installer builds a [C++ KWin effect](https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/optics/saikot1glass.cpp) locally. Its OpenGL shader adapts [Cutefish’s glass model](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/render/shaders/glass_fragment_shader.glsl) to KDE windows, menus, and panels. Plasma widgets use Qt Quick, QML, and Kirigami. KDE Union styles the Qt controls, and Aurorae draws the title bars.
-
-A [Python service](https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/profile_switch.py) tracks theme changes and restores the settings Saiko T1 manages when you switch away.
-
-## Install
-
-Tested on CachyOS with Plasma 6.8.4, Qt 6.12.1, and Wayland. Run these commands in your download folder as your regular user. Resolve any missing dependencies before the second command.
+Run as your regular user in Plasma. On Bazzite and NixOS, insert the option from the table immediately after the filename in each command.
 
 ```bash
 bash Saiko-T1-Setup.sh --check
 bash Saiko-T1-Setup.sh
 ```
 
-For the Desktop archive or source ZIP, extract it and run `bash install.sh`. Login and boot themes are separate.
+To update both themes while keeping your current layout and settings, run `bash Saiko-T1-Setup.sh --update` with the latest installer. From 1.6.2 you can also use **System Settings → Saiko T1 → Appearance → Check for updates**. Sign out and back in after installing or updating.
 
-## Update
-
-**From 1.6.0 or 1.6.1**, download the latest installer and run `bash Saiko-T1-Setup.sh --update`. The update keeps your active theme, icons, wallpaper, panels, and preferences. Sign out and back in to load the updated components.
-
-**From 1.6.2 onwards**, you can also check for updates in **System Settings → Saiko T1 → Appearance**. Choose Download to fetch and verify the release, then confirm in the installer.
+For the extracted Desktop archive or source ZIP, use `bash install.sh`. Login and boot themes are separate.

@@ -90,9 +90,26 @@ class InstallerTest(unittest.TestCase):
             with patch(release, return_value={"ID": distro}):
                 self.assertEqual(compatibility.distribution_notice(), "")
                 self.assertIn(distro, compatibility.distribution_notice(check=True))
-        ubuntu = {"ID": "ubuntu", "PRETTY_NAME": "Ubuntu 26.04 LTS"}
-        with patch(release, return_value=ubuntu):
-            self.assertIn("Ubuntu 26.04 LTS is unsupported", compatibility.distribution_notice())
+        for info in ({"ID": "ubuntu", "VERSION_ID": "26.04"},
+                     {"ID": "nixos", "VERSION_ID": "26.11"},
+                     {"ID": "fedora", "VERSION_ID": "45", "VARIANT_ID": "kde"}):
+            with patch(release, return_value=info), patch.dict(os.environ, XDG_CURRENT_DESKTOP="KDE"):
+                self.assertEqual(compatibility.distribution_notice(), "")
+                self.assertIn("Detected", compatibility.distribution_notice(check=True))
+        with patch(release, return_value={"ID": "ubuntu", "VERSION_ID": "26.04"}), \
+                patch.dict(os.environ, XDG_CURRENT_DESKTOP="ubuntu:GNOME"):
+            self.assertIn("Only Kubuntu", compatibility.distribution_notice())
+        bazzite = {"ID": "bazzite", "VERSION_ID": "45", "VARIANT": "KDE"}
+        with patch(release, return_value=bazzite), patch.dict(os.environ, self.env, clear=True):
+            self.assertIn("--bazzite --check", compatibility.distribution_notice())
+            os.environ["SAIKOT1_BAZZITE_BUILD"] = "1"
+            self.assertIn("toolchain active", compatibility.distribution_notice(check=True))
+        for info in ({"ID": "ubuntu", "VERSION_ID": "24.04"},
+                     {"ID": "fedora", "VERSION_ID": "45", "VARIANT_ID": "workstation"},
+                     {"ID": "fedora", "VERSION_ID": "44", "VARIANT_ID": "kde"},
+                     {"ID": "nixos", "VERSION_ID": "26.05"}, dict(bazzite, VARIANT="GNOME")):
+            with patch(release, return_value=info):
+                self.assertIn("unsupported", compatibility.distribution_notice())
         with patch(release, return_value={"ID": "other", "ID_LIKE": "arch"}):
             self.assertIn("unsupported", compatibility.distribution_notice(check=True))
         with patch(release, side_effect=OSError):
@@ -159,6 +176,124 @@ Path("args").write_text(" ".join(sys.argv[1:]))
 
     def test_cli(self):
         subprocess.run([sys.executable, "-B", __file__, "cli"], env=self.env, check=True)
+
+    def test_session_needs_kwin_effects(self):
+        with patch.dict(os.environ, self.env, clear=True):
+            import install as app
+        error = subprocess.CalledProcessError(2, ["qdbus6"])
+        with patch.object(app, "run") as run:
+            run.side_effect = ["Version=262", "org.kde.plasma.desktop", error]
+            with self.assertRaisesRegex(SystemExit, "KWin"):
+                app.check_session()
+            run.assert_called_with(app.QDBUS, "org.kde.KWin", "/Effects",
+                                   "org.freedesktop.DBus.Properties.Get", "org.kde.kwin.Effects", "listOfEffects")
+            run.side_effect = ["Version=262", "org.kde.plasma.desktop", "blur"]
+            app.check_session()
+            run.side_effect = error
+            with self.assertRaisesRegex(SystemExit, "systemd"):
+                app.check_session()
+
+    def test_plasma_extras(self):
+        from runner.install import MODULE, plasma_extras
+        module = self.root/MODULE
+        module.mkdir(parents=True)
+        meta = module/"qmldir"
+        for text in ("", "SearchField 2.0 SearchField.qml", "prefer :/qt/qml/org/kde/plasma/extras/"):
+            meta.write_text(text)
+            with self.assertRaises(RuntimeError):
+                plasma_extras(self.root)
+        meta.write_text("prefer :/qt/qml/org/kde/plasma/extras/\nSearchField 2.0 SearchField.qml")
+        self.assertEqual(plasma_extras(self.root)[0], module)
+
+    def test_readonly_union(self):
+        with patch.dict(os.environ, self.env, clear=True):
+            import install as app
+        base = self.root/"store"
+        css = base/"contents/css"
+        css.mkdir(parents=True)
+        (base/"metadata.json").write_text('{"name":"Breeze"}')
+        (css/"style.css").write_text("/* stock */")
+        for source in (base/"metadata.json", css/"style.css"):
+            source.chmod(0o444)
+        for folder in (css, css.parent, base):
+            self.addCleanup(folder.chmod, 0o755)
+            folder.chmod(0o555)
+        target = self.root/"union/styles/saiko-t1"
+        with patch.object(app, "HAS_UNION", True), patch.object(app, "UNION_BASE", base), \
+                patch.object(app, "DATA", self.root):
+            app.install_union()
+            local = target/"contents/css/style.css"
+            self.assertTrue(local.read_text().startswith("/* stock */\n"))
+            self.assertEqual(json.loads((target/"metadata.json").read_text())["name"], "Saiko T1")
+            local.chmod(0o444)
+            local.parent.chmod(0o555)
+            app.install_union()
+            local.unlink()
+            local.symlink_to(css/"style.css")
+            with self.assertRaisesRegex(ValueError, "link preserved"):
+                app.install_union()
+        self.assertEqual((css/"style.css").read_text(), "/* stock */")
+        self.assertEqual(json.loads((base/"metadata.json").read_text())["name"], "Breeze")
+
+    def test_nixos_login_plugin_path(self):
+        from windows.widgets import plugin_environment
+        login = self.root/"plasma-workspace/env/65-saiko-t1.sh"
+        manager = self.root/"environment.d/65-saiko-t1.conf"
+        with patch.dict(os.environ, self.env, clear=True):
+            plugin_environment(self.root, True)
+            self.assertFalse(login.exists())
+            os.environ["SAIKOT1_NIX_TOOLS"] = "/nix/store/tools"
+            for _ in range(2):
+                plugin_environment(self.root, True)
+            self.assertTrue(os.access(login, os.X_OK))
+            result = subprocess.check_output(["sh", "-c", '. "$1" && echo "$QT_PLUGIN_PATH"', "sh", login],
+                                             env=dict(self.env, QT_PLUGIN_PATH="/keep"), text=True)
+            self.assertEqual(result.strip(), f"{self.root}/.local/lib/qt6/plugins:/keep")
+            plugin_environment(self.root, False)
+            self.assertFalse(login.exists())
+            plugin_environment(self.root, True)
+            login.write_text("# user content")
+            with self.assertRaises(ValueError):
+                plugin_environment(self.root, True)
+            plugin_environment(self.root, False)
+            self.assertEqual(login.read_text(), "# user content")
+            self.assertFalse(manager.exists())
+
+    def test_nixos_krunner(self):
+        import runner
+        with patch.dict(os.environ, self.env, clear=True), patch.object(runner, "reload_unit"):
+            qml, drop, text = runner.paths(self.root, self.root)
+            self.assertNotIn("QML2_IMPORT_PATH", text)
+            os.environ["SAIKOT1_NIX_TOOLS"] = "/nix/store/tools"
+            qml.mkdir(parents=True)
+            (qml/".saikot1").touch()
+            runner.sync(self.root, self.root, True)
+            for key in ("QML_IMPORT_PATH", "QML2_IMPORT_PATH"):
+                self.assertIn(f'Environment="{key}={qml}"', drop.read_text())
+            runner.sync(self.root, self.root, False)
+            self.assertFalse(drop.exists())
+
+    def test_restore_watcher(self):
+        with patch.dict(os.environ, self.env, clear=True):
+            import install as app
+        for active in (False, True):
+            for enabled in (False, True):
+                for failed in (False, True):
+                    with self.subTest(active=active, enabled=enabled, failed=failed), \
+                            patch.object(app.subprocess, "call", side_effect=[int(not active), int(not enabled)]), \
+                            patch.object(app, "run") as run, patch.object(app, "_restore") as restore:
+                        if failed:
+                            restore.side_effect = RuntimeError("failed switch")
+                            with self.assertRaises(RuntimeError):
+                                app.restore()
+                        else:
+                            app.restore()
+                        restore.assert_called_once_with()
+                        expected = ["stop"] if active else []
+                        if active and enabled and failed:
+                            expected.append("start")
+                        self.assertEqual([x.args for x in run.call_args_list],
+                                         [("systemctl", "--user", action, app.WATCH) for action in expected])
 
     def test_plasma_dialog_probe(self):
         with patch.dict(os.environ, self.env, clear=True):

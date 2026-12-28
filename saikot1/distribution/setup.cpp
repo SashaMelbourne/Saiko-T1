@@ -128,7 +128,8 @@ class Setup : public QDialog {
             args << (apply->isChecked() ? "--" + theme().toLower() : "--install-only");
             if (dock->isEnabled()) args << (dock->isChecked() ? "--t1-layout" : "--keep-layout");
         }
-        worker.start("/usr/bin/python3", args);
+        const auto tools = qEnvironmentVariable("SAIKOT1_NIX_TOOLS");
+        worker.start(tools.isEmpty() ? QStringLiteral("/usr/bin/python3") : tools + "/bin/saiko-t1-python", args);
     }
     void output() {
         constexpr QLatin1StringView prefix("::saikot1::");

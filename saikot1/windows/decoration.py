@@ -1,11 +1,14 @@
 """Generate native Aurorae v2 frame slices for the KWin title bar."""
 from pathlib import Path
 import math
+import os
 
 NAME = "SaikoT1"
 LIBRARY = "org.kde.kwin.aurorae.v2"
 THEME = "__aurorae__svg__" + NAME
 PLUGIN_ROOT = next((p for p in (Path("/usr/lib/qt6/plugins"), Path("/usr/lib64/qt6/plugins"), *Path("/usr/lib").glob("*-linux-gnu/qt6/plugins")) if (p/"styles").is_dir()), Path("/usr/lib/qt6/plugins"))
+if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
+    PLUGIN_ROOT = Path(tools)/"lib/qt-6/plugins"
 PLUGIN = PLUGIN_ROOT / "org.kde.kdecoration3" / (LIBRARY + ".so")
 GROUP = "org.kde.kdecoration2"
 BUTTONS = {
