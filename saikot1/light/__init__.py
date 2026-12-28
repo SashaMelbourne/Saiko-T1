@@ -11,11 +11,11 @@ PROJECT = HERE.parents[1]
 TOKENS = json.loads((HERE/"tokens.json").read_text())
 
 
-def copy_tree(source, dest, preserve_actions=()):
+def copy_tree(source, dest, preserve_actions=(), *, defer_metadata=False):
     """Keep the upstream icon aliases on repeated builds and installations."""
     def unchanged(folder, names):
         relative = Path(folder).relative_to(source)
-        skip = []
+        skip = ["metadata.json"] if defer_metadata and relative == Path(".") else []
         for name in names:
             path = dest/relative/name
             # The migration handles stock links before this copy. Preserve any
@@ -40,7 +40,7 @@ def build(project=PROJECT):
     shell.build(project, TOKENS)
 
 
-def install(data, home, widgets, ready=True):
+def install(data, home, widgets, ready=True, *, updating=False):
     """Only add files to XDG_DATA_HOME and the user Qt plugin directory."""
     import launchers
     from icon_accent import (HIBERNATE_ALIASES, OLD_SESSION_PATHS, SESSION_FILE_LINKS,
@@ -54,7 +54,8 @@ def install(data, home, widgets, ready=True):
                          (TOKENS["icons"], "icons")]:
         preserve = (HIBERNATE_ALIASES + tuple(OLD_SESSION_PATHS) + tuple(SESSION_FILE_LINKS)
                     if folder == "icons" else ())
-        copy_tree(PROJECT/name, data/folder/name, preserve)
+        copy_tree(PROJECT/name, data/folder/name, preserve,
+                  defer_metadata=updating and name == palette.PACKAGE)
     launchers.configure(data/"icons"/TOKENS["icons"])
     (data/"color-schemes").mkdir(parents=True, exist_ok=True)
     shutil.copy2(PROJECT/(palette.SCHEME+".colors"), data/"color-schemes")

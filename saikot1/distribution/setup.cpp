@@ -90,11 +90,18 @@ class Setup : public QDialog {
     QPushButton *details = new QPushButton("Подробности"), *cancel = new QPushButton("Отмена");
     QPushButton *action = new QPushButton, *settings = new QPushButton("Настройки Saiko T1");
     bool busy = false, done = false;
+    const QJsonObject versions = QJsonDocument::fromJson(qgetenv("SAIKOT1_VERSIONS")).object();
+    const QString installed = versions["installed"].toString();
+    const QString package = versions["package"].toString();
+    bool updating() const { return !installed.isEmpty() && !apply->isChecked(); }
     QString warning;
     QString theme() const { return light->isChecked() ? "Light" : "Dark"; }
     void updateChoice() {
         apply->setText("Сразу применить " + theme());
-        action->setText(apply->isChecked() ? "Установить и применить" : "Установить обе темы");
+        if (updating())
+            action->setText(installed == package ? "Переустановить " + package : "Обновить до " + package);
+        else
+            action->setText(apply->isChecked() ? "Установить и применить" : "Установить обе темы");
     }
     void start() {
         if (busy) return;
@@ -110,13 +117,17 @@ class Setup : public QDialog {
         progress->setValue(0);
         progress->show();
         action->setEnabled(false);
-        action->setText("Установка…");
+        action->setText(updating() ? "Обновление…" : "Установка…");
         dark->setEnabled(false);
         light->setEnabled(false);
-        subtitle->setText("Подготовка к установке");
+        subtitle->setText(updating() ? "Подготовка к обновлению" : "Подготовка к установке");
         QStringList args{"-B", "-u", "saikot1/install.py"};
-        args << (apply->isChecked() ? "--" + theme().toLower() : "--install-only");
-        if (dock->isEnabled()) args << (dock->isChecked() ? "--t1-layout" : "--keep-layout");
+        if (updating()) {
+            args << "--update";
+        } else {
+            args << (apply->isChecked() ? "--" + theme().toLower() : "--install-only");
+            if (dock->isEnabled()) args << (dock->isChecked() ? "--t1-layout" : "--keep-layout");
+        }
         worker.start("/usr/bin/python3", args);
     }
     void output() {
@@ -151,14 +162,15 @@ class Setup : public QDialog {
         note->show();
         if (success) {
             progress->setValue(100);
-            subtitle->setText(apply->isChecked() ? "Обе темы установлены. Выбрана " + theme() + "."
+            subtitle->setText(updating() ? "Saiko T1 " + package + " установлен. Текущая тема сохранена."
+                                : apply->isChecked() ? "Обе темы установлены. Выбрана " + theme() + "."
                                                  : "Обе темы установлены. Текущая тема сохранена.");
             note->setText((warning.isEmpty() ? QString() : warning+"\n") +
                           QString("Чтобы обновить стили и виджеты, выйдите из сеанса и войдите снова."));
             settings->setVisible(QFile::exists(QDir::homePath()+"/.local/bin/saikot1-settings"));
             action->setText("Готово");
         } else {
-            subtitle->setText("Не удалось завершить установку");
+            subtitle->setText(updating() ? "Не удалось завершить обновление" : "Не удалось завершить установку");
             note->setText("Проверьте сообщения ниже и повторите попытку.");
             progress->hide();
             cancel->show();
@@ -210,7 +222,8 @@ public:
         auto title = new QLabel("Saiko T1");
         title->setObjectName("title");
         subtitle->setObjectName("subtitle");
-        subtitle->setText("Установим обе темы для Plasma 6. Выберите оформление рабочего стола.");
+        subtitle->setText(installed.isEmpty() ? "Установим обе темы для Plasma 6. Выберите оформление рабочего стола."
+                                              : "Установлена версия " + installed + ". Версия в пакете — " + package + ".");
         heading->addWidget(title);
         heading->addWidget(subtitle);
         header->addLayout(heading, 1);
@@ -242,19 +255,24 @@ public:
         const bool active = QFile::exists(state+"active.json");
         const auto prefs = QJsonDocument::fromJson(readFile(state+"layout.json")).object();
         dock->setChecked(!prefs.value("keep").toBool());
-        dock->setEnabled(!active);
-        dock->setVisible(!active);
+        dock->setEnabled(!active && installed.isEmpty());
+        dock->setVisible(dock->isEnabled());
         apply->setObjectName("apply");
         dock->setObjectName("dock");
-        apply->setChecked(true);
+        apply->setChecked(installed.isEmpty());
         connect(apply, &QCheckBox::toggled, this, [this]{ updateChoice(); });
         updateChoice();
         layout->addSpacing(4);
         layout->addWidget(apply);
         layout->addWidget(dock);
         note->setObjectName("note");
-        note->setText(active ? "При обновлении сохранятся обои и расположение панелей." :
+        note->setText(!installed.isEmpty() ? "Обновятся обе темы. Чтобы сохранить текущую тему, обои, значки и панели, оставьте выбор без изменений." :
+                       active ? "При обновлении сохранятся обои и расположение панелей." :
                        "Док заменит только стандартную нижнюю панель. Обои и закреплённые приложения сохранятся.");
+        if (versions["older"].toBool()) {
+            note->setText("Этот пакет старее установленной версии. Загрузите последний выпуск Saiko T1.");
+            action->setEnabled(false);
+        }
         note->setWordWrap(true);
         layout->addWidget(note);
         progress->setTextVisible(false);

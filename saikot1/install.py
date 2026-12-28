@@ -481,13 +481,17 @@ def upgrade_palette(snapshot):
             "org.kde.KGlobalSettings.notifyChange","int32:0","int32:0")
 
 
-def install_assets():
+def install_assets(*, updating=False):
     # A ZIP extraction on platforms without symlink support breaks icon aliases.
     if not (ROOT/"Saiko-T1-Dark/48x48/apps/distributor-logo-cachyos.png").is_symlink():
         raise SystemExit("Повреждены ссылки значков. Распакуйте архив Desktop.tar.gz в Linux.")
     progress(12, "Копирую значки, панели и виджеты")
     original = installed_palette()
     install_effects(DATA)
+    # Publish the new version only after both variants and the worker succeed.
+    def deferred(path, names):
+        return ["metadata.json"] if Path(path) == ROOT/PACKAGE else []
+
     for folder, target in [(SHELL,DATA/"plasma/desktoptheme"),
                             (PACKAGE,DATA/"plasma/look-and-feel"),
                             ("org.saiko.temps",PLASMOIDS),("org.saiko.player",PLASMOIDS),
@@ -495,7 +499,8 @@ def install_assets():
                             ("org.saiko.calendar",PLASMOIDS),
                             ("org.saiko.gaming",PLASMOIDS),("org.saiko.downloads",PLASMOIDS),
                             ("org.saiko.trayicons",PLASMOIDS),("org.saiko.paneltype",PLASMOIDS)]:
-        shutil.copytree(ROOT/folder,target/folder,dirs_exist_ok=True)
+        ignore = deferred if updating and folder == PACKAGE else None
+        shutil.copytree(ROOT/folder,target/folder,dirs_exist_ok=True,ignore=ignore)
     icons = TOKENS["icons"]
     import launchers
     from icon_accent import upgrade_name
@@ -520,7 +525,7 @@ def install_assets():
     if not install_window_theme():
         raise RuntimeError("The Qt style could not be built. Check Qt headers and the compiler.")
     progress(38, "Собираю стиль окон Light и устанавливаю значки")
-    light.install(DATA, HOME, widgets)
+    light.install(DATA, HOME, widgets, updating=updating)
     progress(50, "Настраиваю эффекты KWin")
     install_corners()
     progress(57, "Устанавливаю поиск KRunner")
@@ -679,6 +684,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--restore",action="store_true",help="leave Saiko T1 and disable integration")
     mode.add_argument("--check",action="store_true",help="check prerequisites and Plasma Dialog.visible without installing")
+    mode.add_argument("--update", action="store_true", help="update an installed Desktop without switching themes or changing the layout")
     mode.add_argument("--dark", dest="theme", action="store_const", const=PACKAGE, help="install both themes and apply Dark")
     mode.add_argument("--light", dest="theme", action="store_const", const="org.saiko.t1.light", help="install both themes and apply Light")
     mode.add_argument("--install-only", action="store_true", help="install without switching themes")
@@ -687,6 +693,20 @@ def main(argv=None):
     layout.add_argument("--t1-layout", dest="keep", action="store_false", help="use the Saiko T1 dock on a stock Plasma layout")
     layout.add_argument("--saikot1-layout", dest="keep", action="store_false", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if args.update and args.keep is not None:
+        parser.error("--update keeps your current layout. Omit the layout option.")
+    if not args.restore:
+        from distribution import update
+        try:
+            info = update.status(ROOT)
+        except (ValueError, KeyError, OSError, TypeError) as error:
+            raise SystemExit(f"Cannot read Saiko T1 versions: {error}")
+        if args.check or args.update:
+            print(f"Saiko T1 — installed: {info['installed'] or 'none'}, package: {info['package']}", flush=True)
+        if args.update and not info["installed"]:
+            raise SystemExit("Saiko T1 is not installed. Run the installer without --update first.")
+        if info["older"] and not args.check:
+            raise SystemExit("This package is older than your installed version. Download the latest release.")
     if not args.restore and os.environ.get("SAIKOT1_SETUP") != "1":
         from distribution.compatibility import distribution_notice
         if notice := distribution_notice(check=args.check):
@@ -706,16 +726,31 @@ def main(argv=None):
             return
         progress(3, "Проверяю зависимости и сеанс Plasma")
         preflight()
+        if args.update:
+            if update.status(ROOT) != info:
+                raise SystemExit("The installed version changed. Reopen the installer.")
+            if (CONFIG/"systemd/user"/WATCH).exists() and subprocess.call(
+                    ["systemctl", "--user", "is-enabled", "--quiet", WATCH]):
+                raise SystemExit("Saiko T1 integration is disabled. Use --install-only to enable it again.")
         plugin = str(widgets.plugin_path(HOME).parent.parent)
         new_path = plugin not in os.getenv("QT_PLUGIN_PATH","").split(os.pathsep)
-        install_assets()
+        install_assets(updating=args.update)
         progress(88, "Подключаю пользовательские службы")
-        enable(args.keep)
+        if args.update:
+            import profile_switch as profile
+            watch()
+            with profile.locked():
+                for theme in update.THEMES:
+                    dest = DATA/"plasma/look-and-feel"/theme/"metadata.json"
+                    profile.put(dest, json.loads((ROOT/theme/"metadata.json").read_text()))
+        else:
+            enable(args.keep)
         if args.theme:
             progress(96, "Применяю выбранную тему")
             apply_theme(args.theme)
-        print("Установлены Saiko T1 Dark и Light.")
-        if new_path:
+        print(f"Обновлены Saiko T1 Dark и Light до {info['package']}." if args.update
+              else "Установлены Saiko T1 Dark и Light.")
+        if new_path or args.update:
             print("Выйдите из сеанса и войдите снова, чтобы Qt обнаружил новые стили.")
 
 

@@ -72,8 +72,10 @@ else
         fail 'Нужны компилятор C++, pkg-config и Qt 6 Widgets.
 В CachyOS и Arch установите пакеты gcc, pkgconf и qt6-base.'
     fi
+    versions=$(/usr/bin/python3 -B saikot1/distribution/update.py --local) ||
+        fail 'Cannot read Saiko T1 versions. Check the package metadata.'
     printf '%s\n' 'Запускаю установщик Saiko T1…'
     g++ -std=c++20 -fPIC saikot1/distribution/setup.cpp -o "$work/setup" $(pkg-config --cflags --libs Qt6Widgets) ||
         fail 'Не удалось собрать установщик. Проверьте зависимости командой bash install.sh --check.'
-    SAIKOT1_DISTRO_WARNING="$notice" "$work/setup"
+    SAIKOT1_DISTRO_WARNING="$notice" SAIKOT1_VERSIONS="$versions" "$work/setup"
 fi

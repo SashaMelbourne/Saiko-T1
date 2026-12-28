@@ -1,6 +1,7 @@
 """Check the Desktop archive, launcher and frontend without changing a real profile."""
 import hashlib
 import io
+import json
 import os
 from pathlib import Path
 import shutil
@@ -11,7 +12,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from distribution import compatibility, links
+from distribution import compatibility, links, update
 
 HERE = Path(__file__).resolve().parent
 DIST = HERE/"distribution"
@@ -97,6 +98,41 @@ class InstallerTest(unittest.TestCase):
         with patch(release, side_effect=OSError):
             self.assertIn("Could not identify", compatibility.distribution_notice())
 
+    def test_release_check(self):
+        release = {"draft": False, "prerelease": False, "tag_name": "v1.10.0",
+                   "assets": [{"name": update.SETUP, "state": "uploaded", "size": 6,
+                               "browser_download_url": update.asset_url("1.10.0"),
+                               "digest": "sha256:" + "a"*64}]}
+        def response(url):
+            self.assertEqual(url, "https://api.github.com/repos/SashaMelbourne/Saiko-T1/releases/latest")
+            return io.BytesIO(json.dumps(release).encode())
+        with patch.object(update, "request", side_effect=response), \
+                patch.object(update, "installed", return_value=["1.9.9"]*2) as local:
+            self.assertEqual(update.latest()["version"], "1.10.0")
+            local.return_value = ["1.10.0"]*2
+            self.assertNotIn("version", update.latest())
+            local.return_value = ["1.6.1"]*2
+            release["assets"][0]["browser_download_url"] = "https://example.org/setup"
+            with self.assertRaises(ValueError):
+                update.latest()
+            release["tag_name"] = "v1.10.0-rc1"
+            with self.assertRaises(ValueError):
+                update.latest()
+
+    def test_verified_installer(self):
+        digest = "sha256:" + hashlib.sha256(b"tested").hexdigest()
+        with patch.dict(os.environ, self.env, clear=True), patch.object(update, "request") as get:
+            get.return_value = io.BytesIO(b"tested")
+            received = []
+            path = update.download("1.6.2", digest, 6, received.append)
+            self.assertEqual(received[-1], 100)
+            for bad in (b"tamper", b"test", b"tested!"):
+                get.return_value = io.BytesIO(bad)
+                with self.assertRaises(ValueError):
+                    update.download("1.6.2", digest, 6, received.append)
+                self.assertEqual(path.read_bytes(), b"tested")
+                self.assertEqual(list(path.parent.iterdir()), [path])
+
     def test_dialog(self):
         flags = subprocess.check_output(["pkg-config", "--cflags", "--libs", "Qt6Widgets", "Qt6Test"], text=True).split()
         subprocess.run(["g++", "-std=c++20", "-fPIC", DIST/"test_setup.cpp", "-o", self.root/"check", *flags], check=True)
@@ -178,6 +214,32 @@ def cli():
             app.main(["--dark"])
         run.assert_any_call("plasma-apply-lookandfeel", "--keep-auto", "--apply", profile.DARK)
         probe.assert_called_once_with()
+        assets.reset_mock()
+        run.reset_mock()
+        check = unittest.TestCase()
+        with check.assertRaisesRegex(SystemExit, "not installed"):
+            app.main(["--update"])
+        for theme in update.THEMES:
+            path = app.DATA/"plasma/look-and-feel"/theme/"metadata.json"
+            path.parent.mkdir(parents=True)
+            profile.put(path, {"KPlugin":{"Id":theme, "Version":"1.6.1"}})
+        with check.assertRaises(SystemExit):
+            app.main(["--update", "--t1-layout"])
+        with patch.object(update, "installed", return_value=["99.0.0"]*2), \
+                check.assertRaisesRegex(SystemExit, "older"):
+            app.main(["--update"])
+        assets.assert_not_called()
+        with patch.object(app, "watch", side_effect=RuntimeError), check.assertRaises(RuntimeError):
+            app.main(["--update"])
+        assert update.installed() == ["1.6.1"]*2
+        assets.reset_mock()
+        with patch.object(app, "enable", side_effect=AssertionError):
+            app.main(["--update"])
+        assets.assert_called_once_with(updating=True)
+        run.assert_not_called()
+        assert update.installed() == update.versions(app.ROOT)
+        assert profile.read(profile.PREFERENCES) == {"keep":True}
+        assert profile.read(profile.ACTIVE) == {"variant":profile.LIGHT}
 
 
 if __name__ == "__main__":

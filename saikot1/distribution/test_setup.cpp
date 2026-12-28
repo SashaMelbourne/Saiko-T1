@@ -8,7 +8,8 @@ int main(int argc, char **argv) {
     QApplication app(argc, argv);
     configureStyle(app);
     if (!QFile::exists("stub-backend")) return 2;
-    for (QString mode : {"dark", "light", "install-only"}) {
+    for (QString mode : {"dark", "light", "install-only", "update"}) {
+        if (mode == "update") qputenv("SAIKOT1_VERSIONS", R"({"installed":"1.6.1","package":"1.6.2"})");
         if (mode == "light") qputenv("SAIKOT1_DISTRO_WARNING", "Ubuntu is unsupported.");
         else qunsetenv("SAIKOT1_DISTRO_WARNING");
         Setup dialog;
@@ -31,6 +32,10 @@ int main(int argc, char **argv) {
             dialog.findChild<QCheckBox *>("dock")->click();
         } else if (mode == "install-only") {
             dialog.findChild<QCheckBox *>("apply")->click();
+        } else if (mode == "update") {
+            assert(!dialog.findChild<QCheckBox *>("apply")->isChecked());
+            assert(!dialog.findChild<QCheckBox *>("dock")->isVisible());
+            assert(action->text().contains("1.6.2") && subtitle->text().contains("1.6.1"));
         }
         action->click();
         assert(!action->isEnabled());
@@ -47,7 +52,8 @@ int main(int argc, char **argv) {
         assert(values == QList<int>({0, 3, 25, 100}));
         assert(log->toPlainText().contains("::saikot1::oops invalid"));
         assert(progress->value() == 100);
-        assert(readFile("args") == ("--" + mode + (mode == "light" ? " --keep-layout" : " --t1-layout")).toUtf8());
+        if (mode == "update") assert(readFile("args") == "--update");
+        else assert(readFile("args") == ("--" + mode + (mode == "light" ? " --keep-layout" : " --t1-layout")).toUtf8());
         action->click();
         assert(!dialog.isVisible());
     }

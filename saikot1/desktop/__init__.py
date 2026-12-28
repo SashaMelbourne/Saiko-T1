@@ -67,6 +67,7 @@ def install(data, config, home):
     local.mkdir(parents=True,exist_ok=True)
     for name in ("engine.py","desktop.py","stats.py","optics.py","login_scene.py","windows.js","SaikoT1.svg"):
         shutil.copy2(HERE/name, local/name)
+    shutil.copy2(HERE.parent/"distribution/update.py", local/"update.py")
     units = config/"systemd/user"
     units.mkdir(parents=True,exist_ok=True)
     path = str(local/"desktop.py").replace("%","%%").replace("$","$$").replace('"',r'\"')

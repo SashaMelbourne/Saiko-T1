@@ -270,6 +270,17 @@ KCM.SimpleKCM {
             }
             Section { title: "Движение" }
             Group { Range { key: "motion"; head: "Длительность анимаций";start: 0;end: 150 } }
+            Section { title: "Обновления Saiko T1" }
+            Group {
+                FormCard.FormButtonDelegate {
+                    objectName: "checkSaikoUpdates"
+                    text: kcm.availableVersion ? "Скачать Saiko T1 " + kcm.availableVersion : "Проверить обновления"
+                    description: kcm.updateStatus || "Проверить последнюю версию на GitHub"
+                    icon.name: kcm.availableVersion ? "download" : "view-refresh"
+                    enabled: !kcm.checkingUpdates
+                    onClicked: kcm.checkUpdates()
+                }
+            }
         }
         ColumnLayout {
             visible: win.page===1; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing

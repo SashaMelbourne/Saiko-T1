@@ -29,3 +29,9 @@ bash Saiko-T1-Setup.sh
 ```
 
 For the Desktop archive or source ZIP, extract it and run `bash install.sh`. Login and boot themes are separate.
+
+## Update
+
+**From 1.6.0 or 1.6.1**, download the latest installer and run `bash Saiko-T1-Setup.sh --update`. The update keeps your active theme, icons, wallpaper, panels, and preferences. Sign out and back in to load the updated components.
+
+**From 1.6.2 onwards**, you can also check for updates in **System Settings → Saiko T1 → Appearance**. Choose Download to fetch and verify the release, then confirm in the installer.

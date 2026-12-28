@@ -15,6 +15,14 @@ If you downloaded the Desktop archive or a source ZIP, extract it and run `bash 
 
 Choose Dark or Light. Both themes are installed. You can keep your current panels or switch to the dock and three top panels on a standard Plasma layout. The installer preserves your wallpaper and pinned apps. Sign out and back in after installation so Qt and Plasma can load the new components.
 
+## Update an existing installation
+
+Download the new installer and open it. Leave the theme selection unchanged and choose **Update**. For a terminal update, run `bash Saiko-T1-Setup.sh --update` or `bash install.sh --update` from the new extracted package. An older installer only contains its own release.
+
+Starting with 1.6.2, open **System Settings → Saiko T1 → Appearance → Check for updates**. GitHub is contacted only when you request it. Choose the new version to download it. The updater verifies the file size and SHA-256 digest before opening the installer. Confirm the update there.
+
+Both methods update Dark and Light together. Your current theme, panel layout, pinned apps, wallpaper, and settings stay in place. Sign out and back in to reload Qt and Plasma. To repair the same version, run the update again. Downgrades are blocked.
+
 ## Options
 
 Both scripts accept the same options.
@@ -22,6 +30,7 @@ Both scripts accept the same options.
 | Option | Action |
 | --- | --- |
 | `--check` | Identify the distribution and check dependencies, the Plasma session, and the Qt dialog warning without installing. |
+| `--update` | Update both installed themes from this package without changing the active theme or layout. |
 | `--install-only` | Install or update both themes without switching themes. |
 | `--dark` or `--light` | Install both themes and apply the selected one. |
 | `--keep-layout` | Keep the stock panel on first activation. |
