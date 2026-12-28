@@ -1,0 +1,25 @@
+theme,scale,stage,preview_xywh,titles,focus
+dark,125,hover,529 581 296 213,Обои,dolphin
+dark,125,next,,,dolphin
+dark,125,repeat,529 581 296 213,Обои,dolphin
+dark,125,inside,529 581 296 213,Обои,dolphin
+dark,125,escape,529 581 296 213,Обои,dolphin
+dark,125,group,466 581 602 213,"Обои,Документы",dolphin
+dark,125,one,466 581 602 213,"Обои,Документы",dolphin
+dark,125,two,466 581 602 213,"Обои,Документы",dolphin
+dark,125,hoverclose,466 581 602 213,"Обои,Документы",dolphin
+dark,125,afterclose,529 581 296 213,Обои,dolphin
+dark,125,remaining,529 581 296 213,Обои,dolphin
+dark,125,gone,,,dolphin
+light,150,hover,401 437 296 213,Обои,dolphin
+light,150,next,,,dolphin
+light,150,repeat,401 437 296 213,Обои,dolphin
+light,150,inside,401 437 296 213,Обои,dolphin
+light,150,escape,401 437 296 213,Обои,dolphin
+light,150,group,338 437 602 213,"Обои,Документы",dolphin
+light,150,one,338 437 602 213,"Обои,Документы",dolphin
+light,150,two,338 437 602 213,"Обои,Документы",dolphin
+light,150,hoverclose,338 437 602 213,"Обои,Документы",dolphin
+light,150,afterclose,401 437 296 213,Обои,dolphin
+light,150,remaining,401 437 296 213,Обои,dolphin
+light,150,gone,,,dolphin

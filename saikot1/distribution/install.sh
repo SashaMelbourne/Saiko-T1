@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+if [[ ! -f saikot1/install.py && -f ../../saikot1/install.py ]]; then
+    cd ../..
+fi
+
+fail() {
+    printf '%s\n' "$1" >&2
+    if [[ $gui == yes && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v kdialog >/dev/null; then
+        kdialog --title 'Saiko T1' --error "$1" || :
+    fi
+    exit 1
+}
+
+gui=no
+if (( $# == 0 )) || [[ $# == 1 && $1 == --gui ]]; then gui=yes; fi
+[[ $EUID -ne 0 ]] || fail 'Запустите установщик из своего сеанса Plasma без sudo.'
+[[ -f saikot1/install.py ]] || fail 'Распакуйте весь архив перед запуском install.sh.'
+if [[ $gui == yes && -z ${DISPLAY:-}${WAYLAND_DISPLAY:-} && ${QT_QPA_PLATFORM:-} != offscreen ]]; then
+    fail 'Откройте установщик в сеансе Plasma 6. Для проверки в терминале используйте bash install.sh --check.'
+fi
+# Only offer distribution packages in interactive Arch sessions. The terminal
+# owns authentication and pacman's confirmation. Never elevate the installer.
+if [[ $gui == yes && -f /etc/arch-release && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} &&
+      -x /usr/bin/pacman && -x /usr/bin/kdialog && -x /usr/bin/konsole && -x /usr/bin/sudo ]]; then
+    packages=(gcc pkgconf python python-pillow python-dbus python-gobject qt6-base
+              qt6-tools qt6-declarative kwindowsystem kcmutils kirigami-addons libnotify
+              union aurorae breeze layer-shell-qt kio qt6-shadertools qt6-imageformats vulkan-headers)
+    mapfile -t missing < <(/usr/bin/pacman -T "${packages[@]}")
+    if (( ${#missing[@]} )); then
+        answer=0
+        kdialog --title 'Saiko T1' --yes-label 'Установить пакеты' --no-label 'Пропустить' \
+            --cancel-label 'Отмена' --yesnocancel "Для темы и дополнительных эффектов доступны пакеты
+
+${missing[*]}
+
+Открыть Konsole для установки через pacman? Права администратора нужны только для системных пакетов." || answer=$?
+        case $answer in
+            0) konsole --separate -e /usr/bin/sudo /usr/bin/pacman -S --needed -- "${missing[@]}" &&
+                   /usr/bin/pacman -T "${missing[@]}" >/dev/null ||
+                   fail 'Не все пакеты установлены. Проверьте зависимости командой bash install.sh --check.' ;;
+            1) ;; # Continue with the existing packages, subject to preflight.
+            *) exit 0 ;;
+        esac
+    fi
+fi
+# Use the interpreter that will run the installed user services, even in a venv.
+if ! /usr/bin/python3 -c 'import PIL, dbus' 2>/dev/null; then
+    fail 'Нужны Python 3, Pillow и dbus-python для /usr/bin/python3.
+В CachyOS и Arch установите пакеты python, python-pillow и python-dbus.'
+fi
+cache=${XDG_CACHE_HOME:-"$HOME/.cache"}
+mkdir -p -- "$cache"
+work=$(mktemp -d -- "$cache/saikot1-install.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+if [[ -f saiko-t1-links.json && ${1:-} != --restore ]]; then
+    /usr/bin/python3 -B saikot1/distribution/links.py "$work/tree" ||
+        fail 'Повреждены ссылки в архиве. Скачайте полный архив Desktop.tar.gz и распакуйте его заново.'
+    if [[ -d "$work/tree" ]]; then cd -- "$work/tree"; fi
+fi
+if [[ $gui == no ]]; then
+    /usr/bin/python3 -B saikot1/install.py "$@"
+else
+    if ! command -v g++ >/dev/null || ! pkg-config --exists Qt6Widgets; then
+        fail 'Нужны компилятор C++, pkg-config и Qt 6 Widgets.
+В CachyOS и Arch установите пакеты gcc, pkgconf и qt6-base.'
+    fi
+    printf '%s\n' 'Запускаю установщик Saiko T1…'
+    g++ -std=c++20 -fPIC saikot1/distribution/setup.cpp -o "$work/setup" $(pkg-config --cflags --libs Qt6Widgets) ||
+        fail 'Не удалось собрать установщик. Проверьте зависимости командой bash install.sh --check.'
+    "$work/setup"
+fi

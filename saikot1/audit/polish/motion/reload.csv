@@ -1,0 +1,17 @@
+files,step,toplevel,minimize,popup
+installed,dark,saikot1scale,saikot1minimize,True
+installed,light,saikot1scale,saikot1minimize,True
+installed,reload,saikot1scale,saikot1minimize,True
+installed,scale,scale,squash,False
+installed,repeat,saikot1scale,saikot1minimize,True
+installed,glide,glide,squash,False
+installed,light,saikot1scale,saikot1minimize,True
+installed,scale,scale,squash,False
+missing,dark,scale,saikot1minimize,True
+missing,light,scale,saikot1minimize,True
+missing,reload,scale,saikot1minimize,True
+missing,scale,scale,squash,False
+missing,repeat,scale,saikot1minimize,True
+missing,glide,glide,squash,False
+missing,light,scale,saikot1minimize,True
+missing,scale,scale,squash,False

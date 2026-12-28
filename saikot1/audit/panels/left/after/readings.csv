@@ -1,0 +1,17 @@
+theme,group,label,actualPixelSize,slotWidth,contentWidth,unitX,rowWidth,fontPixelSize,truncated,groupX
+Dark,GPU,39,13,24,14.84375,151,171,13,False,95
+Dark,CPU,42.8,13,35,25.796875,67,171,13,False,0
+Dark,GPU,100,13,24,22.265625,151,171,13,False,95
+Dark,CPU,100.1,13,35,33.21875,67,171,13,False,0
+Dark,GPU,—,13,24,13,151,171,13,False,95
+Dark,CPU,—,13,35,13,67,171,13,False,0
+Dark,GPU,39,13,24,14.84375,151,171,13,False,95
+Dark,CPU,42.8,13,35,25.796875,67,171,13,False,0
+Light,GPU,39,13,24,14.84375,151,171,13,False,95
+Light,CPU,42.8,13,35,25.796875,67,171,13,False,0
+Light,GPU,100,13,24,22.265625,151,171,13,False,95
+Light,CPU,100.1,13,35,33.21875,67,171,13,False,0
+Light,GPU,—,13,24,13,151,171,13,False,95
+Light,CPU,—,13,35,13,67,171,13,False,0
+Light,GPU,39,13,24,14.84375,151,171,13,False,95
+Light,CPU,42.8,13,35,25.796875,67,171,13,False,0

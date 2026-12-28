@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Id": "org.saiko.t1",
+        "Name": "Saiko T1",
+        "Description": "Window previews with a single moving glass highlight",
+        "Description[ru]": "Миниатюры окон с плавным перемещением выделения",
+        "Authors": [{"Name": "saiko"}],
+        "License": "GPL-2.0-or-later",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

@@ -1,0 +1,5 @@
+theme,scale_pct,face_w,face_h,face_right,tray_right,vertical_gap,layout,clipboard_w,clipboard_h,clipboard_lines,arrow_w,arrow_h,after_reload_w,after_reload_h
+dark,100,314,36,8.0,8.0,8,ru/us/ru,384,107,4,173,29,,
+light,100,314,36,8.0,8.0,8,ru/us/ru,384,107,4,173,29,,
+dark,125,314,36,8.0,8.0,8,ru/us/ru,384,107,4,173,29,190,40
+light,125,314,36,8.0,8.0,8,ru/us/ru,384,107,4,173,29,190,40

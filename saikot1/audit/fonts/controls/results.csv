@@ -1,0 +1,15 @@
+family,points,resolved,logicalPx,samples,fieldWidth,comboWidth,promptWidth,playWidth,maxHeight,fixed,auto
+Inter,10,Inter,13,8,160,181,160,138,32,OK,OK
+Inter,12,Inter,16,8,184,214,160,161,36,OK,OK
+Inter,14,Inter,19,8,215,248,175,185,39,play=elide prompt=elide,OK
+Noto Sans,10,Noto Sans,13,8,160,181,160,136,34,OK,OK
+Noto Sans,12,Noto Sans,16,8,185,214,160,158,38,OK,OK
+Adwaita Sans,10,Adwaita Sans,13,8,160,181,160,138,32,OK,OK
+Adwaita Sans,12,Adwaita Sans,16,8,184,214,160,161,36,OK,OK
+Cantarell,10,Cantarell,13,8,160,172,160,131,32,OK,OK
+Cantarell,12,Cantarell,16,8,173,203,160,153,36,OK,OK
+DejaVu Sans,10,DejaVu Sans,13,8,162,192,160,144,32,OK,OK
+DejaVu Sans,12,DejaVu Sans,16,8,196,228,160,169,35,play=elide,OK
+DejaVu Sans,14,DejaVu Sans,19,8,230,264,184,194,39,field=scroll play=elide prompt=elide,OK
+Liberation Sans,10,Liberation Sans,13,8,160,172,160,130,31,OK,OK
+Liberation Sans,12,Liberation Sans,16,8,172,204,160,152,34,OK,OK

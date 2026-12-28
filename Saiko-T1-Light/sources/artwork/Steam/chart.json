@@ -1,0 +1,128 @@
+{
+  "chart": "https://store.steampowered.com/charts/steamdecktopplayed/pastmonth?l=english",
+  "from": "2026-11-27",
+  "through": "2026-12-26",
+  "games": [
+    {
+      "rank": 22,
+      "title": "Grand Theft Auto IV: The Complete Edition",
+      "appid": 12210,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/12210/2239a011f34704ddb0561dc2c8dd312b08a0be3e.ico",
+      "px": 48,
+      "vector": true
+    },
+    {
+      "rank": 45,
+      "title": "PEAK",
+      "appid": 3527290,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/3527290/06c1b9495e8b97739b9dc2f9fc8407fe3bf83b53.ico",
+      "px": 48,
+      "vector": true
+    },
+    {
+      "rank": 46,
+      "title": "Valheim",
+      "appid": 892970,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/892970/e63a5c06f103cef62c44a492c48af7d0118c9421.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 57,
+      "title": "Coral Island",
+      "appid": 1158160,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1158160/90cb7e862200a91378e8f530e33ee5d74a452fde.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 59,
+      "title": "Halo: The Master Chief Collection",
+      "appid": 976730,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/976730/a4dce2a0d039a59831020830335e4ba79f9c7f0d.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 66,
+      "title": "Marvel Rivals",
+      "appid": 2767030,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/2767030/bd22e45404f4ed4f3c549b575e23ce76fe03fb07.ico",
+      "px": 256,
+      "vector": true
+    },
+    {
+      "rank": 71,
+      "title": "RimWorld",
+      "appid": 294100,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/294100/ee34f46fcb66c94757a6c07ff2d73b0a7d113974.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 74,
+      "title": "BeamNG.drive",
+      "appid": 284160,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/284160/72037f753bb4f49cd9e7d5c18bc6431551177597.ico",
+      "px": 256,
+      "vector": true
+    },
+    {
+      "rank": 79,
+      "title": "R.E.P.O.",
+      "appid": 3241660,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/3241660/9a1ae28d3cf14b285a7bea4e2acedc83360c47fd.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 82,
+      "title": "9 Kings",
+      "appid": 2784470,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/2784470/ba9c061ab4c6995cdee36615f54d1b6fad8827e9.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 90,
+      "title": "PowerWash Simulator 2",
+      "appid": 2968420,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/2968420/b8195c9f8f93502cbcebe4e8c877af7fe0be7626.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 91,
+      "title": "Detroit: Become Human",
+      "appid": 1222140,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1222140/04f01ce9d6ae17dd26e3762a927cc19032787369.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 92,
+      "title": "Satisfactory",
+      "appid": 526870,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/526870/b830a7fe1880ee85614322be91d9903078708945.ico",
+      "px": 32,
+      "vector": true
+    },
+    {
+      "rank": 96,
+      "title": "Disco Elysium",
+      "appid": 632470,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/632470/58484c34cb3c178e85844621e3d23cdf15e21c05.ico",
+      "px": 32,
+      "vector": false,
+      "artwork": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/library_600x900_2x.jpg"
+    },
+    {
+      "rank": 99,
+      "title": "Kingdom Come: Deliverance II",
+      "appid": 1771300,
+      "url": "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/1771300/4a4da1315e6e0edd14fd0756061dc55141d086ac.ico",
+      "px": 32,
+      "vector": true
+    }
+  ]
+}

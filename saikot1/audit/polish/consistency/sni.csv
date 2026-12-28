@@ -1,0 +1,67 @@
+theme,scale,frame,width,height,items,marks,bounds
+Dark,1.5,arrow,330,52,9,1,286 12 28 28
+Dark,1.5,clip-away,330,52,9,1,138 12 28 28
+Dark,1.5,clip-open,330,52,9,1,138 12 28 28
+Dark,1.5,clip,330,52,9,1,138 12 28 28
+Dark,1.5,end,330,52,9,0,
+Dark,1.5,idle,330,52,9,0,
+Dark,1.5,removeon,300,52,8,1,48 12 28 28
+Dark,1.5,restoreon,330,52,9,1,48 12 28 28
+Dark,1.5,sni-click,330,52,9,1,48 12 28 28
+Dark,1.5,sni,330,52,9,1,48 12 28 28
+Dark,1.5,snion,330,52,9,1,48 12 28 28
+Dark,1.5,tall-sni,218,98,9,0,
+Dark,1.5,tall,218,98,9,0,
+Dark,1.5,vert-sni,52,330,9,0,
+Dark,1.5,vert,52,330,9,0,
+Dark,1.25,arrow-after,330,52,9,1,286 12 28 28
+Dark,1.25,arrow-tip,330,52,9,1,286 12 28 28
+Dark,1.25,clipboard-after,330,52,9,1,138 12 28 28
+Dark,1.25,clipboard-tip,330,52,9,1,138 12 28 28
+Dark,1.25,closed,330,52,9,0,
+Dark,1.25,grid,330,52,9,1,286 12 28 28
+Dark,1.25,hidden-click,330,52,9,1,286 12 28 28
+Dark,1.25,hidden-hover,330,52,9,1,286 12 28 28
+Dark,1.25,idle,330,52,9,0,
+Dark,1.25,keyboard-hover,330,52,9,1,228 12 28 28
+Dark,1.25,keyboard-tip,330,52,9,1,228 12 28 28
+Dark,1.25,open,330,52,9,1,286 12 28 28
+Dark,1.25,removed,300,52,8,0,
+Dark,1.25,returned,330,52,9,0,
+Dark,1.25,show,330,52,9,1,286 12 28 28
+Dark,1.25,sni-after,330,52,9,1,48 12 28 28
+Dark,1.25,switch,330,52,9,1,228 12 28 28
+Dark,1.25,tip,330,52,9,1,48 12 28 28
+Light,1.5,arrow,330,52,9,1,286 12 28 28
+Light,1.5,clip-away,330,52,9,1,138 12 28 28
+Light,1.5,clip-open,330,52,9,1,138 12 28 28
+Light,1.5,clip,330,52,9,1,138 12 28 28
+Light,1.5,end,330,52,9,0,
+Light,1.5,idle,330,52,9,0,
+Light,1.5,removeon,300,52,8,1,48 12 28 28
+Light,1.5,restoreon,330,52,9,1,48 12 28 28
+Light,1.5,sni-click,330,52,9,1,48 12 28 28
+Light,1.5,sni,330,52,9,1,48 12 28 28
+Light,1.5,snion,330,52,9,1,48 12 28 28
+Light,1.5,tall-sni,218,98,9,0,
+Light,1.5,tall,218,98,9,0,
+Light,1.5,vert-sni,52,330,9,0,
+Light,1.5,vert,52,330,9,0,
+Light,1.25,arrow-after,330,52,9,1,286 12 28 28
+Light,1.25,arrow-tip,330,52,9,1,286 12 28 28
+Light,1.25,clipboard-after,330,52,9,1,138 12 28 28
+Light,1.25,clipboard-tip,330,52,9,1,138 12 28 28
+Light,1.25,closed,330,52,9,0,
+Light,1.25,grid,330,52,9,1,286 12 28 28
+Light,1.25,hidden-click,330,52,9,1,286 12 28 28
+Light,1.25,hidden-hover,330,52,9,1,286 12 28 28
+Light,1.25,idle,330,52,9,0,
+Light,1.25,keyboard-hover,330,52,9,1,228 12 28 28
+Light,1.25,keyboard-tip,330,52,9,1,228 12 28 28
+Light,1.25,open,330,52,9,1,286 12 28 28
+Light,1.25,removed,300,52,8,0,
+Light,1.25,returned,330,52,9,0,
+Light,1.25,show,330,52,9,1,286 12 28 28
+Light,1.25,sni-after,330,52,9,1,48 12 28 28
+Light,1.25,switch,330,52,9,1,228 12 28 28
+Light,1.25,tip,330,52,9,1,48 12 28 28

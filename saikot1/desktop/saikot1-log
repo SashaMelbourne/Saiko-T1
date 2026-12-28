@@ -1,0 +1,8 @@
+#!/bin/sh
+# Optional launcher prefix. Scope logging to the selected game only.
+set -eu
+[ "$#" -gt 0 ] || exit 2
+out="$HOME/.local/share/saiko-t1/mangologs"
+mkdir -p "$out"
+export MANGOHUD_CONFIG="no_display,autostart_log=1,log_interval=0,permit_upload=0,output_folder=$out"
+exec mangohud "$@"

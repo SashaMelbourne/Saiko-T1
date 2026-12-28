@@ -1,0 +1,5242 @@
+{
+  "chromium": {
+    "title": "Chromium",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/chromium-browser.svg",
+    "aliases": [
+      "chromium-browser",
+      "org.chromium.Chromium",
+      "chromium-freeworld",
+      "chromium-browser-stable"
+    ]
+  },
+  "vivaldi": {
+    "title": "Vivaldi",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/vivaldi.svg",
+    "aliases": [
+      "vivaldi-stable",
+      "com.vivaldi.Vivaldi",
+      "vivaldi-browser"
+    ],
+    "size": 0.934
+  },
+  "zen-browser": {
+    "title": "Zen Browser",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/zen-browser.svg",
+    "aliases": [
+      "zen",
+      "app.zen_browser.zen",
+      "io.github.zen_browser.zen"
+    ]
+  },
+  "librewolf": {
+    "title": "LibreWolf",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/librewolf.svg",
+    "aliases": [
+      "io.gitlab.librewolf-community",
+      "io.gitlab.LibreWolf"
+    ]
+  },
+  "tor-browser": {
+    "title": "Tor Browser",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/tor.svg",
+    "aliases": [
+      "torbrowser-launcher",
+      "org.torproject.torbrowser-launcher",
+      "torbrowser",
+      "tor-browser-en-us",
+      "tor-browser-launcher",
+      "com.github.micahflee.torbrowser-launcher"
+    ],
+    "size": 0.934
+  },
+  "opera": {
+    "title": "Opera",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/opera.svg",
+    "aliases": [
+      "opera-stable",
+      "com.opera.Opera"
+    ]
+  },
+  "falkon": {
+    "title": "Falkon",
+    "family": "Браузеры и почта",
+    "artwork": "Breeze/falkon.svg",
+    "aliases": [
+      "org.kde.falkon"
+    ]
+  },
+  "qutebrowser": {
+    "title": "qutebrowser",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/qutebrowser.svg",
+    "aliases": [
+      "org.qutebrowser.qutebrowser"
+    ]
+  },
+  "epiphany": {
+    "title": "GNOME Web",
+    "family": "Браузеры и почта",
+    "artwork": "Arch/epiphany/org.gnome.Epiphany.svg",
+    "aliases": [
+      "org.gnome.Epiphany"
+    ],
+    "size": 0.934
+  },
+  "waterfox": {
+    "title": "Waterfox",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/waterfox.svg",
+    "aliases": [
+      "net.waterfox.waterfox"
+    ]
+  },
+  "floorp": {
+    "title": "Floorp",
+    "family": "Браузеры и почта",
+    "artwork": "Tela-circle/floorp.svg",
+    "aliases": [
+      "one.ablaze.floorp"
+    ]
+  },
+  "yandex-browser": {
+    "title": "Яндекс Браузер",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/yandex-browser-beta.svg",
+    "aliases": [
+      "yandex-browser-stable",
+      "yandex-browser-beta"
+    ]
+  },
+  "thunderbird": {
+    "title": "Thunderbird",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/thunderbird.svg",
+    "aliases": [
+      "org.mozilla.Thunderbird",
+      "thunderbird-esr",
+      "thunderbird-nightly"
+    ]
+  },
+  "betterbird": {
+    "title": "Betterbird",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/betterbird.svg",
+    "aliases": [
+      "eu.betterbird.Betterbird"
+    ]
+  },
+  "evolution": {
+    "title": "Evolution",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/evolution.svg",
+    "aliases": [
+      "org.gnome.Evolution"
+    ]
+  },
+  "geary": {
+    "title": "Geary",
+    "family": "Браузеры и почта",
+    "artwork": "Arch/geary/org.gnome.Geary.svg",
+    "aliases": [
+      "org.gnome.Geary"
+    ]
+  },
+  "kmail": {
+    "title": "KMail",
+    "family": "Браузеры и почта",
+    "artwork": "Breeze/mail-client.svg",
+    "aliases": [
+      "org.kde.kmail2",
+      "org.kde.kmail"
+    ]
+  },
+  "kontact": {
+    "title": "Kontact",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/kontact.svg",
+    "aliases": [
+      "org.kde.kontact"
+    ]
+  },
+  "proton-mail": {
+    "title": "Proton Mail",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/proton-mail.svg",
+    "aliases": [
+      "protonmail-desktop",
+      "me.proton.Mail"
+    ]
+  },
+  "akregator": {
+    "title": "Akregator",
+    "family": "Браузеры и почта",
+    "artwork": "Papirus/akregator.svg",
+    "aliases": [
+      "org.kde.akregator"
+    ]
+  },
+  "newsflash": {
+    "title": "NewsFlash",
+    "family": "Браузеры и почта",
+    "artwork": "Tela-circle/newsflash.svg",
+    "aliases": [
+      "io.gitlab.news_flash.NewsFlash"
+    ]
+  },
+  "signal-desktop": {
+    "title": "Signal",
+    "family": "Общение",
+    "artwork": "Tela-circle/signal-desktop.svg",
+    "aliases": [
+      "signal",
+      "org.signal.Signal",
+      "Signal",
+      "signal-desktop-beta"
+    ],
+    "size": 0.89
+  },
+  "slack": {
+    "title": "Slack",
+    "family": "Общение",
+    "artwork": "Devicon/slack-original.svg",
+    "aliases": [
+      "com.slack.Slack"
+    ]
+  },
+  "element-desktop": {
+    "title": "Element",
+    "family": "Общение",
+    "artwork": "Papirus/element-desktop.svg",
+    "aliases": [
+      "element",
+      "im.riot.Riot"
+    ]
+  },
+  "whatsapp": {
+    "title": "WhatsApp",
+    "family": "Общение",
+    "artwork": "Papirus/whatsapp.svg",
+    "aliases": [
+      "whatsapp-desktop",
+      "whatsapp-for-linux",
+      "com.github.eneshecan.WhatsAppForLinux",
+      "io.github.mimbrero.WhatsAppDesktop",
+      "WhatsApp",
+      "whatsdesk"
+    ]
+  },
+  "vesktop": {
+    "title": "Vesktop",
+    "family": "Общение",
+    "artwork": "Papirus/vesktop.svg",
+    "aliases": [
+      "dev.vencord.Vesktop"
+    ],
+    "size": 0.89
+  },
+  "viber": {
+    "title": "Viber",
+    "family": "Общение",
+    "artwork": "Papirus/viber.svg",
+    "aliases": [
+      "com.viber.Viber"
+    ],
+    "size": 0.89
+  },
+  "zoom": {
+    "title": "Zoom",
+    "family": "Общение",
+    "artwork": "Papirus/Zoom.svg",
+    "aliases": [
+      "Zoom",
+      "us.zoom.Zoom",
+      "ZoomLauncher",
+      "zoom-client"
+    ],
+    "size": 0.89
+  },
+  "teams": {
+    "title": "Microsoft Teams",
+    "family": "Общение",
+    "artwork": "Papirus/teams-for-linux.svg",
+    "aliases": [
+      "teams-for-linux",
+      "com.github.IsmaelMartinez.teams_for_linux"
+    ],
+    "size": 0.89
+  },
+  "skypeforlinux": {
+    "title": "Skype",
+    "family": "Общение",
+    "artwork": "Papirus/skype.svg",
+    "aliases": [
+      "skype",
+      "com.skype.Client"
+    ]
+  },
+  "mattermost-desktop": {
+    "title": "Mattermost",
+    "family": "Общение",
+    "artwork": "Papirus/mattermost.svg",
+    "aliases": [
+      "mattermost",
+      "com.mattermost.Desktop"
+    ]
+  },
+  "mumble": {
+    "title": "Mumble",
+    "family": "Общение",
+    "artwork": "Papirus/mumble.svg",
+    "aliases": [
+      "info.mumble.Mumble"
+    ]
+  },
+  "teamspeak3": {
+    "title": "TeamSpeak",
+    "family": "Общение",
+    "artwork": "Papirus/teamspeak3.svg",
+    "aliases": [
+      "teamspeak",
+      "teamspeak3-client",
+      "com.teamspeak.TeamSpeak"
+    ]
+  },
+  "deltachat": {
+    "title": "Delta Chat",
+    "family": "Общение",
+    "artwork": "Papirus/deltachat.svg",
+    "aliases": [
+      "deltachat-desktop",
+      "chat.delta.desktop"
+    ]
+  },
+  "fractal": {
+    "title": "Fractal",
+    "family": "Общение",
+    "artwork": "Papirus/org.gnome.Fractal.svg",
+    "aliases": [
+      "org.gnome.Fractal"
+    ]
+  },
+  "neochat": {
+    "title": "NeoChat",
+    "family": "Общение",
+    "artwork": "Papirus/org.kde.neochat.svg",
+    "aliases": [
+      "org.kde.neochat"
+    ]
+  },
+  "pidgin": {
+    "title": "Pidgin",
+    "family": "Общение",
+    "artwork": "Papirus/pidgin.svg",
+    "aliases": [
+      "im.pidgin.Pidgin"
+    ]
+  },
+  "hexchat": {
+    "title": "HexChat",
+    "family": "Общение",
+    "artwork": "Papirus/hexchat.svg",
+    "aliases": [
+      "io.github.Hexchat"
+    ]
+  },
+  "konversation": {
+    "title": "Konversation",
+    "family": "Общение",
+    "artwork": "Breeze/konversation.svg",
+    "aliases": [
+      "org.kde.konversation"
+    ]
+  },
+  "gajim": {
+    "title": "Gajim",
+    "family": "Общение",
+    "artwork": "Papirus/gajim.svg",
+    "aliases": [
+      "org.gajim.Gajim"
+    ]
+  },
+  "jitsi-meet": {
+    "title": "Jitsi Meet",
+    "family": "Общение",
+    "artwork": "Papirus/jitsi.svg",
+    "aliases": [
+      "org.jitsi.jitsi-meet"
+    ]
+  },
+  "wire": {
+    "title": "Wire",
+    "family": "Общение",
+    "artwork": "Papirus/wire.svg",
+    "aliases": [
+      "com.wire.WireDesktop"
+    ]
+  },
+  "caprine": {
+    "title": "Caprine",
+    "family": "Общение",
+    "artwork": "Papirus/fbmessenger.svg",
+    "aliases": [
+      "com.sindresorhus.Caprine"
+    ]
+  },
+  "ferdium": {
+    "title": "Ferdium",
+    "family": "Общение",
+    "artwork": "Papirus/ferdium.svg",
+    "aliases": [
+      "org.ferdium.Ferdium",
+      "ferdium-app"
+    ]
+  },
+  "rocketchat": {
+    "title": "Rocket.Chat",
+    "family": "Общение",
+    "artwork": "Papirus/rocketchat.svg",
+    "aliases": [
+      "rocketchat-desktop",
+      "chat.rocket.RocketChat"
+    ]
+  },
+  "webcord": {
+    "title": "WebCord",
+    "family": "Общение",
+    "artwork": "Papirus/webcord.svg",
+    "aliases": [
+      "io.github.spacingbat3.webcord"
+    ]
+  },
+  "claude": {
+    "title": "Claude",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "claude-desktop",
+      "com.anthropic.Claude",
+      "com.anthropic.claude",
+      "Claude",
+      "claude.ai",
+      "claude-desktop-bin",
+      "claude-desktop-linux"
+    ],
+    "size": 0.881,
+    "depth": 0.44,
+    "dockSizes": true,
+    "artwork": "Clients/claude-dark.svg",
+    "lightArtwork": "Clients/claude-light.svg"
+  },
+  "gimp": {
+    "title": "GIMP",
+    "family": "Графика и фото",
+    "artwork": "Arch/gimp/gimp.svg",
+    "aliases": [
+      "gimp-2.10",
+      "gimp-3.0",
+      "org.gimp.GIMP",
+      "gimp-2.99",
+      "gimp-3.2",
+      "gimp-3.1"
+    ],
+    "size": 0.934,
+    "depth": 0.78
+  },
+  "krita": {
+    "title": "Krita",
+    "family": "Графика и фото",
+    "artwork": "Tela-circle/calligrakrita.svg",
+    "aliases": [
+      "org.kde.krita",
+      "calligrakrita",
+      "kritagemini"
+    ],
+    "size": 0.934
+  },
+  "blender": {
+    "title": "Blender",
+    "family": "Графика и фото",
+    "artwork": "Devicon/blender-original.svg",
+    "aliases": [
+      "org.blender.Blender"
+    ],
+    "size": 0.934
+  },
+  "inkscape": {
+    "title": "Inkscape",
+    "family": "Графика и фото",
+    "artwork": "Arch/inkscape/org.inkscape.Inkscape.svg",
+    "aliases": [
+      "org.inkscape.Inkscape",
+      "org.inkscape.Inkscape.desktop"
+    ],
+    "depth": 0.78
+  },
+  "darktable": {
+    "title": "darktable",
+    "family": "Графика и фото",
+    "artwork": "Papirus/darktable.svg",
+    "aliases": [
+      "org.darktable.Darktable"
+    ]
+  },
+  "rawtherapee": {
+    "title": "RawTherapee",
+    "family": "Графика и фото",
+    "artwork": "Arch/rawtherapee/rawtherapee.svg",
+    "aliases": [
+      "com.rawtherapee.RawTherapee"
+    ]
+  },
+  "digikam": {
+    "title": "digiKam",
+    "family": "Графика и фото",
+    "artwork": "Breeze/digikam.svg",
+    "aliases": [
+      "org.kde.digikam"
+    ]
+  },
+  "kolourpaint": {
+    "title": "KolourPaint",
+    "family": "Графика и фото",
+    "artwork": "Breeze/kolourpaint.svg",
+    "aliases": [
+      "org.kde.kolourpaint"
+    ]
+  },
+  "pinta": {
+    "title": "Pinta",
+    "family": "Графика и фото",
+    "artwork": "Papirus/pinta.svg",
+    "aliases": [
+      "com.github.PintaProject.Pinta"
+    ]
+  },
+  "mypaint": {
+    "title": "MyPaint",
+    "family": "Графика и фото",
+    "artwork": "Papirus/kipi-logo.svg",
+    "aliases": [
+      "org.mypaint.MyPaint"
+    ]
+  },
+  "aseprite": {
+    "title": "Aseprite",
+    "family": "Графика и фото",
+    "artwork": "Papirus/aseprite.svg",
+    "aliases": [
+      "org.aseprite.Aseprite"
+    ],
+    "depth": 0.78
+  },
+  "figma": {
+    "title": "Figma",
+    "family": "Графика и фото",
+    "artwork": "Papirus/figma.svg",
+    "aliases": [
+      "figma-linux",
+      "io.github.Figma_Linux.figma_linux"
+    ]
+  },
+  "canva": {
+    "title": "Canva",
+    "family": "Графика и фото",
+    "artwork": "Devicon/canva-original.svg",
+    "aliases": []
+  },
+  "scribus": {
+    "title": "Scribus",
+    "family": "Графика и фото",
+    "artwork": "Papirus/scribus.svg",
+    "aliases": [
+      "net.scribus.Scribus"
+    ]
+  },
+  "freecad": {
+    "title": "FreeCAD",
+    "family": "Графика и фото",
+    "artwork": "Papirus/freecad.svg",
+    "aliases": [
+      "FreeCAD",
+      "org.freecad.FreeCAD"
+    ]
+  },
+  "openscad": {
+    "title": "OpenSCAD",
+    "family": "Графика и фото",
+    "artwork": "Papirus/openscad.svg",
+    "aliases": [
+      "org.openscad.OpenSCAD"
+    ]
+  },
+  "librecad": {
+    "title": "LibreCAD",
+    "family": "Графика и фото",
+    "artwork": "Papirus/librecad.svg",
+    "aliases": [
+      "org.librecad.LibreCAD"
+    ]
+  },
+  "kicad": {
+    "title": "KiCad",
+    "family": "Графика и фото",
+    "artwork": "Papirus/kicad.svg",
+    "aliases": [
+      "org.kicad.KiCad"
+    ]
+  },
+  "cura": {
+    "title": "UltiMaker Cura",
+    "family": "Графика и фото",
+    "artwork": "Papirus/cura-icon.svg",
+    "aliases": [
+      "cura-icon",
+      "com.ultimaker.cura"
+    ]
+  },
+  "prusa-slicer": {
+    "title": "PrusaSlicer",
+    "family": "Графика и фото",
+    "artwork": "Papirus/PrusaSlicer.svg",
+    "aliases": [
+      "PrusaSlicer",
+      "com.prusa3d.PrusaSlicer"
+    ]
+  },
+  "shotwell": {
+    "title": "Shotwell",
+    "family": "Графика и фото",
+    "artwork": "Papirus/multimedia-photo-manager.svg",
+    "aliases": [
+      "org.gnome.Shotwell"
+    ],
+    "size": 0.934
+  },
+  "loupe": {
+    "title": "Loupe",
+    "family": "Графика и фото",
+    "artwork": "Arch/loupe/org.gnome.Loupe.svg",
+    "aliases": [
+      "org.gnome.Loupe"
+    ]
+  },
+  "eog": {
+    "title": "Eye of GNOME",
+    "family": "Графика и фото",
+    "artwork": "Papirus/eog.svg",
+    "aliases": [
+      "org.gnome.eog"
+    ]
+  },
+  "nomacs": {
+    "title": "nomacs",
+    "family": "Графика и фото",
+    "artwork": "Papirus/nomacs.svg",
+    "aliases": [
+      "org.nomacs.ImageLounge"
+    ]
+  },
+  "xnview": {
+    "title": "XnView MP",
+    "family": "Графика и фото",
+    "artwork": "Papirus/xnview.svg",
+    "aliases": [
+      "xnviewmp",
+      "com.xnview.XnViewMP"
+    ]
+  },
+  "gthumb": {
+    "title": "gThumb",
+    "family": "Графика и фото",
+    "artwork": "Arch/gthumb/org.gnome.gthumb.svg",
+    "aliases": [
+      "org.gnome.gThumb"
+    ]
+  },
+  "flameshot": {
+    "title": "Flameshot",
+    "family": "Графика и фото",
+    "artwork": "Papirus/flameshot.svg",
+    "aliases": [
+      "org.flameshot.Flameshot"
+    ]
+  },
+  "ksnip": {
+    "title": "ksnip",
+    "family": "Графика и фото",
+    "artwork": "Papirus/ksnip.svg",
+    "aliases": [
+      "org.ksnip.ksnip"
+    ]
+  },
+  "shutter": {
+    "title": "Shutter",
+    "family": "Графика и фото",
+    "artwork": "Papirus/shutter.svg",
+    "aliases": [
+      "org.shutterproject.Shutter"
+    ]
+  },
+  "imagemagick": {
+    "title": "ImageMagick",
+    "family": "Графика и фото",
+    "artwork": "Papirus/display.im6.svg",
+    "aliases": [
+      "display-im6.q16"
+    ]
+  },
+  "drawio": {
+    "title": "draw.io",
+    "family": "Графика и фото",
+    "artwork": "Papirus/draw.io.svg",
+    "aliases": [
+      "draw.io",
+      "com.jgraph.drawio.desktop"
+    ]
+  },
+  "dia": {
+    "title": "Dia",
+    "family": "Графика и фото",
+    "artwork": "Papirus/dia.svg",
+    "aliases": [
+      "org.gnome.Dia"
+    ]
+  },
+  "hugin": {
+    "title": "Hugin",
+    "family": "Графика и фото",
+    "artwork": "Papirus/kipi-panorama.svg",
+    "aliases": [
+      "net.sourceforge.Hugin"
+    ]
+  },
+  "cheese": {
+    "title": "Cheese",
+    "family": "Графика и фото",
+    "artwork": "Papirus/cheese.svg",
+    "aliases": [
+      "org.gnome.Cheese"
+    ]
+  },
+  "simple-scan": {
+    "title": "Сканер документов",
+    "family": "Графика и фото",
+    "artwork": "Arch/simple-scan/org.gnome.SimpleScan.svg",
+    "aliases": [
+      "org.gnome.SimpleScan"
+    ]
+  },
+  "skanlite": {
+    "title": "Skanlite",
+    "family": "Графика и фото",
+    "artwork": "Arch/skanlite/org.kde.skanlite.svg",
+    "aliases": [
+      "org.kde.skanlite"
+    ]
+  },
+  "skanpage": {
+    "title": "Skanpage",
+    "family": "Графика и фото",
+    "artwork": "Arch/skanpage/skanpage.svg",
+    "aliases": [
+      "org.kde.skanpage"
+    ]
+  },
+  "vlc": {
+    "title": "VLC",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/vlc.svg",
+    "aliases": [
+      "org.videolan.VLC",
+      "vlc-qt",
+      "vlc-x11"
+    ]
+  },
+  "obs": {
+    "title": "OBS Studio",
+    "family": "Видео и трансляции",
+    "artwork": "Arch/obs-studio/com.obsproject.Studio.svg",
+    "aliases": [
+      "obs-studio",
+      "com.obsproject.Studio",
+      "obsstudio",
+      "com.obsproject.Studio.desktop"
+    ],
+    "depth": 0.78
+  },
+  "kdenlive": {
+    "title": "Kdenlive",
+    "family": "Видео и трансляции",
+    "artwork": "Arch/kdenlive/kdenlive.svg",
+    "aliases": [
+      "org.kde.kdenlive"
+    ],
+    "size": 0.934,
+    "depth": 0.78
+  },
+  "shotcut": {
+    "title": "Shotcut",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/shotcut.svg",
+    "aliases": [
+      "org.shotcut.Shotcut"
+    ]
+  },
+  "openshot": {
+    "title": "OpenShot",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/openshot.svg",
+    "aliases": [
+      "openshot-qt",
+      "org.openshot.OpenShot"
+    ]
+  },
+  "pitivi": {
+    "title": "Pitivi",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/pitivi.svg",
+    "aliases": [
+      "org.pitivi.Pitivi"
+    ]
+  },
+  "davinci-resolve": {
+    "title": "DaVinci Resolve",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/resolve.svg",
+    "aliases": [
+      "resolve",
+      "DaVinciResolve"
+    ]
+  },
+  "handbrake": {
+    "title": "HandBrake",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/hb-icon.svg",
+    "aliases": [
+      "ghb",
+      "fr.handbrake.ghb"
+    ]
+  },
+  "avidemux": {
+    "title": "Avidemux",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/avidemux.svg",
+    "aliases": [
+      "org.avidemux.Avidemux"
+    ]
+  },
+  "losslesscut": {
+    "title": "LosslessCut",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/losslesscut.svg",
+    "aliases": [
+      "no.mifi.losslesscut"
+    ]
+  },
+  "kodi": {
+    "title": "Kodi",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/kodi.svg",
+    "aliases": [
+      "tv.kodi.Kodi"
+    ]
+  },
+  "jellyfin": {
+    "title": "Jellyfin",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/jellyfin.svg",
+    "aliases": [
+      "jellyfinmediaplayer",
+      "com.github.iwalton3.jellyfin-media-player"
+    ]
+  },
+  "plex": {
+    "title": "Plex",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/plexhometheater.svg",
+    "aliases": [
+      "tv.plex.PlexDesktop"
+    ]
+  },
+  "stremio": {
+    "title": "Stremio",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/stremio.svg",
+    "aliases": [
+      "com.stremio.Stremio"
+    ]
+  },
+  "celluloid": {
+    "title": "Celluloid",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/gnome-mpv.svg",
+    "aliases": [
+      "io.github.celluloid_player.Celluloid"
+    ]
+  },
+  "totem": {
+    "title": "Видео GNOME",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/org.gnome.Totem.svg",
+    "aliases": [
+      "org.gnome.Totem"
+    ]
+  },
+  "smplayer": {
+    "title": "SMPlayer",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/smplayer.svg",
+    "aliases": [
+      "info.smplayer.SMPlayer"
+    ]
+  },
+  "freetube": {
+    "title": "FreeTube",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/freetube.svg",
+    "aliases": [
+      "io.freetubeapp.FreeTube"
+    ]
+  },
+  "youtube": {
+    "title": "YouTube",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/youtube.svg",
+    "aliases": [
+      "youtube-desktop"
+    ]
+  },
+  "simplescreenrecorder": {
+    "title": "SimpleScreenRecorder",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/simplescreenrecorder.svg",
+    "aliases": []
+  },
+  "kooha": {
+    "title": "Kooha",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/io.github.seadve.Kooha.svg",
+    "aliases": [
+      "io.github.seadve.Kooha"
+    ]
+  },
+  "peek": {
+    "title": "Peek",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/peek.svg",
+    "aliases": [
+      "com.uploadedlobster.peek"
+    ]
+  },
+  "vokoscreen": {
+    "title": "vokoscreenNG",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/vokoscreen.svg",
+    "aliases": [
+      "vokoscreenNG"
+    ]
+  },
+  "mkvtoolnix-gui": {
+    "title": "MKVToolNix",
+    "family": "Видео и трансляции",
+    "artwork": "Papirus/mkvmergeGUI.svg",
+    "aliases": [
+      "org.bunkus.mkvtoolnix-gui"
+    ]
+  },
+  "audacity": {
+    "title": "Audacity",
+    "family": "Музыка и звук",
+    "artwork": "Arch/audacity/audacity.svg",
+    "aliases": [
+      "org.audacityteam.Audacity",
+      "audacity4"
+    ],
+    "depth": 0.78
+  },
+  "audacious": {
+    "title": "Audacious",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/audacious.svg",
+    "aliases": [
+      "org.atheme.audacious"
+    ]
+  },
+  "rhythmbox": {
+    "title": "Rhythmbox",
+    "family": "Музыка и звук",
+    "artwork": "Arch/rhythmbox/org.gnome.Rhythmbox3.svg",
+    "aliases": [
+      "org.gnome.Rhythmbox3"
+    ]
+  },
+  "clementine": {
+    "title": "Clementine",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/clementine.svg",
+    "aliases": [
+      "org.clementine_player.Clementine"
+    ]
+  },
+  "strawberry": {
+    "title": "Strawberry",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/strawberry.svg",
+    "aliases": [
+      "org.strawberrymusicplayer.strawberry"
+    ]
+  },
+  "gnome-music": {
+    "title": "Музыка GNOME",
+    "family": "Музыка и звук",
+    "artwork": "Arch/gnome-music/org.gnome.Music.svg",
+    "aliases": [
+      "org.gnome.Music"
+    ]
+  },
+  "gnome-sound-recorder": {
+    "title": "Диктофон GNOME",
+    "family": "Музыка и звук",
+    "artwork": "Arch/gnome-sound-recorder/org.gnome.SoundRecorder.svg",
+    "aliases": [
+      "org.gnome.SoundRecorder"
+    ]
+  },
+  "gnome-podcasts": {
+    "title": "Подкасты GNOME",
+    "family": "Музыка и звук",
+    "artwork": "Arch/gnome-podcasts/org.gnome.Podcasts.svg",
+    "aliases": [
+      "org.gnome.Podcasts"
+    ]
+  },
+  "amarok": {
+    "title": "Amarok",
+    "family": "Музыка и звук",
+    "artwork": "Breeze/amarok.svg",
+    "aliases": [
+      "org.kde.amarok"
+    ]
+  },
+  "lollypop": {
+    "title": "Lollypop",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/lollypop.svg",
+    "aliases": [
+      "org.gnome.Lollypop"
+    ]
+  },
+  "deadbeef": {
+    "title": "DeaDBeeF",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/deadbeef.svg",
+    "aliases": [
+      "org.deadbeef.DeaDBeeF"
+    ]
+  },
+  "quodlibet": {
+    "title": "Quod Libet",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/quodlibet.svg",
+    "aliases": [
+      "io.github.quodlibet.QuodLibet"
+    ]
+  },
+  "easyeffects": {
+    "title": "EasyEffects",
+    "family": "Музыка и звук",
+    "artwork": "Arch/easyeffects/com.github.wwmm.easyeffects.svg",
+    "aliases": [
+      "com.github.wwmm.easyeffects",
+      "easyeffects-qt"
+    ]
+  },
+  "helvum": {
+    "title": "Helvum",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/org.pipewire.Helvum.svg",
+    "aliases": [
+      "org.pipewire.Helvum"
+    ]
+  },
+  "qpwgraph": {
+    "title": "qpwgraph",
+    "family": "Музыка и звук",
+    "artwork": "Tela-circle/qpwgraph.svg",
+    "aliases": [
+      "org.rncbc.qpwgraph"
+    ]
+  },
+  "carla": {
+    "title": "Carla",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/carla.svg",
+    "aliases": [
+      "studio.kx.Carla"
+    ]
+  },
+  "qjackctl": {
+    "title": "QjackCtl",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/qjackctl.svg",
+    "aliases": [
+      "org.rncbc.qjackctl"
+    ]
+  },
+  "ardour": {
+    "title": "Ardour",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/ardour.svg",
+    "aliases": [
+      "ardour8",
+      "ardour9",
+      "org.ardour.Ardour"
+    ]
+  },
+  "lmms": {
+    "title": "LMMS",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/lmms.svg",
+    "aliases": [
+      "io.lmms.LMMS"
+    ]
+  },
+  "reaper": {
+    "title": "REAPER",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/cockos-reaper.svg",
+    "aliases": [
+      "cockos-reaper"
+    ]
+  },
+  "bitwig-studio": {
+    "title": "Bitwig Studio",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/bitwig-studio.svg",
+    "aliases": [
+      "com.bitwig.BitwigStudio"
+    ]
+  },
+  "musescore": {
+    "title": "MuseScore",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/musescore.svg",
+    "aliases": [
+      "mscore",
+      "org.musescore.MuseScore"
+    ]
+  },
+  "mixxx": {
+    "title": "Mixxx",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/mixxx.svg",
+    "aliases": [
+      "org.mixxx.Mixxx"
+    ]
+  },
+  "hydrogen": {
+    "title": "Hydrogen",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/hydrogen.svg",
+    "aliases": [
+      "org.hydrogenmusic.Hydrogen"
+    ]
+  },
+  "kid3": {
+    "title": "Kid3",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/kid3.svg",
+    "aliases": [
+      "org.kde.kid3"
+    ]
+  },
+  "picard": {
+    "title": "MusicBrainz Picard",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/picard.svg",
+    "aliases": [
+      "org.musicbrainz.Picard"
+    ]
+  },
+  "soundconverter": {
+    "title": "SoundConverter",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/soundkonverter.svg",
+    "aliases": [
+      "org.soundconverter.SoundConverter"
+    ]
+  },
+  "soundcloud": {
+    "title": "SoundCloud",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/soundcloud.svg",
+    "aliases": []
+  },
+  "youtube-music": {
+    "title": "YouTube Music",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/youtube-music.svg",
+    "aliases": [
+      "com.github.th_ch.youtube_music"
+    ]
+  },
+  "yandex-music": {
+    "title": "Яндекс Музыка",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/yandex-music.svg",
+    "aliases": [
+      "ru.yandex.Music"
+    ]
+  },
+  "shortwave": {
+    "title": "Shortwave",
+    "family": "Музыка и звук",
+    "artwork": "Papirus/de.haeckerfelix.Shortwave.svg",
+    "aliases": [
+      "de.haeckerfelix.Shortwave"
+    ]
+  },
+  "libreoffice-startcenter": {
+    "title": "LibreOffice",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-main.svg",
+    "aliases": [
+      "libreoffice",
+      "org.libreoffice.LibreOffice",
+      "org.libreoffice.LibreOffice.startcenter",
+      "libreoffice-main"
+    ]
+  },
+  "libreoffice-writer": {
+    "title": "Writer",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-writer.svg",
+    "aliases": [
+      "org.libreoffice.LibreOffice.writer"
+    ]
+  },
+  "libreoffice-calc": {
+    "title": "Calc",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-calc.svg",
+    "aliases": [
+      "org.libreoffice.LibreOffice.calc"
+    ]
+  },
+  "libreoffice-impress": {
+    "title": "Impress",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-impress.svg",
+    "aliases": [
+      "org.libreoffice.LibreOffice.impress"
+    ]
+  },
+  "libreoffice-draw": {
+    "title": "Draw",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-draw.svg",
+    "aliases": [
+      "org.libreoffice.LibreOffice.draw"
+    ]
+  },
+  "libreoffice-math": {
+    "title": "Math",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-math.svg",
+    "aliases": [
+      "org.libreoffice.LibreOffice.math"
+    ]
+  },
+  "libreoffice-base": {
+    "title": "Base",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/libreoffice-base.svg",
+    "aliases": [
+      "org.libreoffice.LibreOffice.base"
+    ]
+  },
+  "onlyoffice-desktopeditors": {
+    "title": "ONLYOFFICE",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/asc-de.svg",
+    "aliases": [
+      "org.onlyoffice.desktopeditors",
+      "onlyoffice"
+    ]
+  },
+  "wps-office-wpsmain": {
+    "title": "WPS Office",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/wps-office-wpsmain.svg",
+    "aliases": [
+      "wps-office",
+      "wps"
+    ]
+  },
+  "obsidian": {
+    "title": "Obsidian",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/obsidian.svg",
+    "aliases": [
+      "md.obsidian.Obsidian",
+      "Obsidian"
+    ],
+    "size": 0.89
+  },
+  "joplin": {
+    "title": "Joplin",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/joplin.svg",
+    "aliases": [
+      "joplin-desktop",
+      "net.cozic.joplin_desktop"
+    ]
+  },
+  "logseq": {
+    "title": "Logseq",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/logseq.svg",
+    "aliases": [
+      "com.logseq.Logseq"
+    ]
+  },
+  "notion": {
+    "title": "Notion",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/notion.svg",
+    "aliases": [
+      "notion-app",
+      "notion-desktop"
+    ],
+    "size": 0.89
+  },
+  "anytype": {
+    "title": "Anytype",
+    "family": "Офис и заметки",
+    "artwork": "Tela-circle/anytype.svg",
+    "aliases": [
+      "io.anytype.anytype"
+    ]
+  },
+  "standard-notes": {
+    "title": "Standard Notes",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/standard-notes.svg",
+    "aliases": [
+      "standardnotes",
+      "org.standardnotes.standardnotes"
+    ]
+  },
+  "simplenote": {
+    "title": "Simplenote",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/simplenote.svg",
+    "aliases": [
+      "com.simplenote.Simplenote"
+    ]
+  },
+  "typora": {
+    "title": "Typora",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/typora.svg",
+    "aliases": [
+      "io.typora.Typora",
+      "typora-app"
+    ]
+  },
+  "marktext": {
+    "title": "MarkText",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/marktext.svg",
+    "aliases": [
+      "com.github.marktext.marktext"
+    ]
+  },
+  "zettlr": {
+    "title": "Zettlr",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/zettlr.svg",
+    "aliases": [
+      "com.zettlr.Zettlr"
+    ]
+  },
+  "xournalpp": {
+    "title": "Xournal++",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/xournal.svg",
+    "aliases": [
+      "com.github.xournalpp.xournalpp"
+    ]
+  },
+  "zim": {
+    "title": "Zim",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/zim.svg",
+    "aliases": [
+      "org.zim_wiki.Zim"
+    ]
+  },
+  "gnote": {
+    "title": "Gnote",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/accessories-notes.svg",
+    "aliases": [
+      "org.gnome.Gnote"
+    ]
+  },
+  "calibre": {
+    "title": "Calibre",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/accessories-ebook-reader.svg",
+    "aliases": [
+      "calibre-gui",
+      "com.calibre_ebook.calibre"
+    ]
+  },
+  "foliate": {
+    "title": "Foliate",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/com.github.johnfactotum.Foliate.svg",
+    "aliases": [
+      "com.github.johnfactotum.Foliate"
+    ]
+  },
+  "evince": {
+    "title": "Evince",
+    "family": "Офис и заметки",
+    "artwork": "Arch/evince/org.gnome.Evince.svg",
+    "aliases": [
+      "org.gnome.Evince"
+    ]
+  },
+  "pdfarranger": {
+    "title": "PDF Arranger",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/pdfarranger.svg",
+    "aliases": [
+      "com.github.jeromerobert.pdfarranger"
+    ]
+  },
+  "xreader": {
+    "title": "Xreader",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/document-viewer.svg",
+    "aliases": []
+  },
+  "zotero": {
+    "title": "Zotero",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/zotero.svg",
+    "aliases": [
+      "org.zotero.Zotero"
+    ]
+  },
+  "anki": {
+    "title": "Anki",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/anki.svg",
+    "aliases": [
+      "net.ankiweb.Anki"
+    ]
+  },
+  "gnucash": {
+    "title": "GnuCash",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/skrooge.svg",
+    "aliases": [
+      "org.gnucash.GnuCash"
+    ]
+  },
+  "kmymoney": {
+    "title": "KMyMoney",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/kmymoney.svg",
+    "aliases": [
+      "org.kde.kmymoney"
+    ]
+  },
+  "korganizer": {
+    "title": "KOrganizer",
+    "family": "Офис и заметки",
+    "artwork": "Arch/korganizer/korganizer.svg",
+    "aliases": [
+      "org.kde.korganizer",
+      "korgac",
+      "org.kde.merkuro.calendar"
+    ]
+  },
+  "gnome-calendar": {
+    "title": "Календарь GNOME",
+    "family": "Офис и заметки",
+    "artwork": "Arch/gnome-calendar/org.gnome.Calendar.svg",
+    "aliases": [
+      "org.gnome.Calendar"
+    ]
+  },
+  "gnome-contacts": {
+    "title": "Контакты GNOME",
+    "family": "Офис и заметки",
+    "artwork": "Arch/gnome-contacts/org.gnome.Contacts.svg",
+    "aliases": [
+      "org.gnome.Contacts"
+    ]
+  },
+  "todoist": {
+    "title": "Todoist",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/todoist.svg",
+    "aliases": [
+      "com.todoist.Todoist"
+    ]
+  },
+  "trello": {
+    "title": "Trello",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/trello.svg",
+    "aliases": []
+  },
+  "pomodoro": {
+    "title": "Pomodoro",
+    "family": "Офис и заметки",
+    "artwork": "Papirus/kronometer.svg",
+    "aliases": [
+      "gnome-pomodoro"
+    ]
+  },
+  "vscodium": {
+    "title": "VSCodium",
+    "family": "Разработка",
+    "artwork": "Devicon/vscodium-original.svg",
+    "aliases": [
+      "codium",
+      "com.vscodium.codium",
+      "vscodium-bin",
+      "vscodium-insiders",
+      "com.vscodium.codium-insiders"
+    ]
+  },
+  "zed": {
+    "title": "Zed",
+    "family": "Разработка",
+    "artwork": "Papirus/zed.svg",
+    "aliases": [
+      "zeditor",
+      "dev.zed.Zed",
+      "zed-editor"
+    ],
+    "size": 0.89
+  },
+  "sublime-text": {
+    "title": "Sublime Text",
+    "family": "Разработка",
+    "artwork": "Papirus/sublime-text.svg",
+    "aliases": [
+      "sublime_text",
+      "com.sublimetext.three",
+      "com.sublimetext.four"
+    ]
+  },
+  "neovim": {
+    "title": "Neovim",
+    "family": "Разработка",
+    "artwork": "Devicon/neovim-original.svg",
+    "aliases": [
+      "nvim",
+      "io.neovim.nvim",
+      "nvim-qt",
+      "nvim-gtk"
+    ]
+  },
+  "emacs": {
+    "title": "Emacs",
+    "family": "Разработка",
+    "artwork": "Papirus/emacs.svg",
+    "aliases": [
+      "org.gnu.emacs"
+    ]
+  },
+  "geany": {
+    "title": "Geany",
+    "family": "Разработка",
+    "artwork": "Papirus/geany.svg",
+    "aliases": [
+      "org.geany.Geany"
+    ]
+  },
+  "gedit": {
+    "title": "gedit",
+    "family": "Разработка",
+    "artwork": "Papirus/gedit.svg",
+    "aliases": [
+      "org.gnome.gedit"
+    ]
+  },
+  "gnome-text-editor": {
+    "title": "Текстовый редактор GNOME",
+    "family": "Разработка",
+    "artwork": "Arch/gnome-text-editor/org.gnome.TextEditor.svg",
+    "aliases": [
+      "org.gnome.TextEditor"
+    ]
+  },
+  "mousepad": {
+    "title": "Mousepad",
+    "family": "Разработка",
+    "artwork": "Papirus/mousepad.svg",
+    "aliases": [
+      "org.xfce.mousepad"
+    ]
+  },
+  "notepadqq": {
+    "title": "Notepadqq",
+    "family": "Разработка",
+    "artwork": "Papirus/notepadqq.svg",
+    "aliases": [
+      "com.notepadqq.Notepadqq"
+    ]
+  },
+  "qtcreator": {
+    "title": "Qt Creator",
+    "family": "Разработка",
+    "artwork": "Papirus/qtcreator.svg",
+    "aliases": [
+      "org.qt-project.qtcreator"
+    ]
+  },
+  "kdevelop": {
+    "title": "KDevelop",
+    "family": "Разработка",
+    "artwork": "Breeze/kdevelop.svg",
+    "aliases": [
+      "org.kde.kdevelop"
+    ]
+  },
+  "gnome-builder": {
+    "title": "Builder",
+    "family": "Разработка",
+    "artwork": "Papirus/builder.svg",
+    "aliases": [
+      "org.gnome.Builder"
+    ]
+  },
+  "eclipse": {
+    "title": "Eclipse",
+    "family": "Разработка",
+    "artwork": "Papirus/eclipse.svg",
+    "aliases": [
+      "org.eclipse.Java"
+    ]
+  },
+  "netbeans": {
+    "title": "Apache NetBeans",
+    "family": "Разработка",
+    "artwork": "Papirus/netbeans.svg",
+    "aliases": [
+      "org.apache.netbeans"
+    ]
+  },
+  "android-studio": {
+    "title": "Android Studio",
+    "family": "Разработка",
+    "artwork": "Devicon/androidstudio-original.svg",
+    "aliases": [
+      "com.google.AndroidStudio"
+    ]
+  },
+  "jetbrains-toolbox": {
+    "title": "JetBrains Toolbox",
+    "family": "Разработка",
+    "artwork": "Papirus/jetbrains-toolbox.svg",
+    "aliases": [
+      "com.jetbrains.Toolbox",
+      "jetbrains-toolbox-app"
+    ],
+    "size": 0.89
+  },
+  "idea": {
+    "title": "IntelliJ IDEA",
+    "family": "Разработка",
+    "artwork": "Devicon/intellij-original.svg",
+    "aliases": [
+      "intellij-idea",
+      "jetbrains-idea",
+      "intellij-idea-community",
+      "intellij-idea-ultimate",
+      "com.jetbrains.IntelliJ-IDEA-Community",
+      "com.jetbrains.IntelliJ-IDEA-Ultimate",
+      "idea-community",
+      "idea-ultimate",
+      "intellij-idea-ultimate-edition",
+      "jetbrains-idea-ce"
+    ]
+  },
+  "pycharm": {
+    "title": "PyCharm",
+    "family": "Разработка",
+    "artwork": "Devicon/pycharm-original.svg",
+    "aliases": [
+      "jetbrains-pycharm",
+      "pycharm-community",
+      "com.jetbrains.PyCharm-Community",
+      "com.jetbrains.PyCharm-Professional",
+      "pycharm-professional",
+      "jetbrains-pycharm-ce"
+    ]
+  },
+  "webstorm": {
+    "title": "WebStorm",
+    "family": "Разработка",
+    "artwork": "Devicon/webstorm-original.svg",
+    "aliases": [
+      "jetbrains-webstorm",
+      "com.jetbrains.WebStorm"
+    ]
+  },
+  "clion": {
+    "title": "CLion",
+    "family": "Разработка",
+    "artwork": "Devicon/clion-original.svg",
+    "aliases": [
+      "jetbrains-clion",
+      "com.jetbrains.CLion"
+    ]
+  },
+  "phpstorm": {
+    "title": "PhpStorm",
+    "family": "Разработка",
+    "artwork": "Devicon/phpstorm-original.svg",
+    "aliases": [
+      "jetbrains-phpstorm",
+      "com.jetbrains.PhpStorm"
+    ]
+  },
+  "goland": {
+    "title": "GoLand",
+    "family": "Разработка",
+    "artwork": "Devicon/goland-original.svg",
+    "aliases": [
+      "jetbrains-goland",
+      "com.jetbrains.GoLand"
+    ]
+  },
+  "rider": {
+    "title": "Rider",
+    "family": "Разработка",
+    "artwork": "Devicon/rider-original.svg",
+    "aliases": [
+      "jetbrains-rider",
+      "com.jetbrains.Rider"
+    ]
+  },
+  "rubymine": {
+    "title": "RubyMine",
+    "family": "Разработка",
+    "artwork": "Devicon/rubymine-original.svg",
+    "aliases": [
+      "jetbrains-rubymine",
+      "com.jetbrains.RubyMine"
+    ]
+  },
+  "datagrip": {
+    "title": "DataGrip",
+    "family": "Разработка",
+    "artwork": "Devicon/datagrip-original.svg",
+    "aliases": [
+      "jetbrains-datagrip",
+      "com.jetbrains.DataGrip"
+    ]
+  },
+  "rustrover": {
+    "title": "RustRover",
+    "family": "Разработка",
+    "artwork": "Papirus/rustrover.svg",
+    "aliases": [
+      "jetbrains-rustrover",
+      "com.jetbrains.RustRover"
+    ]
+  },
+  "docker-desktop": {
+    "title": "Docker Desktop",
+    "family": "Разработка",
+    "artwork": "Papirus/docker-desktop.svg",
+    "aliases": [
+      "docker",
+      "docker-desktop-app",
+      "com.docker.docker"
+    ]
+  },
+  "podman-desktop": {
+    "title": "Podman Desktop",
+    "family": "Разработка",
+    "artwork": "Devicon/podman-original.svg",
+    "aliases": [
+      "io.podman_desktop.PodmanDesktop"
+    ]
+  },
+  "github-desktop": {
+    "title": "GitHub Desktop",
+    "family": "Разработка",
+    "artwork": "Papirus/github-desktop.svg",
+    "aliases": [
+      "io.github.shiftey.Desktop"
+    ]
+  },
+  "gitkraken": {
+    "title": "GitKraken",
+    "family": "Разработка",
+    "artwork": "Papirus/gitkraken.svg",
+    "aliases": [
+      "com.axosoft.GitKraken"
+    ]
+  },
+  "gitg": {
+    "title": "gitg",
+    "family": "Разработка",
+    "artwork": "Arch/gitg/org.gnome.gitg.svg",
+    "aliases": [
+      "org.gnome.gitg"
+    ]
+  },
+  "git-cola": {
+    "title": "Git Cola",
+    "family": "Разработка",
+    "artwork": "Papirus/git.svg",
+    "aliases": [
+      "com.github.git_cola.git-cola"
+    ]
+  },
+  "kdiff3": {
+    "title": "KDiff3",
+    "family": "Разработка",
+    "artwork": "Papirus/kdiff3.svg",
+    "aliases": [
+      "org.kde.kdiff3"
+    ]
+  },
+  "postman": {
+    "title": "Postman",
+    "family": "Разработка",
+    "artwork": "Devicon/postman-original.svg",
+    "aliases": [
+      "com.getpostman.Postman"
+    ]
+  },
+  "insomnia": {
+    "title": "Insomnia",
+    "family": "Разработка",
+    "artwork": "Papirus/insomnia.svg",
+    "aliases": [
+      "rest.insomnia.Insomnia"
+    ]
+  },
+  "dbeaver": {
+    "title": "DBeaver",
+    "family": "Разработка",
+    "artwork": "Papirus/dbeaver.svg",
+    "aliases": [
+      "io.dbeaver.DBeaverCommunity"
+    ]
+  },
+  "mysql-workbench": {
+    "title": "MySQL Workbench",
+    "family": "Разработка",
+    "artwork": "Papirus/mysql-workbench.svg",
+    "aliases": [
+      "com.mysql.Workbench"
+    ]
+  },
+  "sqlitebrowser": {
+    "title": "DB Browser for SQLite",
+    "family": "Разработка",
+    "artwork": "Papirus/sqlitebrowser.svg",
+    "aliases": [
+      "org.sqlitebrowser.sqlitebrowser"
+    ]
+  },
+  "pgadmin4": {
+    "title": "pgAdmin 4",
+    "family": "Разработка",
+    "artwork": "Papirus/pgadmin.svg",
+    "aliases": [
+      "org.pgadmin.pgadmin4"
+    ]
+  },
+  "godot": {
+    "title": "Godot Engine",
+    "family": "Разработка",
+    "artwork": "Devicon/godot-original.svg",
+    "aliases": [
+      "godot4",
+      "org.godotengine.Godot"
+    ],
+    "size": 0.934
+  },
+  "unityhub": {
+    "title": "Unity Hub",
+    "family": "Разработка",
+    "artwork": "Papirus/unityhub.svg",
+    "aliases": [
+      "com.unity.UnityHub"
+    ]
+  },
+  "unreal-engine": {
+    "title": "Unreal Engine",
+    "family": "Разработка",
+    "artwork": "Devicon/unrealengine-original.svg",
+    "aliases": [
+      "UnrealEditor"
+    ],
+    "size": 0.89
+  },
+  "arduino": {
+    "title": "Arduino IDE",
+    "family": "Разработка",
+    "artwork": "Papirus/arduino.svg",
+    "aliases": [
+      "arduino-ide",
+      "cc.arduino.IDE2"
+    ]
+  },
+  "rstudio": {
+    "title": "RStudio",
+    "family": "Разработка",
+    "artwork": "Papirus/rstudio.svg",
+    "aliases": [
+      "org.rstudio.RStudio"
+    ]
+  },
+  "jupyterlab": {
+    "title": "JupyterLab",
+    "family": "Разработка",
+    "artwork": "Tela-circle/jupyter.svg",
+    "aliases": [
+      "jupyter-lab"
+    ]
+  },
+  "spyder": {
+    "title": "Spyder",
+    "family": "Разработка",
+    "artwork": "Papirus/spyder.svg",
+    "aliases": [
+      "spyder3"
+    ]
+  },
+  "texstudio": {
+    "title": "TeXstudio",
+    "family": "Разработка",
+    "artwork": "Papirus/texstudio.svg",
+    "aliases": [
+      "org.texstudio.TeXstudio"
+    ]
+  },
+  "texmaker": {
+    "title": "Texmaker",
+    "family": "Разработка",
+    "artwork": "Papirus/texmaker.svg",
+    "aliases": []
+  },
+  "octave": {
+    "title": "GNU Octave",
+    "family": "Разработка",
+    "artwork": "Papirus/octave.svg",
+    "aliases": [
+      "org.octave.Octave",
+      "octavebackend"
+    ]
+  },
+  "wireshark": {
+    "title": "Wireshark",
+    "family": "Разработка",
+    "artwork": "Papirus/wireshark.svg",
+    "aliases": [
+      "org.wireshark.Wireshark"
+    ]
+  },
+  "kitty": {
+    "title": "Kitty",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/kitty.svg",
+    "aliases": [
+      "kitty-terminal",
+      "net.kovidgoyal.kitty"
+    ],
+    "size": 0.934
+  },
+  "ghostty": {
+    "title": "Ghostty",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/com.mitchellh.ghostty.svg",
+    "aliases": [
+      "com.mitchellh.ghostty",
+      "ghostty-terminal"
+    ]
+  },
+  "wezterm": {
+    "title": "WezTerm",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/org.wezfurlong.wezterm.svg",
+    "aliases": [
+      "org.wezfurlong.wezterm"
+    ]
+  },
+  "tilix": {
+    "title": "Tilix",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/tilix.svg",
+    "aliases": [
+      "com.gexperts.Tilix"
+    ]
+  },
+  "terminator": {
+    "title": "Terminator",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/terminator.svg",
+    "aliases": [
+      "net.tenshu.Terminator"
+    ]
+  },
+  "yakuake": {
+    "title": "Yakuake",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/yakuake.svg",
+    "aliases": [
+      "org.kde.yakuake"
+    ]
+  },
+  "guake": {
+    "title": "Guake",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/guake.svg",
+    "aliases": [
+      "org.guake.Guake"
+    ]
+  },
+  "xterm": {
+    "title": "XTerm",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/utilities-x-terminal.svg",
+    "aliases": []
+  },
+  "xfce4-terminal": {
+    "title": "Терминал Xfce",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/utilities-terminal.svg",
+    "aliases": [
+      "org.xfce.terminal"
+    ]
+  },
+  "gnome-terminal": {
+    "title": "Терминал GNOME",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/gnome-terminal/org.gnome.Terminal.svg",
+    "aliases": [
+      "org.gnome.Terminal",
+      "gnome-terminal-server"
+    ],
+    "depth": 0.78
+  },
+  "kgx": {
+    "title": "Консоль GNOME",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/gnome-console/org.gnome.Console.svg",
+    "aliases": [
+      "org.gnome.Console"
+    ]
+  },
+  "cool-retro-term": {
+    "title": "Cool Retro Term",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/cool-retro-term.svg",
+    "aliases": [
+      "com.github.Swordfish90.cool-retro-term"
+    ]
+  },
+  "tabby": {
+    "title": "Tabby",
+    "family": "Терминалы и файлы",
+    "artwork": "Tela-circle/tabby.svg",
+    "aliases": [
+      "org.tabbyml.Tabby"
+    ]
+  },
+  "nautilus": {
+    "title": "Nautilus",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/nautilus/org.gnome.Nautilus.svg",
+    "aliases": [
+      "org.gnome.Nautilus",
+      "org.gnome.nautilus"
+    ],
+    "depth": 0.78
+  },
+  "thunar": {
+    "title": "Thunar",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/thunar/org.xfce.thunar.svg",
+    "aliases": [
+      "org.xfce.Thunar",
+      "Thunar",
+      "org.xfce.thunar"
+    ],
+    "depth": 0.78
+  },
+  "nemo": {
+    "title": "Nemo",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/system-file-manager.svg",
+    "aliases": [
+      "org.nemo.Nemo"
+    ]
+  },
+  "krusader": {
+    "title": "Krusader",
+    "family": "Терминалы и файлы",
+    "artwork": "Tela-circle/krusader_user.svg",
+    "aliases": [
+      "org.kde.krusader"
+    ]
+  },
+  "doublecmd": {
+    "title": "Double Commander",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/doublecmd.svg",
+    "aliases": [
+      "doublecmd-qt"
+    ]
+  },
+  "mc": {
+    "title": "Midnight Commander",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/mc.svg",
+    "aliases": [
+      "midnightcommander"
+    ]
+  },
+  "file-roller": {
+    "title": "Архиватор GNOME",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/file-roller/org.gnome.FileRoller.svg",
+    "aliases": [
+      "org.gnome.FileRoller"
+    ]
+  },
+  "xarchiver": {
+    "title": "Xarchiver",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/xarchiver/xarchiver.svg",
+    "aliases": []
+  },
+  "peazip": {
+    "title": "PeaZip",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/peazip.svg",
+    "aliases": [
+      "io.github.peazip.PeaZip"
+    ]
+  },
+  "krename": {
+    "title": "KRename",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/krename.svg",
+    "aliases": [
+      "org.kde.krename"
+    ]
+  },
+  "catfish": {
+    "title": "Catfish",
+    "family": "Терминалы и файлы",
+    "artwork": "Papirus/catfish.svg",
+    "aliases": [
+      "org.xfce.Catfish"
+    ]
+  },
+  "fsearch": {
+    "title": "FSearch",
+    "family": "Терминалы и файлы",
+    "artwork": "Tela-circle/preferences-system-search.svg",
+    "aliases": [
+      "io.github.cboxdoerfer.FSearch"
+    ]
+  },
+  "baobab": {
+    "title": "Анализатор дисков GNOME",
+    "family": "Терминалы и файлы",
+    "artwork": "Arch/baobab/org.gnome.baobab.svg",
+    "aliases": [
+      "org.gnome.baobab"
+    ]
+  },
+  "qbittorrent": {
+    "title": "qBittorrent",
+    "family": "Сеть и облако",
+    "artwork": "Arch/qbittorrent/qbittorrent.svg",
+    "aliases": [
+      "org.qbittorrent.qBittorrent",
+      "qbittorrent-nox",
+      "qBittorrent",
+      "qbittorrent-qt6"
+    ],
+    "depth": 0.78
+  },
+  "fragments": {
+    "title": "Fragments",
+    "family": "Сеть и облако",
+    "artwork": "Arch/fragments/de.haeckerfelix.Fragments.svg",
+    "aliases": [
+      "de.haeckerfelix.Fragments"
+    ]
+  },
+  "gnome-connections": {
+    "title": "Подключения GNOME",
+    "family": "Сеть и облако",
+    "artwork": "Arch/gnome-connections/org.gnome.Connections.svg",
+    "aliases": [
+      "org.gnome.Connections"
+    ]
+  },
+  "transmission": {
+    "title": "Transmission",
+    "family": "Сеть и облако",
+    "artwork": "Arch/transmission-gtk/transmission-gtk.svg",
+    "aliases": [
+      "transmission-gtk",
+      "transmission-qt",
+      "com.transmissionbt.Transmission"
+    ]
+  },
+  "deluge": {
+    "title": "Deluge",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/deluge.svg",
+    "aliases": [
+      "deluge-gtk",
+      "org.deluge_torrent.deluge"
+    ]
+  },
+  "ktorrent": {
+    "title": "KTorrent",
+    "family": "Сеть и облако",
+    "artwork": "Breeze/ktorrent.svg",
+    "aliases": [
+      "org.kde.ktorrent"
+    ]
+  },
+  "filezilla": {
+    "title": "FileZilla",
+    "family": "Сеть и облако",
+    "artwork": "Arch/filezilla/filezilla.svg",
+    "aliases": [
+      "org.filezillaproject.Filezilla",
+      "filezilla-client"
+    ]
+  },
+  "jdownloader": {
+    "title": "JDownloader",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/jdownloader.svg",
+    "aliases": [
+      "jdownloader2",
+      "org.jdownloader.JDownloader"
+    ]
+  },
+  "uget": {
+    "title": "uGet",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/uget.svg",
+    "aliases": [
+      "uget-gtk"
+    ]
+  },
+  "kget": {
+    "title": "KGet",
+    "family": "Сеть и облако",
+    "artwork": "Breeze/kget.svg",
+    "aliases": [
+      "org.kde.kget"
+    ]
+  },
+  "nextcloud": {
+    "title": "Nextcloud",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/nextcloud.svg",
+    "aliases": [
+      "Nextcloud",
+      "com.nextcloud.desktopclient.nextcloud",
+      "nextcloud-client-desktop"
+    ]
+  },
+  "owncloud": {
+    "title": "ownCloud",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/owncloud.svg",
+    "aliases": [
+      "ownCloud",
+      "com.owncloud.desktopclient.owncloud"
+    ]
+  },
+  "dropbox": {
+    "title": "Dropbox",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/dropbox.svg",
+    "aliases": [
+      "com.dropbox.Client"
+    ]
+  },
+  "megasync": {
+    "title": "MEGA",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/mega.svg",
+    "aliases": [
+      "nz.mega.MEGAsync"
+    ]
+  },
+  "syncthing": {
+    "title": "Syncthing",
+    "family": "Сеть и облако",
+    "artwork": "Arch/syncthingtray/syncthingtray.svg",
+    "aliases": [
+      "syncthing-gtk",
+      "syncthingtray"
+    ]
+  },
+  "localsend": {
+    "title": "LocalSend",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/localsend_app.svg",
+    "aliases": [
+      "org.localsend.localsend_app"
+    ]
+  },
+  "warpinator": {
+    "title": "Warpinator",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/warpinator.svg",
+    "aliases": [
+      "org.x.Warpinator"
+    ]
+  },
+  "remmina": {
+    "title": "Remmina",
+    "family": "Сеть и облако",
+    "artwork": "Arch/remmina/org.remmina.Remmina.svg",
+    "aliases": [
+      "org.remmina.Remmina"
+    ]
+  },
+  "krdc": {
+    "title": "KRDC",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/krdc.svg",
+    "aliases": [
+      "org.kde.krdc"
+    ]
+  },
+  "anydesk": {
+    "title": "AnyDesk",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/anydesk.svg",
+    "aliases": [
+      "com.anydesk.Anydesk"
+    ],
+    "size": 0.89
+  },
+  "rustdesk": {
+    "title": "RustDesk",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/rustdesk.svg",
+    "aliases": [
+      "com.rustdesk.RustDesk"
+    ]
+  },
+  "teamviewer": {
+    "title": "TeamViewer",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/teamviewer.svg",
+    "aliases": [
+      "com.teamviewer.TeamViewer"
+    ]
+  },
+  "putty": {
+    "title": "PuTTY",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/putty.svg",
+    "aliases": []
+  },
+  "tigervnc": {
+    "title": "TigerVNC",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/tigervnc.svg",
+    "aliases": [
+      "vncviewer"
+    ]
+  },
+  "protonvpn": {
+    "title": "Proton VPN",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/proton-vpn-logo.svg",
+    "aliases": [
+      "protonvpn-logo",
+      "proton-vpn-logo",
+      "protonvpn-app",
+      "com.protonvpn.www"
+    ]
+  },
+  "mullvad-vpn": {
+    "title": "Mullvad VPN",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/mullvad-vpn.svg",
+    "aliases": [
+      "mullvad"
+    ]
+  },
+  "openvpn": {
+    "title": "OpenVPN",
+    "family": "Сеть и облако",
+    "artwork": "Papirus/openvpn.svg",
+    "aliases": []
+  },
+  "flatpak": {
+    "title": "Flatpak",
+    "family": "Linux и система",
+    "artwork": "Flatpak/logo-black.svg",
+    "aliases": [
+      "org.flatpak.Flatpak",
+      "flatpak-logo"
+    ]
+  },
+  "flatseal": {
+    "title": "Flatseal",
+    "family": "Linux и система",
+    "artwork": "Arch/flatseal/com.github.tchx84.Flatseal.svg",
+    "aliases": [
+      "com.github.tchx84.Flatseal"
+    ]
+  },
+  "pamac-manager": {
+    "title": "Pamac",
+    "family": "Linux и система",
+    "artwork": "Pamac/org.manjaro.pamac.manager.svg",
+    "aliases": [
+      "pamac",
+      "org.manjaro.pamac.manager",
+      "pamac-gtk",
+      "pamac-manager-gtk3"
+    ]
+  },
+  "octopi": {
+    "title": "Octopi",
+    "family": "Linux и система",
+    "artwork": "Papirus/octopi.svg",
+    "aliases": []
+  },
+  "synaptic": {
+    "title": "Synaptic",
+    "family": "Linux и система",
+    "artwork": "Papirus/synaptic.svg",
+    "aliases": []
+  },
+  "snap-store": {
+    "title": "Snap Store",
+    "family": "Linux и система",
+    "artwork": "Tela-circle/gnome-software.svg",
+    "aliases": [
+      "snap-store_snap-store"
+    ]
+  },
+  "appimagelauncher": {
+    "title": "AppImageLauncher",
+    "family": "Linux и система",
+    "artwork": "Papirus/AppImageLauncher.svg",
+    "aliases": [
+      "AppImageLauncher",
+      "AppImageLauncherSettings"
+    ]
+  },
+  "gnome-software": {
+    "title": "Центр приложений GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-software/org.gnome.Software.svg",
+    "aliases": [
+      "org.gnome.Software",
+      "gnome-software-local-file"
+    ]
+  },
+  "gnome-control-center": {
+    "title": "Параметры GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-control-center/org.gnome.Settings.svg",
+    "aliases": [
+      "org.gnome.Settings",
+      "org.gnome.ControlCenter"
+    ]
+  },
+  "gnome-tweaks": {
+    "title": "GNOME Tweaks",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-tweaks/org.gnome.tweaks.svg",
+    "aliases": [
+      "org.gnome.tweaks"
+    ]
+  },
+  "extension-manager": {
+    "title": "Extension Manager",
+    "family": "Linux и система",
+    "artwork": "Arch/extension-manager/com.mattjakeman.ExtensionManager.svg",
+    "aliases": [
+      "com.mattjakeman.ExtensionManager"
+    ]
+  },
+  "gnome-extensions": {
+    "title": "Расширения GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-extensions-app/org.gnome.Extensions.svg",
+    "aliases": [
+      "org.gnome.Extensions"
+    ]
+  },
+  "gnome-system-monitor": {
+    "title": "Системный монитор GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-system-monitor/org.gnome.SystemMonitor.svg",
+    "aliases": [
+      "org.gnome.SystemMonitor"
+    ]
+  },
+  "gnome-calculator": {
+    "title": "Калькулятор GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-calculator/org.gnome.Calculator.svg",
+    "aliases": [
+      "org.gnome.Calculator"
+    ],
+    "depth": 0.78
+  },
+  "gnome-clocks": {
+    "title": "Часы GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-clocks/org.gnome.clocks.svg",
+    "aliases": [
+      "org.gnome.clocks"
+    ]
+  },
+  "gnome-weather": {
+    "title": "Погода GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-weather/org.gnome.Weather.svg",
+    "aliases": [
+      "org.gnome.Weather"
+    ]
+  },
+  "gnome-maps": {
+    "title": "Карты GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-maps/org.gnome.Maps.svg",
+    "aliases": [
+      "org.gnome.Maps"
+    ]
+  },
+  "gnome-logs": {
+    "title": "Журналы GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-logs/org.gnome.Logs.svg",
+    "aliases": [
+      "org.gnome.Logs"
+    ],
+    "depth": 0.78
+  },
+  "gnome-firmware": {
+    "title": "Прошивки GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-firmware/org.gnome.Firmware.svg",
+    "aliases": [
+      "org.gnome.Firmware"
+    ]
+  },
+  "gnome-characters": {
+    "title": "Символы GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-characters/org.gnome.Characters.svg",
+    "aliases": [
+      "org.gnome.Characters"
+    ]
+  },
+  "gnome-font-viewer": {
+    "title": "Шрифты GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-font-viewer/org.gnome.font-viewer.svg",
+    "aliases": [
+      "org.gnome.font-viewer"
+    ]
+  },
+  "gnome-disk-utility": {
+    "title": "Диски GNOME",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-disk-utility/org.gnome.DiskUtility.svg",
+    "aliases": [
+      "org.gnome.DiskUtility",
+      "gnome-disks"
+    ]
+  },
+  "dconf-editor": {
+    "title": "Редактор dconf",
+    "family": "Linux и система",
+    "artwork": "Arch/dconf-editor/ca.desrt.dconf-editor.svg",
+    "aliases": [
+      "ca.desrt.dconf-editor"
+    ]
+  },
+  "gparted": {
+    "title": "GParted",
+    "family": "Linux и система",
+    "artwork": "Arch/gparted/gparted.svg",
+    "aliases": [
+      "gpartedbin"
+    ]
+  },
+  "timeshift": {
+    "title": "Timeshift",
+    "family": "Linux и система",
+    "artwork": "Papirus/timeshift.svg",
+    "aliases": [
+      "timeshift-gtk"
+    ]
+  },
+  "deja-dup": {
+    "title": "Déjà Dup",
+    "family": "Linux и система",
+    "artwork": "Papirus/deja-dup.svg",
+    "aliases": [
+      "org.gnome.DejaDup"
+    ]
+  },
+  "pika-backup": {
+    "title": "Pika Backup",
+    "family": "Linux и система",
+    "artwork": "Papirus/org.gnome.World.PikaBackup.svg",
+    "aliases": [
+      "org.gnome.World.PikaBackup"
+    ]
+  },
+  "balena-etcher": {
+    "title": "balenaEtcher",
+    "family": "Linux и система",
+    "artwork": "Papirus/etcher.svg",
+    "aliases": [
+      "balena-etcher-electron",
+      "balenaEtcher"
+    ]
+  },
+  "ventoy": {
+    "title": "Ventoy",
+    "family": "Linux и система",
+    "artwork": "Papirus/ventoy.svg",
+    "aliases": [
+      "ventoygui"
+    ]
+  },
+  "rpi-imager": {
+    "title": "Raspberry Pi Imager",
+    "family": "Linux и система",
+    "artwork": "Papirus/distributor-logo-raspbian.svg",
+    "aliases": [
+      "org.raspberrypi.rpi-imager",
+      "rpi-imager-embedded"
+    ]
+  },
+  "k3b": {
+    "title": "K3b",
+    "family": "Linux и система",
+    "artwork": "Papirus/disk-burner.svg",
+    "aliases": [
+      "org.kde.k3b"
+    ]
+  },
+  "isoimagewriter": {
+    "title": "ISO Image Writer",
+    "family": "Linux и система",
+    "artwork": "Papirus/usb-creator.svg",
+    "aliases": [
+      "org.kde.isoimagewriter"
+    ]
+  },
+  "virtualbox": {
+    "title": "VirtualBox",
+    "family": "Linux и система",
+    "artwork": "Papirus/virtualbox.svg",
+    "aliases": [
+      "virtualbox-ose",
+      "VirtualBox",
+      "virtualbox-vbox",
+      "VirtualBoxVM"
+    ]
+  },
+  "virt-manager": {
+    "title": "Менеджер виртуальных машин",
+    "family": "Linux и система",
+    "artwork": "Papirus/virt-manager.svg",
+    "aliases": [
+      "virtual-machine-manager",
+      "virtmanager"
+    ]
+  },
+  "gnome-boxes": {
+    "title": "GNOME Boxes",
+    "family": "Linux и система",
+    "artwork": "Arch/gnome-boxes/org.gnome.Boxes.svg",
+    "aliases": [
+      "org.gnome.Boxes",
+      "gnome-boxes-app"
+    ]
+  },
+  "vmware-workstation": {
+    "title": "VMware Workstation",
+    "family": "Linux и система",
+    "artwork": "Papirus/vmware-workstation.svg",
+    "aliases": [
+      "vmware"
+    ]
+  },
+  "qemu": {
+    "title": "QEMU",
+    "family": "Linux и система",
+    "artwork": "Papirus/qemu.svg",
+    "aliases": [
+      "qemu-system-x86_64"
+    ]
+  },
+  "htop": {
+    "title": "htop",
+    "family": "Linux и система",
+    "artwork": "Arch/htop/htop.svg",
+    "aliases": []
+  },
+  "hardinfo": {
+    "title": "HardInfo",
+    "family": "Linux и система",
+    "artwork": "Papirus/jockey.svg",
+    "aliases": [
+      "hardinfo2"
+    ]
+  },
+  "cpu-x": {
+    "title": "CPU-X",
+    "family": "Linux и система",
+    "artwork": "Papirus/cpu-x.svg",
+    "aliases": [
+      "com.github.thetumultuousunicornofdarkness.cpu-x"
+    ]
+  },
+  "corectrl": {
+    "title": "CoreCtrl",
+    "family": "Linux и система",
+    "artwork": "Papirus/corectrl.svg",
+    "aliases": [
+      "org.corectrl.CoreCtrl"
+    ]
+  },
+  "lact": {
+    "title": "LACT",
+    "family": "Linux и система",
+    "artwork": "Tela-circle/io.github.ilya_zlobintsev.LACT.svg",
+    "aliases": [
+      "io.github.ilya_zlobintsev.LACT"
+    ]
+  },
+  "openrgb": {
+    "title": "OpenRGB",
+    "family": "Linux и система",
+    "artwork": "Papirus/openrgb.svg",
+    "aliases": [
+      "OpenRGB",
+      "org.openrgb.OpenRGB"
+    ]
+  },
+  "piper": {
+    "title": "Piper",
+    "family": "Linux и система",
+    "artwork": "Arch/piper/org.freedesktop.Piper.svg",
+    "aliases": [
+      "org.freedesktop.Piper"
+    ]
+  },
+  "solaar": {
+    "title": "Solaar",
+    "family": "Linux и система",
+    "artwork": "Papirus/solaar.svg",
+    "aliases": [
+      "io.github.pwr_solaar.solaar"
+    ]
+  },
+  "khelpcenter": {
+    "title": "Справка KDE",
+    "family": "Linux и система",
+    "artwork": "Papirus/system-help.svg",
+    "aliases": [
+      "org.kde.khelpcenter"
+    ]
+  },
+  "kcolorchooser": {
+    "title": "KColorChooser",
+    "family": "Linux и система",
+    "artwork": "Breeze/kcolorchooser.svg",
+    "aliases": [
+      "org.kde.kcolorchooser"
+    ]
+  },
+  "kfind": {
+    "title": "KFind",
+    "family": "Linux и система",
+    "artwork": "Breeze/kfind.svg",
+    "aliases": [
+      "org.kde.kfind"
+    ]
+  },
+  "kmix": {
+    "title": "KMix",
+    "family": "Linux и система",
+    "artwork": "Breeze/kmix.svg",
+    "aliases": [
+      "org.kde.kmix"
+    ]
+  },
+  "copyq": {
+    "title": "CopyQ",
+    "family": "Linux и система",
+    "artwork": "Papirus/copyq.svg",
+    "aliases": [
+      "com.github.hluk.copyq"
+    ]
+  },
+  "ulauncher": {
+    "title": "Ulauncher",
+    "family": "Linux и система",
+    "artwork": "Papirus/ulauncher.svg",
+    "aliases": [
+      "io.ulauncher.Ulauncher"
+    ]
+  },
+  "albert": {
+    "title": "Albert",
+    "family": "Linux и система",
+    "artwork": "Papirus/albert.svg",
+    "aliases": []
+  },
+  "bleachbit": {
+    "title": "BleachBit",
+    "family": "Linux и система",
+    "artwork": "Papirus/computerjanitor.svg",
+    "aliases": [
+      "org.bleachbit.BleachBit"
+    ]
+  },
+  "stacer": {
+    "title": "Stacer",
+    "family": "Linux и система",
+    "artwork": "Papirus/stacer.svg",
+    "aliases": [
+      "com.github.oguzhaninan.Stacer"
+    ]
+  },
+  "blueman-manager": {
+    "title": "Blueman",
+    "family": "Linux и система",
+    "artwork": "Papirus/preferences-system-bluetooth.svg",
+    "aliases": []
+  },
+  "redshift": {
+    "title": "Redshift",
+    "family": "Linux и система",
+    "artwork": "Papirus/redshift.svg",
+    "aliases": [
+      "redshift-gtk"
+    ]
+  },
+  "barrier": {
+    "title": "Barrier",
+    "family": "Linux и система",
+    "artwork": "Papirus/barrier.svg",
+    "aliases": [
+      "com.github.debauchee.barrier"
+    ]
+  },
+  "keepassxc": {
+    "title": "KeePassXC",
+    "family": "Безопасность",
+    "artwork": "Arch/keepassxc/keepassxc.svg",
+    "aliases": [
+      "org.keepassxc.KeePassXC",
+      "KeePassXC"
+    ]
+  },
+  "keepass": {
+    "title": "KeePass",
+    "family": "Безопасность",
+    "artwork": "Papirus/keepass.svg",
+    "aliases": [
+      "keepass2"
+    ]
+  },
+  "keepassx": {
+    "title": "KeePassX",
+    "family": "Безопасность",
+    "artwork": "Papirus/keepassx.svg",
+    "aliases": []
+  },
+  "bitwarden": {
+    "title": "Bitwarden",
+    "family": "Безопасность",
+    "artwork": "Papirus/bitwarden.svg",
+    "aliases": [
+      "com.bitwarden.desktop"
+    ]
+  },
+  "1password": {
+    "title": "1Password",
+    "family": "Безопасность",
+    "artwork": "Papirus/1password.svg",
+    "aliases": [
+      "onepassword",
+      "com.onepassword.OnePassword"
+    ]
+  },
+  "proton-pass": {
+    "title": "Proton Pass",
+    "family": "Безопасность",
+    "artwork": "Papirus/proton-pass.svg",
+    "aliases": [
+      "me.proton.Pass"
+    ]
+  },
+  "authenticator": {
+    "title": "Authenticator",
+    "family": "Безопасность",
+    "artwork": "Papirus/gnome-twofactorauth.svg",
+    "aliases": [
+      "com.belmoussaoui.Authenticator"
+    ]
+  },
+  "seahorse": {
+    "title": "Пароли и ключи",
+    "family": "Безопасность",
+    "artwork": "Arch/seahorse/org.gnome.seahorse.Application.svg",
+    "aliases": [
+      "org.gnome.seahorse.Application"
+    ]
+  },
+  "kleopatra": {
+    "title": "Kleopatra",
+    "family": "Безопасность",
+    "artwork": "Papirus/kleopatra.svg",
+    "aliases": [
+      "org.kde.kleopatra"
+    ]
+  },
+  "veracrypt": {
+    "title": "VeraCrypt",
+    "family": "Безопасность",
+    "artwork": "Papirus/veracrypt.svg",
+    "aliases": [
+      "org.veracrypt.VeraCrypt",
+      "VeraCrypt"
+    ]
+  },
+  "cryptomator": {
+    "title": "Cryptomator",
+    "family": "Безопасность",
+    "artwork": "Papirus/cryptomator.svg",
+    "aliases": [
+      "org.cryptomator.Cryptomator"
+    ]
+  },
+  "gufw": {
+    "title": "GUFW",
+    "family": "Безопасность",
+    "artwork": "Papirus/gufw.svg",
+    "aliases": [
+      "gufw-pkexec"
+    ]
+  },
+  "bottles": {
+    "title": "Bottles",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/com.usebottles.bottles.svg",
+    "aliases": [
+      "com.usebottles.bottles",
+      "com.usebottles.Bottles"
+    ]
+  },
+  "protonup-qt": {
+    "title": "ProtonUp-Qt",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/net.davidotek.pupgui2.svg",
+    "aliases": [
+      "net.davidotek.pupgui2",
+      "pupgui2"
+    ]
+  },
+  "protonplus": {
+    "title": "ProtonPlus",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/protonplus.svg",
+    "aliases": [
+      "com.vysp3r.ProtonPlus"
+    ]
+  },
+  "protontricks": {
+    "title": "Protontricks",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/winetricks.svg",
+    "aliases": [
+      "com.github.Matoking.protontricks"
+    ]
+  },
+  "playonlinux": {
+    "title": "PlayOnLinux",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/playonlinux.svg",
+    "aliases": [
+      "com.playonlinux.PlayOnLinux4"
+    ]
+  },
+  "mangohud": {
+    "title": "MangoHud",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/mangohud/io.github.flightlessmango.mangohud.svg",
+    "aliases": [
+      "io.github.flightlessmango.mangohud"
+    ],
+    "depth": 0.78
+  },
+  "steamlink": {
+    "title": "Steam Link",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/steamlink.svg",
+    "aliases": [
+      "com.valvesoftware.SteamLink",
+      "steam-link"
+    ]
+  },
+  "moonlight": {
+    "title": "Moonlight",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/moonlight.svg",
+    "aliases": [
+      "moonlight-qt",
+      "com.moonlight_stream.Moonlight"
+    ]
+  },
+  "sunshine": {
+    "title": "Sunshine",
+    "family": "Игры и эмуляторы",
+    "artwork": "Tela-circle/sunshine.svg",
+    "aliases": [
+      "dev.lizardbyte.app.Sunshine",
+      "sunshine-tray-app"
+    ]
+  },
+  "minecraft": {
+    "title": "Minecraft",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/minecraft.svg",
+    "aliases": [
+      "minecraft-launcher",
+      "com.mojang.Minecraft",
+      "Minecraft",
+      "minecraft-launcher-icon"
+    ],
+    "size": 0.89,
+    "depth": 0.78
+  },
+  "prismlauncher": {
+    "title": "Prism Launcher",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/prismlauncher/org.prismlauncher.PrismLauncher.svg",
+    "aliases": [
+      "org.prismlauncher.PrismLauncher",
+      "PrismLauncher",
+      "prism-launcher"
+    ],
+    "depth": 0.78
+  },
+  "multimc": {
+    "title": "MultiMC",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/multimc.svg",
+    "aliases": [
+      "MultiMC"
+    ]
+  },
+  "polymc": {
+    "title": "PolyMC",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/org.polymc.PolyMC.svg",
+    "aliases": [
+      "org.polymc.PolyMC"
+    ]
+  },
+  "modrinth": {
+    "title": "Modrinth App",
+    "family": "Игры и эмуляторы",
+    "artwork": "Tela-circle/com.modrinth.ModrinthApp.svg",
+    "aliases": [
+      "com.modrinth.ModrinthApp"
+    ]
+  },
+  "retroarch": {
+    "title": "RetroArch",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/retroarch.svg",
+    "aliases": [
+      "org.libretro.RetroArch"
+    ]
+  },
+  "dolphin-emu": {
+    "title": "Dolphin Emulator",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/dolphin-emu/dolphin-emu.svg",
+    "aliases": [
+      "dolphin-emu-qt",
+      "org.DolphinEmu.dolphin-emu"
+    ],
+    "size": 0.934
+  },
+  "pcsx2": {
+    "title": "PCSX2",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/PCSX2.svg",
+    "aliases": [
+      "PCSX2",
+      "net.pcsx2.PCSX2"
+    ]
+  },
+  "rpcs3": {
+    "title": "RPCS3",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/rpcs3.svg",
+    "aliases": [
+      "net.rpcs3.RPCS3"
+    ]
+  },
+  "ppsspp": {
+    "title": "PPSSPP",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/ppsspp.svg",
+    "aliases": [
+      "org.ppsspp.PPSSPP"
+    ]
+  },
+  "duckstation": {
+    "title": "DuckStation",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/duckstation.svg",
+    "aliases": [
+      "org.duckstation.DuckStation"
+    ]
+  },
+  "cemu": {
+    "title": "Cemu",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/cemu.svg",
+    "aliases": [
+      "info.cemu.Cemu"
+    ]
+  },
+  "ryujinx": {
+    "title": "Ryujinx",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/ryujinx.svg",
+    "aliases": [
+      "org.ryujinx.Ryujinx"
+    ]
+  },
+  "yuzu": {
+    "title": "yuzu",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/yuzu.svg",
+    "aliases": [
+      "org.yuzu_emu.yuzu"
+    ]
+  },
+  "dosbox": {
+    "title": "DOSBox",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/dosbox.svg",
+    "aliases": [
+      "com.dosbox.DOSBox"
+    ]
+  },
+  "scummvm": {
+    "title": "ScummVM",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/scummvm.svg",
+    "aliases": [
+      "org.scummvm.ScummVM"
+    ]
+  },
+  "snes9x": {
+    "title": "Snes9x",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/snes9x.svg",
+    "aliases": [
+      "com.snes9x.Snes9x"
+    ]
+  },
+  "mgba": {
+    "title": "mGBA",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/mgba.svg",
+    "aliases": [
+      "io.mgba.mGBA"
+    ]
+  },
+  "supertuxkart": {
+    "title": "SuperTuxKart",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/supertuxkart.svg",
+    "aliases": [
+      "net.supertuxkart.SuperTuxKart"
+    ]
+  },
+  "supertux": {
+    "title": "SuperTux",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/supertux.svg",
+    "aliases": [
+      "org.supertuxproject.SuperTux"
+    ]
+  },
+  "0ad": {
+    "title": "0 A.D.",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/0ad.svg",
+    "aliases": [
+      "com.play0ad.zeroad"
+    ]
+  },
+  "openmw": {
+    "title": "OpenMW",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/openmw.svg",
+    "aliases": [
+      "org.openmw.OpenMW"
+    ]
+  },
+  "openttd": {
+    "title": "OpenTTD",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/openttd.svg",
+    "aliases": [
+      "org.openttd.OpenTTD"
+    ]
+  },
+  "wesnoth": {
+    "title": "Battle for Wesnoth",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/wesnoth.svg",
+    "aliases": [
+      "org.wesnoth.Wesnoth"
+    ]
+  },
+  "xonotic": {
+    "title": "Xonotic",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/xonotic.svg",
+    "aliases": [
+      "org.xonotic.Xonotic"
+    ]
+  },
+  "minetest": {
+    "title": "Luanti",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/minetest.svg",
+    "aliases": [
+      "luanti",
+      "org.luanti.luanti",
+      "net.minetest.Minetest"
+    ]
+  },
+  "osu": {
+    "title": "osu!",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/osu.svg",
+    "aliases": [
+      "sh.ppy.osu"
+    ]
+  },
+  "warzone2100": {
+    "title": "Warzone 2100",
+    "family": "Игры и эмуляторы",
+    "artwork": "Papirus/warzone2100.svg",
+    "aliases": [
+      "net.wz2100.wz2100"
+    ]
+  },
+  "gnome-chess": {
+    "title": "Шахматы GNOME",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/gnome-chess/org.gnome.Chess.svg",
+    "aliases": [
+      "org.gnome.Chess"
+    ]
+  },
+  "gnome-sudoku": {
+    "title": "Судоку GNOME",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/gnome-sudoku/org.gnome.Sudoku.svg",
+    "aliases": [
+      "org.gnome.Sudoku"
+    ]
+  },
+  "gnome-mines": {
+    "title": "Сапёр GNOME",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/gnome-mines/org.gnome.Mines.svg",
+    "aliases": [
+      "org.gnome.Mines"
+    ]
+  },
+  "gnome-2048": {
+    "title": "2048",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/gnome-2048/org.gnome.TwentyFortyEight.svg",
+    "aliases": [
+      "org.gnome.TwentyFortyEight"
+    ]
+  },
+  "gnome-mahjongg": {
+    "title": "Маджонг GNOME",
+    "family": "Игры и эмуляторы",
+    "artwork": "Arch/gnome-mahjongg/org.gnome.Mahjongg.svg",
+    "aliases": [
+      "org.gnome.Mahjongg"
+    ]
+  },
+  "accessories-character-map": {
+    "title": "Таблица символов",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/accessories-character-map.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "alligator": {
+    "title": "Alligator",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/alligator.svg",
+    "aliases": [
+      "org.kde.alligator"
+    ],
+    "depth": 0.73
+  },
+  "muon": {
+    "title": "Muon",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/muon.svg",
+    "aliases": [
+      "apper"
+    ],
+    "depth": 0.73
+  },
+  "artikulate": {
+    "title": "Artikulate",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/artikulate.svg",
+    "aliases": [
+      "org.kde.artikulate"
+    ],
+    "depth": 0.73
+  },
+  "baloo": {
+    "title": "Baloo",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/baloo.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "blinken": {
+    "title": "Blinken",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/blinken.svg",
+    "aliases": [
+      "org.kde.blinken"
+    ],
+    "depth": 0.73
+  },
+  "blogilo": {
+    "title": "Blogilo",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/blogilo.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "bomber": {
+    "title": "Bomber",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/bomber.svg",
+    "aliases": [
+      "org.kde.bomber"
+    ],
+    "depth": 0.73
+  },
+  "bovo": {
+    "title": "Bovo",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/bovo.svg",
+    "aliases": [
+      "org.kde.bovo"
+    ],
+    "depth": 0.73
+  },
+  "breeze-settings": {
+    "title": "Настройки Breeze",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/breeze-settings.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "buho": {
+    "title": "Buho",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/buho.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "calamares": {
+    "title": "Calamares",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/calamares.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "calindori": {
+    "title": "Calindori",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/calindori.svg",
+    "aliases": [
+      "org.kde.calindori"
+    ],
+    "depth": 0.73
+  },
+  "karbon": {
+    "title": "Karbon",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/karbon.svg",
+    "aliases": [
+      "calligrakarbon"
+    ],
+    "depth": 0.73
+  },
+  "kexi": {
+    "title": "KEXI",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kexi.svg",
+    "aliases": [
+      "calligrakexi"
+    ],
+    "depth": 0.73
+  },
+  "plan": {
+    "title": "Calligra Plan",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/plan.svg",
+    "aliases": [
+      "calligraplan",
+      "planner"
+    ],
+    "depth": 0.73
+  },
+  "planwork": {
+    "title": "Calligra PlanWork",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/planwork.svg",
+    "aliases": [
+      "calligraplanwork",
+      "kplato"
+    ],
+    "depth": 0.73
+  },
+  "sheets": {
+    "title": "Calligra Sheets",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/sheets.svg",
+    "aliases": [
+      "calligrasheets",
+      "kchart",
+      "kspread"
+    ],
+    "depth": 0.73
+  },
+  "stage": {
+    "title": "Calligra Stage",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/stage.svg",
+    "aliases": [
+      "calligrastage",
+      "kpresenter"
+    ],
+    "depth": 0.73
+  },
+  "words": {
+    "title": "Calligra Words",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/words.svg",
+    "aliases": [
+      "calligrawords",
+      "kword"
+    ],
+    "depth": 0.73
+  },
+  "cantor": {
+    "title": "Cantor",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/cantor.svg",
+    "aliases": [
+      "org.kde.cantor"
+    ],
+    "depth": 0.73
+  },
+  "cervisia": {
+    "title": "Cervisia",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/cervisia.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "choqok": {
+    "title": "Choqok",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/choqok.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "crow-translate": {
+    "title": "Crow Translate",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/crow-translate.svg",
+    "aliases": [
+      "org.kde.CrowTranslate.svg",
+      "org.kde.CrowTranslate"
+    ],
+    "depth": 0.73
+  },
+  "cuttlefish": {
+    "title": "Cuttlefish",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/cuttlefish.svg",
+    "aliases": [
+      "org.kde.iconexplorer"
+    ],
+    "depth": 0.73
+  },
+  "dragonplayer": {
+    "title": "Dragon Player",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/dragonplayer.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "fingerprint-gui": {
+    "title": "Fingerprint Gui",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/fingerprint-gui.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "firewall-config": {
+    "title": "Firewall",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/firewall-config.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "gcompris-qt": {
+    "title": "GCompris",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/gcompris-qt.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "granatier": {
+    "title": "Granatier",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/granatier.svg",
+    "aliases": [
+      "org.kde.granatier"
+    ],
+    "depth": 0.73
+  },
+  "homerun": {
+    "title": "Homerun",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/homerun.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "mail-client": {
+    "title": "Почтовый клиент",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/mail-client.svg",
+    "aliases": [
+      "internet-mail"
+    ],
+    "depth": 0.73
+  },
+  "plasma-mobile-phone": {
+    "title": "Plasma Mobile",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/plasma-mobile-phone.svg",
+    "aliases": [
+      "internet-telephony"
+    ],
+    "depth": 0.73
+  },
+  "internet-web-browser": {
+    "title": "Браузер",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/internet-web-browser.svg",
+    "aliases": [
+      "network-manager"
+    ],
+    "depth": 0.73
+  },
+  "juk": {
+    "title": "Juk",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/juk.svg",
+    "aliases": [
+      "org.kde.juk"
+    ],
+    "depth": 0.73
+  },
+  "juliabackend": {
+    "title": "Juliabackend",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/juliabackend.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "office-address-book": {
+    "title": "Адресная книга",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/office-address-book.svg",
+    "aliases": [
+      "kaddressbook"
+    ],
+    "depth": 0.73
+  },
+  "kaffeine": {
+    "title": "Kaffeine",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kaffeine.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kajongg": {
+    "title": "Kajongg",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kajongg.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kalarm": {
+    "title": "Kalarm",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kalarm.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kalgebra": {
+    "title": "Kalgebra",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kalgebra.svg",
+    "aliases": [
+      "kalgebrabackend",
+      "org.kde.kalgebra"
+    ],
+    "depth": 0.73
+  },
+  "kalzium": {
+    "title": "Kalzium",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kalzium.svg",
+    "aliases": [
+      "org.kde.kalzium"
+    ],
+    "depth": 0.73
+  },
+  "kamoso": {
+    "title": "Kamoso",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kamoso.svg",
+    "aliases": [
+      "org.kde.kamoso"
+    ],
+    "depth": 0.73
+  },
+  "kanagram": {
+    "title": "Kanagram",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kanagram.svg",
+    "aliases": [
+      "org.kde.kanagram"
+    ],
+    "depth": 0.73
+  },
+  "kapman": {
+    "title": "Kapman",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kapman.svg",
+    "aliases": [
+      "org.kde.kapman"
+    ],
+    "depth": 0.73
+  },
+  "kapptemplate": {
+    "title": "Kapptemplate",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kapptemplate.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "katomic": {
+    "title": "Katomic",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/katomic.svg",
+    "aliases": [
+      "org.kde.katomic"
+    ],
+    "depth": 0.73
+  },
+  "kblackbox": {
+    "title": "KBlackBox",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kblackbox.svg",
+    "aliases": [
+      "org.kde.kblackbox"
+    ],
+    "depth": 0.73
+  },
+  "kblocks": {
+    "title": "Kblocks",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kblocks.svg",
+    "aliases": [
+      "org.kde.kblocks"
+    ],
+    "depth": 0.73
+  },
+  "kblogger": {
+    "title": "Kblogger",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kblogger.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kbreakout": {
+    "title": "Kbreakout",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kbreakout.svg",
+    "aliases": [
+      "org.kde.kbreakout"
+    ],
+    "depth": 0.73
+  },
+  "kbruch": {
+    "title": "Kbruch",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kbruch.svg",
+    "aliases": [
+      "org.kde.kbruch"
+    ],
+    "depth": 0.73
+  },
+  "kcachegrind": {
+    "title": "KCachegrind",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kcachegrind.svg",
+    "aliases": [
+      "org.kde.kcachegrind"
+    ],
+    "depth": 0.73
+  },
+  "kdeapp": {
+    "title": "KDE",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kdeapp.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kdesrc-build": {
+    "title": "KDE Builder",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kdesrc-build.svg",
+    "aliases": [
+      "kde-builder"
+    ],
+    "depth": 0.73
+  },
+  "kde-frameworks": {
+    "title": "KDE Frameworks",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kde-frameworks.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kde-im-log-viewer": {
+    "title": "KDE IM",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kde-im-log-viewer.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kdesvn": {
+    "title": "Kdesvn",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kdesvn.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kdiamond": {
+    "title": "Kdiamond",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kdiamond.svg",
+    "aliases": [
+      "org.kde.kdiamond"
+    ],
+    "depth": 0.73
+  },
+  "kfloppy": {
+    "title": "Kfloppy",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kfloppy.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kfontview": {
+    "title": "KFontView",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kfontview.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kfourinline": {
+    "title": "KFourInLine",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kfourinline.svg",
+    "aliases": [
+      "org.kde.kfourinline"
+    ],
+    "depth": 0.73
+  },
+  "kgeography": {
+    "title": "KGeography",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kgeography.svg",
+    "aliases": [
+      "org.kde.kgeography"
+    ],
+    "depth": 0.73
+  },
+  "khangman": {
+    "title": "KHangMan",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/khangman.svg",
+    "aliases": [
+      "org.kde.khangman"
+    ],
+    "depth": 0.73
+  },
+  "kig": {
+    "title": "Kig",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kig.svg",
+    "aliases": [
+      "org.kde.kig"
+    ],
+    "depth": 0.73
+  },
+  "kile": {
+    "title": "Kile",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kile.svg",
+    "aliases": [
+      "org.kde.kile"
+    ],
+    "depth": 0.73
+  },
+  "kimagemapeditor": {
+    "title": "Kimagemapeditor",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kimagemapeditor.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kipi-dngconverter": {
+    "title": "Kipi Dngconverter",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kipi-dngconverter.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kipi-expoblending": {
+    "title": "Kipi Expoblending",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kipi-expoblending.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kipi-panorama": {
+    "title": "Kipi Panorama",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kipi-panorama.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kirigami-gallery": {
+    "title": "Kirigami Gallery",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kirigami-gallery.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kiriki": {
+    "title": "Kiriki",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kiriki.svg",
+    "aliases": [
+      "org.kde.kiriki"
+    ],
+    "depth": 0.73
+  },
+  "kirogi": {
+    "title": "Kirogi",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kirogi.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kiten": {
+    "title": "Kiten",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kiten.svg",
+    "aliases": [
+      "org.kde.kiten"
+    ],
+    "depth": 0.73
+  },
+  "kjumpingcube": {
+    "title": "Kjumpingcube",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kjumpingcube.svg",
+    "aliases": [
+      "org.kde.kjumpingcube"
+    ],
+    "depth": 0.73
+  },
+  "klines": {
+    "title": "Klines",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/klines.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kmag": {
+    "title": "Kmag",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kmag.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kmahjongg": {
+    "title": "KMahjongg",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kmahjongg.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kmousetool": {
+    "title": "Kmousetool",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/64/input-mouse.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kmouth": {
+    "title": "Kmouth",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kmouth.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kmplayer": {
+    "title": "Kmplayer",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kmplayer.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kmplot": {
+    "title": "KmPlot",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kmplot.svg",
+    "aliases": [
+      "org.kde.kmplot"
+    ],
+    "depth": 0.73
+  },
+  "knetattach": {
+    "title": "KNetAttach",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/knetattach.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "knights": {
+    "title": "Knights",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/knights.svg",
+    "aliases": [
+      "org.kde.knights"
+    ],
+    "depth": 0.73
+  },
+  "kolf": {
+    "title": "Kolf",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kolf.svg",
+    "aliases": [
+      "org.kde.kolf"
+    ],
+    "depth": 0.73
+  },
+  "kompare": {
+    "title": "Kompare",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kdiff3.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "konqueror": {
+    "title": "Konqueror",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/konqueror.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kopete": {
+    "title": "Kopete",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kopete.svg",
+    "aliases": [
+      "org.kde.kopete"
+    ],
+    "depth": 0.73
+  },
+  "korg-todo": {
+    "title": "KOrganizer · Задачи",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/korg-todo.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kpat": {
+    "title": "KPatience",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kpat.svg",
+    "aliases": [
+      "org.kde.kpat"
+    ],
+    "depth": 0.73
+  },
+  "kphotoalbum": {
+    "title": "KPhotoAlbum",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kphotoalbum.svg",
+    "aliases": [
+      "org.kde.kphotoalbum"
+    ],
+    "depth": 0.73
+  },
+  "krfb": {
+    "title": "Krfb",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/krfb.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kronometer": {
+    "title": "Kronometer",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kronometer.svg",
+    "aliases": [
+      "ktimer",
+      "org.kde.kronometer"
+    ],
+    "depth": 0.73
+  },
+  "kruler": {
+    "title": "Kruler",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kruler.svg",
+    "aliases": [
+      "org.kde.kruler"
+    ],
+    "depth": 0.73
+  },
+  "krusader_root": {
+    "title": "Krusader · Root",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/krusader_root.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "krusader_user": {
+    "title": "Krusader",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/krusader_user.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kshisen": {
+    "title": "Kshisen",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/kshisen.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "ksirk": {
+    "title": "Ksirk",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/ksirk.svg",
+    "aliases": [
+      "org.kde.ksirk"
+    ],
+    "depth": 0.73
+  },
+  "kstars": {
+    "title": "KStars",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kstars.svg",
+    "aliases": [
+      "org.kde.kstars"
+    ],
+    "depth": 0.73
+  },
+  "kteatime": {
+    "title": "KTeaTime",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kteatime.svg",
+    "aliases": [
+      "org.kde.kteatime"
+    ],
+    "depth": 0.73
+  },
+  "ktimetracker": {
+    "title": "Ktimetracker",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/ktimetracker.svg",
+    "aliases": [
+      "org.kde.ktimetracker"
+    ],
+    "depth": 0.73
+  },
+  "ktnef": {
+    "title": "Ktnef",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/ktnef.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "ktouch": {
+    "title": "KTouch",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/ktouch.svg",
+    "aliases": [
+      "org.kde.ktouch"
+    ],
+    "depth": 0.73
+  },
+  "ktrip": {
+    "title": "Ktrip",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/ktrip.svg",
+    "aliases": [
+      "org.kde.ktrip"
+    ],
+    "depth": 0.73
+  },
+  "kube-mail": {
+    "title": "Kube Mail",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kube-mail.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kuiviewer": {
+    "title": "Kuiviewer",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kuiviewer.svg",
+    "aliases": [
+      "org.kde.kuiviewer"
+    ],
+    "depth": 0.73
+  },
+  "kup": {
+    "title": "Kup",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/32/preferences-system-backup.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kuser": {
+    "title": "KUser",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kuser.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kwave": {
+    "title": "Kwave",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kwave.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "kxstitch": {
+    "title": "Kxstitch",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/kxstitch.svg",
+    "aliases": [
+      "org.kde.kxstitch"
+    ],
+    "depth": 0.73
+  },
+  "labplot": {
+    "title": "LabPlot",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/labplot.svg",
+    "aliases": [
+      "labplot2",
+      "org.kde.labplot2"
+    ],
+    "depth": 0.73
+  },
+  "latte-dock": {
+    "title": "Latte Dock",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/latte-dock.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "lokalize": {
+    "title": "Lokalize",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/lokalize.svg",
+    "aliases": [
+      "org.kde.lokalize"
+    ],
+    "depth": 0.73
+  },
+  "massif-visualizer": {
+    "title": "Massif Visualizer",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/massif-visualizer.svg",
+    "aliases": [
+      "org.kde.massif-visualizer"
+    ],
+    "depth": 0.73
+  },
+  "minuet": {
+    "title": "Minuet",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/minuet.svg",
+    "aliases": [
+      "org.kde.minuet"
+    ],
+    "depth": 0.73
+  },
+  "nota": {
+    "title": "Nota",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/nota.svg",
+    "aliases": [
+      "org.kde.nota"
+    ],
+    "depth": 0.73
+  },
+  "ntfs-config": {
+    "title": "NTFS Config",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/ntfs-config.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "okteta": {
+    "title": "Okteta",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/okteta.svg",
+    "aliases": [
+      "org.kde.okteta"
+    ],
+    "depth": 0.73
+  },
+  "org.fedoraproject.AnacondaInstaller": {
+    "title": "Anaconda",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/org.fedoraproject.AnacondaInstaller.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "org.kde.Ikona": {
+    "title": "Ikona",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/org.kde.Ikona.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "utilities-log-viewer": {
+    "title": "Журнал системы",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/utilities-log-viewer.svg",
+    "aliases": [
+      "org.kde.kjournaldbrowser"
+    ],
+    "depth": 0.73
+  },
+  "org.kde.kongress": {
+    "title": "Kongress",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/org.kde.kongress.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "org.kde.kontrast": {
+    "title": "Kontrast",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/org.kde.kontrast.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "skrooge": {
+    "title": "Skrooge",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/skrooge.svg",
+    "aliases": [
+      "org.kde.skrooge",
+      "skrooge-initial"
+    ],
+    "depth": 0.73
+  },
+  "umbrello": {
+    "title": "Umbrello",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/umbrello.svg",
+    "aliases": [
+      "org.kde.umbrello"
+    ],
+    "depth": 0.73
+  },
+  "vvave": {
+    "title": "Vvave",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/vvave.svg",
+    "aliases": [
+      "org.kde.vvave"
+    ],
+    "depth": 0.73
+  },
+  "parley": {
+    "title": "Parley",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/parley.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "phonon-gstreamer": {
+    "title": "Phonon Gstreamer",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/phonon-gstreamer.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "photolayoutseditor": {
+    "title": "Photolayoutseditor",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/photolayoutseditor.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "planetkde": {
+    "title": "Planetkde",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/planetkde.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "plank": {
+    "title": "Plank",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/plank.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "plasma-media-center": {
+    "title": "Plasma Media Center",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/plasma-media-center.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "plasma-nano": {
+    "title": "Plasma Nano",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/plasma-nano.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "plasmavault": {
+    "title": "Plasma Vault",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/plasmavault.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "puremaps": {
+    "title": "Puremaps",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/puremaps.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "qupzilla": {
+    "title": "Qupzilla",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/qupzilla.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "rekonq": {
+    "title": "Rekonq",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/rekonq.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "rocs": {
+    "title": "Rocs",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/rocs.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "sharedlib": {
+    "title": "Sharedlib",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/64/sharedlib.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "showfoto": {
+    "title": "Showfoto",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/showfoto.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "skladnik": {
+    "title": "Skladnik",
+    "family": "Игры KDE",
+    "artwork": "Breeze/apps/48/skladnik.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "skrooge-black": {
+    "title": "Skrooge · Black",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/skrooge-black.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "smb4k": {
+    "title": "Smb4K",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/smb4k.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "step": {
+    "title": "Step",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/step.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "subtitlecomposer": {
+    "title": "Subtitlecomposer",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/subtitlecomposer.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "sweeper": {
+    "title": "Sweeper",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/sweeper.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "symboleditor": {
+    "title": "Symboleditor",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/symboleditor.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "system-help": {
+    "title": "Справка",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/system-help.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "telepathy-kde": {
+    "title": "Telepathy Kde",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/telepathy-kde.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "ubiquity-kde": {
+    "title": "Ubiquity Kde",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/ubiquity-kde.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "usb-creator-kde": {
+    "title": "Создание загрузочных USB",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/usb-creator-kde.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "utilities-energy-monitor": {
+    "title": "Энергопотребление",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/utilities-energy-monitor.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "zanshin": {
+    "title": "Zanshin",
+    "family": "Приложения KDE",
+    "artwork": "Breeze/apps/48/zanshin.svg",
+    "aliases": [],
+    "depth": 0.73
+  },
+  "helium": {
+    "title": "Helium",
+    "family": "Браузеры и почта",
+    "aliases": [
+      "helium-browser",
+      "net.imput.helium",
+      "Helium",
+      "helium-bin",
+      "helium-browser-bin"
+    ],
+    "size": 0.88,
+    "depth": 0.69,
+    "dockSizes": true,
+    "artwork": "Clients/helium.svg"
+  },
+  "opencode": {
+    "title": "OpenCode",
+    "family": "AI · Разработка",
+    "aliases": [
+      "ai.opencode",
+      "ai.opencode.desktop",
+      "opencode-desktop",
+      "OpenCode",
+      "opencode-ai"
+    ],
+    "size": 0.87,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Clients/opencode-dark.svg",
+    "lightArtwork": "Clients/opencode-light.svg"
+  },
+  "deepseek": {
+    "title": "DeepSeek",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "DeepSeek",
+      "deepseek-desktop",
+      "deepseek-chat",
+      "chat.deepseek.com",
+      "deepseek.com",
+      "com.deepseek.chat"
+    ],
+    "size": 0.881,
+    "depth": 0.44,
+    "dockSizes": true,
+    "artwork": "Clients/deepseek-dark.svg",
+    "lightArtwork": "Clients/deepseek-light.svg"
+  },
+  "yandex-alice": {
+    "title": "Алиса AI",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "alice.yandex.ru",
+      "alisa.yandex.ru",
+      "alice-ai",
+      "yandex-alisa",
+      "yandex-alice-ai",
+      "ru.yandex.alice",
+      "alice-ai-desktop"
+    ],
+    "size": 0.88,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Clients/alice.svg"
+  },
+  "codex": {
+    "title": "Codex",
+    "family": "AI · Разработка",
+    "aliases": [
+      "codex-desktop",
+      "com.openai.codex",
+      "openai-codex",
+      "Codex",
+      "codex-app"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/codex-color.svg"
+  },
+  "gemini": {
+    "title": "Gemini",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "google-gemini",
+      "gemini.google.com",
+      "com.google.Gemini",
+      "gemini-desktop"
+    ],
+    "size": 0.905,
+    "depth": 0.52,
+    "dockSizes": true,
+    "artwork": "Lobe/gemini-color.svg"
+  },
+  "perplexity": {
+    "title": "Perplexity",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "perplexity-ai",
+      "ai.perplexity.app",
+      "www.perplexity.ai",
+      "perplexity.ai"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/perplexity-color.svg"
+  },
+  "grok": {
+    "title": "Grok",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "grok.com",
+      "xai-grok",
+      "grok-desktop"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/grok.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "qwen": {
+    "title": "Qwen",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "qwen-chat",
+      "chat.qwen.ai",
+      "qwen.ai",
+      "qwen-desktop"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/qwen-color.svg"
+  },
+  "mistral": {
+    "title": "Mistral Le Chat",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "le-chat",
+      "lechat",
+      "chat.mistral.ai",
+      "mistral-ai"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/mistral-color.svg"
+  },
+  "copilot": {
+    "title": "Microsoft Copilot",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "microsoft-copilot",
+      "copilot.microsoft.com",
+      "com.microsoft.Copilot"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/copilot-color.svg"
+  },
+  "notebooklm": {
+    "title": "NotebookLM",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "google-notebooklm",
+      "notebooklm.google.com",
+      "notebooklm-desktop"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/notebooklm.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "kimi": {
+    "title": "Kimi",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "kimi.com",
+      "www.kimi.com",
+      "kimi-chat"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/kimi-color.svg",
+    "ink": "#eeeeee",
+    "lightInk": "#242424"
+  },
+  "poe": {
+    "title": "Poe",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "poe.com",
+      "poe-desktop",
+      "com.quora.poe"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/poe-color.svg",
+    "ink": "#eff0f2",
+    "lightInk": "#292a31"
+  },
+  "deepl": {
+    "title": "DeepL",
+    "family": "AI · Ассистенты",
+    "aliases": [
+      "deepl-desktop",
+      "com.deepl.DeepL",
+      "www.deepl.com"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/deepl-color.svg",
+    "plate": "#f4f6fb"
+  },
+  "cursor": {
+    "title": "Cursor",
+    "family": "AI · Разработка",
+    "aliases": [
+      "cursor-editor",
+      "cursor-desktop",
+      "com.cursor.Cursor",
+      "cursor-bin",
+      "Cursor"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/cursor.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "windsurf": {
+    "title": "Windsurf",
+    "family": "AI · Разработка",
+    "aliases": [
+      "windsurf-editor",
+      "com.codeium.windsurf",
+      "Windsurf"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/windsurf.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "antigravity": {
+    "title": "Antigravity",
+    "family": "AI · Разработка",
+    "aliases": [
+      "google-antigravity",
+      "com.google.Antigravity",
+      "antigravity-ide"
+    ],
+    "size": 0.9,
+    "depth": 0.5,
+    "dockSizes": true,
+    "artwork": "Lobe/antigravity-color.svg"
+  },
+  "githubcopilot": {
+    "title": "GitHub Copilot",
+    "family": "AI · Разработка",
+    "aliases": [
+      "github-copilot",
+      "github-copilot-chat",
+      "com.github.copilot"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/githubcopilot.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "claudecode": {
+    "title": "Claude Code",
+    "family": "AI · Разработка",
+    "aliases": [
+      "claude-code",
+      "anthropic-claude-code"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/claudecode-color.svg"
+  },
+  "geminicli": {
+    "title": "Gemini CLI",
+    "family": "AI · Разработка",
+    "aliases": [
+      "gemini-cli",
+      "google-gemini-cli"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/geminicli-color.svg"
+  },
+  "cline": {
+    "title": "Cline",
+    "family": "AI · Разработка",
+    "aliases": [
+      "cline-ai",
+      "cline.bot"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/cline.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "kiro": {
+    "title": "Kiro",
+    "family": "AI · Разработка",
+    "aliases": [
+      "kiro-ide",
+      "Kiro",
+      "kiro-desktop"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/kiro-color.svg"
+  },
+  "openclaw": {
+    "title": "OpenClaw",
+    "family": "AI · Разработка",
+    "aliases": [
+      "open-claw",
+      "openclaw-desktop",
+      "ai.openclaw"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/openclaw-color.svg"
+  },
+  "ollama": {
+    "title": "Ollama",
+    "family": "AI · Локальные модели",
+    "aliases": [
+      "ollama-app",
+      "ollama-desktop",
+      "com.ollama.Ollama",
+      "ollama.com"
+    ],
+    "size": 0.881,
+    "depth": 0.44,
+    "dockSizes": true,
+    "artwork": "Clients/ollama-dark.svg",
+    "lightArtwork": "Clients/ollama-light.svg",
+    "ink": "#f7f6f5",
+    "lightInk": "#303030"
+  },
+  "lmstudio": {
+    "title": "LM Studio",
+    "family": "AI · Локальные модели",
+    "aliases": [
+      "lm-studio",
+      "LM-Studio",
+      "lm-studio-bin",
+      "ai.lmstudio.app",
+      "LMStudio"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/lmstudio.svg",
+    "ink": "#9275f8",
+    "lightInk": "#292929"
+  },
+  "openwebui": {
+    "title": "Open WebUI",
+    "family": "AI · Локальные модели",
+    "aliases": [
+      "open-webui",
+      "open-webui-desktop",
+      "openwebui-desktop"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/openwebui.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "cherrystudio": {
+    "title": "Cherry Studio",
+    "family": "AI · Локальные модели",
+    "aliases": [
+      "CherryStudio",
+      "cherry-studio",
+      "cherry-studio-bin",
+      "com.kangfenmao.CherryStudio"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/cherrystudio-color.svg"
+  },
+  "huggingface": {
+    "title": "Hugging Face",
+    "family": "AI · Локальные модели",
+    "aliases": [
+      "hugging-face",
+      "huggingface.co",
+      "huggingchat"
+    ],
+    "size": 0.9,
+    "depth": 0.43,
+    "dockSizes": true,
+    "artwork": "Lobe/huggingface-color.svg"
+  },
+  "openrouter": {
+    "title": "OpenRouter",
+    "family": "AI · Локальные модели",
+    "aliases": [
+      "open-router",
+      "openrouter.ai"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/openrouter-color.svg",
+    "plate": "#232427"
+  },
+  "comfyui": {
+    "title": "ComfyUI",
+    "family": "AI · Изображения и медиа",
+    "aliases": [
+      "comfy-ui",
+      "ComfyUI",
+      "comfyui-desktop",
+      "org.comfy.ComfyUI"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/comfyui-color.svg",
+    "plate": "#232427"
+  },
+  "midjourney": {
+    "title": "Midjourney",
+    "family": "AI · Изображения и медиа",
+    "aliases": [
+      "midjourney.com",
+      "www.midjourney.com"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/midjourney.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "suno": {
+    "title": "Suno",
+    "family": "AI · Изображения и медиа",
+    "aliases": [
+      "suno.com",
+      "suno-ai"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/suno.svg",
+    "ink": "#f3f3f3",
+    "lightInk": "#292929"
+  },
+  "sora": {
+    "title": "Sora",
+    "family": "AI · Изображения и медиа",
+    "aliases": [
+      "sora.com",
+      "sora.chatgpt.com",
+      "openai-sora"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/sora-color.svg"
+  },
+  "kling": {
+    "title": "Kling AI",
+    "family": "AI · Изображения и медиа",
+    "aliases": [
+      "klingai",
+      "klingai.com",
+      "app.klingai.com"
+    ],
+    "size": 0.9,
+    "depth": 0.68,
+    "dockSizes": true,
+    "artwork": "Lobe/kling-color.svg"
+  },
+  "steam_icon_12210": {
+    "title": "Grand Theft Auto IV: The Complete Edition",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_12210.svg",
+    "aliases": [
+      "steam-12210",
+      "steam_app_12210",
+      "com.valvesoftware.Steam.App12210"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_3527290": {
+    "title": "PEAK",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_3527290.svg",
+    "aliases": [
+      "steam-3527290",
+      "steam_app_3527290",
+      "com.valvesoftware.Steam.App3527290"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_892970": {
+    "title": "Valheim",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_892970.svg",
+    "aliases": [
+      "steam-892970",
+      "steam_app_892970",
+      "com.valvesoftware.Steam.App892970"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_1158160": {
+    "title": "Coral Island",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_1158160.svg",
+    "aliases": [
+      "steam-1158160",
+      "steam_app_1158160",
+      "com.valvesoftware.Steam.App1158160"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_976730": {
+    "title": "Halo: The Master Chief Collection",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_976730.svg",
+    "lightArtwork": "Steam/halo-light.svg",
+    "aliases": [
+      "steam-976730",
+      "steam_app_976730",
+      "com.valvesoftware.Steam.App976730"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_2767030": {
+    "title": "Marvel Rivals",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_2767030.svg",
+    "aliases": [
+      "steam-2767030",
+      "steam_app_2767030",
+      "com.valvesoftware.Steam.App2767030"
+    ],
+    "size": 0.876,
+    "depth": 0.68,
+    "dockSizes": true
+  },
+  "steam_icon_294100": {
+    "title": "RimWorld",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_294100.svg",
+    "aliases": [
+      "steam-294100",
+      "steam_app_294100",
+      "com.valvesoftware.Steam.App294100"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_284160": {
+    "title": "BeamNG.drive",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_284160.svg",
+    "aliases": [
+      "steam-284160",
+      "steam_app_284160",
+      "com.valvesoftware.Steam.App284160"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_3241660": {
+    "title": "R.E.P.O.",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_3241660.svg",
+    "aliases": [
+      "steam-3241660",
+      "steam_app_3241660",
+      "com.valvesoftware.Steam.App3241660"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_2784470": {
+    "title": "9 Kings",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_2784470.svg",
+    "aliases": [
+      "steam-2784470",
+      "steam_app_2784470",
+      "com.valvesoftware.Steam.App2784470"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_2968420": {
+    "title": "PowerWash Simulator 2",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_2968420.svg",
+    "aliases": [
+      "steam-2968420",
+      "steam_app_2968420",
+      "com.valvesoftware.Steam.App2968420"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_1222140": {
+    "title": "Detroit: Become Human",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_1222140.svg",
+    "aliases": [
+      "steam-1222140",
+      "steam_app_1222140",
+      "com.valvesoftware.Steam.App1222140"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_526870": {
+    "title": "Satisfactory",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_526870.svg",
+    "aliases": [
+      "steam-526870",
+      "steam_app_526870",
+      "com.valvesoftware.Steam.App526870"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  },
+  "steam_icon_632470": {
+    "title": "Disco Elysium",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_632470.svg",
+    "aliases": [
+      "steam-632470",
+      "steam_app_632470",
+      "com.valvesoftware.Steam.App632470"
+    ],
+    "size": 0.876,
+    "depth": 0.68,
+    "dockSizes": true
+  },
+  "steam_icon_1771300": {
+    "title": "Kingdom Come: Deliverance II",
+    "family": "Игры · Steam Deck",
+    "artwork": "Steam/steam_icon_1771300.svg",
+    "aliases": [
+      "steam-1771300",
+      "steam_app_1771300",
+      "com.valvesoftware.Steam.App1771300"
+    ],
+    "size": 0.904,
+    "depth": 0.53,
+    "dockSizes": true
+  }
+}

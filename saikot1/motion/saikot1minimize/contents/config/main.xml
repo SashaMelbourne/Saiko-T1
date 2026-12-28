@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+    <kcfgfile name=""/>
+    <group name="">
+        <entry name="MinimizeDuration" type="UInt"><default>185</default></entry>
+        <entry name="RestoreDuration" type="UInt"><default>210</default></entry>
+        <entry name="DockGap" type="UInt"><default>10</default></entry>
+        <entry name="DockScale" type="Double"><default>0.12</default></entry>
+    </group>
+</kcfg>

@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "saiko"}],
+        "Category": "Date and Time",
+        "Description": "Календарь с выбором месяца, года и номера недели",
+        "Icon": "view-calendar",
+        "Id": "org.saiko.calendar",
+        "License": "GPL-2.0-or-later",
+        "Name": "Saiko T1 · Календарь",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "saiko"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Температуры и нагрузка CPU и GPU, память, частоты и питание видеокарты",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.saiko.temps",
+        "License": "GPL-2.0+",
+        "Name": "Saiko T1 · Мониторинг",
+        "Version": "2.1.7"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

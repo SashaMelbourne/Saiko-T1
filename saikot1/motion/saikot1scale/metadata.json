@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Id": "saikot1scale",
+        "Name": "Saiko T1 · Windows",
+        "Name[ru]": "Saiko T1 · Окна",
+        "Description": "Scale windows smoothly, including when closed partway through opening",
+        "Description[ru]": "Плавное открытие и закрытие окон с разворотом движения при прерывании",
+        "Authors": [
+            {"Name": "Vlad Zahorodnii", "Email": "vlad.zahorodnii@kde.org"}
+        ],
+        "Category": "Appearance",
+        "Icon": "preferences-system-windows-effect-scale",
+        "EnabledByDefault": false,
+        "License": "GPL-2.0-or-later",
+        "Version": "1.0"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

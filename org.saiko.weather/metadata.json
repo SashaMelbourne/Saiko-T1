@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "saiko"}],
+        "Category": "Environment and Weather",
+        "Description": "Погода сейчас, по часам и на семь дней. Данные Open-Meteo.",
+        "Icon": "weather-few-clouds",
+        "Id": "org.saiko.weather",
+        "License": "GPL-2.0-or-later",
+        "Name": "Saiko T1 · Погода",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

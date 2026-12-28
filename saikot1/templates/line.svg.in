@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5" height="1" viewBox="0 0 5 1">
+  <rect id="vertical-line" width="1" height="1" fill="@color.highlight@" opacity="@alpha.divider@"/>
+  <rect id="horizontal-line" x="2" width="1" height="1" fill="@color.highlight@" opacity="@alpha.divider@"/>
+  <rect id="saikot1-spacer" x="4" width="1" height="1" fill="@color.highlight@" opacity="0"/>
+</svg>

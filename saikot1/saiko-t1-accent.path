@@ -1,0 +1,17 @@
+[Unit]
+Description=Track global theme and wallpaper changes for Saiko T1
+PartOf=graphical-session.target
+
+[Path]
+PathChanged=%h/.config/kdeglobals
+PathChanged=%h/.config/plasma-org.kde.plasma.desktop-appletsrc
+PathChanged=%h/.config/kdedefaults/package
+PathChanged=%h/.local/share/icons/Saiko-T1-Dark/index.theme
+PathChanged=%h/.local/share/icons/Saiko-T1-Light/index.theme
+PathChanged=%h/.local/share/icons/Saiko-Liquid-Glass/index.theme
+PathChanged=%h/.local/share/icons/Saiko-Liquid-Glass/saikot1-palette.json
+PathChanged=%h/.config/gtk-3.0/colors.css
+PathChanged=%h/.config/gtk-4.0/colors.css
+
+[Install]
+WantedBy=graphical-session.target

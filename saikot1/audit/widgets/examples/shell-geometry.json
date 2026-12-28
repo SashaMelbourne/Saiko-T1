@@ -1,0 +1,276 @@
+{
+  "dark": {
+    "org.kde.panel": {
+      "file": "shell-bottom-dark.png",
+      "rect": [
+        10,
+        10,
+        1580,
+        60
+      ]
+    },
+    "org.kde.plasma.pager": {
+      "file": "shell-bottom-dark.png",
+      "rect": [
+        76,
+        15,
+        168,
+        50
+      ]
+    },
+    "org.kde.plasma.icontasks": {
+      "file": "shell-bottom-dark.png",
+      "rect": [
+        249,
+        10,
+        991,
+        60
+      ]
+    },
+    "org.kde.plasma.marginsseparator": {
+      "file": "shell-bottom-dark.png",
+      "rect": [
+        1245,
+        10,
+        1,
+        60
+      ]
+    },
+    "org.kde.plasma.systemtray": {
+      "file": "shell-bottom-dark.png",
+      "rect": [
+        1251,
+        20,
+        182,
+        40
+      ]
+    },
+    "org.kde.plasma.activitybar": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        16,
+        10,
+        181,
+        58
+      ]
+    },
+    "org.kde.plasma.activitypager": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        202,
+        19,
+        134,
+        40
+      ]
+    },
+    "org.kde.plasma.taskmanager": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        341,
+        10,
+        501,
+        58
+      ]
+    },
+    "org.kde.plasma.panelspacer": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        848,
+        19,
+        486,
+        40
+      ]
+    },
+    "org.kde.plasma.kimpanel": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        1339,
+        19,
+        65,
+        40
+      ]
+    },
+    "org.kde.plasma.keyboardlayout": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        1409,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.plasma.weather": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        1454,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.plasma.clipboard": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        1499,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.plasma.icon": {
+      "file": "shell-top-dark.png",
+      "rect": [
+        1544,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.desktopcontainment": {
+      "file": "shell-desktop-dark.png",
+      "rect": [
+        0,
+        0,
+        1600,
+        950
+      ]
+    }
+  },
+  "light": {
+    "org.kde.panel": {
+      "file": "shell-bottom-light.png",
+      "rect": [
+        10,
+        10,
+        1580,
+        60
+      ]
+    },
+    "org.kde.plasma.pager": {
+      "file": "shell-bottom-light.png",
+      "rect": [
+        76,
+        15,
+        168,
+        50
+      ]
+    },
+    "org.kde.plasma.icontasks": {
+      "file": "shell-bottom-light.png",
+      "rect": [
+        249,
+        10,
+        991,
+        60
+      ]
+    },
+    "org.kde.plasma.marginsseparator": {
+      "file": "shell-bottom-light.png",
+      "rect": [
+        1245,
+        10,
+        1,
+        60
+      ]
+    },
+    "org.kde.plasma.systemtray": {
+      "file": "shell-bottom-light.png",
+      "rect": [
+        1251,
+        20,
+        182,
+        40
+      ]
+    },
+    "org.kde.plasma.activitybar": {
+      "file": "shell-top-light.png",
+      "rect": [
+        16,
+        10,
+        181,
+        58
+      ]
+    },
+    "org.kde.plasma.activitypager": {
+      "file": "shell-top-light.png",
+      "rect": [
+        202,
+        19,
+        134,
+        40
+      ]
+    },
+    "org.kde.plasma.taskmanager": {
+      "file": "shell-top-light.png",
+      "rect": [
+        341,
+        10,
+        501,
+        58
+      ]
+    },
+    "org.kde.plasma.panelspacer": {
+      "file": "shell-top-light.png",
+      "rect": [
+        848,
+        19,
+        486,
+        40
+      ]
+    },
+    "org.kde.plasma.kimpanel": {
+      "file": "shell-top-light.png",
+      "rect": [
+        1339,
+        19,
+        65,
+        40
+      ]
+    },
+    "org.kde.plasma.keyboardlayout": {
+      "file": "shell-top-light.png",
+      "rect": [
+        1409,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.plasma.weather": {
+      "file": "shell-top-light.png",
+      "rect": [
+        1454,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.plasma.clipboard": {
+      "file": "shell-top-light.png",
+      "rect": [
+        1499,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.plasma.icon": {
+      "file": "shell-top-light.png",
+      "rect": [
+        1544,
+        19,
+        40,
+        40
+      ]
+    },
+    "org.kde.desktopcontainment": {
+      "file": "shell-desktop-light.png",
+      "rect": [
+        0,
+        0,
+        1600,
+        950
+      ]
+    }
+  }
+}

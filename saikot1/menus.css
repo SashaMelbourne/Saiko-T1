@@ -1,0 +1,89 @@
+/* Use the smaller flyout radius for menus and pickers. */
+menu, popup, popup.combobox {
+    background-color: modify-color(var(--window-background-color) set-alpha 0.75);
+    border: none;
+}
+popup, dialog {
+    border-radius: 16px;
+}
+menu, popup.combobox {
+    border-radius: 14px;
+}
+tooltip {
+    background-color: modify-color(var(--window-background-color) set-alpha 0.7);
+    color: var(--window-text-color);
+    border-radius: 14px;
+    padding: 5px 9px;
+    border: none;
+    box-shadow: none;
+}
+menubaritem {
+    border-radius: 8px;
+}
+menu {
+    padding: 6px;
+}
+menuitem {
+    height: 28px;
+    padding: 5px;
+    spacing: 6px;
+    border: none;
+    border-radius: 8px;
+    color: var(--window-text-color);
+}
+menuitem:hovered, menuitem:highlighted, menuitem.with-submenu:highlighted {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.04);
+    border: none;
+    outline: none;
+}
+menuitem:pressed, menuitem.with-submenu:pressed {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.06);
+    border: none;
+    color: var(--window-text-color);
+}
+menuseparator {
+    height: 1px;
+    inset: 5px;
+    border: none;
+    background-color: modify-color(var(--window-text-color) set-alpha 0.105);
+}
+menuseparator.with-title {
+    height: 24px;
+    background-color: transparent;
+    border: none;
+    border-bottom: none;
+    color: modify-color(var(--window-text-color) set-alpha 0.7);
+    padding: 5px;
+    inset-left: 1px;
+    inset-right: 1px;
+}
+menuitem:disabled {
+    color: modify-color(var(--window-text-color) set-alpha 0.7);
+    background-color: transparent;
+}
+/* A fixed grey shortcut can disappear on translucent menus. */
+menuitem shortcuttext {
+    color: modify-color(var(--window-text-color) set-alpha 0.84);
+}
+menuitem:disabled shortcuttext, menuitem shortcuttext:disabled {
+    color: modify-color(var(--window-text-color) set-alpha 0.62);
+}
+/* Qt already reserves a 2 px frame around the combo list. */
+popup.combobox itemviewitem.inside-list,
+popup.combobox itemviewitem.inside-list.hover-enabled,
+popup.combobox menuitem {
+    inset: 4px;
+    border-radius: 8px;
+    border: none;
+}
+popup.combobox itemviewitem:hovered, popup.combobox itemviewitem:highlighted,
+popup.combobox itemviewitem:selected, popup.combobox menuitem:hovered,
+popup.combobox menuitem:highlighted {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.06);
+}
+menubaritem:hovered, menubaritem:highlighted {
+    background-color: var(--saikot1-wash);
+}
+menubaritem:pressed, menubaritem.menu-open {
+    background-color: var(--saikot1-action);
+}

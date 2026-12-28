@@ -1,0 +1,22 @@
+{
+  "cachyos": {
+    "title": "CachyOS",
+    "aliases": ["distributor-logo-cachyos","start-here-cachyos","cachyos-logo"]
+  },
+  "start-here-kde": {
+    "title": "KDE Plasma",
+    "aliases": ["start-here-kde-plasma","start-here-plasma","kde-plasma","plasma-logo","kde-logo","distributor-logo-kde","kde","plasma"]
+  },
+  "archlinux": {
+    "title": "Arch Linux",
+    "aliases": ["distributor-logo-archlinux","distributor-logo-arch","start-here-archlinux","start-here-arch","archlinux-logo","arch-linux","arch"]
+  },
+  "fedora": {
+    "title": "Fedora",
+    "aliases": ["distributor-logo-fedora","start-here-fedora","fedora-logo","fedora-logo-icon","fedora-logo-icon-transparent"]
+  },
+  "debian": {
+    "title": "Debian",
+    "aliases": ["distributor-logo-debian","start-here-debian","debian-logo","debian-swirl","debian-openlogo","debian-openlogo-nd"]
+  }
+}

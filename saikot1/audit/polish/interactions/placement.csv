@@ -1,0 +1,25 @@
+scale,theme,key,stage,notification_xywh,x_physical,y_physical,tray_xywh,preview_xywh,obscured_pct,focus
+125,before,unset,plain,1168 667 332 99,1460,834,,,0,desktop
+125,dark,TopRight,plain,1156 88 344 111,1445,110,,,0,dolphin
+125,dark,TopRight,dock,1156 88 344 111,1445,110,,619 585 296 213,0.0,dolphin
+125,dark,TopRight,tray,1156 372 344 111,1445,465,1076 52 452 284,,0,tray
+125,light,TopRight,plain,1156 88 344 111,1445,110,,,0,dolphin
+125,light,TopRight,dock,1156 88 344 111,1445,110,,619 585 296 213,0.0,dolphin
+125,light,TopRight,tray,1156 372 344 111,1445,465,1076 52 452 284,,0,tray
+125,restored,unset,plain,1168 667 332 99,1460,834,,,0,dolphin
+150,before,unset,plain,912 523 332 99,1368,785,,,0,desktop
+150,dark,TopRight,plain,900 88 344 111,1350,132,,,0,dolphin
+150,dark,TopRight,dock,900 88 344 111,1350,132,,491 441 296 213,0.0,dolphin
+150,dark,TopRight,tray,900 372 344 111,1350,558,820 52 452 284,,0,tray
+150,light,TopRight,plain,900 88 344 111,1350,132,,,0,dolphin
+150,light,TopRight,dock,900 88 344 111,1350,132,,491 441 296 213,0.0,dolphin
+150,light,TopRight,tray,900 372 344 111,1350,558,820 52 452 284,,0,tray
+150,restored,unset,plain,912 523 332 99,1368,785,,,0,dolphin
+200,before,unset,plain,592 343 332 99,1184,686,,,0,desktop
+200,dark,TopRight,plain,580 88 344 111,1160,176,,,0,dolphin
+200,dark,TopRight,dock,580 88 344 111,1160,176,,331 261 296 213,0.0,dolphin
+200,dark,TopRight,tray,580 356 344 111,1160,712,508 36 452 284,,0,tray
+200,light,TopRight,plain,580 88 344 111,1160,176,,,0,dolphin
+200,light,TopRight,dock,580 88 344 111,1160,176,,331 261 296 213,0.0,dolphin
+200,light,TopRight,tray,580 356 344 111,1160,712,508 36 452 284,,0,tray
+200,restored,unset,plain,592 343 332 99,1184,686,,,0,dolphin

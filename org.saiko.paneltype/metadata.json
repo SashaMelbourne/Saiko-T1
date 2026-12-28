@@ -1,0 +1,15 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "org.saiko.paneltype",
+        "Name": "Saiko T1 Panel Type",
+        "Name[ru]": "Шрифт панелей Saiko T1",
+        "Description": "Saiko T1 panel labels, tray, dock and application menu",
+        "Description[ru]": "Оформление панелей, трея, дока и меню приложений Saiko T1",
+        "Category": "Utilities",
+        "Icon": "preferences-desktop-font",
+        "License": "GPL-2.0+",
+        "Version": "1.4.8"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

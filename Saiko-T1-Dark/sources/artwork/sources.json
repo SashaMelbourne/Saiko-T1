@@ -1,0 +1,474 @@
+{
+  "Papirus": {
+    "pkgname": "papirus-icon-theme",
+    "pkgver": "20260801-1",
+    "url": "https://github.com/PapirusDevelopmentTeam/papirus-icon-theme",
+    "license": "GPL-3.0"
+  },
+  "Breeze": {
+    "url": "https://github.com/KDE/breeze-icons",
+    "license": "LGPL-3.0-or-later, LGPL-2.1-only",
+    "pkgname": "breeze-icons",
+    "pkgver": "6.33.0-1.1"
+  },
+  "Arch/epiphany": {
+    "pkgname": "epiphany",
+    "pkgver": "51.3-1",
+    "url": "https://apps.gnome.org/Epiphany",
+    "license": "GPL-3.0-or-later"
+  },
+  "Tela-circle": {
+    "url": "https://github.com/vinceliuice/Tela-circle-icon-theme",
+    "license": "GPL-3.0"
+  },
+  "Arch/geary": {
+    "pkgname": "geary",
+    "pkgver": "1:46.0-9",
+    "url": "https://wiki.gnome.org/Apps/Geary",
+    "license": "CC-BY-3.0, CC-BY-SA-3.0, LGPL-2.1-or-later"
+  },
+  "Devicon": {
+    "url": "https://github.com/devicons/devicon",
+    "pkgver": "2.18.0",
+    "license": "MIT"
+  },
+  "Arch/gimp": {
+    "pkgname": "gimp",
+    "pkgver": "3.2.8-2",
+    "url": "https://www.gimp.org/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/inkscape": {
+    "pkgname": "inkscape",
+    "pkgver": "1.4.4-10",
+    "url": "https://inkscape.org/",
+    "license": "GPL, LGPL"
+  },
+  "Arch/rawtherapee": {
+    "pkgname": "rawtherapee",
+    "pkgver": "1:5.13-2",
+    "url": "https://www.rawtherapee.com/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/loupe": {
+    "pkgname": "loupe",
+    "pkgver": "51.2-1",
+    "url": "https://apps.gnome.org/Loupe/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gthumb": {
+    "pkgname": "gthumb",
+    "pkgver": "4.0.4-1",
+    "url": "https://wiki.gnome.org/Apps/Gthumb",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/simple-scan": {
+    "pkgname": "simple-scan",
+    "pkgver": "50.0-1",
+    "url": "https://apps.gnome.org/SimpleScan/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/skanlite": {
+    "pkgname": "skanlite",
+    "pkgver": "26.12.0-1",
+    "url": "https://apps.kde.org/skanlite/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/skanpage": {
+    "pkgname": "skanpage",
+    "pkgver": "26.12.0-1",
+    "url": "https://apps.kde.org/skanpage/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/obs-studio": {
+    "pkgname": "obs-studio",
+    "pkgver": "33.0.3-1",
+    "url": "https://obsproject.com",
+    "license": "GPL-2.0-only"
+  },
+  "Arch/kdenlive": {
+    "pkgname": "kdenlive",
+    "pkgver": "26.12.0-2",
+    "url": "https://apps.kde.org/kdenlive/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/audacity": {
+    "pkgname": "audacity",
+    "pkgver": "1:3.7.9-2",
+    "url": "https://audacityteam.org",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/rhythmbox": {
+    "pkgname": "rhythmbox",
+    "pkgver": "3.5.1-1",
+    "url": "https://gitlab.gnome.org/GNOME/rhythmbox",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-music": {
+    "pkgname": "gnome-music",
+    "pkgver": "1:51.0-3",
+    "url": "https://apps.gnome.org/Music/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-sound-recorder": {
+    "pkgname": "gnome-sound-recorder",
+    "pkgver": "42.0-5",
+    "url": "https://wiki.gnome.org/Apps/SoundRecorder",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-podcasts": {
+    "pkgname": "gnome-podcasts",
+    "pkgver": "26.0-1",
+    "url": "https://apps.gnome.org/Podcasts/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/easyeffects": {
+    "pkgname": "easyeffects",
+    "pkgver": "8.3.3-1",
+    "url": "https://github.com/wwmm/easyeffects",
+    "license": "GPL-3.0-only"
+  },
+  "Arch/evince": {
+    "pkgname": "evince",
+    "pkgver": "1:48.7-1",
+    "url": "https://gitlab.gnome.org/GNOME/evince",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/korganizer": {
+    "pkgname": "korganizer",
+    "pkgver": "26.12.0-1",
+    "url": "https://apps.kde.org/korganizer/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-calendar": {
+    "pkgname": "gnome-calendar",
+    "pkgver": "51.0-2",
+    "url": "https://apps.gnome.org/Calendar",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-contacts": {
+    "pkgname": "gnome-contacts",
+    "pkgver": "51.0-1",
+    "url": "https://apps.gnome.org/Contacts",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-text-editor": {
+    "pkgname": "gnome-text-editor",
+    "pkgver": "51.0-2",
+    "url": "https://apps.gnome.org/TextEditor/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gitg": {
+    "pkgname": "gitg",
+    "pkgver": "2:50-1",
+    "url": "https://wiki.gnome.org/Apps/Gitg",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-terminal": {
+    "pkgname": "gnome-terminal",
+    "pkgver": "3.60.0-1",
+    "url": "https://wiki.gnome.org/Apps/Terminal",
+    "license": "GPL-3.0-or-later, CC-BY-SA-3.0, GPL-3.0-only, GFDL-1.3-only"
+  },
+  "Arch/gnome-console": {
+    "pkgname": "gnome-console",
+    "pkgver": "51.0-1",
+    "url": "https://apps.gnome.org/Console/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/nautilus": {
+    "pkgname": "nautilus",
+    "pkgver": "51.2-1",
+    "url": "https://apps.gnome.org/Nautilus/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/thunar": {
+    "pkgname": "thunar",
+    "pkgver": "4.20.11-1",
+    "url": "https://docs.xfce.org/xfce/thunar/start",
+    "license": "GPL-2.0-or-later, LGPL-2.1-only"
+  },
+  "Arch/file-roller": {
+    "pkgname": "file-roller",
+    "pkgver": "44.8-1",
+    "url": "https://wiki.gnome.org/Apps/FileRoller",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/xarchiver": {
+    "pkgname": "xarchiver",
+    "pkgver": "0.5.4.27-1",
+    "url": "https://github.com/ib/xarchiver",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/baobab": {
+    "pkgname": "baobab",
+    "pkgver": "50.0-1",
+    "url": "https://apps.gnome.org/Baobab",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/qbittorrent": {
+    "pkgname": "qbittorrent",
+    "pkgver": "5.3.2-1",
+    "url": "https://www.qbittorrent.org",
+    "license": "GPL-2.0-or-later, GPL-3.0-or-later"
+  },
+  "Arch/fragments": {
+    "pkgname": "fragments",
+    "pkgver": "3.0.1-5",
+    "url": "https://apps.gnome.org/Fragments/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-connections": {
+    "pkgname": "gnome-connections",
+    "pkgver": "51.0-3",
+    "url": "https://apps.gnome.org/Connections/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/transmission-gtk": {
+    "pkgname": "transmission-gtk",
+    "pkgver": "4.1.4-2",
+    "url": "http://www.transmissionbt.com/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/filezilla": {
+    "pkgname": "filezilla",
+    "pkgver": "3.72.1-4",
+    "url": "https://filezilla-project.org",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/syncthingtray": {
+    "pkgname": "syncthingtray",
+    "pkgver": "2.1.10-2",
+    "url": "https://github.com/Martchus/syncthingtray",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/remmina": {
+    "pkgname": "remmina",
+    "pkgver": "1:1.4.44-2",
+    "url": "https://www.remmina.org",
+    "license": "GPL-2.0-or-later"
+  },
+  "Flatpak": {
+    "url": "https://flatpak.org/press/",
+    "license": "CC-BY-SA-4.0 (metadata in logo-black.svg)"
+  },
+  "Arch/flatseal": {
+    "pkgname": "flatseal",
+    "pkgver": "2.4.1-1",
+    "url": "https://github.com/tchx84/Flatseal/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Pamac": {
+    "url": "https://github.com/manjaro/pamac",
+    "license": "GPL-3.0"
+  },
+  "Arch/gnome-software": {
+    "pkgname": "gnome-software",
+    "pkgver": "51.1-1",
+    "url": "https://apps.gnome.org/Software",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-control-center": {
+    "pkgname": "gnome-control-center",
+    "pkgver": "51.2.1-1",
+    "url": "https://apps.gnome.org/Settings/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-tweaks": {
+    "pkgname": "gnome-tweaks",
+    "pkgver": "49.0-2",
+    "url": "https://wiki.gnome.org/Apps/Tweaks",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/extension-manager": {
+    "pkgname": "extension-manager",
+    "pkgver": "0.7.0-1",
+    "url": "https://mattjakeman.com/apps/extension-manager",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-extensions-app": {
+    "pkgname": "gnome-extensions-app",
+    "pkgver": "51alpha-1",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-extensions-app",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-system-monitor": {
+    "pkgname": "gnome-system-monitor",
+    "pkgver": "51.1-1",
+    "url": "https://apps.gnome.org/SystemMonitor",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-calculator": {
+    "pkgname": "gnome-calculator",
+    "pkgver": "51.1-1",
+    "url": "https://apps.gnome.org/Calculator",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-clocks": {
+    "pkgname": "gnome-clocks",
+    "pkgver": "51.0-3",
+    "url": "https://apps.gnome.org/Clocks",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-weather": {
+    "pkgname": "gnome-weather",
+    "pkgver": "50.0-2",
+    "url": "https://apps.gnome.org/Weather",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-maps": {
+    "pkgname": "gnome-maps",
+    "pkgver": "51.3-1",
+    "url": "https://apps.gnome.org/Maps",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-logs": {
+    "pkgname": "gnome-logs",
+    "pkgver": "50.0-2",
+    "url": "https://apps.gnome.org/Logs",
+    "license": "GPL-3.0-only"
+  },
+  "Arch/gnome-firmware": {
+    "pkgname": "gnome-firmware",
+    "pkgver": "49.0-1",
+    "url": "https://gitlab.gnome.org/World/gnome-firmware",
+    "license": "GPL2"
+  },
+  "Arch/gnome-characters": {
+    "pkgname": "gnome-characters",
+    "pkgver": "51.0-1",
+    "url": "https://apps.gnome.org/Characters/",
+    "license": "BSD-3-Clause AND GPL-2.0-or-later"
+  },
+  "Arch/gnome-font-viewer": {
+    "pkgname": "gnome-font-viewer",
+    "pkgver": "50.0-1",
+    "url": "https://apps.gnome.org/FontViewer/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-disk-utility": {
+    "pkgname": "gnome-disk-utility",
+    "pkgver": "46.1-3",
+    "url": "https://apps.gnome.org/DiskUtility/",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/dconf-editor": {
+    "pkgname": "dconf-editor",
+    "pkgver": "49.0-1",
+    "url": "https://apps.gnome.org/DconfEditor/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gparted": {
+    "pkgname": "gparted",
+    "pkgver": "1.8.1-2",
+    "url": "https://gparted.org/",
+    "license": "GPL-2.0-or-later, GFDL-1.2-or-later"
+  },
+  "Arch/gnome-boxes": {
+    "pkgname": "gnome-boxes",
+    "pkgver": "50.2-1",
+    "url": "https://apps.gnome.org/Boxes/",
+    "license": "LGPL-2.0-or-later"
+  },
+  "Arch/htop": {
+    "pkgname": "htop",
+    "pkgver": "3.5.3-1",
+    "url": "https://htop.dev/",
+    "license": "GPL"
+  },
+  "Arch/piper": {
+    "pkgname": "piper",
+    "pkgver": "0.8-5",
+    "url": "https://github.com/libratbag/piper",
+    "license": "GPL-2.0-only"
+  },
+  "Arch/keepassxc": {
+    "pkgname": "keepassxc",
+    "pkgver": "2.8.0-6",
+    "url": "https://keepassxc.org/",
+    "license": "GPL-2.0-only OR GPL-3.0-only OR LGPL-2.1-only"
+  },
+  "Arch/seahorse": {
+    "pkgname": "seahorse",
+    "pkgver": "1:47.0.1-7",
+    "url": "https://wiki.gnome.org/Apps/Seahorse",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/mangohud": {
+    "pkgname": "mangohud",
+    "pkgver": "0.8.4-1",
+    "url": "https://github.com/flightlessmango/MangoHud",
+    "license": "MIT"
+  },
+  "Arch/prismlauncher": {
+    "pkgname": "prismlauncher",
+    "pkgver": "12.0.0-1",
+    "url": "https://prismlauncher.org",
+    "license": "GPL-3.0-only AND LGPL-3.0-or-later AND LGPL-2.0-or-later AND Apache-2.0 AND MIT AND LicenseRef-Batch AND OFL-1.1"
+  },
+  "Arch/dolphin-emu": {
+    "pkgname": "dolphin-emu",
+    "pkgver": "1:2609-1",
+    "url": "https://dolphin-emu.org",
+    "license": "GPL-2.0-or-later"
+  },
+  "Arch/gnome-chess": {
+    "pkgname": "gnome-chess",
+    "pkgver": "50.1-1",
+    "url": "https://wiki.gnome.org/Apps/Chess",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-sudoku": {
+    "pkgname": "gnome-sudoku",
+    "pkgver": "51.0.1-1",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-sudoku/-/wikis/home",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-mines": {
+    "pkgname": "gnome-mines",
+    "pkgver": "50.0-1",
+    "url": "https://wiki.gnome.org/Apps/Mines",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-2048": {
+    "pkgname": "gnome-2048",
+    "pkgver": "50.2-1",
+    "url": "https://gitlab.gnome.org/GNOME/gnome-2048",
+    "license": "GPL-3.0-or-later"
+  },
+  "Arch/gnome-mahjongg": {
+    "pkgname": "gnome-mahjongg",
+    "pkgver": "51.2-1",
+    "url": "https://apps.gnome.org/Mahjongg/",
+    "license": "GPL-3.0-or-later"
+  },
+  "Lobe": {
+    "pkgname": "@lobehub/icons-static-svg",
+    "pkgver": "1.107.0",
+    "url": "https://github.com/lobehub/lobe-icons",
+    "license": "MIT"
+  },
+  "Clients/helium": {
+    "url": "https://helium.computer/icon/helium-app-icon.svg"
+  },
+  "Clients/claude": {
+    "url": "https://claude.com/icon.svg"
+  },
+  "Clients/deepseek": {
+    "url": "https://www.deepseek.com/"
+  },
+  "Clients/opencode-dark": {
+    "url": "https://opencode.ai/brand/files/opencode-logo-dark.svg"
+  },
+  "Clients/opencode-light": {
+    "url": "https://opencode.ai/brand/files/opencode-logo-light.svg"
+  },
+  "Clients/alice": {
+    "url": "https://yastatic.net/s3/alicestatic/_/v2/static/media/favicon.ccd06125.svg"
+  },
+  "Steam": {
+    "url": "https://store.steampowered.com/charts/steamdecktopplayed/pastmonth?l=english",
+    "metadata": "https://api.steamcmd.net/v1/info/{appid}",
+    "sources": "Steam/chart.json"
+  }
+}

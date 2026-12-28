@@ -1,0 +1,12 @@
+[Unit]
+Description=Saiko T1 temporary game priorities
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I -B "@WORKER@" watch
+ExecStopPost=/usr/bin/python3 -I -B "@WORKER@" restore
+NotifyAccess=main
+NoNewPrivileges=yes
+UMask=0077
+TimeoutStopSec=6

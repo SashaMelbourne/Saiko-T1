@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="164.9 11.1 574.2 574.2">
+  <!-- Static version of the CachyOS mark for the software renderer. -->
+  <defs>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0" stop-color="#f8faff" stop-opacity=".14"/>
+      <stop offset=".44" stop-color="#d2dfef" stop-opacity=".055"/>
+      <stop offset=".56" stop-color="#f6f9ff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#e4edfb" stop-opacity=".045"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="36%" y2="100%">
+      <stop offset="0" stop-color="#fff5ea"/>
+      <stop offset=".24" stop-color="#8997a9"/>
+      <stop offset=".46" stop-color="#dee9f8"/>
+      <stop offset=".55" stop-color="#ffecd0"/>
+      <stop offset=".58" stop-color="#a8d7e9"/>
+      <stop offset=".61" stop-color="#fffaff"/>
+      <stop offset=".85" stop-color="#606879"/>
+      <stop offset="1" stop-color="#ddebfa"/>
+    </linearGradient>
+    <linearGradient id="facet" x1="0%" y1="10%" x2="100%" y2="35%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".3" stop-color="#8694a8"/>
+      <stop offset=".67" stop-color="#ecf8ff"/>
+      <stop offset=".71" stop-color="#abd4f5"/>
+      <stop offset=".74" stop-color="#fdd3b4"/>
+      <stop offset=".78" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#768190"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#glass)" stroke="url(#rim)" stroke-width="4.3" stroke-linejoin="round" stroke-opacity=".92">
+    <path d="M340.70181 142.33354H527.16034L479.95858 224.0895H378.83956L336.70621 297.06663 379.42644 371.06037H576.67222L528.27076 454.89431H336.69907L244.27316 294.80782 332.75762 141.54814Z"/>
+    <circle cx="627.96423" cy="339.37531" r="31.819033"/>
+    <circle cx="546.37329" cy="272.47589" r="24.156057"/>
+    <circle cx="578.80206" cy="179.37236" r="12.438524"/>
+  </g>
+  <path fill="#ffffff" opacity=".14" d="M332.76 141.55L479.96 224.09H378.84Z M379.43 371.06H576.67L528.27 454.89Z"/>
+  <path fill="#1e2732" opacity=".09" d="M244.27 294.81L378.84 224.09 336.71 297.07Z M336.7 454.89L379.43 371.06 528.27 454.89Z"/>
+  <path fill="#ffffff" opacity=".09" d="M266.14 332.46L336.71 297.07 379.43 371.06Z"/>
+  <path fill="#28374a" opacity=".045" d="M332.76 141.55L527.16 142.33 479.96 224.09Z M266.14 332.46L379.43 371.06 336.7 454.89Z"/>
+  <g fill="none" stroke="url(#facet)" stroke-width="1.85" stroke-linejoin="round" opacity=".82">
+    <path d="M335.6 146.35L518.7 147.23 477.07 219.09H375.95L330.93 297.07 376.54 376.06H568.01L525.38 449.89H339.58L250.04 294.81Z"/>
+    <circle cx="627.96423" cy="339.37531" r="27"/>
+    <circle cx="546.37329" cy="272.47589" r="19.65"/>
+    <circle cx="578.80206" cy="179.37236" r="8.6"/>
+  </g>
+</svg>

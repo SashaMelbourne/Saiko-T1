@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стекло Saiko T1 · Сравнение в KWin</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:880px;padding:clamp(18px,5vw,56px);background:#151515;color:#f5f5f5;font:16px/1.53 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(28px,6vw,48px);letter-spacing:-.04em;line-height:1.12;margin:8px 0 16px}
+h2{font-size:19px;margin:36px 0 8px}p,small,th{color:#bababa}small{font-size:13px}header{margin-bottom:26px}
+figure{margin:14px 0}figcaption{font-size:14px;margin-bottom:6px}section{display:flex;flex-wrap:wrap;gap:8px}
+button{color:inherit;background:#262626;border:1px solid #494949;border-radius:20px;font:inherit;font-size:14px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#e8e8e8;color:#151515}
+button:focus-visible,input:focus-visible{outline:2px solid #86ddcd;outline-offset:3px}
+.frame{position:relative;overflow:hidden;border-radius:15px;--x:50%}img{display:block;width:100%;height:auto}.right{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.frame:after{position:absolute;content:'';inset:0 auto 0 var(--x);width:1px;background:#ffffffa8}
+input{display:block;width:100%;margin:12px 0;accent-color:#e1e1e1;cursor:ew-resize}
+.split{display:flex;justify-content:space-between;font-size:14px}
+#edges{--row:25%;scroll-margin-top:24px}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:4px;color:#ccc;font-size:13px;margin:12px 0 4px}
+.labels strong{grid-column:span 2;color:#fff;font-size:15px}
+.detail{aspect-ratio:4;object-fit:cover;object-position:center var(--row);image-rendering:pixelated;border-radius:10px}
+#edges button{padding:7px 12px}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.2vw,15px)}td,th{border-bottom:1px solid #383838;padding:10px 0;text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left}
+</style>
+<body><header><small>SAIKO T1 &nbsp; / &nbsp; KDE Plasma 6.8.4</small>
+<h1>Стекло на просвет</h1>
+<p>Сдвигай границу и следи за изгибом полос у кромки дока. Справа всегда новая версия Saiko T1. Слева можно выбрать прежнее стекло или оригинальный шейдер Cutefish.</p>
+<section aria-label="Что сравнить с новой версией"><button aria-pressed="true" data-mode="earlier">Прежний Saiko T1</button><button aria-pressed="false" data-mode="cutefish">Шейдер Cutefish</button></section>
+</header>
+<figure><figcaption>Светлая</figcaption><div class="frame"><img class="left" src="light-earlier.png" data-theme="light" alt="Прежний Saiko T1"><img class="right" src="light-saikot1.png" alt="Новое светлое стекло"></div></figure>
+<figure><figcaption>Тёмная</figcaption><div class="frame"><img class="left" src="dark-earlier.png" data-theme="dark" alt="Прежний Saiko T1"><img class="right" src="dark-saikot1.png" alt="Новое тёмное стекло"></div></figure>
+<input type="range" min="0" max="100" value="50" aria-label="Граница сравнения">
+<div class="split"><span id="label">Прежний Saiko T1</span><span>Новый Saiko T1</span></div>
+<p>Плотность 75% · ширина грани 80% · преломление 90% · размытие 35% · отражения 65%</p>
+<div id="edges">
+<h2>Сглаживание углов</h2>
+<p>Выбери масштаб Plasma. Каждый фрагмент увеличен с сохранением пикселей. Слева в каждой паре виден прежний край, справа — сглаженный.</p>
+<section aria-label="Масштаб Plasma">
+<button data-row="0%" aria-pressed="false">100%</button>
+<button data-row="25%" aria-pressed="true">125%</button>
+<button data-row="50%" aria-pressed="false">150%</button>
+<button data-row="75%" aria-pressed="false">175%</button>
+<button data-row="100%" aria-pressed="false">200%</button>
+</section>
+<div class="labels"><strong>Док</strong><strong>Верхняя панель</strong><span>Было</span><span>Стало</span><span>Было</span><span>Стало</span></div>
+<figure><img class="detail" src="dark-edges.png" alt="Углы тёмного дока и верхней панели до и после сглаживания"></figure>
+<figure><img class="detail" src="light-edges.png" alt="Углы светлого дока и верхней панели до и после сглаживания"></figure>
+<small>Тест в KWin Wayland. На пяти масштабах в двух темах проверены все четыре угла дока и панели при размытии 0%, 35% и 100%. На снимках выбран стандартный уровень 35%.</small>
+</div>
+<h2>Насколько близко к Cutefish</h2>
+<p>Оба шейдера проверены в одном окружении KWin при масштабе 125%. Для них совпадали фон, предварительное размытие, маска и значки. В средней части дока шириной 624 пикселя разница не превысила одного деления из 255 на канал RGB. Углы Saiko T1 теперь сглаживаются отдельно по контуру панели.</p>
+<small>Тест воспроизводит оптику дока. На рабочем столе вид стекла также зависит от формы панели, обоев и адаптивной подложки под текстом.</small>
+<h2>Время эффекта на GPU до обновления сглаживания</h2>
+<table><thead><tr><th>Тестовая сцена</th><th>Медиана</th><th>95-й процентиль</th></tr></thead>
+<tbody><tr><td>RTX 4070 Ti · 4K · панель и док</td><td>0,075 мс</td><td>0,237 мс</td></tr>
+<tr><td>RTX 4070 Ti · 4K · светлое окно</td><td>0,180 мс</td><td>0,473 мс</td></tr>
+<tr><td>RTX 4070 Ti · 4K · тёмное окно</td><td>0,258 мс</td><td>0,820 мс</td></tr>
+<tr><td>Intel RPL-S · 1080p · светлое окно</td><td>1,382 мс</td><td>1,529 мс</td></tr></tbody></table>
+<p>В сценах с окном также видны панель и док. Замеры включают копирование фона, фильтрацию и отрисовку оптики. Штатное размытие KWin измерялось отдельно в составе всего кадра. Частота виртуального экрана составляла 60 Гц.</p>
+<script>
+const frames = document.querySelectorAll('.frame')
+document.querySelector('input').oninput = e => frames.forEach(f=>f.style.setProperty('--x',e.target.value+'%'))
+const scales = document.querySelectorAll('[data-row]')
+scales.forEach(b => b.onclick = () => {
+  scales.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+  document.querySelector('#edges').style.setProperty('--row',b.dataset.row)
+})
+const buttons = document.querySelectorAll('[data-mode]')
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(other=>other.setAttribute('aria-pressed',String(other===b)))
+  document.querySelectorAll('.left').forEach(img=>{
+    img.src=img.dataset.theme+'-'+b.dataset.mode+'.png'
+    img.alt=b.textContent
+  })
+  document.querySelector('#label').textContent=b.textContent
+})
+</script></body></html>

@@ -1,0 +1,57 @@
+theme,window,style,scale,font,pt,cyrillic,runs,clipped,overlaps,button_spare_x,button_edge_y,edit_scroll,sidebar,file_elisions,first_line
+dark,dolphin,saikot1,1.25,Inter,10,Inter,27,0,0,20,8.14,0,,1,Предварительное
+light,dolphin,saikot1light,1.25,Inter,10,Inter,27,0,0,20,8.14,0,,1,Предварительное
+dark,dialog,saikot1,1.25,Inter,10,Inter,37,0,0,20,8.14,114,,1,
+light,dialog,saikot1light,1.25,Inter,10,Inter,37,0,0,20,8.14,114,,1,
+dark,dolphin,saikot1,1.25,Inter,12,Inter,27,0,0,22,6.31,0,,1,Предварительно
+light,dolphin,saikot1light,1.25,Inter,12,Inter,27,0,0,22,6.31,0,,1,Предварительно
+dark,dialog,saikot1,1.25,Inter,12,Inter,37,0,0,20,6.31,270,,2,
+light,dialog,saikot1light,1.25,Inter,12,Inter,37,0,0,20,6.31,270,,2,
+dark,dolphin,saikot1,1.25,Noto Sans,10,Noto Sans,27,0,0,19,7.16,0,,1,Предварительное
+light,dolphin,saikot1light,1.25,Noto Sans,10,Noto Sans,27,0,0,19,7.16,0,,1,Предварительное
+dark,dialog,saikot1,1.25,Noto Sans,10,Noto Sans,37,0,0,20,7.16,108,,1,
+light,dialog,saikot1light,1.25,Noto Sans,10,Noto Sans,37,0,0,20,7.16,108,,1,
+dark,dolphin,saikot1,1.25,Noto Sans,12,Noto Sans,27,0,0,21,5.11,0,,1,Предварительно
+light,dolphin,saikot1light,1.25,Noto Sans,12,Noto Sans,27,0,0,21,5.11,0,,1,Предварительно
+dark,dialog,saikot1,1.25,Noto Sans,12,Noto Sans,37,0,0,21,6.11,262,,2,
+light,dialog,saikot1light,1.25,Noto Sans,12,Noto Sans,37,0,0,21,6.11,262,,2,
+dark,dolphin,saikot1,1.25,Adwaita Sans,10,Adwaita Sans,27,0,0,20,8.14,0,,1,Предварительное
+light,dolphin,saikot1light,1.25,Adwaita Sans,10,Adwaita Sans,27,0,0,20,8.14,0,,1,Предварительное
+dark,dialog,saikot1,1.25,Adwaita Sans,10,Adwaita Sans,37,0,0,20,8.14,114,,1,
+light,dialog,saikot1light,1.25,Adwaita Sans,10,Adwaita Sans,37,0,0,20,8.14,114,,1,
+dark,dolphin,saikot1,1.25,Adwaita Sans,12,Adwaita Sans,27,0,0,22,6.31,0,,1,Предварительно
+light,dolphin,saikot1light,1.25,Adwaita Sans,12,Adwaita Sans,27,0,0,22,6.31,0,,1,Предварительно
+dark,dialog,saikot1,1.25,Adwaita Sans,12,Adwaita Sans,37,0,0,20,6.31,270,,2,
+light,dialog,saikot1light,1.25,Adwaita Sans,12,Adwaita Sans,37,0,0,20,6.31,270,,2,
+dark,dolphin,saikot1,1.25,Cantarell,10,Cantarell,27,0,0,19,8.2,0,,1,Предварительное
+light,dolphin,saikot1light,1.25,Cantarell,10,Cantarell,27,0,0,19,8.2,0,,1,Предварительное
+dark,dialog,saikot1,1.25,Cantarell,10,Cantarell,37,0,0,20,8.2,70,,1,
+light,dialog,saikot1light,1.25,Cantarell,10,Cantarell,37,0,0,20,8.2,70,,1,
+dark,dolphin,saikot1,1.25,Cantarell,12,Cantarell,27,0,0,21,6.41,0,,1,Предварительно
+light,dolphin,saikot1light,1.25,Cantarell,12,Cantarell,27,0,0,21,6.41,0,,1,Предварительно
+dark,dialog,saikot1,1.25,Cantarell,12,Cantarell,37,0,0,21,6.41,215,,1,
+light,dialog,saikot1light,1.25,Cantarell,12,Cantarell,37,0,0,21,6.41,215,,1,
+dark,dolphin,saikot1,1.25,DejaVu Sans,10,DejaVu Sans,26,0,0,20,8.44,0,,1,Предварительн
+light,dolphin,saikot1light,1.25,DejaVu Sans,10,DejaVu Sans,26,0,0,20,8.44,0,,1,Предварительн
+dark,dialog,saikot1,1.25,DejaVu Sans,10,DejaVu Sans,37,0,0,20,8.44,171,,1,
+light,dialog,saikot1light,1.25,DejaVu Sans,10,DejaVu Sans,37,0,0,20,8.44,171,,1,
+dark,dolphin,saikot1,1.25,DejaVu Sans,12,DejaVu Sans,28,0,0,22,6.69,0,Изменены сегод…,2,Предварител
+light,dolphin,saikot1light,1.25,DejaVu Sans,12,DejaVu Sans,28,0,0,22,6.69,0,Изменены сегод…,2,Предварител
+dark,dialog,saikot1,1.25,DejaVu Sans,12,DejaVu Sans,37,0,0,21,6.69,339,,2,
+light,dialog,saikot1light,1.25,DejaVu Sans,12,DejaVu Sans,37,0,0,21,6.69,339,,2,
+dark,dolphin,saikot1,1.25,Liberation Sans,10,Liberation Sans,27,0,0,21,8.73,0,,1,Предварительное
+light,dolphin,saikot1light,1.25,Liberation Sans,10,Liberation Sans,27,0,0,21,8.73,0,,1,Предварительное
+dark,dialog,saikot1,1.25,Liberation Sans,10,Liberation Sans,37,0,0,21,8.73,77,,1,
+light,dialog,saikot1light,1.25,Liberation Sans,10,Liberation Sans,37,0,0,21,8.73,77,,1,
+dark,dolphin,saikot1,1.25,Liberation Sans,12,Liberation Sans,27,0,0,21,7.06,0,,1,Предварительно
+light,dolphin,saikot1light,1.25,Liberation Sans,12,Liberation Sans,27,0,0,21,7.06,0,,1,Предварительно
+dark,dialog,saikot1,1.25,Liberation Sans,12,Liberation Sans,37,0,0,20,7.06,225,,1,
+light,dialog,saikot1light,1.25,Liberation Sans,12,Liberation Sans,37,0,0,20,7.06,225,,1,
+dark,dolphin,saikot1,1.25,Inter,14,Inter,27,0,0,22,4.5,0,Домашняя пап… | Изменены сег…,1,Предварительно
+light,dolphin,saikot1light,1.25,Inter,14,Inter,27,0,0,22,4.5,0,Домашняя пап… | Изменены сег…,1,Предварительно
+dark,dialog,saikot1,1.25,Inter,14,Inter,37,0,0,21,6,425,,2,
+light,dialog,saikot1light,1.25,Inter,14,Inter,37,0,0,21,6,425,,2,
+dark,dolphin,saikot1,1.25,DejaVu Sans,14,DejaVu Sans,28,0,0,25,4.95,0,Домашняя па… | Изменены сег… | Изменены вче…,2,Предварител
+light,dolphin,saikot1light,1.25,DejaVu Sans,14,DejaVu Sans,28,0,0,25,4.95,0,Домашняя па… | Изменены сег… | Изменены вче…,2,Предварител
+dark,dialog,saikot1,1.25,DejaVu Sans,14,DejaVu Sans,37,0,0,20,6.45,514,Домашняя па…,3,
+light,dialog,saikot1light,1.25,DejaVu Sans,14,DejaVu Sans,37,0,0,20,6.45,514,Домашняя па…,3,

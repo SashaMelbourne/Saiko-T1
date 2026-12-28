@@ -1,0 +1,26 @@
+theme,scale,key,dolphin,stage,notification_xywh,preview_xywh,tray_xywh,obscured_pct
+dark,125,CloseToWidget,first,overlap,555 655 344 105,529 581 296 213,,78.49
+light,150,CloseToWidget,first,overlap,427 511 344 105,401 437 296 213,,78.49
+dark,125,TopRight,first,overlap,1156 88 344 105,529 581 296 213,,0.0
+light,150,TopRight,first,overlap,900 88 344 105,401 437 296 213,,0.0
+dark,125,TopRight,last,overlap,1156 88 344 105,711 581 296 213,,0.0
+dark,125,TopRight,last,both,1156 318 344 105,711 581 296 213,1076 52 452 230,0.0
+dark,125,TopRight,last,alerted,1156 318 344 105,,1076 52 452 230,0
+light,150,TopRight,last,overlap,900 88 344 105,583 437 296 213,,0.0
+light,150,TopRight,last,both,900 318 344 105,583 437 296 213,820 52 452 230,0.0
+light,150,TopRight,last,alerted,900 318 344 105,,820 52 452 230,0
+light,150,BottomRight,last,overlap,900 511 344 105,583 437 296 213,,0.0
+light,150,BottomRight,last,both,900 511 344 105,583 437 296 213,820 52 452 230,0.0
+light,150,BottomRight,last,alerted,900 511 344 105,,820 52 452 230,0
+light,200,TopRight,last,overlap,580 88 344 105,423 257 296 213,,0.0
+light,200,TopRight,last,both,580 318 344 105,423 257 296 213,500 52 452 230,40.41
+light,200,TopRight,last,alerted,580 318 344 105,,500 52 452 230,0
+dark,200,BottomRight,last,overlap,580 331 344 105,423 257 296 213,,40.41
+dark,200,BottomRight,last,both,580 331 344 105,423 257 296 213,500 52 452 230,40.41
+dark,200,BottomRight,last,alerted,580 331 344 105,,500 52 452 230,0
+light,200,TopRight,last,overlap,580 88 344 175,423 257 296 213,,1.39
+light,200,TopRight,last,both,580 318 344 175,423 257 296 213,500 52 452 230,35.1
+light,200,TopRight,last,alerted,580 318 344 175,,500 52 452 230,0
+dark,200,BottomRight,last,overlap,580 261 344 175,423 257 296 213,,40.41
+dark,200,BottomRight,last,both,580 -159 344 175,423 257 296 213,500 52 452 230,0.0
+dark,200,BottomRight,last,alerted,580 -159 344 175,,500 52 452 230,0

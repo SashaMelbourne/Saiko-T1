@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+  <style id="current-color-scheme" type="text/css">
+    .ColorScheme-Text { color:#232629; stop-color:#232629; }
+    .ColorScheme-Background { color:#eff0f1; stop-color:#eff0f1; }
+  </style>
+  <defs>
+    <!-- Ease into a constant lower half without a dark dip or bright rim. -->
+    <linearGradient id="glass-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="@color.shine@"/>
+      <stop offset=".50" stop-color="@glassMid@"/>
+      <stop offset="1" stop-color="@color.panel@"/>
+    </linearGradient>
+  </defs>
+  <!-- Pill-панели без shadow-элементов -->
+  <!-- Plasma adds 4px grid spacing to horizontal hints. At 36px this gives
+       the same 5px field at either end as above and below a 26px hover. -->
+  <g id="north-topleft" transform="translate(10,14) scale(@topScale@)">
+    <path d="M 0,17 H 17 V 0 C 7.6112,0 0,7.6112 0,17 Z" fill="url(#glass-top)" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-topright" transform="translate(35,14) scale(@topScale@)">
+    <path d="M 0,0 V 17 H 17 C 17,7.6112 9.3888,0 0,0 Z" fill="url(#glass-top)" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-bottomleft" transform="translate(10,31) scale(@topScale@)">
+    <path d="M 17,17 V 0 H 0 C 0,9.3888 7.6112,17 17,17 Z" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-bottomright" transform="translate(35,31) scale(@topScale@)">
+    <path d="M 0,17 V 0 H 17 C 17,9.3888 9.3888,17 0,17 Z" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-top" transform="translate(27,14)">
+    <rect x="0" y="0" width="8" height="@radius.top@" fill="url(#glass-top)" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-bottom" transform="translate(27,31)">
+    <rect x="0" y="0" width="8" height="@radius.top@" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-left" transform="translate(10,31)">
+    <rect x="0" y="0" width="@radius.top@" height="8" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-right" transform="translate(35,31)">
+    <rect x="0" y="0" width="@radius.top@" height="8" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-center" transform="translate(27,31) scale(@topScale@)">
+    <rect x="0" y="0" width="8" height="8" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="north-hint-top-margin" transform="translate(27,14)">
+    <rect x="0" y="0" width="4" height="7" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="north-hint-bottom-margin" transform="translate(27,41)">
+    <rect x="0" y="0" width="4" height="7" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="north-hint-left-margin" transform="translate(10,31)">
+    <rect x="0" y="0" width="1" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="north-hint-right-margin" transform="translate(45,31)">
+    <rect x="0" y="0" width="1" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <!-- south: radius @radius.dock@px, hint-margins L/T/R/B=(5, 4, 1, 4) -->
+  <g id="south-topleft" transform="translate(68,14) scale(@dockScale@)">
+    <path d="M 0,24 H 24 V 0 C 10.7452,0 0,10.7452 0,24 Z" fill="url(#glass-top)" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-topright" transform="translate(100,14) scale(@dockScale@)">
+    <path d="M 0,0 V 24 H 24 C 24,10.7452 13.2548,0 0,0 Z" fill="url(#glass-top)" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-bottomleft" transform="translate(68,38) scale(@dockScale@)">
+    <path d="M 24,24 V 0 H 0 C 0,13.2548 10.7452,24 24,24 Z" fill="@color.panel@" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-bottomright" transform="translate(100,38) scale(@dockScale@)">
+    <path d="M 0,24 V 0 H 24 C 24,13.2548 13.2548,24 0,24 Z" fill="@color.panel@" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-top" transform="translate(92,14)">
+    <rect x="0" y="0" width="8" height="@radius.dock@" fill="url(#glass-top)" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-bottom" transform="translate(92,38)">
+    <rect x="0" y="0" width="8" height="@radius.dock@" fill="@color.panel@" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-left" transform="translate(68,38)">
+    <rect x="0" y="0" width="@radius.dock@" height="8" fill="@color.panel@" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-right" transform="translate(100,38)">
+    <rect x="0" y="0" width="@radius.dock@" height="8" fill="@color.panel@" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-center" transform="translate(92,38)">
+    <rect x="0" y="0" width="8" height="8" fill="@color.panel@" fill-opacity="@alpha.dock@" stroke="none" />
+  </g>
+  <g id="south-hint-top-margin" transform="translate(92,14)">
+    <rect x="0" y="0" width="4" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="south-hint-bottom-margin" transform="translate(92,58)">
+    <rect x="0" y="0" width="4" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="south-hint-left-margin" transform="translate(68,38)">
+    <rect x="0" y="0" width="5" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="south-hint-right-margin" transform="translate(123,38)">
+    <rect x="0" y="0" width="1" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <!-- Default and vertical panels use the same end caps as the top row. -->
+  <g id="topleft" transform="translate(140,14) scale(@topScale@)">
+    <path d="M 0,17 H 17 V 0 C 7.6112,0 0,7.6112 0,17 Z" fill="url(#glass-top)" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="topright" transform="translate(165,14) scale(@topScale@)">
+    <path d="M 0,0 V 17 H 17 C 17,7.6112 9.3888,0 0,0 Z" fill="url(#glass-top)" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="bottomleft" transform="translate(140,31) scale(@topScale@)">
+    <path d="M 17,17 V 0 H 0 C 0,9.3888 7.6112,17 17,17 Z" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="bottomright" transform="translate(165,31) scale(@topScale@)">
+    <path d="M 0,17 V 0 H 17 C 17,9.3888 9.3888,17 0,17 Z" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="top" transform="translate(157,14)">
+    <rect x="0" y="0" width="8" height="@radius.top@" fill="url(#glass-top)" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="bottom" transform="translate(157,31)">
+    <rect x="0" y="0" width="8" height="@radius.top@" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="left" transform="translate(140,31)">
+    <rect x="0" y="0" width="@radius.top@" height="8" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="right" transform="translate(165,31)">
+    <rect x="0" y="0" width="@radius.top@" height="8" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="center" transform="translate(157,31) scale(@topScale@)">
+    <rect x="0" y="0" width="8" height="8" fill="@color.panel@" fill-opacity="@alpha.panel@" stroke="none" />
+  </g>
+  <g id="hint-top-margin" transform="translate(157,14)">
+    <rect x="0" y="0" width="4" height="6" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="hint-bottom-margin" transform="translate(157,42)">
+    <rect x="0" y="0" width="4" height="6" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="hint-left-margin" transform="translate(140,31)">
+    <rect x="0" y="0" width="6" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <g id="hint-right-margin" transform="translate(176,31)">
+    <rect x="0" y="0" width="6" height="4" style="fill:#ff00ff;stroke:none" />
+  </g>
+  <!-- thick-*: только для расчёта внутренних отступов виджетов (как в Breeze) -->
+  <rect style="color:#eff0f1;fill:currentColor;fill-opacity:1;stroke:none;stop-color:#eff0f1" id="thick-center" width="32" height="32" x="19" y="75" class="ColorScheme-Background" />
+  <rect transform="rotate(90)" style="fill:#800080;fill-opacity:1;stroke:none;stroke-width:1.1547" id="thick-hint-right-margin" width="4" height="8" x="95" y="-56" />
+  <rect transform="rotate(90)" y="-20" x="95" height="8" width="4" id="thick-hint-left-margin" style="fill:#800080;fill-opacity:1;stroke:none;stroke-width:1.1547" />
+  <rect y="69" x="38" height="8" width="4" id="thick-hint-top-margin" style="fill:#800080;fill-opacity:1;stroke:none;stroke-width:1.1547" />
+  <rect style="fill:#800080;fill-opacity:1;stroke:none;stroke-width:1.1547" id="thick-hint-bottom-margin" width="4" height="8" x="39" y="105" />
+</svg>
+

@@ -1,0 +1,29 @@
+font,pt,scale,palette,mode,width,height,active_width,active_height,restored_width,restored_height,gap_top,gap_dock,restored
+Inter,10,125,light,auto,560,400,671,521,560,400,215,8.2,True
+Inter,10,125,dark,auto,560,400,671,521,560,400,215,8.2,True
+Inter,10,200,light,auto,560,400,671,404,560,400,8,8,True
+Inter,10,200,dark,auto,560,400,671,404,560,400,8,8,True
+Inter,12,200,light,auto,560,400,763,404,560,400,8,8,True
+Inter,12,200,dark,auto,560,400,763,404,560,400,8,8,True
+Inter,12,150,light,auto,560,400,763,561,560,400,31,7.7,True
+Inter,12,150,dark,auto,560,400,763,561,560,400,31,7.7,True
+Noto Sans,12,200,light,auto,560,400,763,404,560,400,8,8,True
+Noto Sans,12,200,dark,auto,560,400,763,404,560,400,8,8,True
+Adwaita Sans,12,200,light,auto,560,400,743,404,560,400,8,8,True
+Adwaita Sans,12,200,dark,auto,560,400,743,404,560,400,8,8,True
+Cantarell,10,200,light,auto,560,400,645,404,560,400,8,8,True
+Cantarell,10,200,dark,auto,560,400,645,404,560,400,8,8,True
+Cantarell,12,200,light,auto,560,400,743,404,560,400,8,8,True
+Cantarell,12,200,dark,auto,560,400,743,404,560,400,8,8,True
+DejaVu Sans,10,200,light,auto,560,400,669,404,560,400,8,8,True
+DejaVu Sans,10,200,dark,auto,560,400,669,404,560,400,8,8,True
+DejaVu Sans,12,200,light,auto,560,400,751,404,560,400,8,8,True
+DejaVu Sans,12,200,dark,auto,560,400,751,404,560,400,8,8,True
+Liberation Sans,12,200,light,auto,560,400,727,404,560,400,8,8,True
+Liberation Sans,12,200,dark,auto,560,400,727,404,560,400,8,8,True
+Inter,10,150,light,user,762,573,750,561,762,573,31,7.7,True
+Inter,10,150,dark,user,762,573,750,561,762,573,31,7.7,True
+Inter,12,125,light,user,762,573,750,561,762,573,175,8.2,True
+Inter,12,125,dark,user,762,573,750,561,762,573,175,8.2,True
+DejaVu Sans,12,125,light,user,762,573,750,561,762,573,175,8.2,True
+DejaVu Sans,12,125,dark,user,762,573,750,561,762,573,175,8.2,True

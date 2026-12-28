@@ -1,0 +1,282 @@
+{
+  "org.saiko.paneltype": {
+    "drawing": "org.saiko.paneltype",
+    "small": "preferences-desktop-font"
+  },
+  "org.saiko.trayicons": {
+    "drawing": "org.saiko.trayicons",
+    "small": "preferences-desktop-icons"
+  },
+  "org.saiko.gaming": {
+    "drawing": "devices/input-gaming",
+    "small": "preferences-desktop-gaming-symbolic"
+  },
+  "org.saiko.player": {
+    "drawing": "org.saiko.player",
+    "small": "media-playback-start"
+  },
+  "org.saiko.downloads": {
+    "drawing": "places/folder-downloads",
+    "small": "folder-download-symbolic"
+  },
+  "org.saiko.temps": {
+    "drawing": "org.saiko.temps",
+    "small": "utilities-system-monitor-symbolic"
+  },
+  "org.saiko.fortnite": {
+    "drawing": "apps/fortnite",
+    "small": "fortnite-symbolic"
+  },
+  "org.kde.kdeconnect": {
+    "drawing": "apps/kdeconnect",
+    "native": true
+  },
+  "org.kde.plasma.systemmonitor": {
+    "drawing": "apps/utilities-system-monitor",
+    "native": true
+  },
+  "org.kde.plasma.systemmonitor.cpu": {
+    "drawing": "systemmonitor.cpu",
+    "small": "preferences-devices-cpu"
+  },
+  "org.kde.plasma.systemmonitor.cpucore": {
+    "drawing": "systemmonitor.cpucore",
+    "small": "preferences-system-performance"
+  },
+  "org.kde.plasma.systemmonitor.diskactivity": {
+    "drawing": "systemmonitor.diskactivity",
+    "small": "drive-harddisk-symbolic"
+  },
+  "org.kde.plasma.systemmonitor.diskusage": {
+    "drawing": "systemmonitor.diskusage",
+    "small": "disk-quota"
+  },
+  "org.kde.plasma.systemmonitor.memory": {
+    "drawing": "systemmonitor.memory",
+    "small": "memory"
+  },
+  "org.kde.plasma.systemmonitor.net": {
+    "drawing": "systemmonitor.net",
+    "small": "preferences-system-network-connection"
+  },
+  "org.kde.plasma.kickerdash": {
+    "drawing": "kickerdash",
+    "small": "start-here-kde-symbolic"
+  },
+  "org.kde.plasma.activitypager": {
+    "drawing": "activitypager",
+    "small": "preferences-desktop-virtual"
+  },
+  "org.kde.plasma.folder": {
+    "drawing": "places/folder",
+    "small": "folder-symbolic"
+  },
+  "org.kde.plasma.icontasks": {
+    "drawing": "icontasks",
+    "small": "org.kde.plasma.taskmanager"
+  },
+  "org.kde.plasma.minimizeall": {
+    "drawing": "minimizeall",
+    "small": "user-desktop-symbolic"
+  },
+  "org.kde.plasma.bluetooth": {
+    "drawing": "bluetooth",
+    "small": "bluetooth"
+  },
+  "org.kde.milou": {
+    "drawing": "org.kde.milou",
+    "small": "edit-find"
+  },
+  "org.kde.plasma.activitybar": {
+    "drawing": "activitybar",
+    "small": "preferences-desktop-activities"
+  },
+  "org.kde.plasma.analogclock": {
+    "drawing": "analogclock",
+    "small": "preferences-system-time"
+  },
+  "org.kde.plasma.appmenu": {
+    "drawing": "appmenu",
+    "small": "application-menu"
+  },
+  "org.kde.plasma.calendar": {
+    "drawing": "calendar",
+    "small": "view-calendar"
+  },
+  "org.kde.plasma.cameraindicator": {
+    "drawing": "cameraindicator",
+    "small": "camera-on"
+  },
+  "org.kde.plasma.clipboard": {
+    "drawing": "clipboard",
+    "small": "klipper"
+  },
+  "org.kde.plasma.devicenotifier": {
+    "drawing": "devices/drive-removable-media",
+    "small": "devices"
+  },
+  "org.kde.plasma.digitalclock": {
+    "drawing": "digitalclock",
+    "small": "org.kde.plasma.digitalclock"
+  },
+  "org.kde.plasma.lock_logout": {
+    "drawing": "lock_logout",
+    "small": "system-shutdown"
+  },
+  "org.kde.plasma.manage-inputmethod": {
+    "drawing": "manage-inputmethod",
+    "small": "keyboard-layout"
+  },
+  "org.kde.plasma.mediacontroller": {
+    "drawing": "mediacontroller",
+    "small": "mediacontrol"
+  },
+  "org.kde.plasma.notifications": {
+    "drawing": "notifications",
+    "small": "notification-inactive"
+  },
+  "org.kde.plasma.systemtray": {
+    "drawing": "systemtray",
+    "small": "org.kde.plasma.systemtray"
+  },
+  "org.kde.plasma.addons.katesessions": {
+    "drawing": "apps/kate",
+    "small": "kate-symbolic"
+  },
+  "org.kde.plasma.binaryclock": {
+    "drawing": "binaryclock",
+    "small": "org.kde.plasma.binaryclock"
+  },
+  "org.kde.plasma.calculator": {
+    "drawing": "apps/accessories-calculator",
+    "small": "accessories-calculator-symbolic"
+  },
+  "org.kde.plasma.colorpicker": {
+    "drawing": "colorpicker",
+    "small": "color-picker"
+  },
+  "org.kde.plasma.comic": {
+    "drawing": "comic",
+    "small": "org.kde.plasma.comic"
+  },
+  "org.kde.plasma.diskquota": {
+    "drawing": "diskquota",
+    "small": "disk-quota"
+  },
+  "org.kde.plasma.fifteenpuzzle": {
+    "drawing": "fifteenpuzzle",
+    "small": "fifteenpuzzle"
+  },
+  "org.kde.plasma.fuzzyclock": {
+    "drawing": "fuzzyclock",
+    "small": "org.kde.plasma.fuzzyclock"
+  },
+  "org.kde.plasma.grouping": {
+    "drawing": "grouping",
+    "small": "object-group"
+  },
+  "org.kde.plasma.keyboardindicator": {
+    "drawing": "keyboardindicator",
+    "small": "input-caps-on"
+  },
+  "org.kde.plasma.konsoleprofiles": {
+    "drawing": "apps/utilities-terminal",
+    "small": "system-run"
+  },
+  "org.kde.plasma.mediaframe": {
+    "drawing": "mediaframe",
+    "small": "folder-pictures-symbolic"
+  },
+  "org.kde.plasma.notes": {
+    "drawing": "notes",
+    "small": "org.kde.plasma.notes"
+  },
+  "org.kde.plasma.quicklaunch": {
+    "drawing": "quicklaunch",
+    "small": "preferences-desktop-icons"
+  },
+  "org.kde.plasma.timer": {
+    "drawing": "timer",
+    "small": "org.kde.plasma.timer"
+  },
+  "org.kde.plasma.userswitcher": {
+    "drawing": "userswitcher",
+    "small": "system-switch-user"
+  },
+  "org.kde.plasma.weather": {
+    "drawing": "weather",
+    "small": "weather-few-clouds"
+  },
+  "org.kde.plasma.webbrowser": {
+    "drawing": "categories/applications-internet",
+    "small": "org.kde.plasma.webbrowser"
+  },
+  "org.kde.plasma_applet_dict": {
+    "drawing": "org.kde.plasma_applet_dict",
+    "small": "accessories-dictionary"
+  },
+  "org.kde.kscreen": {
+    "drawing": "org.kde.kscreen",
+    "small": "preferences-desktop-display-randr"
+  },
+  "org.kde.plasma.battery": {
+    "drawing": "devices/battery",
+    "small": "battery-100"
+  },
+  "org.kde.plasma.brightness": {
+    "drawing": "brightness",
+    "small": "brightness-high"
+  },
+  "org.kde.plasma.dwellclicker": {
+    "drawing": "devices/input-mouse",
+    "small": "input-mouse-click-left"
+  },
+  "org.kde.plasma.keyboardlayout": {
+    "drawing": "devices/input-keyboard",
+    "small": "keyboard-layout"
+  },
+  "org.kde.plasma.kicker": {
+    "drawing": "kicker",
+    "small": "start-here-kde-symbolic"
+  },
+  "org.kde.plasma.kickoff": {
+    "drawing": "kickoff",
+    "small": "start-here-kde-symbolic"
+  },
+  "org.kde.plasma.kimpanel": {
+    "drawing": "kimpanel",
+    "small": "document-edit"
+  },
+  "org.kde.plasma.pager": {
+    "drawing": "pager",
+    "small": "preferences-desktop-virtual"
+  },
+  "org.kde.plasma.showActivityManager": {
+    "drawing": "showActivityManager",
+    "small": "preferences-desktop-activities"
+  },
+  "org.kde.plasma.showdesktop": {
+    "drawing": "places/user-desktop",
+    "small": "user-desktop-symbolic"
+  },
+  "org.kde.plasma.taskmanager": {
+    "drawing": "taskmanager",
+    "small": "org.kde.plasma.taskmanager"
+  },
+  "org.kde.plasma.trash": {
+    "drawing": "places/user-trash",
+    "small": "user-trash-symbolic"
+  },
+  "org.kde.plasma.windowlist": {
+    "drawing": "windowlist",
+    "small": "org.kde.plasma.windowlist"
+  },
+  "org.kde.plasma.networkmanagement": {
+    "drawing": "networkmanagement",
+    "small": "org.kde.plasma.networkmanagement"
+  },
+  "org.kde.plasma.volume": {
+    "drawing": "volume",
+    "small": "audio-volume-high"
+  }
+}

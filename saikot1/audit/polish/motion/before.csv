@@ -1,0 +1,17 @@
+theme,scale,factor,scenario,action,frames,present,transformed,first_visible,max_delta,max_invisible_run,overlap_frames,edge_drift_px,min_gap_px,model_error,crosses_dock,focus,end_focus
+dark,125,0,standard,win-open,60,53,1,1.0,1.0,1,0,6e-06,66.0,0.0,0,dolphin,dolphin
+dark,125,0,standard,menu-open,33,30,1,1.0,1.0,1,0,1.1e-05,7.6,0.0,0,menu,menu
+dark,125,0,standard,tray-open,34,29,1,1.0,1.0,1,0,0.0,8.0,0.0,0,tray,tray
+dark,125,0,standard,min,26,4,1,1.0,1.0,1,0,2e-06,66.0,0.0,0,desktop,desktop
+dark,125,0,standard,restore,30,28,1,1.0,1.0,1,0,2e-06,66.0,0.0,0,dolphin,dolphin
+dark,125,0,standard,win-close,38,3,1,1.0,1.0,1,0,6e-06,66.0,0.0,0,desktop,desktop
+dark,125,1,interrupt,win-open,55,48,14,0.211599,0.211599,1,0,2.8e-05,66.0,1e-07,0,dolphin,dolphin
+dark,125,1,interrupt,dock-repeat,31,31,28,1.0,0.13504,11,0,0.000102,10.326,1e-07,0,desktop/dolphin/desktop,desktop
+dark,125,1,interrupt,restore-repeat,30,30,19,0.018343,0.13504,1,0,5.7e-05,11.027,1e-07,0,dolphin/desktop/dolphin,dolphin
+dark,125,1,interrupt,win-close,37,15,14,1.0,0.207432,1,0,2.6e-05,66.0,0.0,0,desktop,desktop
+dark,125,1,standard,win-open,60,53,14,0.211599,0.211599,1,0,2.8e-05,66.0,1e-07,0,dolphin,dolphin
+dark,125,1,standard,menu-open,33,30,11,0.263612,0.263612,1,0,3e-05,7.6,1e-07,0,menu,menu
+dark,125,1,standard,tray-open,34,29,11,0.263612,0.263612,1,0,0.0,8.0,1e-07,0,tray,tray
+dark,125,1,standard,min,26,16,12,1.0,0.13504,1,0,0.000102,10.326,1e-07,0,desktop,desktop
+dark,125,1,standard,restore,30,28,14,0.146576,0.146576,1,0,6.5e-05,18.208,1e-07,0,dolphin,dolphin
+dark,125,1,standard,win-close,37,16,14,1.0,0.207432,1,0,2.6e-05,66.0,0.0,0,desktop,desktop

@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Id": "org.saiko.t1.glass",
+        "Name": "Saiko T1 Glass",
+        "Description": "Light moving through the Cachy mark above the lock screen wallpaper",
+        "Description[ru]": "Блики в стеклянном знаке Cachy поверх обоев блокировки",
+        "Authors": [{"Name": "saiko"}],
+        "License": "GPL-2.0-or-later",
+        "Version": "1.0.0"
+    }
+}

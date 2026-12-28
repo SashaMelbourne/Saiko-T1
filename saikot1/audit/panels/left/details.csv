@@ -1,0 +1,12 @@
+test,showPlayer,expanded,compactVisible,compactWidth,compactHeight,trackVisible,trackWidth,transportWidth,artVisible
+start,true,false,true,176,22,true,146,28,true
+quit,false,false,false,176,22,false,146,28,false
+start,true,false,true,176,22,true,146,28,true
+quit,false,false,false,176,22,false,146,28,false
+start,true,false,true,176,22,true,146,28,true
+open,true,true,true,176,22,true,146,28,true
+close,true,false,true,176,22,true,146,28,true
+quit,false,false,true,0,22,true,0,28,true
+start,true,false,true,176,22,true,146,28,true
+open,true,true,true,176,22,true,146,28,true
+quit,false,false,true,0,22,true,0,28,true

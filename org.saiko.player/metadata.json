@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "saiko"
+            }
+        ],
+        "Category": "Multimedia",
+        "Description": "Обложка, исполнитель и управление текущим медиаплеером",
+        "Icon": "media-playback-start",
+        "Id": "org.saiko.player",
+        "License": "GPL-2.0+",
+        "Name": "Saiko T1 · Мини-плеер",
+        "Version": "1.2.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

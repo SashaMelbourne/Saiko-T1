@@ -1,0 +1,215 @@
+menubar, .inactive menubar { background-color: transparent; }
+/* Use a single material behind the toolbar, sidebar and content. */
+toolbar, toolbar.header, toolbar.header[colorset="window"],
+.inactive toolbar.header, .inactive toolbar.header[colorset="window"] {
+    background-color: var(--window-background-color);
+    border: none;
+}
+dockwidget, splitter, toolseparator, toolbar > separator {
+    background-color: transparent;
+    border: none;
+}
+/* The view supplies the surface. Keep the sort indicator and focus outline. */
+headerviewdelegate, headerviewdelegate:disabled {
+    background-color: transparent;
+    border: none;
+}
+headerviewdelegate:hovered {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.03);
+    border-radius: @radius.item@px;
+}
+headerviewdelegate:pressed {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+}
+headerviewdelegate:visual-focus {
+    outline: @outline.width@px solid modify-color(var(--window-text-color) set-alpha 0.44);
+}
+scrollbar.vertical, scrollbar.horizontal {
+    border: none;
+    padding: 4px;
+    width: 14px;
+    height: 14px;
+}
+scrollbar > handle {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.22);
+    border: none;
+    border-radius: 6px;
+}
+scrollbar > handle:hovered, scrollbar > handle:pressed {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.4);
+}
+/* Use the Plasma stroke scale for controls; flat actions only change fill. */
+:root {
+    /* Use the palette ink as a mask. The parent supplies the actual colour. */
+    --tab-background-color: transparent;
+    --tab-open-background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+    --tab-highlight-size: 0px;
+    --button-border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.divider@);
+    --button-border-highlight: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.pressed@);
+    --button-focus: @outline.width@px solid modify-color(var(--window-text-color) set-alpha 0.44);
+}
+/* Controls share a 32 px minimum. Text and large icons can grow beyond it. */
+textfield, searchfield {
+    background-color: rgba(0,0,0,@window.contentLayer@);
+}
+button, combobox {
+    height: 32px;
+    padding: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+    spacing: 6px;
+    background-color: modify-color(var(--window-text-color) set-alpha 0.03);
+    box-shadow: none;
+}
+combobox {
+    padding-left: 9px;
+    padding-right: 6px;
+    spacing: 4px;
+    background-color: modify-color(var(--window-text-color) set-alpha @window.contentLayer@);
+}
+combobox > indicator { width: 14px; height: 14px; }
+button:hovered, combobox:hovered {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+}
+button:checked, button:pressed, combobox:pressed, combobox:checked, combobox.menu-open {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+}
+button:disabled, combobox:disabled {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.035);
+    border-color: modify-color(var(--window-text-color) set-alpha 0.055);
+}
+button.flat:disabled, combobox.flat:disabled { background-color: transparent; }
+textfield, searchfield, toolbar textfield, textarea, spinbox, combobox, button, toolbutton.raised {
+    border-radius: @radius.field@px;
+}
+textfield, searchfield, toolbar textfield, textarea, spinbox, combobox, button, frame {
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.divider@);
+}
+textfield:hovered, searchfield:hovered, toolbar textfield:hovered,
+textarea:hovered, spinbox:hovered, combobox:hovered, combobox:checked, combobox:pressed, button:hovered,
+button:checked, button:pressed, toolbutton.raised:checked, toolbutton.raised:pressed {
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.pressed@);
+}
+textfield:active-focus, searchfield:active-focus, toolbar textfield:active-focus,
+textarea:active-focus, spinbox:active-focus, combobox:visual-focus, button:visual-focus,
+button:checked:visual-focus, button:hovered:visual-focus, toolbutton.raised:visual-focus {
+    outline: none;
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha 0.44);
+}
+graphicsview focusframe {
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.divider@);
+    border-radius: @radius.item@px;
+}
+graphicsview focusframe:active-focus {
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.divider@);
+}
+graphicsview focusframe:highlighted {
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha @alpha.pressed@);
+}
+/* Keep the stock table's joined edges. Only isolated delegates get a radius. */
+itemdelegate, checkdelegate, radiodelegate, switchdelegate, swipedelegate,
+itemviewitem, graphicsview itemviewitem {
+    border-radius: @radius.item@px;
+}
+itemviewitem:hovered {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.03);
+    border: none;
+}
+itemviewitem:highlighted, itemviewitem:selected, graphicsview itemviewitem:highlighted {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+    border: none;
+}
+graphicsview focusframe:visual-focus { border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha 0.44); }
+
+/* Flat actions use borderless translucent fills while retaining a focus frame. */
+button.flat, toolbutton {
+    border: none;
+    border-radius: @radius.field@px;
+}
+button.flat:hovered, toolbutton:hovered {
+    background-color: modify-color(var(--window-text-color) set-alpha 0.03);
+    border: none;
+}
+button.flat:checked, toolbutton:checked, button.flat:pressed, toolbutton:pressed,
+toolbar.header toolbutton:checked, toolbar.header toolbutton:pressed {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+    border: none;
+}
+button.flat:visual-focus, toolbutton:visual-focus, toolbar.header toolbutton:visual-focus {
+    outline: none;
+    border: @outline.width@px solid modify-color(var(--window-text-color) set-alpha 0.44);
+}
+
+/* A tab row shares its window's glass, including fixed KMultiTabBar rows. */
+tabbar, tabbar.immutable, tabbar[direction="top"], tabbar[direction="bottom"],
+tabbar[direction="left"], tabbar[direction="right"] {
+    background-color: transparent;
+    border: none;
+}
+tabbutton.immutable { background-color: transparent; border: none; }
+tabbutton.immutable:checked, tabbutton:checked, tabbutton:highlighted {
+    background-color: var(--tab-open-background-color);
+    border: none;
+    border-radius: @radius.item@px;
+}
+
+/* Structural layers share the material painted by the top-level window.
+   A popup or modal drawer can cover text and keeps its own surface. */
+:root {
+    --saikot1-wash: modify-color(var(--window-text-color) set-alpha @window.contentLayer@);
+    --saikot1-action: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+    --saikot1-line: modify-color(var(--window-text-color) set-alpha @alpha.divider@);
+}
+tabwidget, pane, navigationtabbar, navigationtabbar.header, navigationtabbar.footer,
+scrollareacorner, tabbutton:disabled, tabbutton.immutable:disabled {
+    background-color: transparent;
+    border: none;
+}
+groupbox, scrollview.framed-background, frame[shape="box"], frame[shape="panel"],
+.inactive frame[shape="box"], .inactive frame[shape="panel"] {
+    background-color: transparent;
+    border-color: var(--saikot1-line);
+}
+card, chip, roundbutton, toolbutton.raised {
+    background-color: var(--saikot1-wash);
+    box-shadow: none;
+}
+chip:pressed, card:hovered, card:pressed, roundbutton:hovered, roundbutton:pressed,
+roundbutton:checked, toolbutton.raised:hovered, toolbutton.raised:pressed,
+tabbutton:hovered, tabbutton:pressed, navigationtabbutton:hovered,
+navigationtabbutton:checked, navigationtabbutton:pressed {
+    background-color: var(--saikot1-action);
+}
+spinbox, textarea, combobox.editable, combobox.flat.editable,
+textfield:disabled, searchfield:disabled, textarea:disabled, spinbox:disabled,
+combobox.editable:disabled, combobox.flat.editable:disabled {
+    background-color: rgba(0,0,0,@window.contentLayer@);
+}
+/* Preserve changed values, editors over cells and explicit model colours. */
+textfield.changed, textarea.changed, spinbox.changed, combobox.changed {
+    background-color: var(--changed-background);
+}
+treeviewdelegate, tableviewdelegate, treeviewdelegate:disabled, tableviewdelegate:disabled,
+monthgrid, dayofweekrow, weeknumbercolumn,
+monthgrid > label, dayofweekrow > label, weeknumbercolumn > label {
+    background-color: transparent;
+}
+monthgrid label.today {
+    background-color: var(--highlight-color);
+    color: var(--highlight-text-color);
+}
+treeviewdelegate:hovered, tableviewdelegate:hovered, itemdelegate:hovered,
+checkdelegate:hovered, radiodelegate:hovered, switchdelegate:hovered, swipedelegate:hovered {
+    background-color: var(--saikot1-wash);
+}
+treeviewdelegate.selected, tableviewdelegate.selected,
+treeviewdelegate:highlighted, tableviewdelegate:highlighted,
+itemdelegate:highlighted, checkdelegate:highlighted, radiodelegate:highlighted,
+switchdelegate:highlighted, swipedelegate:highlighted, itemdelegate:pressed,
+checkdelegate:pressed, radiodelegate:pressed, switchdelegate:pressed, swipedelegate:pressed {
+    background-color: var(--saikot1-action);
+}
+rubberband, selectionrectangle {
+    background-color: modify-color(var(--highlight-color) set-alpha 0.30);
+    border: 1px solid var(--highlight-color);
+}

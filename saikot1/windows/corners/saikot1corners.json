@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Name": "Saiko T1 Window Corners",
+        "Name[ru]": "Скругления окон Saiko T1",
+        "Description": "Use the Saiko T1 radius on floating windows and dialogs",
+        "Description[ru]": "Скруглять свободные окна и диалоги в обеих темах Saiko T1",
+        "Category": "Appearance",
+        "License": "GPL-2.0-or-later",
+        "EnabledByDefault": false
+    }
+}

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saiko T1 · UI Kit</title>
+<style>
+:root{color-scheme:dark;--base:#141414;--paper:#1e1e1e;--ink:#f3f3f3;--muted:#c8c8c8;--hair:#ffffff1a;--link:#fb9da6;--accent:#ed707d;--r:var(--radius-popup);--soft:rgba(255,255,255,.085);--pick:rgba(255,255,255,.135);--ease:cubic-bezier(.16,.7,.25,1);font:15px/1.53 Inter,system-ui,sans-serif;color:var(--ink);background:var(--base);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}button,input,select{font:inherit;color:inherit}button,a,input,select,summary{outline-offset:3px}button,a,summary{cursor:pointer}button{background:none;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .1s,opacity .12s,border-color .1s}a{color:var(--link);text-underline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #bbb}button:not(:disabled):hover,nav a:hover{background-color:var(--soft)}button:not(:disabled):active{background-color:#ffffff36}button:disabled{opacity:.5;cursor:default}b,strong,h2,h3{font-weight:550}h1{font-size:clamp(32px,3vw,44px);line-height:1.13;font-weight:600;letter-spacing:-.043em}h2{font-size:23px;line-height:1.28;letter-spacing:-.025em;margin:35px 0 14px}h3{font-size:16px;letter-spacing:-.01em}p{color:var(--muted);max-width:76ch}p+p{margin-top:12px}small,.tiny,figcaption{font-size:13px;color:var(--muted)}code,kbd,pre,.mono{font:13px/1.45 "Noto Sans Mono",monospace;font-variant-numeric:tabular-nums}code,kbd{color:#ddd}kbd{border:1px solid var(--hair);border-radius:5px;padding:1px 5px}hr{border:0;border-top:1px solid var(--hair);margin:24px 0}[hidden]{display:none!important}.i{width:1.28em;height:1.28em;flex:none;display:inline-block;background:currentColor;mask:var(--icon) center / contain no-repeat;-webkit-mask:var(--icon) center / contain no-repeat;vertical-align:-.23em}.logo .i{color:var(--link);width:35px;height:35px}.logo{display:flex;align-items:center;gap:12px;padding:0 12px 18px;font-size:20px;letter-spacing:-.035em;font-weight:620}.logo small{display:block;font:500 12px Inter,sans-serif;letter-spacing:.015em}
+aside{width:244px;position:fixed;inset:0 auto 0 0;background:#191919;border-right:1px solid var(--hair);padding:32px 16px 18px;display:flex;flex-direction:column;overflow:auto;z-index:5}
+nav .cap,.cap{color:#999;font-size:11px;letter-spacing:.095em;font-weight:600;text-transform:uppercase}nav .cap{margin:24px 13px 10px}nav a{display:flex;align-items:center;gap:12px;border-radius:var(--radius-item);color:#d6d6d6;text-decoration:none;padding:9px 12px;min-height:40px;margin-bottom:3px;font-size:14px;font-weight:480}nav a[aria-current]{background:var(--pick);color:white}nav a[aria-current] i{color:var(--link)}nav a[aria-current]:hover{background:#ffffff2d}.foot{margin-top:auto;padding:30px 12px 4px}.foot p{font-size:12px;color:#999}.foot span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px}main{margin-left:244px}article{max-width:1160px;margin:auto;padding:44px clamp(25px,4.4vw,70px) 84px}header,.row,.spread,.settings,.simple{display:flex;align-items:center;gap:12px}.spread,header,.settings,.simple{justify-content:space-between}header{margin-bottom:20px}header .cap{color:var(--link)}.btn{font-size:14px;font-weight:500;min-height:36px;border-radius:var(--radius-field);background:#252525;border:1px solid #383838;padding:6px 13px}.btn:hover{border-color:#505050}.btn .i{width:18px;height:18px}.intro{font-size:16px;line-height:1.55;margin:10px 0 26px}.caption{font-size:13px;color:#b5b5b5}.sheet,.figure,pre{background:var(--paper);border-radius:var(--r);overflow:hidden}.sheet{padding:21px 24px}.figure{display:flex;align-items:center;justify-content:center;padding:20px;position:relative;background:#1a1a1a}.figure img{display:block;max-width:100%;height:auto}.wide{padding:0}.wide img{width:100%}figcaption{margin:10px 0 16px}.sheet+.sheet,.figure+.figure,.simple+.figure{margin-top:16px}.settings{padding:17px 0;border-bottom:1px solid var(--hair)}.settings:first-child{padding-top:0}.settings:last-child{padding-bottom:0;border-bottom:0}.settings p{font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid .sheet{margin:0}.simple{align-items:flex-start;gap:24px;padding:17px 0;border-bottom:1px solid var(--hair)}.simple strong{flex:0 0 29%}.simple p{flex:1;font-size:14px}.simple:last-child{border:0}.wrap{flex-wrap:wrap}.big{font-size:28px;letter-spacing:-.025em;font-weight:550}table{border-collapse:collapse;text-align:left;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--hair);padding:13px 10px 13px 0;vertical-align:top}th{color:var(--muted);font-weight:450}tr:last-child td{border:0}td:last-child{color:#c4c4c4}td:first-child{font-weight:500}.table{overflow:auto}li{margin:10px 0;color:#ccc}.seg{display:inline-flex;gap:3px;padding:3px;background:#171717;border-radius:calc(var(--radius-field) + 3px)}.seg button{border-radius:var(--radius-field);padding:6px 13px;font-size:13px;font-weight:500}.seg button[aria-pressed=true]{background:var(--pick)}
+.desktop{height:clamp(408px,34vw,470px);position:relative;background:var(--wall) center center/cover;border-radius:20px;isolation:isolate;overflow:hidden}.desktop[data-opaque=true] .glass,.desktop[data-opaque=true] .pop{background:#252525;backdrop-filter:none}.glass,.pop{backdrop-filter:blur(20px) saturate(1);-webkit-backdrop-filter:blur(20px) saturate(1);box-shadow:0 5px 15px #0002,inset 0 1px #fff1;background:linear-gradient(180deg,#46464666,#28282875 48%);display:flex;align-items:center;gap:10px}.top{position:absolute;top:14px;left:16px;right:16px;display:grid;grid-template-columns:1fr auto 1fr}.glass{height:36px;border-radius:var(--radius-top);padding:0 15px;font:500 13px "Noto Sans",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:start}.glass .i{width:19px;height:19px}.top .sys{justify-self:end}.glass small{font:550 10px Inter,sans-serif;letter-spacing:.015em;margin-right:-5px;color:#cfcfcf}.dot{display:block;width:4px;height:4px;border-radius:50%;background:var(--link);flex:none}.dock{height:48px;border-radius:var(--radius-dock);padding:0 10px;gap:2px;position:absolute;left:50%;bottom:16px;transform:translateX(-50%)}.dock button{width:44px;height:44px;position:relative;border-radius:14px}.dock img{width:37px;height:37px}.dock button[aria-pressed=true]:before{content:"";position:absolute;top:-1px;width:10px;height:3px;border-radius:2px;background:var(--accent)}.pop{background:#191919d1;box-shadow:0 12px 32px #0003;border-radius:var(--radius-popup);position:absolute;right:16px;top:59px;display:block;width:min(460px,calc(100% - 32px));padding:10px;transform-origin:top right;animation:open var(--enter) var(--ease)}.ph{display:flex;align-items:center;gap:12px;padding:4px 8px 13px;border-bottom:1px solid var(--hair);font-size:18px;font-weight:500;letter-spacing:-.02em}.ph span{flex:1}.ph .i{width:20px;height:20px}.cells{padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:0}.cells button{height:50px;text-align:left;font:500 14.67px/1.25 Inter,sans-serif;gap:9px;padding:4px 8px;justify-content:flex-start;border-radius:var(--radius-item)}.cells .i{width:22px;height:22px}.cells button[aria-pressed=true]{background:var(--pick)}.cells button[aria-pressed=true]:hover{background:#ffffff2d}.examples{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}.wallpapers{display:flex;gap:9px;align-items:center}.wallpapers button{width:49px;height:34px;background-size:cover;background-position:center;border-radius:var(--radius-item)}.wallpapers button[aria-pressed=true]{outline:2px solid var(--link);outline-offset:2px}.miniwin{position:absolute;inset:60px 10% 78px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;border-radius:var(--radius-popup);background:var(--paper);box-shadow:0 12px 46px #0006;transform-origin:50% 80%;animation:open var(--enter) var(--ease)}.miniwin img{width:64px}.miniwin button{position:absolute;right:8px;top:8px;padding:7px;border-radius:var(--radius-field)}.miniwin p{font-size:13px}.panelhelp{font-size:13px;margin-top:12px}.tile{background:transparent;flex-direction:column;gap:8px;min-height:95px;border-radius:var(--radius-item);color:#eee;font-size:12px}.tile .i{width:29px;height:29px}.symbols{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:5px}.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}.chip{padding:8px 8px 13px;flex-direction:column;gap:3px;align-items:start;text-align:left;background:#202020;border-radius:var(--radius-popup);font-size:14px}.chip span{height:78px;border:1px solid var(--hair);display:block;width:100%;border-radius:var(--radius-field);margin-bottom:7px}.chip b,.chip code{margin-left:6px}.chip code{color:var(--muted)}.chip b{font-weight:500}.checks label{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 0}.checks label+label{border-top:1px solid var(--hair)}input{accent-color:var(--accent)}input[type=checkbox]{width:17px;height:17px;flex:none}progress{accent-color:var(--accent)}.sample{background:#191919;display:flex;gap:4px;justify-content:center;align-items:center;border-radius:var(--radius-menu);padding:12px;flex-wrap:wrap}.sample button{border-radius:var(--radius-item);height:32px;font-size:13.33px;font-weight:500;gap:5px;padding:0 7px;transition:background-color 80ms cubic-bezier(.215,.61,.355,1)}.sample button[aria-pressed]{padding-inline:13px}.sample button svg{flex:none}.sample button .i{width:19px;height:19px}.sample button[aria-pressed=true]{background:var(--pick)}.sample button[aria-pressed=true]:hover{background:#ffffff2d}.sample button:active{background:#ffffff36!important}.sample span{flex-basis:10px}.motion-stage{height:320px;position:relative;background:var(--wall) center/cover;border-radius:var(--radius-popup);overflow:hidden}.motion-stage .miniwin{inset:30px 14% 64px}.motion-stage .miniwin img{width:54px}.motion-stage .dock{bottom:8px;height:42px}.motion-stage .dock img{width:31px;height:31px}.motion-stage .dock button{width:32px;height:32px;border-radius:var(--radius-field)}.demoInput{background:#181818;border:1px solid #383838;border-radius:var(--radius-field);color:var(--ink);padding:9px 12px;min-width:0}.demoInput:focus{outline:none;border-color:#828282}.demoInput:hover:not(:focus){border-color:#505050}.fontSample{display:flex;align-items:baseline;gap:14px;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}.fontSample:last-child{margin:0}.fontSample code{color:var(--muted)}.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}.shots .figure{min-height:230px}.toast{position:fixed;inset:auto 50% 24px auto;transform:translateX(50%);background:#333;border:1px solid var(--hair);padding:10px 18px;box-shadow:0 5px 25px #0004;border-radius:var(--radius-tooltip);z-index:9;max-width:85vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#tokens p{margin-bottom:15px}pre{padding:22px;max-height:58vh;overflow:auto;white-space:pre-wrap;word-break:break-word}details{margin-top:14px}summary{color:#ccc}.typeDemo{font-weight:500;font-family:"Noto Sans",sans-serif;min-width:8ch;text-align:right}.narrow{display:none}.muted{color:var(--muted)}.end{margin-top:32px}.end a{color:var(--muted)}@keyframes open{from{transform:scale(var(--inScale,.96));opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body.still *{animation:none!important;transition:none!important}
+@media(max-width:980px){aside{width:206px;padding:25px 10px}main{margin-left:206px}article{padding:32px 24px}.desktop{height:440px}.sample{gap:7px}.sample span{display:none}.top .temps{display:none}.top{grid-template-columns:auto auto}.shots{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:735px){aside{position:sticky;top:0;width:100%;padding:10px 14px;border:0;border-bottom:1px solid var(--hair)}.logo,.foot,nav .cap{display:none}nav{display:flex;overflow:auto;gap:4px}nav a{white-space:nowrap;padding:8px 10px;min-height:34px;font-size:13px;margin:0;gap:7px}main{margin:0}article{padding:26px 16px 60px}.simple{gap:10px;display:block}.simple p{margin-top:5px}.sheet{padding:16px}.seg button{padding:6px 9px}.dock{padding:0 7px}.dock button{width:35px}.dock img{width:32px;height:32px}.wallpapers button{width:39px}.desktop{height:413px}.ph{font-size:15px}.cells button{font-size:13px;gap:7px;padding:4px;height:49px}.cells .i{width:18px;height:18px}.top{left:10px;right:10px}.glass{gap:6px;font-size:12px;padding:0 11px}.dock.glass{gap:0}.top .i{width:17px;height:17px}.pop{right:10px;width:calc(100% - 20px)}.top .weather{display:none}.wide{overflow:auto}.btn{font-size:13px}.intro{font-size:15px}.row{flex-wrap:wrap}.sample{justify-content:start}h2{font-size:21px}.figure{padding:10px}.wide{padding:0}td,th{font-size:13px}.motion-stage .miniwin{inset:24px 8% 65px}.narrow{display:inline}.desktop .dock button:nth-last-child(-n+2){display:none}}
+html,aside,nav,pre{scrollbar-width:thin;scrollbar-color:#454545 transparent}
+aside{scrollbar-width:none}.tile{overflow-wrap:anywhere;line-height:1.35;padding:5px}
+@media(min-width:736px) and (max-height:790px){aside{padding-top:22px}.logo{padding-bottom:8px}nav .cap{margin:15px 13px 8px}nav a{min-height:36px;padding:8px 12px}.foot{padding-top:18px}}
+@media(max-width:440px){header .cap{font-size:10px;letter-spacing:.02em}.btn{font-size:12px;padding:6px 9px}.desktop .top{grid-template-columns:1fr auto}.top .sys{gap:5px}.ph{gap:8px}.ph .i{width:17px;height:17px}.desktop .top .dot{display:none}.cells button{overflow-wrap:anywhere}.settings,.spread{flex-wrap:wrap}.typeDemo{text-align:left}.colors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.glass,.pop,.launcherDemo{box-shadow:0 6px 22px #0002,inset 0 1px 2px #ffffff12,inset 0 -1px 1px #ffffff08}
+.glass{background:linear-gradient(180deg,rgb(70 70 70 / var(--panel-alpha)),rgb(40 40 40 / var(--panel-alpha)) 48%)}
+.dock{--panel-alpha:var(--dock-alpha)}
+.pop,.launcherDemo{background:linear-gradient(180deg,rgb(37 37 37 / var(--popup-alpha)),rgb(25 25 25 / var(--popup-alpha)) 16px)}
+.launcherDemo{position:absolute;bottom:60px;left:8%;width:84%;max-height:250px;padding:14px;border-radius:var(--radius-popup);transform-origin:center bottom;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.launcherDemo strong{margin-inline:8px;font-size:15px}
+.launcherDemo div{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:3px;padding:6px 9px;border-radius:var(--radius-item)}
+.launcherDemo .active{background:var(--pick)}.launcherDemo div:last-child{border-top:1px solid var(--hair);border-radius:0;margin-top:9px;padding-top:10px}
+.glassPair{max-width:100%;display:block;border-radius:var(--radius-popup)}
+%%STYLES%%
+#widgetPicker{font-size:14px;min-height:36px;border:1px solid var(--hair);border-radius:9px;padding:6px 12px;background:#282828;color:#f5f5f5;max-width:100%}
+#widgetPair{align-items:start;margin-top:12px}
+#widgetPair img{width:100%;height:auto;max-height:460px;object-fit:contain}
+#widgetPair.strip{grid-template-columns:1fr}
+#widgetPair.strip img{border-radius:0}
+#widgetPair figure>div{position:relative}
+#widgetPair .marker{position:absolute;pointer-events:none;outline:2px solid #ee9052;box-shadow:0 0 0 3px #211b1780;border-radius:6px;min-width:1px}
+#desk{--face:40 40 40;--power:.072;--inner:#ffffff12;--pressed:#ffffff25}
+#desk[data-light=true]{--face:250 250 250;--power:.195;--inner:#ffffff59;--ink:#202020;--paper:#f5f5f5;--muted:#404040;--hover:#0000000f;--pick:#0000001c;--hair:#0000001a;--pressed:#00000025;color:var(--ink)}
+#desk .glass{background:rgb(var(--face) / var(--transmission));box-shadow:0 2px 6px #00000028,inset 0 1px 2px var(--inner),inset 0 -1px 2px #ffffff12;transition:background .22s}
+#desk .glass:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .205s;background:radial-gradient(114px 86px at var(--x,50%) var(--y,50%),rgb(255 255 255 / var(--power)),transparent)}
+#desk .top .glass{position:relative}
+#desk .glass:hover:after{opacity:1;transition-duration:.125s}
+#desk .glass>*{position:relative;z-index:1}
+#desk[data-light=true] .glass{background-image:linear-gradient(173deg,#ffffff12,transparent 47%,#ffffff08);box-shadow:0 2px 7px #0002,inset 1px 1px 1px #ffffff3d,inset -1px -1px 1px #ffffff24}
+@media(max-width:355px){#desk{height:432px}#desk .cells button{gap:5px;padding-inline:3px;overflow-wrap:normal}}
+#desk .pop{background:rgb(25 25 25 / var(--popup-alpha))}
+#desk[data-light=true] .glass small{color:var(--muted)}
+#desk[data-light=true] .pop{background:rgb(248 248 248 / var(--popup-alpha))}
+#desk[data-light=true] .cells button[aria-pressed=true]:hover{background:var(--pressed)}
+#desk[data-opaque=true] :is(.glass,.pop){background:rgb(var(--face));backdrop-filter:none}
+#desk[data-opaque=true] .glass:after{display:none}
+#panelPair{display:grid;gap:12px}
+#panelPair img{width:100%;display:block;border-radius:12px}
+@media (prefers-reduced-motion:reduce){#desk .glass,#desk .glass:after{transition:none}}
+</style></head>
+<body>
+<aside>
+<div class="logo">[[cachyos]]<div>saiko t1<small>UI Kit · 1.6</small></div></div>
+<nav aria-label="Разделы">
+<a href="#desktop">[[preferences-desktop-display]]Обзор</a>
+<div class="cap">Основы</div>
+<a href="#palette">[[applications-graphics]]Цвет и материал</a>
+<a href="#type">[[preferences-desktop-font]]Текст и иконки</a>
+<a href="#geometry">[[view-grid]]Размеры и ритм</a>
+<a href="#motion">[[view-refresh]]Движение</a>
+<div class="cap">Компоненты</div>
+<a href="#shell">[[view-restore]]Панели и док</a>
+<a href="#menus">[[application-menu]]Меню и трей</a>
+<a href="#windows">[[window]]Окна</a>
+<a href="#controls">[[configure]]Элементы ввода</a>
+<div class="cap">Внедрение</div>
+<a href="#tokens">[[document-edit]]Токены</a>
+<a href="#check">[[task-complete]]Проверка</a>
+</nav>
+<div class="foot"><p><span></span>Plasma 6.8 · Qt 6.12</p></div>
+</aside>
+<main><article>
+<header><div class="cap" id="currentPalette">Saiko T1 Dark</div><button class="btn" id="download">[[folder-download]]Скачать токены</button></header>
+<section id="desktop">
+<h1>Рабочий стол</h1>
+<p class="intro">Нейтральное стекло, мягкая глубина и один акцент из обоев. Цвет отмечает активность, а прозрачная подсветка показывает выбор.</p>
+<div class="desktop" id="desk">
+<div class="top">
+<div class="glass temps"><small>CPU</small>48,2 °C <span class="dot"></span><small>GPU</small>42 °C</div>
+<div class="glass"><span class="weather">[[weather-clear]] &nbsp; 12 °C</span><span class="dot"></span>21:47</div>
+<button class="glass sys" id="trayToggle" aria-label="Показать или скрыть системный лоток" aria-expanded="true">[[notifications]][[audio-volume-high]]ru [[network-wireless-100]][[go-down]]</button>
+</div>
+<div class="pop" id="popup"><div class="ph"><span>Состояние и уведомления</span>[[configure]][[pin]]</div>
+<div class="cells"><button aria-pressed="true">[[notifications]]Уведомления</button><button>[[weather-clear]]Погода</button><button>[[drive-harddisk]]Диски и устройства</button><button>[[preferences-desktop-display]]Настройка экранов</button><button>[[battery-full]]Управление питанием</button><button>[[bluetooth]]Bluetooth</button><button>[[phone]]KDE Connect</button></div></div>
+<div id="appPreview" class="miniwin" hidden><button aria-label="Закрыть пример">[[window-close]]</button><img alt=""><h3></h3><p>Образец значка · 64 × 64</p></div>
+<div class="glass dock" id="dock" aria-label="Значки приложений"></div>
+</div>
+<div class="examples"><div class="row"><div class="wallpapers"></div><code class="accentCode"></code></div><div class="seg" id="deskMode" role="group" aria-label="Палитра рабочего стола"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div><div class="seg" id="opacity"><button aria-pressed="true">Стекло</button><button aria-pressed="false">Плотный фон</button></div></div>
+<p class="panelhelp">Выберите обои и палитру. Проведите указателем по доку. Пример работает локально. Настройки KDE останутся прежними.</p>
+<h2>Док в Plasma</h2>
+<p>Кадры KWin в масштабе 200%. Сравните отражение на кромке и цвет деталей у Cachy, Dolphin и параметров системы.</p>
+<div class="seg" id="nativePair" role="group" aria-label="Обои на снимках дока">
+<button aria-pressed="true">Первый гребок</button><button aria-pressed="false">Алый ветер</button></div>
+<figure id="panelPair"><img data-shot="dock-light" alt="Док в светлой теме"><img data-shot="dock-dark" alt="Док в тёмной теме"><figcaption aria-live="polite">Зелёно-голубой акцент на двух подложках</figcaption></figure>
+<details><summary>Посмотреть рабочий стол в KWin</summary>
+<figure><img class="glassPair" id="desktopCapture" data-shot="desktop-dark" alt="Панели, док и домашняя папка в KWin"><figcaption>Снимок в тестовом сеансе с обоями «Первый гребок». Для сравнения выберите Dark или Light над снимком.</figcaption></figure></details>
+<h2>Принципы Saiko T1</h2>
+<div class="simple"><strong>Один фон на слой</strong><p>Панель отделяет команды от рабочего стола. Область содержимого плотнее боковых панелей. У виджета один внешний контур, который рисует Plasma.</p></div>
+<div class="simple"><strong>Общий оптический вес</strong><p>Высота иконки зависит от её формы. Сверяйте толщину прямой линии значка со штрихом вертикальной буквы. Сначала подберите размер, затем визуальный центр.</p></div>
+<div class="simple"><strong>Выбор сохраняется</strong><p>Наведение исчезает с уходом указателя. Выбор сохраняется, а клавиатурный фокус остаётся различимым поверх обоих состояний.</p></div>
+<div class="simple"><strong>Действие предсказуемо</strong><p>Частые действия располагаются рядом. Кнопки сохраняют размеры на протяжении перехода. Сворачивание указывает на место приложения в доке.</p></div>
+<h2>Что взяли из macOS</h2><p>Роль материала, группировку команд, оптическое согласование символов с текстом и обратную связь при движении. Числа и палитра ниже принадлежат Saiko T1. Раскладка, сочетания клавиш и поведение окон остаются привычными для KDE.</p>
+<div class="row wrap end" id="refs"></div>
+</section>
+<section id="palette" hidden><h1>Цвет и материал</h1><div class="seg paletteVariant" role="group" aria-label="Палитра"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div>
+<p class="intro">Поверхности ахроматические. Цвет из-под стекла даёт размытие, а цвет графиков, ссылок и индикаторов задают обои.</p>
+<div class="sheet"><div class="spread wrap"><div class="wallpapers"></div><small>Обои меняют четыре роли</small></div><br><div class="colors" id="dynamic"></div></div>
+<h2>Базовая палитра</h2><div class="colors" id="static"></div><p class="panelhelp">Нажмите на образец, чтобы скопировать значение HEX.</p>
+<h2>Прозрачность поверхностей</h2><div id="layers" class="table"></div>
+<h2>Цвет за стеклом</h2><p>На ярких обоях Saiko T1 снижает насыщенность размытия в KWin. Акцент рассчитывается отдельно. На тёмных обоях с умеренной цветностью сохраняется исходная насыщенность.</p>
+<div class="shots"><figure><img class="glassPair" data-shot="glass-dark" alt="Стекло поверх тёмного фона"><figcaption>Тёмный фон. Контраст значения громкости 8,6 к 1.</figcaption></figure>
+<figure><img class="glassPair" data-shot="glass-light" alt="Стекло на светлом фоне при исходной насыщенности"><figcaption>Светлый фон до коррекции. Контраст 5,0 к 1. Итоговый вид показан в разделе <a href="#windows">«Окна»</a>.</figcaption></figure></div>
+<h2>Как выбирается акцент</h2><p>Служба получает изображение основного экрана и уменьшает его до 220 пикселей по длинной стороне. Она группирует оттенки в 36 секторов и отдаёт больший вес насыщенным участкам. Для ссылок и текста яркость повышается. На серых обоях остаётся базовая бирюза.</p><p>В доке акцент меняется у логотипа CachyOS, обложки Dolphin и регуляторов настроек. Фирменные цвета других логотипов, предупреждения и цветовые метки папок сохраняются.</p>
+</section>
+<section id="type" hidden><h1>Текст и иконки</h1><p class="intro">В паре «значок + подпись» оба элемента должны выглядеть одинаково плотными. Ориентир — вертикальный штрих буквы «П» и прямая грань значка.</p>
+<div class="sheet">
+<div class="fontSample"><span class="big">Состояние и уведомления</span><code>Заголовок · системный</code></div>
+<div class="fontSample"><div class="row" style="font:500 14.67px Inter,sans-serif;gap:9px"><i class="i i-bluetooth" style="width:22px;height:22px"></i>Bluetooth</div><code>22 px / Inter 11 pt · 500</code></div>
+<div class="fontSample"><div class="row" style="font:500 13.33px Inter,sans-serif;gap:5px"><i class="i i-applications-all" style="width:19px;height:19px"></i>Приложения</div><code>19 px / Inter 10 pt · 500</code></div>
+<div class="fontSample"><div class="row"><small>CPU</small><span class="typeDemo" id="cpu">48,2 °C</span><button class="btn" id="changeCpu" aria-label="Сменить показание">[[view-refresh]]</button></div><code>Noto Sans 9 pt · 500</code></div>
+</div>
+<h2>Контроль при 125%</h2><figure><div class="figure"><img data-shot="footer" alt="Реальный нижний ряд меню приложений KDE"></div><figcaption>Снимок Plasma. Штрих сетки приложений около 1,75 физического пикселя, вертикали «П» около 1,8. Замер учитывает сглаживание.</figcaption></figure>
+<p>Размеры значка и текста задаются разными единицами. Измеряйте результат после масштабирования. Отключите привязку к стандартным размерам иконок только там, где она мешает согласованию, как в нижнем ряду Cachy.</p>
+<h2>Имена значков</h2><p>Нажмите на образец для копирования имени ресурса. Контур на сетке 24 × 24 имеет базовую толщину 1,75. При сборке контуры замыкаются для корректной перекраски в GTK.</p><br>
+<div id="iconList" class="symbols"></div>
+</section>
+<section id="geometry" hidden><h1>Размеры и ритм</h1><p class="intro">Все размеры даны в логических пикселях KDE. Масштаб устройства применяется один раз. При дробном масштабе выровняйте суммарную яркость соседних рядов.</p>
+<div class="sheet"><div class="spread wrap"><h3>Масштаб экрана</h3><div class="seg" id="scales"><button>100%</button><button aria-pressed="true">125%</button><button>150%</button><button>200%</button></div></div><br><div id="scaled" class="table"></div></div>
+<h2>Радиусы</h2><p>У поля, строки и кнопки один радиус. Для вложенных поверхностей вычитаем отступ из внешнего радиуса. Например, у контекстного меню с радиусом 14 px и полями 6 px подсветка повторяет его угол с радиусом 8 px. У дока и верхних панелей радиус равен половине высоты.</p><div id="radii" class="table"></div>
+<h2>Расположение</h2>
+<div class="simple"><strong>Оптический центр</strong><p>Учитывайте прозрачную область внутри значка. У крайних приложений дока сравнивайте расстояния до видимого края пиктограммы. Числовые отступы могут отличаться.</p></div>
+<div class="simple"><strong>Внутренние поля</strong><p>Сначала резервируйте место под подпись, затем вокруг неё добавляйте воздух. Вкладка в Cachy имеет 13 px полей с каждой стороны, подсветка отступает внутрь на 3 px.</p></div>
+<div class="simple"><strong>Разделение групп</strong><p>Сначала используйте свободное пространство. Если граница нужна, рисуйте её один раз. На стекле разделитель рисуется белым при 10,5%, толщина 1 px. Для разделителей настроек Kirigami контраст рамки 0,09 даёт #333333 на фоне #202020.</p></div>
+</section>
+<section id="shell" hidden><h1>Панели и док</h1><p class="intro">У верхних панелей и дока один материал. По краю мягкий перепад яркости, подложка сохраняет оттенок обоев. Нижняя часть без тёмной полосы.</p>
+<figure><div class="figure wide"><img data-shot="shell" alt="Нативные компоненты Plasma, индикаторы, шкалы и подсказки"></div><figcaption>Примеры KSvg и Plasma при 125%. Для рендера выбрана базовая палитра.</figcaption></figure>
+<h2>Подсказки панелей</h2>
+<figure><div class="figure wide"><img data-shot="panel-tips" alt="Подсказка кнопки паузы под тёмной и светлой панелями"></div><figcaption>Снимки Plasma при 125%. От кромки панели до подсказки 10 логических пикселей. Такой же зазор у дока.</figcaption></figure>
+<p>У каждой кнопки одна подсказка. Подпись плеера меняется при переходе с названия на кнопку. На панели высотой 36 px у подсветки по 5 px сверху, снизу и вдоль торцов. У стекла радиус 18 px. Оба конца подсветки закруглены одинаково, радиус 13 px. Область нажатия кнопки сохраняется. Точка между температурой и временем стоит посередине между видимыми символами.</p>
+<div class="spread wrap"><h2><label for="widgetPicker">Виджеты Plasma</label></h2><select id="widgetPicker"></select></div>
+<div class="shots" id="widgetPair" aria-live="polite">
+<figure><div><img class="glassPair" id="widgetDark" alt=""><span class="marker" hidden></span></div><figcaption>Тёмная тема</figcaption></figure>
+<figure><div><img class="glassPair" id="widgetLight" alt=""><span class="marker" hidden></span></div><figcaption>Светлая тема</figcaption></figure>
+</div>
+<p class="panelhelp">Начальные состояния в plasmawindowed при 125%. Подложка тестового окна непрозрачная. Системные службы, сеть и личные данные в этом сеансе недоступны. Цвета игры показаны до применения профиля.</p>
+<h2>Состояния приложения</h2><div class="simple"><strong>Запуск</strong><p>Пока приложение стартует, на значок не накладывается обводка-индикатор. Счётчики остаются доступны. Белая точка отмечает запущенную задачу.</p></div>
+<div class="simple"><strong>Активность и прогресс</strong><p>Короткий маркер отмечает активное окно. У загрузки отдельная шкала с заполнением от 0 до 100%. Различайте эти сигналы формой и положением.</p></div>
+<div class="simple"><strong>Карточки виджетов</strong><p>Единая подложка и размытие принадлежат Plasma. CPU, GPU, RAM и VRAM получают один цвет ссылки из палитры. У предупреждений сохраняется смысловой цвет.</p></div>
+<div class="simple"><strong>Календарь и уведомления</strong><p>У событий сохраняется собственный цвет. Для событий без цвета и таймера уведомлений предусмотрен акцент. Критическая отметка независима.</p></div>
+</section>
+<section id="menus" hidden><h1>Меню и трей</h1><p class="intro">Вкладки, действия и системные пункты различаются компоновкой. При наведении меняется плотность фона без скачка размера.</p>
+<div class="sample" id="footer"><button aria-pressed="true">[[applications-all]]Приложения</button><button aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><path d="M17.5 6.5 14 14 6.5 17.5 10 10Z"/><path fill="currentColor" stroke="none" d="M17.5 6.5 14 14 10 10Z"/></svg>Точки входа</button><span></span><button>[[system-suspend]]Сон</button><button>[[system-reboot]]Перезагрузка</button><button>[[system-shutdown]]Выключение</button><button aria-label="Управление сеансами">[[system-log-out]]</button></div>
+<p class="panelhelp">Наведите указатель, нажмите кнопку или перейдите клавишей Tab. Все действия в примере демонстрационные.</p>
+<h2>В самой оболочке</h2><figure><div class="figure"><img data-shot="footer" alt="Нижний ряд Cachy с выбранной вкладкой"></div></figure>
+<div class="shots end"><figure><div class="figure"><img data-shot="tray" alt="Трей KDE, две колонки и семь пунктов"></div><figcaption>Сетка трея. Значок 22 px, зазор 9 px, строка от 50 px, до двух строк подписи.</figcaption></figure>
+<figure><div class="figure"><img data-shot="menu" alt="Нативное контекстное меню с выделенной командой"></div><figcaption>Контекстное меню Union. Внешний радиус 14 px, внутренний 8 px, шаг команды 28 px.</figcaption></figure></div>
+<h2>Правила поведения</h2><p>Вкладки показывают выбор компактной нейтральной подложкой. Наведение работает на вкладках, кнопках питания и дополнительном меню. Уход указателя возвращает сохранённый выбор. При наведении и выборе категории подсветка отступает от краёв колонки на 12 px с каждой стороны. Нажимать можно на всю строку.</p>
+</section>
+<section id="windows" hidden><h1>Окна</h1><p class="intro">Заголовок и инструменты лежат на одном стекле. Под файлами фон плотнее. Оттенок приходит от того, что находится за окном.</p>
+<div class="spread wrap"><h2>Dolphin в KWin</h2><div class="seg" id="windowWall"><button aria-pressed="true" data-window="dolphin">Аметист</button><button aria-pressed="false" data-window="dolphin-sunset">Закат</button></div></div>
+<figure><div class="figure wide"><img id="windowPicture" data-shot="dolphin" alt="Dolphin с полупрозрачными заголовком, навигацией, адресом и списком папок"></div><figcaption id="windowCaption" aria-live="polite">KWin, 125%. Для фиолетовых обоев насыщенность размытия составляет 88%.</figcaption></figure>
+<details><summary>Сравнить с базовым окном Breeze</summary><figure><div class="figure wide"><img data-shot="window" alt="Тестовое окно с непрозрачными панелями"></div><figcaption>Проверочный макет Qt и KDecoration3, масштаб 125%. Файлы вымышлены.</figcaption></figure></details>
+<div class="simple"><strong>Заголовок</strong><p>Системная рамка Aurorae v2 с радиусом 12 px сверху. Зона кнопки 30 × 30 px, подсветка 24 × 24 px. До трёх внешних краёв от подсветки по 6 px. В развёрнутом окне целевую область можно нажать у самого края.</p></div>
+<div class="simple"><strong>Панель действий</strong><p>Навигация слева, путь и поиск в середине, действия с содержимым рядом. Разделяйте группы промежутками. Избегайте второй рамки вокруг области поиска.</p></div>
+<div class="simple"><strong>Боковая панель</strong><p>Минимальная ширина 220 px. Отступ по бокам 12 px, сверху и снизу 8 px. Шаг строки от 36 px. Ручка прокрутки занимает 6 px, её фон пропускает цвет подложки.</p></div>
+<div class="simple"><strong>Путь и файлы</strong><p>Поле пути затемняет стекло на 21%. Под сеткой слой #1B1B1B с непрозрачностью 42%. Контур поля и рамка плитки используют белый при 10,5%. Стык с навигацией виден по смене плотности.</p></div>
+<div class="spread wrap"><h2>Настройки виджета</h2><div class="seg" id="settingsExamples" aria-label="Пример настроек"><button aria-pressed="true" data-example="widget-settings">Тёмная</button><button aria-pressed="false" data-example="widget-light">Светлая</button><button aria-pressed="false" data-example="widget-dropdown">Список</button></div></div>
+<figure><div class="figure wide"><img data-shot="widget-settings" id="settingsPicture" alt="Настройки виджета Plasma в KWin"></div><figcaption id="settingsCaption" aria-live="polite">Тёмная Saiko T1 при 125%. Общий слой с непрозрачностью 68% объединяет шапку, боковую панель и форму. За миниатюрами продолжается стекло окна.</figcaption></figure>
+<div class="simple"><strong>Кнопки и поля выбора</strong><p>Базовая высота 32 px, радиус 8 px. Стрелка остаётся внутри поля. У кнопки действия заливка выражена чуть сильнее. При наведении меняются заливка и контур. Клавиатурный фокус заметнее наведения.</p></div>
+<div class="simple"><strong>Раскрытый список</strong><p>Внутри окна используйте плотный фон с радиусом 14 px. Вложенное меню перекрывает текст формы. Выбор обозначает полупрозрачная подложка с радиусом 8 px.</p></div>
+<div class="spread wrap"><h2>Системные окна</h2><div class="seg" id="glassViews" aria-label="Системное окно"><button aria-pressed="true" data-view="display">Экраны</button><button aria-pressed="false" data-view="system">Значки</button><button aria-pressed="false" data-view="fonts">Шрифты</button><button aria-pressed="false" data-view="open">Выбор файла</button></div><div class="seg" id="glassModes" aria-label="Оформление системного окна"><button aria-pressed="true" data-mode="dark">Тёмная</button><button aria-pressed="false" data-mode="light">Светлая</button></div></div>
+<figure><div class="figure wide"><img data-shot="display-dark" id="glassPicture" alt="Настройка экранов в тёмной теме"></div><figcaption id="glassCaption" aria-live="polite">Два монитора, масштаб 125%. За боковой панелью, схемой и формой видно одно стекло. У кнопок и полей свои полупрозрачные подложки.</figcaption></figure>
+<div class="simple"><strong>Меню и подсказки</strong><p>Для отдельного окна Qt размытие повторяет скругление 14 px. Непрозрачность меню составляет 79% в тёмной теме и 84% в светлой. Для подсказок это 75% и 82%. У всплывающей панели GTK заливка плотнее, 90% и 92%. Указатель повторяет цвет панели.</p></div>
+<div class="simple"><strong>Поиск и быстрый ответ</strong><p>В KRunner, Cachy, буфере обмена и уведомлениях поле добавляет нейтральную заливку 24%. Наведение слегка меняет её плотность. Фокус выделяется линией в 1 px.</p></div>
+<h2>Границы поддержки</h2><p>В глобальных темах KDE выберите Saiko T1 Dark или Light. KWin оформляет системные заголовки и размывает фон за окном. Стиль Qt отвечает за совместимые окна KDE, формы настроек виджетов и типовые страницы системных параметров. В Konsole фон терминала задаёт активный профиль. Собственные рамки программ и нестандартные страницы могут отличаться. GTK использует полупрозрачную заливку без отдельного запроса размытия.</p>
+</section>
+<section id="controls" hidden><h1>Элементы ввода</h1><p class="intro">Каждая граница описывает одно состояние. Указатель, нажатие и фокус не создают стопку рамок.</p>
+<figure><div class="figure wide"><img data-shot="controls" alt="Нативные кнопки, выбор, шкалы и поля Saiko T1"></div><figcaption>Нативные компоненты Plasma при масштабе 125%.</figcaption></figure>
+<h2>Проверка состояний</h2><div class="sheet"><div class="row wrap"><input class="demoInput" aria-label="Поиск по примеру" placeholder="Поиск по папкам"><button class="btn" id="sampleOK">Применить</button><button class="btn" disabled>Недоступно</button></div><p class="panelhelp">Переместите фокус в поле клавишей Tab, затем наведите на него указатель.</p></div>
+<div class="table" id="states"></div>
+<h2>Контраст и смысл</h2><p>У обычной кнопки и поля радиус 8 px. Флажок показывает выбор галочкой, переключатель — положением ручки. Ошибку обозначайте также значком или текстом. Для обычной надписи целевое отношение контраста к фактическому фону составляет не менее 4,5 к 1.</p>
+</section>
+<section id="motion" hidden><h1>Движение</h1><p class="intro">Движение объясняет, откуда появилось окно и куда оно свернулось. Короткие переходы не должны задерживать повторный клик.</p>
+<div class="motion-stage">
+<div id="motionWin" class="miniwin"><img alt="Dolphin"><h3>Dolphin</h3><button aria-label="Закрыть окно" id="motionX">[[window-close]]</button></div>
+<div class="launcherDemo" id="motionMenu" aria-hidden="true" hidden>
+<strong>Приложения</strong>
+<div class="active">[[applications-all]]Все приложения</div>
+<div>[[user-home]]Домашняя папка</div>
+<div>[[configure]]Параметры системы</div>
+<div>[[system-suspend]]Сон</div>
+</div>
+<div class="glass dock"><button aria-label="Меню Cachy" aria-expanded="false" aria-controls="motionMenu" id="motionLauncher"><img alt=""></button><button aria-label="Восстановить Dolphin" id="motionDock"><img alt=""></button></div></div>
+<div class="examples"><div class="row wrap"><button class="btn" data-act="open">Открыть</button><button class="btn" data-act="min">Свернуть</button><button class="btn" data-act="restore">Вернуть</button><button class="btn" data-act="close">Закрыть</button></div><label class="row"><input type="checkbox" id="reduce">Меньше движения</label></div>
+<p class="panelhelp">Нажмите значок Cachy в доке, чтобы открыть и закрыть меню. В рабочей среде переходы выполняет KWin.</p>
+<div id="durations" class="table"></div>
+<h2>Правила</h2><p>Окно появляется с небольшим увеличением до 100% и плавным затуханием скорости. При закрытии оно чуть уменьшается. При сворачивании окно сохраняет пропорции и оставляет 10 px до границы дока. Меню Cachy, лоток, календарь, погода и другие виджеты раскрываются целиком. Ближайшая к панели кромка остаётся на месте, поэтому подписи и скругления видны в движении.</p><p>При отключении анимаций итоговое состояние должно быть видно сразу. Не полагайтесь на движение как на единственное объяснение результата действия.</p>
+<h2>Запуск сеанса</h2><figure><div class="figure"><img data-shot="splash" alt="Заставка Cachy с тремя активными точками"></div><figcaption>Три точки отражают фактические стадии загрузки Plasma. Цвет берётся из палитры KDE.</figcaption></figure>
+</section>
+<section id="tokens" hidden><h1>Токены</h1><div class="seg paletteVariant" role="group" aria-label="Палитра"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div><p class="intro">Исходные значения для генератора темы. Для Dark используется saikot1/tokens.json, для Light — saikot1/light/tokens.json. Акцент здесь базовый, он меняется после запуска службы обоев.</p><div class="row wrap"><input type="search" class="demoInput" id="filter" placeholder="Например, footerIcon" aria-label="Фильтр по имени или значению"><button class="btn" id="copyTokens">[[edit-copy]]Скопировать JSON</button></div><pre id="json"></pre>
+<h2>Как внести изменение</h2><ol><li>Измените значение в <code>saikot1/tokens.json</code> или нужный шаблон в <code>saikot1/templates/</code>.</li><li>Из корня проекта запустите <code>python3 -B saikot1/build.py</code>. Пересоберите нативные примеры затронутых компонентов.</li><li>Проверьте состояния при 100, 125, 150 и 200%. Запустите <code>python3 -B saikot1/kit/build.py</code> и соберите архив командой <code>bash saikot1/package.sh</code>.</li></ol></section>
+<section id="check" hidden><h1>Проверка</h1><p class="intro">Пройдите сценарии на тёмных и ярких обоях. Список предназначен для ручной проверки нового компонента.</p>
+<div class="spread"><div class="row"><progress id="done" value="0" max="9"></progress><span id="counter"></span></div><button class="btn" id="clear">Сбросить</button></div><br><div class="sheet checks" id="checks"></div>
+<h2>Совместимость</h2><p>Проверены Plasma 6.8.4 и Qt 6.12.1. При обновлении Plasma повторите проверку внутренних элементов меню, календаря и уведомлений. Свободные окна и диалоги получают радиус 12 px, если в системе собран модуль Saiko T1 Window Corners. Без него Aurorae скругляет верхние углы. Встроенной рамкой обзора KWin и макетами входа, блокировки и выхода управляет система.</p>
+<h2>Источники и материалы</h2><p>Основные подходы взяты из Apple Human Interface Guidelines. В справочнике используются собственные значки Saiko T1, типографика Inter и Noto Sans, компоненты KDE. Список разделов Apple доступен в <a href="#desktop">обзоре</a>.</p><details><summary>Демонстрационные обои и лицензия</summary><p>Metal, OrangeFeathers, GreenFeathers, PurpleFeathers из <a href="https://github.com/cachyos/cachyos-wallpapers" target="_blank" rel="noopener">CachyOS Wallpapers</a>, версия пакета r23.964263e-1. Для руководства подготовлены уменьшенные копии WebP. Лицензия пакета GPL-1.0-only.</p><pre>%%LICENSE%%</pre></details>
+</section>
+</article></main><div hidden role="status" class="toast" id="toast"></div>
+<script>
+'use strict';
+const day=%%DAY%%, lightApps=%%LIGHTAPPS%%;
+const t=%%THEME%%, shots=%%SHOTS%%, apps=%%APPS%%, walls=%%WALLS%%;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const body=document.body, style=document.documentElement.style, alpha=t.alpha,m=t.motion;
+for(const name of ['panel','dock','popup']) style.setProperty('--'+name+'-alpha',alpha[name]);
+const pct=v=>(v*100).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const table=(id,head,rows)=>{$(id).innerHTML='<table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>'};
+let timer;
+function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,1900)}
+async function copy(value){try{await navigator.clipboard.writeText(value)}catch(e){let input=document.createElement('textarea');input.value=value;body.append(input);input.select();let ok=document.execCommand('copy');input.remove();if(!ok)return toast('Выделите значение и нажмите Ctrl+C')}toast('Скопировано')}
+function route(){const hash=location.hash.substring(1),selected=$$('section').find(el=>el.id===hash)||$('#desktop');
+$$('section').forEach(el=>el.hidden=el!==selected);$$('nav a').forEach(a=>{if(a.hash==='#'+selected.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+document.title=selected.querySelector('h1').textContent+' · Saiko T1';window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+$$('[data-shot]').forEach(img=>img.src=shots[img.dataset.shot]);
+const widgetSamples=%%WIDGETS%%, widgetPicker=$('#widgetPicker');
+for (const [key,[name]] of Object.entries(widgetSamples).sort((a,b)=>a[1][0].localeCompare(b[1][0],'ru'))) {
+  widgetPicker.add(new Option(name,key));
+}
+const widgetNote=$('#widgetPair').nextElementSibling, initialNote=widgetNote.textContent;
+function showWidget() {
+  const [name,dark,light]=widgetSamples[widgetPicker.value];
+  const shell=Array.isArray(dark), strip=shell && !dark[0].startsWith('shell-desktop');
+  $('#widgetPair').classList.toggle('strip',strip);
+  for (const [img,src,variant] of [[$('#widgetDark'),dark,'тёмной'],[$('#widgetLight'),light,'светлой']]) {
+    img.src=shell?shots[src[0]]:src;
+    img.alt=name+' в '+variant+' теме';
+    const mark=img.nextElementSibling;
+    mark.hidden=!strip;
+    if(strip) Object.assign(mark.style,{left:src[1]+'%', top:src[2]+'%', width:src[3]+'%', height:src[4]+'%'});
+  }
+  const note={
+    panelspacer:'Разделитель занимает свободное место между виджетами.',
+    marginsseparator:'У разделителя полей нет видимого значка. Отмечено его положение.',
+    kimpanel:'Для панели метода ввода использованы два тестовых значка.',
+    weather:'Показано состояние без прогноза.'
+  };
+  widgetNote.textContent=shell ? 'Plasma при масштабе 125% в изолированном сеансе без размытия KWin. '+
+    (strip?'Рамка показывает границы виджета на снимке. ':'')+(note[widgetPicker.value]||'') : initialNote;
+}
+widgetPicker.addEventListener('change',showWidget);
+widgetPicker.value='analogclock';
+showWidget();
+const settingButtons=$$('#settingsExamples button');
+const captions=[
+  $('#settingsCaption').textContent,
+  'Светлая Saiko T1 при 125%. Нейтральная основа #F5F5F5 при 72%, тёмные значки и текст. У кнопок поверх изображений есть своя защитная подложка.',
+  'Вложенный список в Plasma. У него нет отдельного размытия, поэтому фон непрозрачен. Скругление выделения повторяет внутреннюю кромку меню.'
+];
+settingButtons.forEach((b,i)=>b.onclick=()=>{
+  select(settingButtons,b);
+  $('#settingsPicture').src=shots[b.dataset.example];
+  $('#settingsCaption').textContent=captions[i];
+});
+const wallButtons=$$('#windowWall button');
+const glassViews=$$('#glassViews button'), glassModes=$$('#glassModes button');
+const views={
+  display:['Настройка экранов',$('#glassCaption').textContent],
+  system:['Значки','Галерея лежит на том же стекле, что шапка и навигация. Карточки предпросмотра сохраняют свой фон.'],
+  fonts:['Шрифты','Поля, кнопки и выпадающие списки используют нейтральный тон. Стрелки остаются внутри полей.'],
+  open:['Выбор файла','Панель, путь и список лежат на одном стекле. В боковой панели значки по 20 px, в панели действий — по 18 px. Отступы разделяют группы, стрелка у названия колонки показывает порядок сортировки.']
+};
+for(const group of [glassViews,glassModes]) group.forEach(button=>button.onclick=()=>{
+  select(group,button);
+  const view=$('#glassViews [aria-pressed="true"]').dataset.view;
+  const mode=$('#glassModes [aria-pressed="true"]').dataset.mode;
+  const pic=$('#glassPicture');
+  pic.src=shots[view+'-'+mode];
+  pic.alt=views[view][0]+(mode==='dark'?' в тёмной теме':' в светлой теме');
+  $('#glassCaption').textContent=views[view][1];
+});
+wallButtons.forEach(b=>b.onclick=()=>{
+  select(wallButtons,b);$('#windowPicture').src=shots[b.dataset.window];
+  $('#windowCaption').textContent=b.dataset.window==='dolphin'?'KWin, 125%. Для фиолетовых обоев насыщенность размытия составляет 88%.':'KWin, 125%. На оранжевых обоях насыщенность размытия снижается до 20%.';
+});
+function select(items,active){items.forEach(el=>el.setAttribute('aria-pressed',el===active))}
+function colors(el,labels,data){$(el).replaceChildren();for(const [key,name] of Object.entries(labels)){let c=document.createElement('button');const value=data[key];c.className='chip';c.innerHTML='<span style="background:'+value+'"></span><b>'+name+'</b><code>'+value.toUpperCase()+'</code>';c.onclick=()=>copy(value);$(el).append(c)}}
+let desktopLight=false, currentWall=0;
+const previewDesk=$('#desk'), deskMode=$$('#deskMode button');
+const variantGroups=[deskMode,...$$('.paletteVariant').map(el=>Array.from(el.children))];
+variantGroups.forEach(group=>group.forEach((b,i)=>b.onclick=()=>{
+  variantGroups.forEach(btns=>select(btns,btns[i]));
+  desktopLight=!!i;changeWall(currentWall);$('#filter').dispatchEvent(new Event('input'));
+}));
+$$('#desk .glass').forEach(el=>el.addEventListener('pointermove',ev=>{
+    const rect=el.getBoundingClientRect();
+    el.style.setProperty('--x',(ev.clientX-rect.left)+'px');
+    el.style.setProperty('--y',(ev.clientY-rect.top)+'px');
+}));
+const pairModes=$$('#nativePair button');
+pairModes.forEach((b,i)=>b.onclick=()=>{
+  select(pairModes,b);
+  $$('#panelPair img').forEach((img,q)=>{img.src=shots[(i?'gust':'dock')+(q?'-dark':'-light')]});
+  $('#panelPair figcaption').textContent=i?'Красный акцент из живых обоев «Алый ветер · Порыв»':'Зелёно-голубой акцент на двух подложках';
+});
+function changeWall(idx){
+currentWall=idx;
+const w=walls[idx],pal=desktopLight?w.light:w, tokens=desktopLight?day:t;
+$('#desktopCapture').src=shots[desktopLight?'desktop-light':'desktop-dark'];
+previewDesk.dataset.light=desktopLight;$('#currentPalette').textContent=tokens.name;
+for(const name of ['accent','link'])previewDesk.style.setProperty('--'+name,pal[name]);
+previewDesk.style.setProperty('--popup-alpha',tokens.alpha.popup);
+$$('#desk .glass').forEach((el,j)=>{
+ const pos=['top:left','top:center','top:right','bottom:center'][j],extra=pal.shades[pos]/100;
+ const a=tokens.alpha[el.id==='dock'?'dock':'panel'];
+ el.style.setProperty('--transmission',extra<0?a*(1+extra):a+(1-a)*extra);
+});
+style.setProperty('--wall','url("'+w.url+'")');style.setProperty('--link',w.link);style.setProperty('--accent',w.accent);
+$$('#dock button').forEach((b,i)=>{const key=Object.keys(apps)[i],src=pal.adaptive[key]||(desktopLight?lightApps:apps)[key];b.firstChild.src=src;if(b.getAttribute('aria-pressed')==='true')$('#appPreview img').src=src});
+$('#motionDock img').src=w.adaptive.dolphin||apps.dolphin;
+$('#motionWin img').src=w.adaptive.dolphin||apps.dolphin;
+if (!$('#appPreview img').getAttribute('src')) $('#appPreview img').src=apps.dolphin;
+$('#motionLauncher img').src=w.adaptive.cachyos||apps.cachyos;
+$$('.accentCode').forEach(c=>c.textContent=(c.closest('#desktop')?pal:w).accent.toUpperCase());$$('.wallpapers').forEach(group=>select([...group.children],group.children[idx]));
+colors('#dynamic',{accent:'Маркер',link:'Ссылка',accentText:'Активный текст',visited:'Посещённая'},pal);setPaletteTable(tokens)}
+$$('.wallpapers').forEach(group=>walls.forEach((w,i)=>{const b=document.createElement('button');b.title=w.title;b.setAttribute('aria-label',w.title);b.style.backgroundImage='url("'+w.url+'")';b.onclick=()=>changeWall(i);group.append(b)}));changeWall(0);
+function setPaletteTable(t){
+const alpha=t.alpha;
+colors('#static',{canvas:'Содержимое',window:'Окно',panel:'Панель',popup:'Меню',selection:'Выбор KDE',text:'Текст',secondary:'Подпись',success:'Успех',warning:'Внимание',danger:'Ошибка'},t.color);
+table('#layers',['Слой','Непрозрачность','Роль'],[['Док',pct(alpha.dock),'Нижняя панель, 48 px'],['Верхние панели',pct(alpha.panel),'Строка состояния, 36 px'],['Карточка',pct(alpha.popup),'Отдельная плавающая поверхность'],['Подсказка',pct(alpha.tooltip),'Короткий текст на стекле'],['Меню Qt',pct(alpha.menu),'Команды поверх окна'],['Заголовок и панели окна',pct(t.window.chrome),'Стекло поверх фона'],['Сетка файлов',pct(t.window.contentLayer),'Дополнительный слой поверх стекла'],['Поле пути',pct(t.window.fieldLayer),'Затемнение поверх стекла']]);
+}
+const toggle=$('#trayToggle'),app=$('#appPreview'),pop=$('#popup');
+function openTray(show){app.hidden=true;pop.hidden=!show;toggle.setAttribute('aria-expanded',show);select($$('#dock button'),null)}
+toggle.onclick=()=>openTray(pop.hidden);
+const names=['CachyOS','Dolphin','Firefox','Konsole','ChatGPT','Steam','Telegram','Spotify','Параметры системы'];
+Object.values(apps).forEach((src,i)=>{const b=document.createElement('button');b.title=names[i];b.setAttribute('aria-label',names[i]);b.innerHTML='<img alt="">';b.firstChild.src=src;b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';openTray(false);if(was)return;select($$('#dock button'),b);app.hidden=false;app.querySelector('img').src=b.firstChild.src;app.querySelector('h3').textContent=names[i]};$('#dock').append(b)});
+$('#appPreview button').onclick=()=>openTray(true);document.addEventListener('keydown',e=>{if(e.key==='Escape')openTray(false)});
+$$('#opacity button').forEach((b,i)=>b.onclick=()=>{select($$('#opacity button'),b);$('#desk').dataset.opaque=!!i});
+$$('.cells button').forEach(b=>b.onclick=()=>select($$('.cells button'),b));
+const refs={'designing-for-macos':'macOS','materials':'Материалы','toolbars':'Панели','typography':'Типографика','sf-symbols':'Символы','menus':'Меню','focus-and-selection':'Фокус','motion':'Движение','accessibility':'Доступность'};
+for(const [slug,name] of Object.entries(refs)){const a=document.createElement('a');a.textContent=name;a.href='https://developer.apple.com/design/human-interface-guidelines/'+slug+'/';a.target='_blank';a.rel='noopener';a.style.fontSize='14px';$('#refs').append(a)}
+let reading=0;$('#changeCpu').onclick=()=>$('#cpu').textContent=['48,2 °C','51,7 °C','99,1 °C','100,0 °C'][++reading%4];
+for(const name of ['applications-all','application-menu','configure','notifications','network-wireless-100','system-suspend','system-reboot','system-shutdown','edit-find','window-close','window-maximize','window-minimize','go-home','user-home','drive-harddisk','bluetooth']){
+ const b=document.createElement('button');b.className='tile';b.innerHTML='<i class="i i-'+name+'"></i>'+name.replace('network-wireless-100','Wi-Fi');b.onclick=()=>copy(name+'-symbolic');b.title=name+'-symbolic';$('#iconList').append(b)}
+function scales(scale){const s=t.space;table('#scaled',['Элемент','Логические px','Физические px'],[['Граница',t.outline.width],['Зазор в Cachy',s.footerGap],['Значок в Cachy',s.footerIcon],['Значок в трее',s.trayIcon],['Подсветка кнопки',s.footerHeight],['Ячейка трея',s.trayRow],['Верхняя панель',36],['Док',48]].map(([k,v])=>[k,v,(v*scale).toLocaleString('ru-RU')]))}
+scales(1.25);$$('#scales button').forEach(b=>b.onclick=()=>{select($$('#scales button'),b);scales(parseInt(b.textContent)/100)});
+const radiusNames={header:'Верх окна',dock:'Док',top:'Панели',popup:'Карточка',tooltip:'Подсказка',item:'Строка и вкладка',field:'Поля и кнопки',menu:'Меню Qt'};
+table('#radii',['Группа','Радиус','Где используется'],Object.entries(t.radius).map(([k,v])=>[k,v+' px',radiusNames[k]]));
+const buttons=$$('#footer button');buttons.forEach((b,i)=>b.onclick=()=>{if(i<2)select(buttons.slice(0,2),b);else toast('Пример · '+(b.textContent||b.getAttribute('aria-label')))});
+table('#states',['Состояние','Строка или вкладка','Контур кнопки'],[['Покой','Прозрачная',t.outline.normal],['Наведение',pct(alpha.highlight)+' белого',t.outline.hover],['Выбрано',pct(alpha.selected)+' белого',t.outline.hover],['Выбор + указатель',pct(alpha.selectedHover)+' в Cachy',t.outline.hover],['Нажатие',pct(alpha.pressed)+' в Cachy','По типу элемента'],['Фокус с клавиатуры','Независимый признак',t.outline.focus]]);
+$('#sampleOK').onclick=()=>toast('Образец активной кнопки');
+style.setProperty('--enter',m.windowDuration+'ms');style.setProperty('--inScale',m.openScale);
+const win=$('#motionWin');changeWall(0);
+const reduce=$('#reduce');reduce.checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+reduce.onchange=()=>body.classList.toggle('still',reduce.checked);reduce.onchange();
+let animation, dockMove=false, showing=true;
+const launcher=$('#motionLauncher'), menu=$('#motionMenu');
+let menuAnim, expanded=false;
+function showMenu(open) {
+ if(expanded===open) return;
+ expanded=open;
+ launcher.setAttribute('aria-expanded',String(open));
+ if(menuAnim?.playState==='running'&&!reduce.checked){menuAnim.reverse();return}
+ menuAnim?.cancel();
+ menu.hidden=false;
+ const small={opacity:0,transform:'scale('+m.launcherScale+')'},normal={opacity:1,transform:'scale(1)'};
+ menuAnim=menu.animate(open?[small,normal]:[normal,small],{duration:reduce.checked?0:open?m.launcherOpen:m.launcherClose,easing:open?'cubic-bezier(.333,1,.667,1)':'cubic-bezier(.37,0,.63,1)'});
+ menuAnim.onfinish=()=>{menu.hidden=!expanded};
+}
+launcher.onclick=()=>showMenu(!expanded);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
+function runMotion(action){
+ showMenu(false);
+ const minimize=action==='min',restore=action==='restore',show=restore||action==='open';
+ const travel=minimize||restore;
+ if(!reduce.checked && travel && dockMove && animation?.playState==='running'){
+  if(show!==showing)animation.reverse();
+  showing=show;
+  return;
+ }
+ showing=show;dockMove=travel;
+ if(animation)animation.cancel();win.hidden=false;win.style.animation='none';
+ const from=win.getBoundingClientRect(),to=$('#motionDock').getBoundingClientRect();
+ const edge=$('#motionDock').parentElement.getBoundingClientRect().top;
+ const delta=edge-m.dockGap-from.height*m.dockScale/2-from.top-from.height/2;
+ const dx=to.left+to.width/2-from.left-from.width/2;
+ const small=travel?{opacity:0,transform:'translate('+dx+'px,'+delta+'px) scale('+m.dockScale+')'}:{opacity:0,transform:'scale('+(show?m.openScale:m.closeScale)+')'};
+ const normal={opacity:1,transform:'none'};
+ win.style.transformOrigin='center';
+ const duration=minimize?m.minimizeDuration:restore?m.restoreDuration:m.windowDuration;
+ const easing=minimize?'cubic-bezier(.37,0,.63,1)':restore?'cubic-bezier(.333,.667,.667,1)':show?'cubic-bezier(.333,1,.667,1)':'cubic-bezier(.333,0,.667,0)';
+ animation=win.animate(show?[small,normal]:[normal,small],{duration:reduce.checked?0:duration,easing});
+ animation.onfinish=()=>{win.hidden=!showing}
+}
+$$('[data-act]').forEach(b=>b.onclick=()=>runMotion(b.dataset.act));$('#motionDock').onclick=()=>runMotion('restore');$('#motionX').onclick=()=>runMotion('close');
+table('#durations',['Состояние','Время','Изменение'],[['Подсветка Cachy','До '+m.feedback+' мс','Только прозрачность'],['Открытие',m.windowDuration+' мс',pct(m.openScale)+' → 100%'],['Закрытие',m.windowDuration+' мс','100% → '+pct(m.closeScale)],['Свернуть',m.minimizeDuration+' мс','К значку в доке с сохранением пропорций'],['Вернуть',m.restoreDuration+' мс','От значка с замедлением'],['Показать меню',m.launcherOpen+' мс',pct(m.launcherScale)+' → 100%'],['Скрыть меню',m.launcherClose+' мс','100% → '+pct(m.launcherScale)]]);
+const tokenText=()=>JSON.stringify(desktopLight?day:t,null,2);const json=tokenText();$('#json').textContent=json;
+$('#filter').oninput=e=>{const q=e.target.value.toLowerCase().trim(),rows=[];for(const [k,v] of Object.entries(desktopLight?day:t)){if(typeof v==='object'){for(const [key,val]of Object.entries(v))rows.push(k+'.'+key+' = '+JSON.stringify(val))}else rows.push(k+' = '+JSON.stringify(v))}$('#json').textContent=q?(rows.filter(row=>row.toLowerCase().includes(q)).join('\n')||'Совпадений нет'):tokenText()};
+$('#copyTokens').onclick=()=>copy(tokenText());$('#download').onclick=()=>{const a=document.createElement('a');a.download=desktopLight?'Saiko-T1-Light-tokens.json':'Saiko-T1-Dark-tokens.json';a.href=URL.createObjectURL(new Blob([tokenText()],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+const checks=['Штрих иконки и прямой штрих подписи выглядят одинаково плотными.','При наведении работают центр и края всех кнопок, включая выбранную вкладку.','После ухода указателя остаётся только выбранное состояние.','Клавиатурный фокус различим поверх наведения и выбора.','У карточки одна рамка, нет второго фона, жёсткого блика и тёмного шва.','При 100, 125, 150 и 200% текст помещается, линии сохраняют одинаковый контраст.','Длинная подпись переносится, числа не меняют положение соседних единиц.','После смены обоев акцент обновляется. Текст читается в плотном и прозрачном режимах.','При быстром повторном действии и отключённой анимации сохраняется верный результат.'];
+function count(){const n=$$('#checks input:checked').length;$('#done').value=n;$('#counter').textContent=n+' из '+checks.length}
+checks.forEach(text=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox">';l.append(text);$('#checks').append(l)});$('#checks').onchange=count;$('#clear').onclick=()=>{$$('#checks input').forEach(i=>i.checked=false);count()};count();
+</script></body></html>

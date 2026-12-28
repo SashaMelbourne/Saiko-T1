@@ -1,0 +1,14 @@
+--- a/src/plasmaquick/dialog.h
++++ b/src/plasmaquick/dialog.h
+@@ -136,7 +136,11 @@
+     /*!
+      * \property PlasmaQuick::Dialog::visible
+      */
++#if QT_VERSION >= QT_VERSION_CHECK(6, 12, 0)
++    Q_PROPERTY(bool visible READ isVisible WRITE setVisible NOTIFY visibleChangedProxy OVERRIDE)
++#else
+     Q_PROPERTY(bool visible READ isVisible WRITE setVisible NOTIFY visibleChangedProxy)
++#endif
+ 
+     /*!
+      * \property PlasmaQuick::Dialog::floating

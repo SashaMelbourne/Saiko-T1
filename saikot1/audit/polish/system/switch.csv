@@ -1,0 +1,9 @@
+run,before_panels,active_panels,after_panels,before_height,active_height,after_height,pins_preserved,outcome
+Pinned100,1,4,1,46,48,46,yes,original
+Pinned125,1,4,1,46,48,46,yes,original
+Pinned150,1,4,1,46,48,46,yes,original
+Pinned175,1,4,1,46,48,46,yes,original
+Pinned200,1,4,1,46,48,46,yes,original
+UserFinal125,2,2,2,46,48,46,yes,original
+KeepFinal125,1,1,1,46,48,46,yes,original
+EditFinal125,1,4,2,46,48,52,yes,user-edits

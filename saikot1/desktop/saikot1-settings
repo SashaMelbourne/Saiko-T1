@@ -1,0 +1,9 @@
+#!/bin/sh
+# Use KDE's host even before the next login refreshes environment.d.
+export QT_PLUGIN_PATH="$HOME/.local/lib/qt6/plugins:${QT_PLUGIN_PATH:-/usr/lib/qt6/plugins}"
+if [ "${1:-}" = --modes ]; then
+    set -- --args saikot1-modes
+else
+    set --
+fi
+exec kcmshell6 "$@" --desktopfile org.saiko.T1Settings --icon org.saiko.T1Settings kcm_saikot1

@@ -1,0 +1,89 @@
+/* Use the smaller flyout radius for menus and pickers. */
+menu, popup, popup.combobox {
+    background-color: modify-color(var(--window-background-color) set-alpha @alpha.menu@);
+    border: none;
+}
+popup, dialog {
+    border-radius: @radius.popup@px;
+}
+menu, popup.combobox {
+    border-radius: @radius.menu@px;
+}
+tooltip {
+    background-color: modify-color(var(--window-background-color) set-alpha @alpha.tooltip@);
+    color: var(--window-text-color);
+    border-radius: @radius.tooltip@px;
+    padding: 5px 9px;
+    border: none;
+    box-shadow: none;
+}
+menubaritem {
+    border-radius: @radius.item@px;
+}
+menu {
+    padding: 6px;
+}
+menuitem {
+    height: @space.menuItem@px;
+    padding: 5px;
+    spacing: 6px;
+    border: none;
+    border-radius: @radius.item@px;
+    color: var(--window-text-color);
+}
+menuitem:hovered, menuitem:highlighted, menuitem.with-submenu:highlighted {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.contentLayer@);
+    border: none;
+    outline: none;
+}
+menuitem:pressed, menuitem.with-submenu:pressed {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+    border: none;
+    color: var(--window-text-color);
+}
+menuseparator {
+    height: @outline.width@px;
+    inset: 5px;
+    border: none;
+    background-color: modify-color(var(--window-text-color) set-alpha @alpha.divider@);
+}
+menuseparator.with-title {
+    height: 24px;
+    background-color: transparent;
+    border: none;
+    border-bottom: none;
+    color: modify-color(var(--window-text-color) set-alpha 0.7);
+    padding: 5px;
+    inset-left: 1px;
+    inset-right: 1px;
+}
+menuitem:disabled {
+    color: modify-color(var(--window-text-color) set-alpha 0.7);
+    background-color: transparent;
+}
+/* A fixed grey shortcut can disappear on translucent menus. */
+menuitem shortcuttext {
+    color: modify-color(var(--window-text-color) set-alpha 0.84);
+}
+menuitem:disabled shortcuttext, menuitem shortcuttext:disabled {
+    color: modify-color(var(--window-text-color) set-alpha 0.62);
+}
+/* Qt already reserves a 2 px frame around the combo list. */
+popup.combobox itemviewitem.inside-list,
+popup.combobox itemviewitem.inside-list.hover-enabled,
+popup.combobox menuitem {
+    inset: 4px;
+    border-radius: @radius.item@px;
+    border: none;
+}
+popup.combobox itemviewitem:hovered, popup.combobox itemviewitem:highlighted,
+popup.combobox itemviewitem:selected, popup.combobox menuitem:hovered,
+popup.combobox menuitem:highlighted {
+    background-color: modify-color(var(--window-text-color) set-alpha @window.fieldLayer@);
+}
+menubaritem:hovered, menubaritem:highlighted {
+    background-color: var(--saikot1-wash);
+}
+menubaritem:pressed, menubaritem.menu-open {
+    background-color: var(--saikot1-action);
+}

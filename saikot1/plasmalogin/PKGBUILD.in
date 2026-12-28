@@ -1,0 +1,45 @@
+pkgname=saiko-t1-login
+pkgver=6.8.4
+pkgrel=17
+conflicts=('saiko-porcelain-login')
+replaces=('saiko-porcelain-login')
+pkgdesc='Optional Saiko T1 visuals for KDE Plasma Login, with the KDE backend'
+arch=(x86_64)
+license=(GPL-2.0-or-later LGPL-2.0-or-later BSD-3-Clause OFL-1.1)
+url='https://invent.kde.org/plasma/plasma-login-manager'
+depends=(plasma-login-manager python python-pillow)
+makedepends=(cmake extra-cmake-modules ninja qt6-tools qt6-shadertools)
+options=('!lto' '!debug')
+source=("https://download.kde.org/stable/plasma/$pkgver/plasma-login-manager-$pkgver.tar.xz"
+        'saikot1-visuals.tar.gz')
+sha256sums=('992ccbe561d4128250a0ebb6305688c0a8132829a1e7a86da7fd684249da04b3'
+            '@VISUAL_HASH@')
+
+prepare() {
+    local installed
+    installed=$(pacman -Q plasma-login-manager)
+    [[ $installed == "plasma-login-manager $pkgver-"* ]] || return 1
+    python3 -B saikot1/plasmalogin/prepare.py "plasma-login-manager-$pkgver"
+}
+
+build() {
+    cmake -B build -S "plasma-login-manager-$pkgver" -G Ninja \
+        -DCMAKE_INSTALL_PREFIX=/usr -DKDE_INSTALL_LIBEXECDIR=lib \
+        -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_RPATH=ON -DBUILD_TESTING=OFF
+    cmake --build build --parallel 3 --target plasma-login-greeter
+}
+
+package() {
+    local dest="$pkgdir/usr/lib/saiko-t1-login"
+    install -Dm644 /dev/null "$dest/login-depth"
+    install -Dm644 /dev/null "$dest/glass-saturation"
+    install -Dm755 build/bin/plasma-login-greeter "$dest/saikot1-greeter"
+    install -m644 saikot1/plasmalogin/{configure.py,select_scene.py,launch.sh} "$dest/"
+    sha256sum /usr/lib/plasma-login-greeter | cut -d' ' -f1 > "$dest/stock.sha256"
+    install -Dm644 saikot1/plasmalogin/80-saikot1.conf \
+        "$pkgdir/usr/lib/systemd/user/plasma-login.service.d/80-saikot1.conf"
+    install -Dm644 saikot1/surfaces/glass/contents/ui/LICENSE.Inter \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE.Inter"
+    install -Dm644 saikot1/optics/LICENSE.cutefish \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE.cutefish"
+}

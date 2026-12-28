@@ -1,0 +1,15 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.saiko.trayicons",
+    "Name": "Saiko T1 Tray",
+    "Name[ru]": "Значки трея Saiko T1",
+    "Description": "Saiko T1 Control Center and line icons for the system tray",
+    "Description[ru]": "Центр управления и контурные значки системного лотка Saiko T1",
+    "Category": "Utilities",
+    "Icon": "preferences-desktop-icons",
+    "License": "MIT",
+    "Version": "1.4"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

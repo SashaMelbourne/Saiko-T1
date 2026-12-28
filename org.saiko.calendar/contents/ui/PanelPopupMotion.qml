@@ -1,0 +1,1 @@
+../../../org.saiko.paneltype/contents/ui/PanelPopupMotion.qml

@@ -1,0 +1,164 @@
+"""Check the Desktop archive, launcher and frontend without changing a real profile."""
+import hashlib
+import io
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from distribution import links
+
+HERE = Path(__file__).resolve().parent
+DIST = HERE/"distribution"
+
+
+class InstallerTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(prefix="Проверка Saiko T1 ")
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.env = dict(HOME=tmp.name, LANG="C.UTF-8", PATH="/usr/bin", QT_QPA_PLATFORM="offscreen",
+                        DBUS_SESSION_BUS_ADDRESS="unix:path=/no-session",
+                        DBUS_SYSTEM_BUS_ADDRESS="unix:path=/no-system")
+
+    def test_links(self):
+        source = self.root/"release"
+        source.mkdir()
+        (source/"assets").mkdir()
+        (source/"assets/icon").write_text("image")
+        (source/"dir").symlink_to("assets")
+        (source/"assets/alias").symlink_to("../assets/icon")
+        links.make_index(source)
+        work = self.root/"copy"
+        links.prepare(source, work)
+        self.assertFalse(work.exists())
+        for name in ("dir", "assets/alias"):
+            link = source/name
+            target = os.readlink(link)
+            link.unlink()
+            link.write_text(target)
+        links.prepare(source, work)
+        self.assertEqual((work/"dir/alias").read_text(), "image")
+        self.assertTrue((work/"dir").is_symlink())
+        self.assertFalse((source/"dir").is_symlink())
+        (source/"dir").write_text("other")
+        with self.assertRaises(ValueError):
+            links.prepare(source, self.root/"bad")
+        for name, target in [("../dir", "foo"), ("dir", "../outside"), ("a", "/absolute")]:
+            with self.assertRaises(ValueError):
+                links.validate(name, target)
+
+    def test_upload(self):
+        shutil.copy2(DIST/"upload.sh", self.root/"install.sh")
+        data = io.BytesIO()
+        with tarfile.open(fileobj=data, mode="w:gz") as archive:
+            script = b'echo "$1" > "$HOME/result"'
+            info = tarfile.TarInfo("install.sh")
+            info.size = len(script)
+            archive.addfile(info, io.BytesIO(script))
+        part = self.root/"saiko-t1.part000"
+        part.write_bytes(data.getvalue())
+        (self.root/"SHA256SUMS").write_text(hashlib.sha256(data.getvalue()).hexdigest()+"  saiko-t1.part000\n")
+        cmd = ["bash", self.root/"install.sh", "--light"]
+        subprocess.run(cmd, check=True, env=self.env)
+        self.assertEqual((self.root/"result").read_text(), "--light\n")
+        (self.root/"result").unlink()
+        part.write_bytes(b"corrupt")
+        self.assertNotEqual(subprocess.run(cmd, env=self.env, capture_output=True).returncode, 0)
+        self.assertFalse((self.root/"result").exists())
+        self.assertFalse(list((self.root/".cache").glob("saikot1-unpack.*")))
+        digest = hashlib.sha256(data.getvalue()).hexdigest()
+        header = (DIST/"upload.sh").read_text().replace("payload=''", f"payload='{digest}'")
+        setup = self.root/"Один файл.sh"
+        setup.write_bytes(header.encode()+b"__SAIKOT1_ARCHIVE__\n"+data.getvalue())
+        subprocess.run(["bash", setup, "--dark"], check=True, env=self.env)
+        self.assertEqual((self.root/"result").read_text(), "--dark\n")
+        setup.write_bytes(setup.read_bytes()[:-1])
+        broken = subprocess.run(["bash", setup, "--light"], env=self.env, capture_output=True)
+        self.assertNotEqual(broken.returncode, 0)
+        self.assertEqual((self.root/"result").read_text(), "--dark\n")
+
+    def test_dialog(self):
+        flags = subprocess.check_output(["pkg-config", "--cflags", "--libs", "Qt6Widgets", "Qt6Test"], text=True).split()
+        subprocess.run(["g++", "-std=c++20", "-fPIC", DIST/"test_setup.cpp", "-o", self.root/"check", *flags], check=True)
+        (self.root/"stub-backend").touch()
+        (self.root/"saikot1").mkdir()
+        (self.root/"saikot1/kit").symlink_to(HERE/"kit")
+        (self.root/"saikot1/desktop").symlink_to(HERE/"desktop")
+        (self.root/"saikot1/install.py").write_text("""
+from pathlib import Path
+import sys
+print("::saikot1::25 test", flush=True)
+if not Path("args").exists():
+    Path("args").touch()
+    sys.exit("failed")
+Path("args").write_text(" ".join(sys.argv[1:]))
+""")
+        subprocess.run([self.root/"check"], env=self.env, cwd=self.root, timeout=30, check=True)
+
+    def test_cli(self):
+        subprocess.run([sys.executable, "-B", __file__, "cli"], env=self.env, check=True)
+
+    def test_plasma_dialog_probe(self):
+        with patch.dict(os.environ, self.env, clear=True):
+            import install as app
+        ready = "qml: SAIKOT1_DIALOG_READY\n"
+        warning = "Member visible of the object PlasmaQuick::Dialog overrides a member of the base object."
+        with patch.object(app.shutil, "which", return_value="/usr/bin/qml6") as which, \
+                patch.object(app.subprocess, "run") as run:
+            for code, output, expected in (
+                (0, warning + "\n" + ready, "Qt предупреждает"),
+                (0, "Other Qt warning\n" + ready, "без предупреждения"),
+                (0, "", "не удалось"),
+                (1, ready, "не удалось"),
+            ):
+                with self.subTest(code=code, output=output):
+                    run.return_value = subprocess.CompletedProcess([], code, output)
+                    self.assertIn(expected, app.check_plasma_dialog())
+            self.assertEqual(run.call_args.kwargs["env"]["QT_QPA_PLATFORM"], "offscreen")
+            self.assertFalse(Path(run.call_args.kwargs["cwd"]).exists())
+            run.side_effect = subprocess.TimeoutExpired("qml6", 6)
+            self.assertIn("не завершилась", app.check_plasma_dialog())
+            run.side_effect = OSError()
+            self.assertIn("не удалось", app.check_plasma_dialog())
+            which.return_value = None
+            run.reset_mock()
+            self.assertIn("qml6", app.check_plasma_dialog())
+            run.assert_not_called()
+
+
+def cli():
+    import install as app
+    import profile_switch as profile
+    assert app.STATE.is_relative_to(Path.home()) and os.getenv("DBUS_SESSION_BUS_ADDRESS") == "unix:path=/no-session"
+    with patch.object(app, "preflight"), patch.object(app, "check_plasma_dialog", return_value="probe") as probe, \
+            patch.object(app, "install_assets") as assets, \
+            patch.object(app, "watch"), patch.object(profile, "selected", return_value=profile.LIGHT), \
+            patch.object(app, "run") as run:
+        app.main(["--check"])
+        assets.assert_not_called()
+        probe.assert_called_once_with()
+        assert not app.STATE.exists()
+        app.main(["--install-only", "--keep-layout"])
+        app.main(["--install-only"])
+        assert profile.read(profile.PREFERENCES) == {"keep":True}
+        run.assert_not_called()
+        profile.put(profile.ACTIVE, {"variant":profile.LIGHT})
+        app.main(["--light"])
+        run.assert_not_called()
+        with unittest.TestCase().assertRaises(SystemExit):
+            app.main(["--dark"])
+        run.assert_any_call("plasma-apply-lookandfeel", "--keep-auto", "--apply", profile.DARK)
+        probe.assert_called_once_with()
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["cli"] and os.getenv("DBUS_SESSION_BUS_ADDRESS") == "unix:path=/no-session":
+        cli()
+    else:
+        unittest.main()

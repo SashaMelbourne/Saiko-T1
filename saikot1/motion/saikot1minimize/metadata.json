@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Id": "saikot1minimize",
+        "Name": "Saiko T1 · Minimize",
+        "Name[ru]": "Saiko T1 · Сворачивание",
+        "Description": "Shrink windows smoothly toward their dock icon",
+        "Description[ru]": "Плавное сворачивание окна к значку в доке с сохранением пропорций",
+        "Category": "Appearance",
+        "Icon": "preferences-system-windows-effect-squash",
+        "EnabledByDefault": false,
+        "License": "GPL-2.0-or-later",
+        "Version": "1.1"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "minimize",
+    "X-Plasma-API": "javascript"
+}

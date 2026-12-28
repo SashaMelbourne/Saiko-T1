@@ -1,0 +1,22 @@
+/* The palette follows the wallpaper. Preserve the neutral track, selected rows and focus. */
+:root {
+    --saikot1-mark: custom-color("kcolorscheme", "active", "window", "foreground", "link");
+}
+switch:checked > indicator > handle,
+switchdelegate:checked > indicator > handle {
+    background-color: var(--saikot1-mark);
+    border-color: var(--saikot1-mark);
+}
+switch:checked:disabled > indicator > handle,
+switchdelegate:checked:disabled > indicator > handle {
+    background-color: var(--switch-handle-disabled-background-color);
+    border-color: var(--switch-handle-disabled-border-color);
+}
+checkbox:checked > indicator, checkdelegate:checked > indicator,
+radiobutton:checked > indicator, radiodelegate:checked > indicator {
+    background-image-mask-color: var(--saikot1-mark);
+}
+checkbox:checked:disabled > indicator, checkdelegate:checked:disabled > indicator,
+radiobutton:checked:disabled > indicator, radiodelegate:checked:disabled > indicator {
+    background-image-mask-color: var(--checkable-indicator-disabled-text-color);
+}

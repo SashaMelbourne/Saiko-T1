@@ -1,0 +1,37 @@
+series,theme,actions,width,height,font,px,left,right,popupWidth,popupHeight,searchWidth,natural,elided,grouped,footerFits
+before,Dark,3,960,540,Inter,16,151.0,153.0,656.0,456.0,234,256.5,True,True,True
+without PopupStyle,Dark,3,960,540,Inter,16,107.0,108.0,745.0,456.0,339,256.5,False,False,True
+fit,Dark,3,1536,864,Inter,16,386.0,387.0,763.0,490.0,341,256.5,False,False,True
+fit,Dark,3,960,540,Inter,16,98.0,99.0,763.0,424.0,341,256.5,False,False,True
+fit,Dark,3,768,432,Inter,16,11.0,13.0,744.0,348.0,322,256.5,False,False,True
+fit,Dark,3,640,360,Inter,16,15.0,17.0,608.0,276.0,186,256.5,True,True,True
+fit,Dark,3,600,338,Inter,16,14.0,16.0,570.0,254.0,148,256.5,True,True,True
+fit,Dark,3,1536,864,Inter,13,439.0,441.0,656.0,490.0,272,214.8,False,False,True
+manual -1,Dark,3,1536,864,Inter,16,376.0,378.0,782.0,593.0,360,256.5,False,False,True
+manual -1,Dark,3,1536,864,Inter,16,421.0,423.0,692.0,593.0,270,256.5,False,True,True
+manual -2,Dark,3,1536,864,Inter,16,376.0,378.0,782.0,593.0,360,256.5,False,False,True
+manual -2,Dark,3,1536,864,Inter,16,421.0,423.0,692.0,593.0,270,256.5,False,True,True
+legacy 0,Dark,3,960,540,Inter,16,98.0,99.0,763.0,475.0,341,256.5,False,False,True
+fit,Dark,3,960,540,Noto Sans,16,88.0,89.0,783.0,424.0,361,251.2,False,False,True
+fit,Dark,3,960,540,DejaVu Sans,18,56.0,57.0,847.0,424.0,387,329.5,False,False,True
+before,Light,3,960,540,Inter,16,151.0,153.0,656.0,456.0,234,256.5,True,True,True
+without PopupStyle,Light,3,960,540,Inter,16,107.0,108.0,745.0,456.0,339,256.5,False,False,True
+fit,Light,3,1536,864,Inter,16,386.0,387.0,763.0,490.0,341,256.5,False,False,True
+fit,Light,3,960,540,Inter,16,98.0,99.0,763.0,424.0,341,256.5,False,False,True
+fit,Light,3,768,432,Inter,16,11.0,13.0,744.0,348.0,322,256.5,False,False,True
+fit,Light,3,640,360,Inter,16,15.0,17.0,608.0,276.0,186,256.5,True,True,True
+fit,Light,3,600,338,Inter,16,14.0,16.0,570.0,254.0,148,256.5,True,True,True
+fit,Light,3,1536,864,Inter,13,439.0,441.0,656.0,490.0,272,214.8,False,False,True
+manual -1,Light,3,1536,864,Inter,16,376.0,378.0,782.0,593.0,360,256.5,False,False,True
+manual -1,Light,3,1536,864,Inter,16,421.0,423.0,692.0,593.0,270,256.5,False,True,True
+manual -2,Light,3,1536,864,Inter,16,376.0,378.0,782.0,593.0,360,256.5,False,False,True
+manual -2,Light,3,1536,864,Inter,16,421.0,423.0,692.0,593.0,270,256.5,False,True,True
+legacy 0,Light,3,960,540,Inter,16,98.0,99.0,763.0,475.0,341,256.5,False,False,True
+fit,Light,3,960,540,Noto Sans,16,88.0,89.0,783.0,424.0,361,251.2,False,False,True
+fit,Light,3,960,540,DejaVu Sans,18,56.0,57.0,847.0,424.0,387,329.5,False,False,True
+fit,Light,4,960,540,Inter,16,98.0,99.0,763.0,424.0,341,256.5,False,True,True
+without PopupStyle,Light,4,960,540,Inter,16,107.0,108.0,745.0,456.0,339,256.5,False,True,True
+fit,Light,4,960,540,Inter,16,88.0,90.0,782.0,424.0,360,256.5,False,True,True
+without PopupStyle,Light,4,960,540,Inter,16,88.0,90.0,782.0,456.0,376,256.5,False,True,True
+fit,Light,4,960,540,Inter,16,59.0,61.0,840.0,424.0,418,256.5,False,True,True
+without PopupStyle,Light,4,960,540,Inter,16,59.0,61.0,840.0,456.0,434,256.5,False,True,True

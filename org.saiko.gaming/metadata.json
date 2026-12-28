@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "saiko"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Режим производительности и временные приоритеты игр, без уведомлений и автоматического сна",
+        "Icon": "input-gamepad-symbolic",
+        "Id": "org.saiko.gaming",
+        "License": "GPL-2.0+",
+        "Name": "Saiko T1 · Игровой режим",
+        "Version": "1.2.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

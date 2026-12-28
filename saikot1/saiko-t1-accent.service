@@ -1,0 +1,17 @@
+[Unit]
+Description=Apply or restore the active Saiko T1 desktop profile
+After=plasma-plasmashell.service
+PartOf=graphical-session.target
+# The worker coalesces repeated appletsrc writes under the profile lock.
+StartLimitIntervalSec=10s
+StartLimitBurst=15
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B "%h/.local/share/saiko-t1/profile_switch.py"
+NoNewPrivileges=true
+Restart=on-failure
+RestartSec=4s
+
+[Install]
+WantedBy=graphical-session.target

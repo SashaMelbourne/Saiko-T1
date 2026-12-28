@@ -1,0 +1,13 @@
+variant,surface,baseline,new,left_alpha,right_alpha,exit_alpha,left_avg_px,right_avg_px,logo,backing,contrast
+Dark-01,top,1,1,1,1,0,934,999,,,
+Dark-01,dock,1,1,1,1,0,802,1107,#4fbfb3,#1d1d1d,7.57
+Dark-02,top,1,1,1,1,0,934,999,,,
+Dark-02,dock,1,1,1,1,0,802,1107,#d82a06,#221313,3.63
+Dark-05,top,,1,1,1,0,934,999,,,
+Dark-05,dock,,1,1,1,0,802,1107,#3b68df,#131625,3.62
+Light-01,top,0.5,0.5,1,1,0,921,996,,,
+Light-01,dock,0.72,0.79,1,1,0,800,1109,#0b3e3b,#949494,3.92
+Light-02,top,0.5,0.5,1,1,0,921,995,,,
+Light-02,dock,0.65,0.79,1,1,0,800,1110,#542d17,#b3908a,4.12
+Light-05,top,,0.5,1,1,0,920,997,,,
+Light-05,dock,,0.79,1,1,0,800,1110,#20375c,#7f8cae,3.55

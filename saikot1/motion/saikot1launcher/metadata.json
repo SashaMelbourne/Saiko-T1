@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Id": "saikot1launcher",
+        "Name": "Saiko T1 · Panel popups",
+        "Name[ru]": "Saiko T1 · Всплывающие панели",
+        "Description": "Reveal the launcher, tray and panel widgets from the edge of their panel",
+        "Description[ru]": "Плавное раскрытие меню Cachy, лотка и виджетов от края панели",
+        "Category": "Appearance",
+        "Icon": "start-here-kde",
+        "EnabledByDefault": false,
+        "License": "GPL-2.0-or-later",
+        "Version": "1.1"
+    },
+    "X-KDE-Ordering": 55,
+    "X-Plasma-API": "javascript"
+}

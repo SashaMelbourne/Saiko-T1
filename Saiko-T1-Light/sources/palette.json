@@ -1,0 +1,51 @@
+{
+  "silhouette": ["apps/org.kde.dolphin", "apps/start-here-kde", "apps/archlinux", "apps/fedora", "apps/debian"],
+  "shell": [
+    "apps/plasmadiscover", "apps/kfind", "apps/fsearch",
+    "apps/gnome-contacts", "apps/extension-manager", "apps/gnome-extensions",
+    "apps/gnome-connections", "apps/gufw", "apps/stacer", "apps/krdc",
+    "apps/konversation", "apps/nautilus", "apps/seahorse", "apps/hwinfo",
+    "apps/krusader", "apps/nemo", "apps/org.cachyos.scx-manager",
+    "apps/org.cachyos.KernelManager"
+  ],
+  "control": [
+    "apps/preferences-system", "apps/accessories-calculator", "apps/gnome-calculator",
+    "apps/gnome-tweaks", "apps/gnome-system-monitor", "apps/utilities-system-monitor",
+    "apps/dconf-editor", "apps/gnome-logs", "apps/xterm", "apps/yakuake", "apps/kgx",
+    "apps/kget", "apps/skanlite", "apps/skanpage", "apps/simple-scan",
+    "apps/partitionmanager",
+    "apps/krename", "apps/kmail", "apps/kmenuedit", "apps/kwalletmanager",
+    "apps/spectacle", "apps/qv4l2", "apps/xreader", "apps/gnome-text-editor",
+    "apps/baobab", "apps/gnome-clocks", "apps/LimineSnapperSync",
+    "devices/battery", "devices/input-gaming", "devices/drive-harddisk", "devices/printer",
+    "devices/camera-photo",
+    "categories/applications-favorites"
+  ],
+  "neutral": [
+    "apps/ark", "apps/kwrite", "apps/gnome-terminal", "places/folder-favorites",
+    "apps/utilities-terminal", "apps/kdeconnect", "apps/tabby"
+  ],
+  "metal": [
+    "apps/thunar", "apps/gnome-music", "apps/filelight", "apps/qvidcap",
+    "apps/Alacritty", "apps/deltachat", "apps/inkscape", "apps/figma",
+    "apps/digikam", "apps/hydrogen", "apps/moonlight", "apps/gwenview",
+    "apps/btop", "apps/elisa", "apps/gimp", "apps/haruna", "apps/jdownloader",
+    "apps/kcolorchooser", "apps/modrinth", "apps/idea", "apps/webstorm", "apps/rider",
+    "apps/pycharm", "apps/phpstorm", "apps/datagrip", "apps/rubymine", "apps/goland",
+    "apps/clion", "apps/losslesscut", "apps/netbeans",
+    "devices/network-wired", "devices/drive-harddisk-solidstate"
+  ],
+  "illustrations": [
+    "apps/gnome-characters", "apps/gnome-font-viewer", "apps/gnome-maps",
+    "apps/gnome-weather", "apps/gnome-music", "apps/gnome-podcasts",
+    "apps/gnome-sound-recorder", "apps/gnome-2048", "apps/gnome-mines",
+    "apps/gnome-mahjongg", "apps/gparted", "apps/isoimagewriter",
+    "apps/khelpcenter", "apps/eog"
+  ],
+  "native": [
+    "apps/korganizer", "apps/gnome-calendar", "apps/kmix", "apps/org.pulseaudio.pavucontrol",
+    "apps/cachyos-pi", "apps/plasmavault", "apps/utilities-log-viewer",
+    "devices/drive-harddisk-encrypted", "devices/audio-speakers"
+  ],
+  "emblem": ["apps/cachyos", "apps/cachy-update-blue"]
+}

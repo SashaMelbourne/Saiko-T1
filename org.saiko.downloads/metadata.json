@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "saiko"
+            }
+        ],
+        "Category": "File System",
+        "Description": "Пять последних файлов с поддержкой перетаскивания",
+        "Icon": "folder-download",
+        "Id": "org.saiko.downloads",
+        "License": "GPL-2.0+",
+        "Name": "Saiko T1 · Загрузки",
+        "Version": "1.1.1"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
