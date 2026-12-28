@@ -7,7 +7,8 @@ Text {
     id: label
     required property date day
     required property real screenHeight
-    readonly property string formatted: day.toLocaleDateString(Qt.locale(), "dddd, d MMMM")
+    readonly property var dateLocale: Qt.locale(Qt.locale().name.split("_")[0] === "ru" ? "ru_RU" : "en_US")
+    readonly property string formatted: day.toLocaleDateString(dateLocale, "dddd, d MMMM")
     text: formatted.substring(0, 1).toLocaleUpperCase() + formatted.substring(1)
     textFormat: Text.PlainText
     FontLoader { id: regular; source: Qt.resolvedUrl("Inter-Regular.ttf") }

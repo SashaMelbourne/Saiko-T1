@@ -1,29 +1,29 @@
-# Saiko T1 · Проверка системных шрифтов
+# Saiko T1 system font tests
 
-**С текущим Inter 10 пт обе темы сохраняют штатную компоновку.** На 10 пт со всеми шестью гарнитурами подписи кнопок, боковой панели и меню остаются на месте, действия доступны. При увеличении кегля первыми сокращаются подсказка поиска и длинные подписи. Наиболее требовательная к ширине гарнитура в этой выборке — DejaVu Sans.
+**Both themes kept their standard layout with Inter at 10 pt.** At that size, all six font families fit the buttons, sidebars and menus, and all actions remained accessible. As the font size increased, the search hint and longer labels were the first to shorten. DejaVu Sans needed the most space.
 
-**Просвечивание текста в раскрытых списках исправлено в обеих темах.** [Сравнение 56 пар кадров](dropdowns/README.md) охватывает шесть гарнитур и два масштаба. В каждом случае надписи под раскрытым списком полностью скрыты.
+**The dropdown fix worked in both themes.** In [56 pairs of screenshots](dropdowns/README.md) covering six families and two scale factors, the open list completely obscured the text beneath it.
 
-| Кегль | Варианты | Что видно на экране |
+| Size | Families | Observed behavior in the Russian interface |
 |---|---|---|
-| 10 пт | Все шесть | В меню Cachy видны отдельные команды питания. Боковая панель Dolphin и кнопки помещаются. |
-| 12 пт | Все шесть | Поисковая подсказка в меню Cachy сокращается. Plasma объединяет команды в «Управление сеансами». Все шесть действий доступны. |
-| 12 пт | Только DejaVu Sans | Сокращаются «Изменены сегодня» в Dolphin и «Проверить звук» в узкой тестовой кнопке. Для кнопки хватает 169 вместо 168 логических пикселей. |
-| 14 пт | Inter и DejaVu Sans | В Dolphin сокращаются две и три подписи соответственно. В узком макете обе гарнитуры сокращают подсказку и надпись кнопки. С DejaVu Sans также сокращаются «Домашняя папка» в диалоге и «Параметры системы» в меню. |
+| 10 pt | All six | Cachy shows separate power actions. Dolphin sidebar labels and buttons fit. |
+| 12 pt | All six | The Cachy search hint shortens. Plasma groups the commands under Session Management. All six actions remain available. |
+| 12 pt | DejaVu Sans only | Dolphin shortens Modified Today and the narrow test button shortens Test Sound. The button needs 169 logical pixels instead of 168. |
+| 14 pt | Inter and DejaVu Sans | Dolphin shortens two and three labels respectively. Both fonts shorten the hint and button label in the narrow layout. DejaVu Sans also shortens Home in the file dialog and System Settings in the menu. |
 
-У Liberation Sans часы слегка меняют ширину строки из-за кернинга. Между «11:11» и «18:08» разница 1,78 логического пикселя. Сама плашка неподвижна. У остальных пяти гарнитур все 1440 показаний суток имеют одинаковую ширину.
+In Liberation Sans, kerning changes the clock text width by 1.78 logical pixels between 11:11 and 18:08. The clock panel stays in place. In each of the other five families, all 1,440 times of day have the same width.
 
-## Проверки и примеры
+## Measurements and examples
 
-| Область | Проверка | Снимки |
+| Area | Coverage | Screenshots |
 |---|---|---|
-| [Панели и часы](panels/README.md) | 64 смены настроек и 28 отдельных запусков Plasma. Полная матрица при 125% и 150%, граничные варианты при 100% и 200%. | [Шесть гарнитур в двух темах](panels/panels.png) · [Кернинг](panels/clock.png) |
-| [Меню Cachy и трей](menus/README.md) | 28 сочетаний при 125% и две проверки в профиле без Inter. В последнем случае подписи корректно перешли на Noto Sans. | [Меню при 14 пт](menus/light-DejaVuSans-14-menu.png) · [Трей без Inter](menus/fallback-dark-tray.png) |
-| [Dolphin и открытие файла](windows/README.md) | 56 окон при 125%. Для каждой пары палитр проверены кнопки, реальные глифы, боковые панели и длинные имена. | [Inter 10](windows/examples/dolphin-dark-inter10.png) · [DejaVu Sans 14](windows/examples/dolphin-light-dejavusans14.png) |
-| [Элементы управления](controls/README.md) | 1 008 замеров девяти компонентов при 125% и 150% и 112 замеров пунктов раскрытого списка. При расширении до запрошенной Qt ширины все тестовые строки помещаются. | [Фиксированная ширина](controls/dark-125-12.png) · [Ширина по содержимому](controls/dark-125-12-auto.png) |
+| [Panels and clock](panels/README.md) | 64 live settings changes and 28 separate Plasma launches. Full coverage at 125% and 150%, boundary cases at 100% and 200%. | [Six fonts in both themes](panels/panels.png) · [Kerning](panels/clock.png) |
+| [Cachy menu and system tray](menus/README.md) | 28 combinations at 125% and two runs without Inter. Qt correctly fell back to Noto Sans. | [Menu at 14 pt](menus/light-DejaVuSans-14-menu.png) · [Tray without Inter](menus/fallback-dark-tray.png) |
+| [Dolphin and the file dialog](windows/README.md) | 56 windows at 125%. Each Dark and Light pair covered buttons, rendered glyphs, sidebars and long names. | [Inter 10 pt](windows/examples/dolphin-dark-inter10.png) · [DejaVu Sans 14 pt](windows/examples/dolphin-light-dejavusans14.png) |
+| [Controls](controls/README.md) | 1,008 measurements across nine components at 125% and 150%, plus 112 dropdown item measurements. All test strings fit at the widths requested by Qt. | [Fixed width](controls/dark-125-12.png) · [Content width](controls/dark-125-12-auto.png) |
 
-## Границы проверки
+## Scope
 
-В каждой палитре проверены Inter, Noto Sans, Adwaita Sans, Cantarell, DejaVu Sans и Liberation Sans при 10 и 12 пт. Крупный размер 14 пт проверен на Inter и DejaVu Sans. Тесты проводились в отдельных профилях с русскими подписями. Семейства сверялись по фактической отрисовке Qt. У некоторых компонентов темы собственная типографика, поэтому при смене системной гарнитуры часть подписей остаётся в Inter и Noto Sans.
+Both themes were tested with Inter, Noto Sans, Adwaita Sans, Cantarell, DejaVu Sans and Liberation Sans at 10 and 12 pt. Inter and DejaVu Sans also ran at 14 pt. The tests used isolated profiles with Russian labels and checked the fonts Qt actually rendered. Some theme components specify their own fonts, so certain labels remain in Inter or Noto Sans when the system font changes.
 
-Длинные имена файлов могут показываться с многоточием уже при 10 пт. В отчёте по окнам они учитываются отдельно от подписей интерфейса. Тесты описывают конкретную компоновку и ширину окон. Все сторонние приложения, пользовательские панели и языки не проверялись. Тема, установочные пакеты и рабочий профиль пользователя остались без изменений.
+Long filenames can already show an ellipsis at 10 pt. The window report counts these separately from interface labels. Results apply to the tested layouts and window sizes. Other applications, custom panels and languages may differ. The tests left the theme, installer packages and active user profile unchanged.

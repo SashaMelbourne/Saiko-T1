@@ -1,29 +1,29 @@
-# Скругления окон Saiko T1
+# Saiko T1 rounded window corners
 
-Эффект `saikot1corners` использует радиус заголовка из обеих палитр. Сейчас это 12 логических пикселей. KWin сглаживает все четыре угла окна вместе с рамкой. Это убирает яркие ступеньки на границе размытия в верхних углах Aurorae. Если само приложение уже сделало угол прозрачным на большем радиусе, восстановить эти пиксели композитор не сможет.
+The `saikot1corners` effect uses the title bar radius from both palettes, currently 12 logical pixels. KWin smooths all four window corners together with the frame. This removes bright steps at the blur boundary in the upper Aurorae corners. If an application has already made pixels transparent at a larger radius, the compositor cannot restore them.
 
-Эффект пропускает панели, всплывающие меню, подсказки, полноэкранные, развёрнутые и закреплённые в плитках окна. Когда меняется оформление окон Aurorae или эффект отключают, модуль снимает свою маску. Файлы приложений не меняются.
+The effect skips panels, popup menus, tooltips and fullscreen, maximized or tiled windows. It removes its mask when you change the Aurorae decoration or disable the effect. Application files stay unchanged.
 
-При полной установке темы модуль собирается автоматически при наличии зависимостей. Управляемая копия включается при выборе Saiko T1 и отключается при возврате к предыдущей теме. Отдельно установленный модуль и явное отключение в настройках KWin сохраняются.
+A full theme installation builds the plugin automatically when dependencies are available. Choosing Saiko T1 enables the managed copy. Returning to the previous theme disables it. The installer preserves separately installed copies and explicit opt-outs in KWin settings.
 
-## Отдельная сборка
+## Standalone build
 
-Проверено на KWin 6.8.4 в сеансе Wayland с OpenGL. Нужны заголовки установленного KWin, Qt 6, KF6, KDecoration3, Wayland, libdrm, epoxy, а также Python 3, pkg-config и g++ с C++23. После обновления KWin собирайте модуль заново под текущую версию. Готовая библиотека привязана к версии KWin.
+Tested with KWin 6.8.4 on Wayland with OpenGL. Install headers for your running KWin version, Qt 6, KF6, KDecoration3, Wayland, libdrm and epoxy. You also need Python 3, pkg-config and g++ with C++23. Rebuild after updating KWin because the compiled library is tied to its KWin version.
 
-Из корня проекта в сеансе, где пользовательский каталог Qt уже входит в `QT_PLUGIN_PATH`, выполните
+Run these commands from the project root in a session that already includes the user Qt plugin directory in `QT_PLUGIN_PATH`.
 
 ```sh
 python3 -B saikot1/windows/corners/build.py "$HOME/.local/lib/qt6/plugins"
 qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.isEffectSupported saikot1corners
 ```
 
-При ответе `true` эффект можно включить в разделе «Эффекты рабочего стола». Для проверки уже загруженного модуля используйте
+If the result is `true`, enable the effect under **Desktop Effects**. Check whether the plugin has loaded with this command.
 
 ```sh
 qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.isEffectLoaded saikot1corners
 ```
 
-## Отключение без перезапуска
+## Disable without restarting
 
 ```sh
 kwriteconfig6 --file kwinrc --group Plugins --key saikot1cornersEnabled --delete

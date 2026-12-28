@@ -72,6 +72,7 @@ def install(data, config, home):
     for name in ("engine.py","desktop.py","stats.py","optics.py","login_scene.py","windows.js","SaikoT1.svg"):
         shutil.copy2(HERE/name, local/name)
     shutil.copy2(HERE.parent/"distribution/update.py", local/"update.py")
+    shutil.copy2(HERE.parent/"distribution/language.py", local/"language.py")
     units = config/"systemd/user"
     units.mkdir(parents=True,exist_ok=True)
     path = str(local/"desktop.py").replace("%","%%").replace("$","$$").replace('"',r'\"')
@@ -110,13 +111,17 @@ WantedBy=graphical-session.target
     launcher=str(bindir/"saikot1-settings").replace("%","%%").replace('"',r'\"')
     (apps/(APP+".desktop")).write_text(f"""[Desktop Entry]
 Type=Application
-Name=Настройки Saiko T1
-GenericName=Оформление рабочего стола
-Comment=Тема, стекло, панели, окна и режимы Saiko T1
+Name=Saiko T1 Settings
+Name[ru]=Настройки Saiko T1
+GenericName=Desktop Appearance
+GenericName[ru]=Оформление рабочего стола
+Comment=Saiko T1 theme, glass, panels, windows and modes
+Comment[ru]=Тема, стекло, панели, окна и режимы Saiko T1
 Exec="{launcher}"
 Icon={APP}
 Categories=Qt;KDE;Settings;DesktopSettings;
-Keywords=Saiko;T1;Стекло;Панели;Игровой режим;
+Keywords=Saiko;T1;Glass;Panels;Game Mode;
+Keywords[ru]=Saiko;T1;Стекло;Панели;Игровой режим;
 StartupNotify=true
 """)
     playback.install(data)

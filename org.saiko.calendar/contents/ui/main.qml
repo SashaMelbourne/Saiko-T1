@@ -9,15 +9,15 @@ import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.clock
 import org.kde.plasma.workspace.calendar as PC
 import "Calendar"
+import "Language.js" as Lang
 
 PlasmoidItem {
     id: root
     PanelPopupMotion { standalone: root }
     readonly property bool panel: [PlasmaCore.Types.Horizontal, PlasmaCore.Types.Vertical].includes(Plasmoid.formFactor)
     preferredRepresentation: panel ? compactRepresentation : fullRepresentation
-    readonly property var ru: Qt.locale("ru_RU")
     Clock { id: clock }
-    toolTipMainText: clock.dateTime.toLocaleDateString(ru, Locale.LongFormat)
+    toolTipMainText: clock.dateTime.toLocaleDateString(Lang.locale, Locale.LongFormat)
     compactRepresentation: QQC.AbstractButton {
         id: compact
         implicitWidth: 32
@@ -30,7 +30,7 @@ PlasmoidItem {
             color: Qt.alpha(K.Theme.textColor, root.expanded || compact.down ? .06 : compact.hovered ? .04 : 0)
         }
         contentItem: Text {
-            text: clock.dateTime.toLocaleDateString(root.ru, "dd")
+            text: clock.dateTime.toLocaleDateString(Lang.locale, "dd")
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
             color: K.Theme.textColor

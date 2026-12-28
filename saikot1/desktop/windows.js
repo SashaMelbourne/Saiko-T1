@@ -85,8 +85,9 @@
     workspace.windowRemoved.connect(w=>records.delete(w));
     workspace.windowActivated.connect(video);
     if (__SHORTCUTS__) {
-        registerShortcut("SaikoT1MoveUp", "Saiko T1 · Окно на верхний экран", "Meta+Shift+Up", ()=>hop(-1));
-        registerShortcut("SaikoT1MoveDown", "Saiko T1 · Окно на нижний экран", "Meta+Shift+Down", ()=>hop(1));
+        const russian = "__LANGUAGE__" === "ru";
+        registerShortcut("SaikoT1MoveUp", russian ? "Saiko T1 · Окно на верхний экран" : "Saiko T1 · Move window to display above", "Meta+Shift+Up", ()=>hop(-1));
+        registerShortcut("SaikoT1MoveDown", russian ? "Saiko T1 · Окно на нижний экран" : "Saiko T1 · Move window to display below", "Meta+Shift+Down", ()=>hop(1));
     }
     workspace.windowList().forEach(track);
     video();

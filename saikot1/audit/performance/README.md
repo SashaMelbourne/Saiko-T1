@@ -1,41 +1,41 @@
-# Saiko T1 · нагрузка в простое и при обновлениях
+# Saiko T1 · Idle and update performance
 
-Локальные проверки в CachyOS, Qt 6.12.1, Python 3.14. Для интерфейса использовали программную отрисовку и тестовые данные. В таблице приведены затраты конкретных операций. Общую загрузку Plasma и FPS игры на компьютере пользователя не измеряли.
+These local tests used CachyOS, Qt 6.12.1 and Python 3.14. Interface tests used software rendering and test data. The table measures individual operations. It does not report overall Plasma load or game FPS on the user’s computer.
 
-| Проверка | До | После |
+| Test | Before | After |
 |---|---:|---:|
-| Док с 20 задачами, 30 добавлений и удалений одной задачи. Создано объектов оформления и подсветки | 1 230 + 1 230 | 30 + 30 |
-| Вызовы Canvas.paint при 36 перемещениях блика по прямой | 36 | 0 |
-| Вызовы Canvas.paint у закругления в том же тесте | 11 | 11 |
-| Попытки обновить прогноз с ошибкой при пяти повторных открытиях | 6 | 1 |
-| Разбор трёх файлов настроек для 48 ключей | 48 раз | 3 раза |
-| Записи журнала настроек при десяти одинаковых синхронизациях | 30 | 0 |
-| Один PNG 4К на трёх экранах, время и пиковая память процесса | 234 мс, 126 МиБ | 91 мс, 83 МиБ |
-| Подготовка кадра 4К для Plasma Login, пиковая память процесса | 136 МиБ | 59 МиБ |
-| Чтение миллиона кадров MangoHud, время и пиковая память процесса | 361 мс, 60 МиБ | 271 мс, 26 МиБ |
+| Dock with 20 tasks, adding and removing one task 30 times. Decoration and highlight objects created | 1,230 + 1,230 | 30 + 30 |
+| Canvas.paint calls while moving the highlight 36 times along a straight edge | 36 | 0 |
+| Canvas.paint calls at a rounded corner in the same test | 11 | 11 |
+| Forecast requests after a failure and five reopenings of the popup | 6 | 1 |
+| Parse operations across three settings files for 48 keys | 48 | 3 |
+| Settings journal writes across ten identical synchronizations | 30 | 0 |
+| One 4K PNG on three displays, elapsed time and peak process memory | 234 ms, 126 MiB | 91 ms, 83 MiB |
+| Preparing a 4K frame for Plasma Login, peak process memory | 136 MiB | 59 MiB |
+| Reading one million MangoHud frames, elapsed time and peak process memory | 361 ms, 60 MiB | 271 ms, 26 MiB |
 
-Время и память указаны по медиане трёх запусков отдельных процессов. Для обоев взяли один кадр SaikoT1Live04 и экраны 1920 × 1080, 1080 × 1920, 1280 × 1024. Обращения к Plasma и перекраску значков заменили заглушками. Число декодирований PNG сократилось с трёх до одного. Для входа взяли ночной кадр «Полярного перевала» 3840 × 2160. Итоговые байты RGB совпали. В синтетическом CSV время кадра равномерно распределено от 4,5 до 26 мс. Оба расчёта дали 65,5 FPS и 38,6 FPS для 1% low.
+Time and memory figures are medians of three runs in separate processes. The wallpaper test used one SaikoT1Live04 frame on 1920 × 1080, 1080 × 1920 and 1280 × 1024 displays. Stubs replaced Plasma calls and icon recoloring. The PNG was decoded once instead of three times. The login test used a 3840 × 2160 night frame from Polar Pass. The resulting RGB bytes matched. The synthetic CSV contained frame times uniformly distributed from 4.5 to 26 ms. Both calculations returned 65.5 FPS on average and 38.6 FPS for the 1% low.
 
-## Сравнение при 125%
+## Visual comparison at 125% scale
 
-В каждой строке одинаковые данные и положение указателя. PNG до и после совпадают побайтно. Для мониторинга подали 72 отсчёта тестовых датчиков. Для блика дополнительно проверили пять положений указателя в обеих темах на верхней панели и в доке при 100% и 125%.
+Each pair uses identical data and pointer positions. The before and after PNGs are byte-for-byte identical. The system monitor received 72 simulated sensor readings. Additional highlight checks covered five pointer positions on the top panel and dock in both themes at 100% and 125% scale.
 
-| Поверхность | До | После |
+| Surface | Before | After |
 |---|---|---|
-| Мониторинг Dark | ![Dark до](monitor-dark-before.png) | ![Dark после](monitor-dark-after.png) |
-| Мониторинг Light | ![Light до](monitor-light-before.png) | ![Light после](monitor-light-after.png) |
-| Панель Dark | ![Dark до](panel-dark-before.png) | ![Dark после](panel-dark-after.png) |
-| Панель Light | ![Light до](panel-light-before.png) | ![Light после](panel-light-after.png) |
+| System monitor, Dark | ![Dark before](monitor-dark-before.png) | ![Dark after](monitor-dark-after.png) |
+| System monitor, Light | ![Light before](monitor-light-before.png) | ![Light after](monitor-light-after.png) |
+| Panel, Dark | ![Dark before](panel-dark-before.png) | ![Dark after](panel-dark-after.png) |
+| Panel, Light | ![Light before](panel-light-before.png) | ![Light after](panel-light-after.png) |
 
-## Проверки поведения
+## Behavior checks
 
-- Основной набор выполнил 37 команд без ошибок. `qmllint` проверил QML панели, дока и лотка без предупреждений. Проверили целостность девяти архивов виджетов и побайтно сверили их содержимое с исходниками.
-- [Короткие подписи](../../tst_panel_moments.qml) исчезали в 8 из 10 отдельных запусков. После исправления прошли 15 из 15. Повторное уведомление сохраняет текст при перезапуске таймера.
-- [Служба Desktop](../../desktop/test_desktop.py) запускает секундный таймер только для игры, отсчёта и открытых настроек. При отсутствии событий обращения за владельцами Plasma и KWin сократились с 40 до двух за минуту. На смену владельца служба реагирует по сигналу D-Bus.
-- На отдельной шине D-Bus проверили Dark → Light → Dark, таймер, подтверждение режима игры, паузу обоев и асинхронную сводку. Для питания и полного экрана использовали тестовые службы. В отдельном KWin проверили перенос окна, полный экран и переподключение виртуального монитора при 125%.
-- Плеер и «Загрузки» проверили на отдельной шине с тестовым MPRIS и временной папкой в обеих темах. Компактная обложка при 125% запрашивает 25 × 25 пикселей вместо 200 × 200. Закрытая карточка загрузок освобождает модель папки.
+- The main suite ran 37 commands without errors. `qmllint` checked the panel, dock and tray QML without warnings. All nine widget archives passed integrity checks and their contents matched the source files byte for byte.
+- [Short labels](../../tst_panel_moments.qml) disappeared in 8 of 10 independent runs. After the fix, 15 of 15 runs passed. A repeated notification keeps its text when the timer restarts.
+- The [desktop service](../../desktop/test_desktop.py) runs a one-second timer only during a game or countdown, or while settings are open. At idle, requests for the Plasma and KWin service owners fell from 40 to two per minute. The service responds to owner changes through a D-Bus signal.
+- A separate D-Bus session covered Dark → Light → Dark, the timer, Gaming mode confirmation, pausing the wallpaper and generating a session summary asynchronously. Test services supplied power and full-screen state. A separate KWin session covered moving a window, entering full screen and reconnecting a virtual display at 125% scale.
+- Player and Downloads tests used a private bus, a test MPRIS source and a temporary folder in both themes. At 125% scale, the compact player now requests 25 × 25 pixels of cover art, down from 200 × 200. Closing the Downloads card releases its folder model.
 
-Из корня полной рабочей копии основные проверки запускаются командами
+Run the main checks from the root of a full project checkout.
 
 ```sh
 python3 -B .agents/skills/saikot1-qa/scripts/check.py all

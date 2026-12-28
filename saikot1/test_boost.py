@@ -81,7 +81,8 @@ class Priorities(unittest.TestCase):
 
     def test_hold_ownership(self):
         actual = dict(ApplicationId="org.kde.plasmashell", Profile="performance", Reason="Игровой режим Saiko T1")
-        self.assertTrue(boost.held([actual]))
+        for reason in ("Saiko T1 Game Mode", "Игровой режим Saiko T1", "Игровой режим SaikoT1"):
+            self.assertTrue(boost.held([dict(actual, Reason=reason)]))
         for field in actual:
             self.assertFalse(boost.held([dict(actual, **{field: "different"})]))
 
@@ -130,7 +131,7 @@ class Overclock(unittest.TestCase):
 
             def report(text):
                 messages.append(text)
-                if case == "toggle" and "ядро" in text:
+                if case == "toggle" and f"+{offset} " in text:
                     self.assertEqual(int((folder/"offset").read_text()), offset)
                     stop.set()
 
@@ -147,7 +148,7 @@ class Overclock(unittest.TestCase):
 
     def test_manual_off(self):
         for offset in (30, 90):
-            self.assertIn(f"+{offset} МГц", self.simulate("toggle", offset=offset))
+            self.assertIn(f"+{offset} " + boost.ui("MHz", "МГц"), self.simulate("toggle", offset=offset))
 
     def test_local_profile(self):
         with tempfile.TemporaryDirectory() as name, patch.dict(os.environ, XDG_CONFIG_HOME=name), \
@@ -180,17 +181,17 @@ class Overclock(unittest.TestCase):
                 self.assertFalse(marker.exists())
 
     def test_skip(self):
-        self.assertIn("изменено", self.simulate("existing", 15, 15))
-        self.assertIn("температура", self.simulate("warm"))
-        self.assertIn("недоступно", self.simulate("range"))
-        self.assertIn("отменён", self.simulate("cancel"))
+        self.assertIn(boost.ui("already changed", "изменено"), self.simulate("existing", 15, 15))
+        self.assertIn(boost.ui("temperature", "температура"), self.simulate("warm"))
+        self.assertIn(boost.ui("unavailable", "недоступно"), self.simulate("range"))
+        self.assertIn(boost.ui("canceled", "отменён"), self.simulate("cancel"))
 
     def test_thermal_and_sensor(self):
-        self.assertIn("температура", self.simulate("hot"))
+        self.assertIn(boost.ui("temperature", "температура"), self.simulate("hot"))
         self.assertIn("+90", self.simulate("sensor"))
 
     def test_do_not_clobber_edits(self):
-        self.assertIn("изменено", self.simulate("external", expected=45))
+        self.assertIn(boost.ui("already changed", "изменено"), self.simulate("external", expected=45))
 
     def test_driver_error_and_killed_worker(self):
         for case in ("crash", "readback", "denied"):

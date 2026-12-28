@@ -1,26 +1,26 @@
-# Правая плавающая панель
+# Right floating panel
 
-Обе темы проверены при 100% и 125% на виртуальном экране KWin 1920 × 1080. Использованы текущие QML из проекта, отдельная Plasma в bwrap, синтетические уведомители приложений и тестовый текст. Числа приведены в логических пикселях. [Замеры четырёх вариантов](results.csv).
+Both themes ran at 100% and 125% on a 1920 × 1080 virtual KWin display. The test used the project's QML, a separate Plasma session in bwrap, simulated application status notifiers and sample text. Measurements are in logical pixels. See the [four configurations](results.csv).
 
-## Что исправить
+## Issues
 
-**P1 · Подсказки теряют компактный стиль.** У буфера обмена и тестового приложения во всех четырёх случаях открылся штатный DefaultToolTip размером 384 × 107. Описание заняло четыре строки. [CompactTip](../../../../org.saiko.paneltype/contents/ui/CompactTip.qml) предусматривает 264 px для текста и максимум три строки описания. [Тёмная тема](dark-125-clipboard-tip.png) · [Светлая тема](light-125-clipboard-tip.png).
+**P1 · Tooltips lose their compact style.** Clipboard and the test application opened a stock 384 × 107 DefaultToolTip in all four cases. The description occupied four lines. [CompactTip](../../../../org.saiko.paneltype/contents/ui/CompactTip.qml) allows 264 px for text and at most three description lines. [Dark](dark-125-clipboard-tip.png) · [Light](light-125-clipboard-tip.png).
 
-При 125% в обеих темах удаление и повторная регистрация одного значка изменили даже подсказку стрелки с 173 × 29 на 190 × 40. Текст остался прежним. Стоит проверить восстановление привязок при перестроении делегатов в [PanelTips](../../../../org.saiko.paneltype/contents/ui/PanelTips.qml). Причина пока не подтверждена.
+At 125% in both themes, removing and registering one icon again changed even the arrow tooltip from 173 × 29 to 190 × 40. Its text stayed the same. A possible cause was binding restoration when [PanelTips](../../../../org.saiko.paneltype/contents/ui/PanelTips.qml) rebuilt delegates. This was unconfirmed in the initial check.
 
-| До смены состава | После возврата значка |
+| Before the icon list changed | After the icon returned |
 |---|---|
-| ![Компактная подсказка](dark-125-arrow-before.png) | ![Штатная подсказка](dark-125-arrow-after.png) |
+| ![Compact tooltip](dark-125-arrow-before.png) | ![Stock tooltip](dark-125-arrow-after.png) |
 
-**P2 · У подсказок нет правого отступа.** Окна стрелки и буфера доходят до края экрана. У самой панели и раскрытого лотка остаётся по 8 px. Между подсказкой и панелью 0 px, у открытого лотка 8 px.
+**P2 · Tooltips have no right margin.** The arrow and clipboard tooltips reached the screen edge. The panel and open tray each kept 8 px of clearance. The gap below the panel measured 0 px for tooltips and 8 px for the open tray.
 
-## Что работает
+## Working behavior
 
-- У [панели](dark-125-idle.png) размер 314 × 36, ячейки идут с шагом 30 px. При удалении значка панель укорачивается на 30 px и сохраняет правый отступ.
-- [Раскладка](dark-125-keyboard-tip.png) переключается [с ru на us](light-125-switch.png) и обратно без сдвига соседей. Блик при наведении виден. Под стрелкой нет цветной полосы.
-- Лоток открывается, закрывается и показывает шесть скрытых элементов без обрезки. Подсветка переходит на одну ячейку, клик доходит до тестового получателя Dolphin. Приложения не запускались.
+- The [panel](dark-125-idle.png) measured 314 × 36 with cells spaced 30 px apart. Removing an icon shortened the panel by 30 px while preserving its right margin.
+- The [keyboard layout](dark-125-keyboard-tip.png) switched [from ru to us](light-125-switch.png) and back without shifting adjacent items. The hover highlight was visible. No colored stripe appeared below the arrow.
+- The tray opened and closed, showing six hidden items without clipping. Hover highlighted a single cell. The Dolphin test receiver got the click. No applications launched.
 
-| Масштаб | Тёмная | Светлая |
+| Scale | Dark | Light |
 |---|---|---|
-| 100% | [Лоток](dark-1-open.png) | [Лоток](light-1-open.png) |
-| 125% | [Наведение](dark-125-hidden-hover.png) | [Лоток](light-125-open.png) |
+| 100% | [Tray](dark-1-open.png) | [Tray](light-1-open.png) |
+| 125% | [Hover](dark-125-hidden-hover.png) | [Tray](light-125-open.png) |

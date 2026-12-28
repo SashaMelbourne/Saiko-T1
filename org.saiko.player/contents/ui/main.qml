@@ -9,6 +9,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.private.mpris as Mpris
 import org.kde.plasma.workspace.dbus as DBus
 import "SaikoT1" as P
+import "SaikoT1/Language.js" as Lang
 
 PlasmoidItem {
     id: root
@@ -27,7 +28,7 @@ PlasmoidItem {
     }
     // The compact control and the track share Plasma's single, panel-aware tip.
     readonly property bool transportHovered: compactRepresentationItem?.overControl ?? false
-    readonly property string transportHint: playing ? "Пауза" : "Продолжить"
+    readonly property string transportHint: playing ? Lang.pick("Пауза", "Pause") : Lang.pick("Продолжить", "Resume")
     toolTipMainText: transportHovered ? transportHint : title
     toolTipSubText: transportHovered ? "" : byline || (identity !== title ? identity : "")
     Mpris.Mpris2Model { id: media }
@@ -58,7 +59,7 @@ PlasmoidItem {
     }
     readonly property string identity: singleLine(player?.identity)
     readonly property string artist: singleLine(player?.artist)
-    readonly property string title: singleLine(player?.track) || artist || identity || "Нет воспроизведения"
+    readonly property string title: singleLine(player?.track) || artist || identity || Lang.pick("Нет воспроизведения", "Nothing playing")
     readonly property string byline: artist !== title ? artist : ""
     readonly property real lengthUs: player?.length ?? 0
     readonly property real elapsed: Math.max(0, player?.position ?? 0)
@@ -386,7 +387,7 @@ PlasmoidItem {
                 spacing: 19
                 P.Action {
                     glyph: "media-skip-backward-symbolic"
-                    hint: "Предыдущий трек"
+                    hint: Lang.pick("Предыдущий трек", "Previous track")
                     enabled: !!root.player?.canGoPrevious
                     onClicked: root.player.Previous()
                     Keys.onPressed: event => root.activateKey(this, event)
@@ -394,7 +395,7 @@ PlasmoidItem {
                 PlayPause { lit: true; implicitWidth: 52; implicitHeight: 39; glyphSize: 21 }
                 P.Action {
                     glyph: "media-skip-forward-symbolic"
-                    hint: "Следующий трек"
+                    hint: Lang.pick("Следующий трек", "Next track")
                     enabled: !!root.player?.canGoNext
                     onClicked: root.player.Next()
                     Keys.onPressed: event => root.activateKey(this, event)

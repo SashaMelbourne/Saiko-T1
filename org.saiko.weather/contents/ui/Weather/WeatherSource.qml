@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import "Forecast.js" as Forecast
+import "../Language.js" as Lang
 
 QtObject {
     id: source
@@ -29,7 +30,7 @@ QtObject {
         if (previous) previous.abort()
     }
     function failed() {
-        problem = report ? "Нет связи · сохранённый прогноз" : "Не удалось обновить прогноз"
+        problem = report ? Lang.pick("Нет связи · сохранённый прогноз", "Offline · Saved forecast") : Lang.pick("Не удалось обновить прогноз", "Could not update the forecast")
         stamp = Date.now()
         ensureFresh()
     }

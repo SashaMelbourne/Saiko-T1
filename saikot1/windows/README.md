@@ -1,38 +1,40 @@
-# Окна Saiko T1
+# Saiko T1 windows
 
-Для Konsole [профили Saiko T1](terminal.py) добавляют размытие рабочей области и сохраняют контраст цветного текста. Тема переключает профиль по умолчанию между Dark и Light, если изначально использовался встроенный профиль и в Konsole отключена собственная синхронизация. Изменение видно при новом запуске процесса Konsole (`konsole --separate`). Открытые сеансы продолжают работать со своим профилем. При выходе из Saiko T1 восстанавливается предыдущий выбор, если пользователь за это время не выбрал другой профиль.
+The [Saiko T1 Konsole profiles](terminal.py) blur the terminal background and preserve colored text contrast. The theme switches the default profile between Dark and Light if you started with Konsole's built-in profile and disabled Konsole's own synchronization. A new Konsole process (`konsole --separate`) shows the change. Open sessions keep their own profiles. Leaving Saiko T1 restores the previous selection unless you chose another profile in the meantime.
 
-Глобальная тема KDE выбирает `org.kde.kwin.aurorae.v2` с оформлением `__aurorae__svg__SaikoT1` и стиль Qt `SaikoT1`. Оба ключа входят в `org.saiko.t1.dark/contents/defaults`. При переключении глобальной темы KDE заменяет их штатно. Установка отдельного пакета значков этих параметров не меняет.
+The Dark global theme selects `org.kde.kwin.aurorae.v2` with the `__aurorae__svg__SaikoT1` decoration and the `SaikoT1` Qt style. Both settings live in `org.saiko.t1.dark/contents/defaults`. KDE replaces them when you change global themes. Installing an icon set separately leaves these settings alone.
 
-[Генератор рамки](decoration.py) строит маску KWin, внешнюю тень и состояния кнопок Aurorae из общих токенов. Шрифт и порядок кнопок задаёт пользователь. Системные заголовки действуют и у программ вне Qt. Для окон с собственными заголовками оформление определяет приложение.
+The [decoration generator](decoration.py) builds the KWin mask, outer shadow and Aurorae button states from shared tokens. You choose the font and button order. System title bars also apply to applications outside Qt. Applications that draw their own title bars control their appearance.
 
-[Модуль Qt 6](widgets/style.cpp) работает через QProxyStyle поверх Union. У совместимых главных окон KDE он запрашивает альфа-канал до создания окна и передаёт область размытия в KWin. В окнах с собственной прозрачностью приоритет у приложения. Для Konsole учитывается сигнал изменения профиля. У окна без собственного альфа-канала полупрозрачный фон сетки применяется к стандартному нейтральному холсту QGraphicsView. Редакторы и предпросмотр сохраняют собственные рабочие поверхности. Геометрию боковой навигации определяет тип KFilePlacesView. Снимки и размеры собраны в [UI kit](../kit/windows.md).
+The [Qt 6 plugin](widgets/style.cpp) uses QProxyStyle on top of Union where available. For compatible KDE main windows it requests an alpha channel before window creation and passes the blur region to KWin. Applications with their own transparency take priority. For Konsole the plugin listens for profile changes. In a window without its own alpha channel, the translucent grid background applies to the standard neutral QGraphicsView canvas. Editors and previews keep their own work areas. KFilePlacesView determines sidebar geometry. See the [UI kit](../kit/windows.md) for screenshots and measurements.
 
-Стандартные окна настроек виджетов Plasma обслуживает [ConfigGlass](widgets/configglass.h). Модуль проверяет тип `PlasmaQuick::ConfigView`, прозрачность окна и структуру `AppletConfiguration`. Изменения касаются общих подложек Kirigami, разделителей и встроенных меню. При загрузке новых страниц модуль проверяет их структуру заново. При отключении стиля возвращает исходные свойства. Пользовательские представления и редакторы сохраняют собственный фон.
+[ConfigGlass](widgets/configglass.h) handles standard Plasma widget settings. It checks the `PlasmaQuick::ConfigView` type, window transparency and `AppletConfiguration` structure. Changes affect shared Kirigami backgrounds, dividers and embedded menus. The plugin checks each new page's structure as it loads and restores original properties when the style is disabled. Custom views and editors keep their own backgrounds.
 
-В светлой теме за рамку отвечает `__aurorae__svg__SaikoT1Light`, за стиль Qt отвечает `SaikoT1Light`. Оба стиля собираются из одного исходника с разными палитрами. Для сборки нужны пакеты разработки Qt 6 Widgets, Qt 6 Quick и Qt 6 Quick Widgets, KF6 WindowSystem и C++20.
+Light uses `__aurorae__svg__SaikoT1Light` for decoration and `SaikoT1Light` for the Qt style. Both styles build from the same source with different palettes. Building requires Qt 6 Widgets, Qt 6 Quick, Qt 6 Quick Widgets and KF6 WindowSystem development packages and a C++20 compiler.
 
-## Установка и возврат
+## Install and restore
 
-Запустите [установщик](../../SAIKO-T1.md) один раз. Он размещает рамку в пользовательском каталоге Aurorae и собирает модуль в `~/.local/lib/qt6/plugins/styles/`. Для обнаружения модуля пользовательскими службами служит файл `environment.d/65-saiko-t1.conf`. Выбор стиля остаётся за KDE, переменная `QT_STYLE_OVERRIDE` не задаётся. Существующие ярлыки и профили программ остаются без изменений. При переходе с 1.4 прежние назначения Union для отдельных программ снимаются по сохранённому снимку. Перед установкой скрипт проверяет Aurorae, Union и зависимости сборки.
+Run the [installer](../../SAIKO-T1.md) once. It places the decoration in the user Aurorae directory and builds the plugin in `~/.local/lib/qt6/plugins/styles/`. The file `environment.d/65-saiko-t1.conf` lets user services discover the plugin. KDE selects the style. The installer leaves `QT_STYLE_OVERRIDE` unset and preserves existing shortcuts and application profiles. Upgrades from 1.4 remove old application-specific Union assignments using the saved snapshot. The installer checks Aurorae, Union availability and build dependencies. Breeze is the fallback when Union is unavailable.
 
-При выборе другой глобальной темы профиль автоматически снимает дополнения Saiko T1. Отдельная команда `python3 -B saikot1/install.py --restore` восстанавливает прежние параметры, снимает подключение пути Qt и отключает службу профиля. Уже работающие приложения могут перечитать стиль при следующем запуске. Для проверки базовой рамки Breeze во временном профиле служит `python3 -B saikot1/windows/preview.py /tmp/saikot1-windows.png`.
+Switching to another global theme automatically deactivates the Saiko T1 additions. Run `python3 -B saikot1/install.py --restore` to restore previous settings, remove the Qt path registration and disable the profile service. Running applications may need a restart to pick up the style. To check the base Breeze decoration in a temporary profile, run `python3 -B saikot1/windows/preview.py /tmp/saikot1-windows.png`.
 
-## Системные меню и диалоги
+## System menus and dialogs
 
-[PopupGlass](widgets/popupglass.h) задаёт скруглённую область размытия для отдельных меню, стандартных списков, подсказок и выбора даты в Union. У штатного всплывающего календаря Qt шапка и сетка лежат на общем стекле. Встроенный календарь, собственные палитры и пользовательские форматы дат сохраняют свою отрисовку. Встроенные меню Qt Quick используют отдельный плотный фон.
+[PopupGlass](widgets/popupglass.h) sets rounded blur regions for standalone menus, standard dropdowns, tooltips and date pickers in Union. The standard Qt popup calendar places its header and grid on shared glass. Embedded calendars, custom palettes and user-defined date formats retain their own rendering. Embedded Qt Quick menus use a separate dense background.
 
-Если приложение меняет фон списка или дерева после открытия, стиль возвращает заливку области просмотра. При смене стиля [восстановление палитры](widgets/managedpalette.h) затрагивает только те цвета, которые ещё задаёт Saiko T1. Команда `python3 -B saikot1/windows/check_controls.py` собирает оба модуля во временном профиле и проверяет эти переходы, цвета выходных, выбор даты с клавиатуры и прозрачность углов при 100, 125, 150 и 200%.
+If an application changes a list or tree background after opening, the style restores the viewport fill. On a style change, [palette restoration](widgets/managedpalette.h) affects only colors still managed by Saiko T1. Run `python3 -B saikot1/windows/check_controls.py` to build both plugins in a temporary profile and check these transitions, weekend colors, keyboard date selection and corner transparency at 100%, 125%, 150% and 200%.
 
-В «Параметрах системы» основой служит Breeze внутри Saiko T1. ConfigGlass открывает общее стекло за стандартными страницами Kirigami, включая боковую панель и схему расположения дисплеев. [QuickControls](widgets/quickcontrols.h) рисует поля и кнопки в этих сценах. Обработка исходных событий остаётся у Qt. Для Filelight и самого KWin используется Breeze.
+System Settings uses Breeze inside Saiko T1. ConfigGlass reveals the shared glass behind standard Kirigami pages, including the sidebar and display arrangement diagram. [QuickControls](widgets/quickcontrols.h) draws fields and buttons in these scenes. Qt handles input events. Filelight and KWin itself use Breeze.
 
-Окна выбора файлов KDE, включая процесс портала, и настройки на KPageDialog получают общее стекло. Стиль убирает фон таблицы только у представлений KDirOperator в файловых диалогах. Запущенный ранее портал подхватит стиль при следующем запуске. [Снимки и замеры контраста](../audit/glass.md).
+KDE file dialogs, including those in the portal process, and KPageDialog settings use shared glass. In file dialogs the style removes the table background only for KDirOperator views. An existing portal process picks up the style on its next launch. See [screenshots and contrast measurements](../audit/glass.md).
 
 ## GTK
 
-В профилях Breeze обеих палитр GTK 3 и 4, где KDE подключает `colors.css`, скрипт `saikot1/gtk_accent.py` добавляет в `gtk.css` секцию с прежней служебной пометкой `Saiko T1: GTK begin`. Она задаёт фон меню, всплывающих панелей и заголовков, состояния кнопок, поля поиска, ручки переключателей и цвета ссылок. Слой GTK не запрашивает размытие KWin. Секция располагается после импортов перед пользовательскими селекторами. Символьные ссылки и другие темы GTK пропускаются. Содержимое сгенерированного `colors.css` остаётся под управлением KDE. При восстановлении удаляется только эта секция.
+In Breeze GTK 3 and 4 profiles where KDE imports `colors.css`, `saikot1/gtk_accent.py` adds a section to `gtk.css` with the existing marker `Saiko T1: GTK begin`. It covers both palettes, styling menus, popovers, title bars, button states, search fields, switch handles and links. The GTK layer does not request KWin blur.
 
-Проверка из корня проекта использует временный домашний каталог и локальные файлы KConfig. Она проверяет добавление новых программ, откат, сохранность пользовательского CSS и повторную генерацию после смены палитры.
+The section sits after imports and before user selectors. The script skips symbolic links and other GTK themes. KDE retains control of the generated `colors.css`. Restoration removes only the managed section.
+
+Run this check from the project root. It uses a temporary home and local KConfig files to test adding applications, rollback, preservation of user CSS and regeneration after palette changes.
 
 ```sh
 python3 -B saikot1/windows/check.py

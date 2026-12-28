@@ -89,7 +89,7 @@ def export():
         return dict(shades=shades,adaptive=adaptive,**palette)
 
     light_apps={k:url(PROJECT/LIGHT["icons"]/"64x64/apps"/(k+".png")) for k in apps}
-    for name,title in [("Metal","Металл"),("OrangeFeathers","Закат"),("GreenFeathers","Изумруд"),("PurpleFeathers","Аметист")]:
+    for name,title in [("Metal","Metal"),("OrangeFeathers","Sunset"),("GreenFeathers","Emerald"),("PurpleFeathers","Amethyst")]:
         p=ART/(name+".webp")
         with Image.open(p) as image:
             wallpapers.append(dict(url=url(p),title=title,light=preview(image,LIGHT),**preview(image,TOKENS)))
@@ -99,7 +99,7 @@ def export():
     data=io.BytesIO()
     neutral.save(data, "PNG")
     wallpapers.append(dict(url="data:image/png;base64,"+base64.b64encode(data.getvalue()).decode(),
-                           title="Нейтральный фон",light=preview(neutral,LIGHT),**preview(neutral,TOKENS)))
+                           title="Neutral background",light=preview(neutral,LIGHT),**preview(neutral,TOKENS)))
     for key,value in {"STYLES":css, "WALLS":json.dumps(wallpapers), "APPS":json.dumps(apps),
                       "LIGHTAPPS":json.dumps(light_apps), "DAY":json.dumps(LIGHT,ensure_ascii=False),
                       "SHOTS":json.dumps(shots), "THEME":json.dumps(TOKENS,ensure_ascii=False),

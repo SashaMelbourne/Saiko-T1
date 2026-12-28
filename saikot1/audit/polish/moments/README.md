@@ -1,23 +1,23 @@
-# События панели, стекло и док
+# Panel events, glass and dock
 
-Обе палитры используют один набор компонентов из `org.saiko.paneltype`. Настройки приходят через свойство `State` сеансовой службы `org.saiko.T1`. Обновления поступают по сигналу D-Bus.
+Both themes use the same components from `org.saiko.paneltype`. They read settings from the `State` property of the `org.saiko.T1` session service and receive updates by D-Bus signal.
 
-## Поведение
+## Behavior
 
-- Рядом с часами на отдельной верхней панели появляются трек, новое Bluetooth-устройство с доступным зарядом или имя нового файла в «Загрузках». Через 3,9 секунды панель возвращается к прежней ширине. Если запущен таймер, снова видно обратный отсчёт. Ширина события ограничена свободным местом между соседними панелями и 244 логическими пикселями.
-- В режимах фокусировки, кино и игры временные сообщения отключены. Таймер остаётся виден в фокусировке. Во время полноэкранной игры и в режиме кино он скрыт. Цифры таймера имеют одинаковую ширину.
-- Обложка трека загружается только из локального файла. При запуске Plasma уже известные треки, файлы и устройства не объявляются. Индикатор загрузки отслеживает появление непустого файла в системном каталоге «Загрузки». Копирование в этот каталог тоже считается событием. Временные расширения браузеров отфильтрованы. Сравнение двух последовательных размеров снижает вероятность преждевременного показа, но не гарантирует завершение длительной записи.
-- На панели с треем индикатор микрофона использует сведения о работающих потоках записи без звука с устройств мониторинга. Камеру отслеживает штатный монитор PipeWire. Если в трее уже виден системный значок камеры, рядом с ним появляется точка. Выключение опции убирает только оформление Saiko T1. Системные предупреждения и доступ к устройствам остаются под управлением KDE.
-- Плотность стекла зависит от светлоты участка обоев на конкретном экране и положения панели. Для обоев используется центральная обрезка с заполнением экрана. У живых обоев оценка основана на локальном изображении или одном кадре при изменении источника. При перекрытии панели окном материал уплотняется. Для этого нужны только координаты окон. Общий цвет акцента берётся с основного экрана.
-- При запуске приложения иконка поднимается максимум на 3 логических пикселя за 160 мс и возвращается за 230 мс при обычной скорости анимаций KDE. Положение кнопки остаётся прежним. Вертикальная прокрутка без модификаторов переключает окна внутри группы. Сочетания с модификаторами и передача файлов остаются у Plasma.
+- The separate top panel next to the clock shows the current track, a new Bluetooth device with a battery reading, or the name of a new file in Downloads. After 3.9 seconds the panel returns to its previous width and any running countdown reappears. Events use at most 244 logical pixels and stay within the space between adjacent panels.
+- Focus, Cinema and Gaming suppress temporary messages. The timer remains visible in Focus. Cinema and fullscreen games hide it. All timer digits have equal width.
+- Track artwork loads only from local files. Plasma startup skips tracks, files and devices it already knows about. The download indicator detects new nonempty files in the system Downloads directory, including files copied there. It ignores temporary browser extensions. Comparing two successive file sizes reduces premature notices but cannot guarantee that a long write has finished.
+- The tray panel's microphone indicator tracks active recording streams and excludes audio from monitor devices. The standard PipeWire monitor tracks cameras. If the tray already shows KDE's camera icon, a dot appears next to it. Disabling the option removes only the Saiko T1 styling. KDE continues to manage system warnings and device access.
+- In this revision, glass density depended on local wallpaper brightness on each display and on panel position. The wallpaper used a centered crop to fill the screen. For live wallpapers the estimate used a local image or a single frame when the source changed. When a window covered the panel, the glass became denser using only window coordinates. The primary display supplied the shared accent color.
+- At normal KDE animation speed, an app icon rises up to 3 logical pixels over 160 ms on launch and returns over 230 ms. The button stays in place. Vertical scrolling without modifiers cycles through windows in a group. Plasma handles modified input and file drops.
 
-## Пауза живых обоев
+## Pausing live wallpapers
 
-`desktop/playback.py` добавляет к однострочному условию `readonly property bool playing` в установленных пакетах `org.saiko.*` проверку состояния Saiko T1. Помощник загружается из локального файла `SaikoT1Playback.qml`. При остановке службы воспроизведение возобновляется. После установки помощника уже открытая сцена подхватит изменение при следующей загрузке. Команда восстановления удаляет вставку и неизменённый файл помощника. Оригинальные QML в дереве исходных обоев сохраняются.
+`desktop/playback.py` adds a Saiko T1 state check to the single-line `readonly property bool playing` expression in installed `org.saiko.*` packages. The helper loads from the local `SaikoT1Playback.qml` file. Playback resumes when the service stops. An already open scene picks up the helper on its next load. Restore removes the inserted check and the unmodified helper file. The original wallpaper QML sources stay intact.
 
-## Проверка
+## Verification
 
-Для проверки в профиле с отдельным сеансовым D-Bus подходят следующие команды из корня проекта.
+Run the following commands from the project root in a profile with a private session bus.
 
 ```sh
 python3 -B saikot1/test_panel_screens.py
@@ -27,4 +27,4 @@ QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software /usr/lib/qt6/bin/qmltestrunn
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software qml6 saikot1/check_dock.qml
 ```
 
-В отдельном KWin проверены обе темы, два виртуальных экрана с разными обоями, три окна Konsole, перенос файла в тестовое приложение, события MPRIS и BlueZ через тестовые службы, синтетические видео и звук через PipeWire. Проверка отката на копиях пяти установленных пакетов обоев сохранила все 13 исходных QML побайтно. Реальные Bluetooth-устройства, микрофон и камера в этих проверках не использовались.
+An isolated KWin session covered both themes, two virtual displays with different wallpapers, three Konsole windows, a file drop into a test application, mock MPRIS and BlueZ events and synthetic PipeWire video and audio. Restore tests on copies of five installed wallpaper packages preserved all 13 original QML files byte for byte. No physical Bluetooth device, microphone or camera was involved.

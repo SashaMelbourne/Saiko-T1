@@ -1,48 +1,48 @@
-# Раскрытые списки Plasma
+# Plasma dropdowns
 
-**Во всех 56 случаях подписи под списком полностью скрыты.** Проверка охватывает обе палитры и масштабы 125% и 150%. При 10 и 12 пт использованы Inter, Noto Sans, Adwaita Sans, Cantarell, DejaVu Sans и Liberation Sans. Для Inter и DejaVu Sans дополнительно проверен размер 14 пт.
+**The open list completely hid the labels underneath in all 56 cases.** The tests covered both themes at 125% and 150%, with Inter, Noto Sans, Adwaita Sans, Cantarell, DejaVu Sans and Liberation Sans at 10 and 12 pt. Inter and DejaVu Sans also ran at 14 pt.
 
-| Тема | Inter 10 пт при 125% | DejaVu Sans 14 пт при 125% |
+| Theme | Inter 10 pt at 125% | DejaVu Sans 14 pt at 125% |
 |---|---|---|
-| Светлая | ![Inter](verified/light-125-10.png) | ![DejaVu Sans](verified/light-125-14.png) |
-| Тёмная | ![Inter](verified/dark-125-10.png) | ![DejaVu Sans](verified/dark-125-14.png) |
+| Light | ![Inter](verified/light-125-10.png) | ![DejaVu Sans](verified/light-125-14.png) |
+| Dark | ![Inter](verified/dark-125-10.png) | ![DejaVu Sans](verified/dark-125-14.png) |
 
-## Материал
+## Background
 
-Plasma рисует список ComboBox в окне приложения. KWin не размывает один элемент внутри другого. Для списка, встроенного меню и встроенной подсказки Plasma запрашивает один ресурс `solid/widgets/tooltip`. Его центр теперь полностью закрывает надписи снизу. Радиусы, блик и внешняя тень сохранены. Отдельные всплывающие окна с обычной или полупрозрачной подложкой по-прежнему используют стекло.
+Plasma draws a ComboBox list inside the application window. KWin cannot blur one control behind another within that window. Plasma uses the same `solid/widgets/tooltip` asset for the list, inline menus and inline tooltips. Its center now fully covers underlying text, while the corner radii, highlight and outer shadow remain unchanged. Separate popup windows with normal or translucent backgrounds still use glass.
 
-## Проверка
+## Verification
 
-[Тест Qt Quick](probe.cpp) открывает список в [тестовой форме](../controls/sample.qml). Два кадра отличаются видимостью кнопок «Проверить звук» и «Сохранить». Измеряется максимальная разница каналов внутри фона списка с отступом 16 логических пикселей от краёв. Контрольная пара без списка подтверждает, что под ним действительно находятся буквы. Снимки получены программным рендерером Qt в отдельном профиле.
+The [Qt Quick test](probe.cpp) opens the dropdown in the [sample form](../controls/sample.qml). Each pair of frames differs only in the visibility of the Test Sound and Save buttons. The test measures the largest per-channel difference inside the list background, excluding a margin of 16 logical pixels. A control pair with the dropdown closed confirms that text occupies the covered area. Qt rendered the frames in software in a separate profile.
 
-| Сравнение | Dark | Light |
+| Maximum channel difference, out of 255 | Dark | Light |
 |---|---:|---:|
-| [До исправления](before.csv), максимум из 255 | 56 | 32 |
-| [После исправления](verified/coverage.csv), максимум из 255 | 0 | 0 |
+| [Before the fix](before.csv) | 56 | 32 |
+| [After the fix](verified/coverage.csv) | 0 | 0 |
 
-Для повторения запустите из корня проекта `python3 -B saikot1/audit/fonts/dropdowns/check.py`. Понадобятся Qt 6 Quick, Plasma Components, компилятор C++20, pkg-config, Fontconfig и перечисленные гарнитуры. Проверка не охватывает QComboBox из Qt Widgets.
+Run `python3 -B saikot1/audit/fonts/dropdowns/check.py` from the project root. This requires Qt 6 Quick, Plasma Components, a C++20 compiler, pkg-config, Fontconfig and the listed fonts. The test excludes QComboBox from Qt Widgets.
 
-## Первоначальная проверка в KWin
+## Initial KWin check
 
-При 125% и DejaVu Sans 14 пт подписи соседних кнопок накладывались на первую строку списка. Проблема сохранялась после завершения анимации. Исходные фрагменты экрана до изменений доступны по ссылкам.
+At 125% with DejaVu Sans 14 pt, adjacent button labels showed through the first row of the list even after the animation finished. These crops show the original behavior.
 
-| Палитра | Inter 10 пт | DejaVu Sans 14 пт |
+| Theme | Inter 10 pt | DejaVu Sans 14 pt |
 |---|---|---|
-| Light | [Кадр](light10.png) | [Кадр](light14.png) |
-| Dark | [Кадр](dark10.png) | [Кадр](dark14.png) |
+| Light | [Frame](light10.png) | [Frame](light14.png) |
+| Dark | [Frame](dark10.png) | [Frame](dark14.png) |
 
-## Повторная проверка в KWin
+## KWin retest
 
-В изолированном сеансе Wayland с Plasma при 125% список открыли поверх двух кнопок. На четырёх парах кадров скрытие кнопок не изменило ни одного пикселя в восьми областях пересечения. Кадры получены из QQuickWindow до композитинга KWin. В этой проверке размеры полей фиксированы, поэтому при 14 пт часть надписи внутри самого поля скрыта.
+An isolated Plasma Wayland session at 125% showed the list over two buttons. Hiding those buttons changed zero pixels in eight overlapping regions across four frame pairs. The test captured QQuickWindow before KWin compositing. At 14 pt, the fixed-width field itself still hid part of its label.
 
-| Палитра | Inter 10 пт | DejaVu Sans 14 пт |
+| Theme | Inter 10 pt | DejaVu Sans 14 pt |
 |---|---|---|
-| Light | [Кадр](kwin/light10.png) | [Кадр](kwin/light14.png) |
-| Dark | [Кадр](kwin/dark10.png) | [Кадр](kwin/dark14.png) |
+| Light | [Frame](kwin/light10.png) | [Frame](kwin/light14.png) |
+| Dark | [Frame](kwin/dark10.png) | [Frame](kwin/dark14.png) |
 
-При адаптивной ширине 604 вместо 560 логических пикселей все четыре надписи помещаются и при 14 пт. Повторный замер в четырёх областях под списком снова дал ноль изменённых пикселей.
+With the adaptive layout, increasing the width from 560 to 604 logical pixels let all four labels fit at 14 pt. A second measurement of four areas under the list again found zero changed pixels.
 
-| Палитра | Закрытый список | Открытый список |
+| Theme | Closed | Open |
 |---|---|---|
-| Light | [Кадр](kwin/light14-closed.png) | [Кадр](kwin/light14-open.png) |
-| Dark | [Кадр](kwin/dark14-closed.png) | [Кадр](kwin/dark14-open.png) |
+| Light | [Frame](kwin/light14-closed.png) | [Frame](kwin/light14-open.png) |
+| Dark | [Frame](kwin/dark14-closed.png) | [Frame](kwin/dark14-open.png) |

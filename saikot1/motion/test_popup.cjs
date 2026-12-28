@@ -32,7 +32,7 @@ for (const w of [popup("Системный лоток"), popup(""),
     api.effects.windowClosed.emit(w);
 }
 assert.equal(grabs.length, 0);
-for (const [title, anchor] of [["Cachy · Приложения", api.Effect.Bottom],
+for (const [title, anchor] of [["Cachy · Applications", api.Effect.Bottom], ["Cachy · Приложения", api.Effect.Bottom],
                               [tray, api.Effect.Top], ["System Tray · Saiko T1", api.Effect.Top]]) {
     const w = popup(title);
     for (const opening of [true, false]) {

@@ -1,35 +1,35 @@
-# Повторная проверка левой панели
+# Left panel retest
 
-[Монитор 2.1.3](../../../../../org.saiko.temps/contents/ui/main.qml) и [игровой режим 1.1.1](../../../../../org.saiko.gaming/contents/ui/main.qml) проверены в обеих палитрах в отдельной Plasma на виртуальном KWin. Базовые снимки получены при 125%, высоте панели 36 логических пикселей и разрешении 1920 × 1080. [Исходная проверка](../README.md) сохранена.
+The [monitor 2.1.3](../../../../../org.saiko.temps/contents/ui/main.qml) and [Game Mode 1.1.1](../../../../../org.saiko.gaming/contents/ui/main.qml) ran in both palettes in a separate Plasma session on virtual KWin. Baseline captures used 125% scale, a panel height of 36 logical pixels and a 1920 × 1080 display. See the [original findings](../README.md).
 
-## Монитор
+## Monitor
 
-| Тёмная тема | Светлая тема |
+| Dark | Light |
 |---|---|
-| ![Наведение](dark-cpu-hover.png) | ![Наведение](light-cpu-hover.png) |
-| ![Открытая карточка и нулевая нагрузка](dark-cpu-click.png) | ![Открытая карточка и нулевая нагрузка](light-cpu-click.png) |
-| ![Трёхзначные температуры](dark-stress.png) | ![Трёхзначные температуры](light-stress.png) |
-| ![Показания недоступны](dark-no-probe.png) | ![Показания недоступны](light-no-probe.png) |
+| ![Hover](dark-cpu-hover.png) | ![Hover](light-cpu-hover.png) |
+| ![Card open with zero load](dark-cpu-click.png) | ![Card open with zero load](light-cpu-click.png) |
+| ![Three-digit temperatures](dark-stress.png) | ![Three-digit temperatures](light-stress.png) |
+| ![Readings unavailable](dark-no-probe.png) | ![Readings unavailable](light-no-probe.png) |
 
-Подсветка при наведении остаётся до закрытия карточки. Высота 28 логических пикселей, верхнее и нижнее поля по 4. При нажатии и повторном наведении на открытый монитор применяется более плотный фон.
+The hover highlight stays until the card closes. It measures 28 logical pixels high with 4 px above and below. Pressing the monitor or hovering over it again while open makes the background denser.
 
-Блок вырос со 161 до 171 логического пикселя. Для цифр отведены 35 и 24 пикселя. При 100,1 °C на CPU и 100 °C на GPU размер шрифта сохраняется на уровне 13 пикселей. До исправления он уменьшался до 10 и 8. Метки °C стоят на прежних местах при каждой смене значений. [Замеры текста и позиций](readings.csv).
+The readout area grew from 161 to 171 logical pixels. The two numeric fields have 35 and 24 pixels. At 100.1 °C on the CPU and 100 °C on the GPU, the font stays at 13 pixels. Previously it shrank to 10 and 8. The °C labels stay fixed across value changes. See the [text and position measurements](readings.csv).
 
-Неготовый, отключённый или ошибочный датчик показывает прочерк. При нулевой загрузке индикатор показывает 0 %. Для температур действует отдельная проверка. Если служба сразу возвращает 0 без диапазона измерений и ранее не было ненулевой температуры, виджет показывает прочерк. Это ограничение затрагивает и реальный ноль при первом запуске без метаданных. После подтверждённых показаний переход через 0 °C отображается.
+A sensor that is unavailable, disabled or reporting an error shows a dash. Zero load displays as 0%. Temperatures have an extra check. If the service initially returns 0 without a measurement range and there has been no nonzero reading, the widget shows a dash. This also hides a genuine first reading of zero when metadata is missing. Once readings are confirmed, the widget displays transitions through 0 °C.
 
-В отдельном запуске без службы датчиков проверен неизменённый код виджета. [Тёмная тема](dark-offline.png) · [Светлая тема](light-offline.png).
+A separate run without the sensor service used the unmodified widget in [Dark](dark-offline.png) and [Light](light-offline.png).
 
-## Геймпад
+## Gamepad
 
-| Тёмная тема | Светлая тема |
+| Dark | Light |
 |---|---|
-| ![Подсказка](dark-tooltip.png) | ![Подсказка](light-tooltip.png) |
-| ![Активный режим](dark-active-tip.png) | ![Активный режим](light-active-tip.png) |
+| ![Tooltip](dark-tooltip.png) | ![Tooltip](light-tooltip.png) |
+| ![Active mode](dark-active-tip.png) | ![Active mode](light-active-tip.png) |
 
-Подсказка меняется вместе с состоянием. Зазор до панели при 125% составляет 13 физических пикселей. В каждой палитре сработали оба клика при видимой подсказке и все 13 нажатий по высоте геймпада. [Журнал 26 проверок по высоте](clicks.csv).
+The tooltip follows the current state. At 125%, the gap to the panel measured 13 physical pixels. Both clicks with the tooltip visible and all 13 clicks along the gamepad's height registered in each palette. See the [26 vertical checks](clicks.csv).
 
-## Условия
+## Conditions
 
-- В каждой палитре проверены масштабы 100, 125, 150 и 200%, высоты панели 36, 40 и 48. Запрос 28 Plasma ограничила до 36. [Тёмная при 200%](dark-scale2.0.png) · [Светлая при 200%](light-scale2.0.png) · [Тёмная при высоте 48](dark-height48.png) · [Светлая при высоте 48](light-height48.png).
-- В основной серии временная копия получала тестовые значения датчиков. Вызов игрового режима заменён счётчиком. Плеер беззвучный, D-Bus и рабочий стол изолированы. Поведение реальных драйверов и переключение профиля питания не проверялись.
-- [Автоматическая проверка](../../../../../widgets/tests/test_temps.py) запускается из корня проекта командой `python3 -B widgets/tests/test_temps.py`. Вне сеанса она проверяет все восемь сочетаний палитры и масштаба, включая десятичную запятую, 123,4 °C, пропажу данных, переподключение и переход через 0 °C.
+- Each palette was tested at 100%, 125%, 150% and 200% and panel heights of 36, 40 and 48. Plasma raised a requested height of 28 to 36. [Dark at 200%](dark-scale2.0.png) · [Light at 200%](light-scale2.0.png) · [Dark at height 48](dark-height48.png) · [Light at height 48](light-height48.png).
+- The main series supplied test sensor readings to a temporary copy. A counter recorded Game Mode clicks. The player was silent and the desktop and D-Bus were isolated. Real driver behavior and power profile switching were outside the test.
+- Run the [automated check](../../../../../widgets/tests/test_temps.py) from the project root with `python3 -B widgets/tests/test_temps.py`. It tests all eight palette and scale combinations outside the session, including decimal commas, 123.4 °C, data loss, reconnection and crossing 0 °C.

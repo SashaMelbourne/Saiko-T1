@@ -1,27 +1,27 @@
-# Элементы управления
+# Controls
 
-![Состояния кнопок и полей, флажки, переключатели и прокрутка](examples/controls.png)
+![Button and field states, checkboxes, switches and scrolling](examples/controls.png)
 
-**Одно основное действие.** В примере «Экспортировать» получает видимую подложку, «Отмена» остаётся плоской кнопкой. Название действия сообщает результат. Флажки задают состав экспорта, переключатели меняют настройку сразу. Это применение принципов [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles) и [Focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection) Apple HIG к Plasma. Числа ниже относятся к Saiko T1.
+**Give one action priority.** In this example, Export has a filled background and Cancel is a flat button. Name each action for its result. Checkboxes determine what to include in the export. Switches apply a setting immediately. This adapts the Apple Human Interface Guidelines on [buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [toggles](https://developer.apple.com/design/human-interface-guidelines/toggles) and [focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection) to Plasma. The measurements below are specific to Saiko T1.
 
-## Геометрия и состояния
+## Geometry and states
 
-В примере кнопки и поля занимают 168 × 36 логических пикселей. Между образцами 8 пикселей, между строками 16. Подписи набраны Inter 14 px. Кнопка, поле, рамка группы и подсветка строки имеют радиус 8. У оболочки меню и подсказки радиус 14, у крупного всплывающего окна 16. Контур занимает 1 логический пиксель. Цвет берётся из [палитры](../tokens.json).
+The sample buttons and fields measure 168 × 36 logical pixels. Leave 8 pixels between examples and 16 between rows. Labels use Inter at 14 px. Buttons, fields, group frames and row highlights have an 8-pixel corner radius. Menus and tooltips use a radius of 14 and large popups use 16. The outline is 1 logical pixel wide. Colors come from the [palette](../tokens.json).
 
-| Состояние | Рамка | Признак |
+| State | Border | Appearance and behavior |
 |---|---|---|
-| Покой | `#383838` | Светлая подложка кнопки, затемнённое поле |
-| Наведение | `#505050` | У плоского действия белая заливка 8,5% |
-| Нажатие или выбор | `#505050` | У плоского действия белая заливка 13,5% |
-| Клавиатурный фокус | `#828282` | Сохраняется при наведении и выборе. У плоской кнопки вынесен наружу |
-| Недоступно | Приглушена | Штатное снижение непрозрачности Plasma, реакция на ввод отключена |
+| Idle | `#383838` | Light button background and darkened field |
+| Hovered | `#505050` | Flat buttons use a white fill at 8.5% opacity |
+| Pressed or selected | `#505050` | Flat buttons use a white fill at 13.5% opacity |
+| Keyboard focus | `#828282` | Focus stays visible on hover and selection. On flat buttons, the ring sits outside the button. |
+| Disabled | Muted | Plasma applies its standard opacity reduction. The control ignores input. |
 
-**Исключения.** Внешняя граница флажка 16 × 16 сохраняет радиус 8 при выборе. Центр штриха проходит на полпикселя внутри. Наружный контур фокуса плоской кнопки на 1 пиксель шире самой кнопки, поэтому радиус внешней дуги тоже увеличен на 1. У переключателя меняются цвет дорожки и положение бегунка. Контраст бегунка `#f3f3f3` с базовой активной дорожкой равен 4,27 к 1, с неактивной — 12,07 к 1. При смене обоев активная дорожка меняет цвет.
+**Exceptions.** The 16 × 16 checkbox keeps an outer radius of 8 when checked. The stroke centerline sits half a pixel inside the edge. A flat button’s focus ring extends 1 pixel beyond the button, so its outer corner radius increases by 1 as well. A switch changes both the track color and the thumb position. The `#f3f3f3` thumb has a contrast ratio of 4.27 to 1 against the default active track and 12.07 to 1 against the inactive track. The active track color changes with the wallpaper.
 
-[Рамки Plasma](../controls/__init__.py) · [Флажок и переключатель](../render_frames.py) · [Кнопки Union](../templates/dolphin.css.in) · [Меню](../templates/menus.css.in) · [Разделители Kickoff](../templates/PopupStyle.qml.in)
+[Plasma frames](../controls/__init__.py) · [Checkbox and switch](../render_frames.py) · [Union buttons](../templates/dolphin.css.in) · [Menus](../templates/menus.css.in) · [Kickoff dividers](../templates/PopupStyle.qml.in)
 
-## Проверка
+## Verification
 
-Из корня проекта запустите `python3 -B saikot1/kit/native-controls/render.py`. [Пример QML](native-controls/page.qml) рендерится в изолированном профиле при 125% и сохраняется в PNG 1120 × 710. Состояния сравниваются рядом с помощью штатных слоёв Plasma. Для выключенного недоступного переключателя отключён промежуточный слой программного рендера, обрезающий край бегунка.
+Run `python3 -B saikot1/kit/native-controls/render.py` from the project root. It renders the [QML example](native-controls/page.qml) in an isolated profile at 125% scale and saves a 1120 × 710 PNG. The example uses native Plasma layers to show the states side by side. For the disabled switch in the off position, it skips an intermediate software rendering layer that would clip the edge of the thumb.
 
-[Тест](../controls/check.py) запускается командой `python3 -B saikot1/controls/check.py` на собранной теме. Он проверяет [четыре угла каждого состояния](../controls/radii.qml), границы, выбор с фокусом и восемь положений разделителей при 100, 125, 150 и 200%. Для проверки Union нужны установленный стиль, Qt6Widgets, C++ и pkg-config.
+After building the theme, run the [control tests](../controls/check.py) with `python3 -B saikot1/controls/check.py`. They check [all four corners in each state](../controls/radii.qml), borders, selection with focus and eight divider positions at 100%, 125%, 150% and 200% scale. The Union check requires the Union style, Qt6Widgets, a C++ compiler and pkg-config.

@@ -84,6 +84,7 @@ class InstallerTest(unittest.TestCase):
         self.assertNotEqual(broken.returncode, 0)
         self.assertEqual((self.root/"result").read_text(), "--dark\n")
 
+    @patch.dict(os.environ, LC_ALL="C.UTF-8")
     def test_distribution_notice(self):
         release = "platform.freedesktop_os_release"
         for distro in ("cachyos", "arch"):
@@ -172,7 +173,50 @@ if not Path("args").exists():
     sys.exit("failed")
 Path("args").write_text(" ".join(sys.argv[1:]))
 """)
-        subprocess.run([self.root/"check"], env=self.env, cwd=self.root, timeout=30, check=True)
+        for locale in ("en_US.UTF-8", "ru_RU.UTF-8", "de_DE.UTF-8"):
+            with self.subTest(locale=locale):
+                (self.root/"args").unlink(missing_ok=True)
+                subprocess.run([self.root/"check"], env=dict(self.env, LANG=locale),
+                               cwd=self.root, timeout=30, check=True)
+
+    def test_languages(self):
+        for env, ru in (({}, False), ({"LANG": "ru_RU.UTF-8"}, True), ({"LANG": "ru_KZ"}, True),
+                        ({"LANG": "de_DE.UTF-8", "LANGUAGE": "ru"}, False),
+                        ({"LANG": "ru", "LC_MESSAGES": "fr_FR.UTF-8"}, False),
+                        ({"LC_ALL": "C", "LC_MESSAGES": "ru"}, False),
+                        ({"LC_ALL": "ru_RU.UTF-8", "LC_MESSAGES": "C"}, True)):
+            with self.subTest(env=env):
+                child = self.env | env
+                with patch.dict(os.environ, child, clear=True), patch.object(compatibility, "system", return_value={"ID":"arch"}):
+                    self.assertIn("Обнаружена" if ru else "Detected", compatibility.distribution_notice(check=True))
+                help_text = subprocess.check_output([sys.executable, "-B", HERE/"install.py", "--help"], env=child, text=True)
+                self.assertIn("обновить обе темы" if ru else "update an installed Desktop", help_text)
+                result = subprocess.run(["bash", DIST/"upload.sh", "--check"], env=child, capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Проверяю файлы" if ru else "Checking Saiko T1 files", result.stdout)
+                if not ru:
+                    self.assertNotRegex(help_text + result.stdout, "[А-Яа-яЁё]")
+
+    def test_update_isolated(self):
+        # The KCM uses isolated mode, which excludes the script directory.
+        for name in ("update.py", "language.py"):
+            shutil.copy2(DIST/name, self.root/name)
+        result = subprocess.check_output([sys.executable, "-I", "-B", self.root/"update.py", "--local"],
+                                         env=self.env, cwd=HERE.parent, text=True)
+        self.assertEqual(json.loads(result)["package"], update.versions(HERE.parent)[0])
+
+    def test_installed_language(self):
+        target = self.root/"desktop"
+        target.mkdir()
+        shutil.copy2(DIST/"language.py", target/"language.py")
+        for name in ("engine.py", "optics.py"):
+            shutil.copy2(HERE/"desktop"/name, target/name)
+        for cwd, stmt in [(target, "import optics"), (self.root, "from desktop import optics")]:
+            for locale, expected in (("ru_RU.UTF-8", "Да"), ("en_US.UTF-8", "Yes"), ("C.UTF-8", "Yes")):
+                script = stmt + '; print(optics.ui("Yes", "Да"))'
+                output = subprocess.check_output([sys.executable, "-B", "-c", script],
+                                                 cwd=cwd, env=dict(self.env, LANG=locale), text=True)
+                self.assertEqual(output.strip(), expected)
 
     def test_cli(self):
         subprocess.run([sys.executable, "-B", __file__, "cli"], env=self.env, check=True)
@@ -295,6 +339,7 @@ Path("args").write_text(" ".join(sys.argv[1:]))
                         self.assertEqual([x.args for x in run.call_args_list],
                                          [("systemctl", "--user", action, app.WATCH) for action in expected])
 
+    @patch.dict(os.environ, LC_ALL="ru_RU.UTF-8")
     def test_plasma_dialog_probe(self):
         with patch.dict(os.environ, self.env, clear=True):
             import install as app

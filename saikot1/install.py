@@ -13,6 +13,7 @@ import tempfile
 
 from accent import QDBUS, CONFIG, DATA, HERE, SCHEME, TOKENS, load_config, sync_blur
 from gtk_accent import sync_gtk
+from distribution.language import ui
 from windows import window_settings
 from windows import decoration, widgets
 from motion import install_effects, motion_settings, refresh as refresh_motion
@@ -231,14 +232,14 @@ def style_panels(plan, restore=False, *, layout=False, legacy=False, managed=Non
     script = (HERE/"panels.js").read_text().replace("SAIKOT1_REQUEST", json.dumps(request))
     result = json.loads(plasma(script))
     if result is None:
-        raise RuntimeError("Plasma panels are not yet available")
+        raise RuntimeError(ui("Plasma panels are not yet available", "Панели Plasma ещё недоступны"))
     return result
 
 
 def install_union():
     # The KDE integration reads each program's rc before the global widget style.
     if not HAS_UNION:
-        print("Union is unavailable. Qt menus keep the standard style.")
+        print(ui("Union is unavailable. Qt menus keep the standard style.", "Union недоступен. Меню Qt сохранят стандартный стиль."))
         return
     base = UNION_BASE
     target = DATA/"union/styles/saiko-t1"
@@ -247,14 +248,14 @@ def install_union():
     for folder, dirs, filenames in os.walk(base, followlinks=True):
         dest = target / Path(folder).relative_to(base)
         if dest.is_symlink():
-            raise ValueError(f"Existing style link preserved: {dest}")
+            raise ValueError(ui(f"Existing style link preserved: {dest}", f"Сохранена существующая ссылка на стиль — {dest}"))
         dest.mkdir(parents=True, exist_ok=True)
         if not dest.stat().st_mode & 0o200:
             dest.chmod(dest.stat().st_mode | 0o200)
         for filename in filenames:
             path = dest/filename
             if path.is_symlink():
-                raise ValueError(f"Existing style link preserved: {path}")
+                raise ValueError(ui(f"Existing style link preserved: {path}", f"Сохранена существующая ссылка на стиль — {path}"))
             with tempfile.NamedTemporaryFile(dir=dest, delete=False) as copy:
                 with (Path(folder)/filename).open("rb") as source:
                     shutil.copyfileobj(source, copy)
@@ -325,7 +326,7 @@ def install_corners():
         LOCAL.mkdir(parents=True, exist_ok=True)
         stamp.write_text(hashlib.sha256(plugin.read_bytes()).hexdigest()+" "+version+"\n")
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        print(f"Optional KWin rounding unavailable. Keeping native window corners. {error}")
+        print(ui(f"Optional KWin rounding unavailable. Keeping native window corners. {error}", f"Скругление KWin недоступно. Сохранены стандартные углы окон. {error}"))
 
 
 def install_window_theme():
@@ -346,7 +347,7 @@ def install_window_theme():
             os.environ["QT_PLUGIN_PATH"] = os.pathsep.join([path, *filter(None,parts)])
         ready = True
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        print(f"Qt glass unavailable, keeping the KDE base. {error}")
+        print(ui(f"Qt glass unavailable, keeping the KDE base. {error}", f"Стекло Qt недоступно. Сохранён базовый стиль KDE. {error}"))
     if not ready:
         contents = contents.replace("widgetStyle="+widgets.KEY, "widgetStyle=Breeze")
     defaults.write_text(contents)
@@ -403,16 +404,16 @@ def install_runtime():
     with profile.locked():
         install_runner(DATA, CONFIG)
     import desktop, surfaces, preview
-    progress(63, "Собираю модуль настроек KDE")
+    progress(63, ui("Building the KDE settings module", "Собираю модуль настроек KDE"))
     desktop.install(DATA, CONFIG, HOME)
-    progress(76, "Устанавливаю экран блокировки и быстрый просмотр")
+    progress(76, ui("Installing the lock screen and Quick Look", "Устанавливаю экран блокировки и быстрый просмотр"))
     surfaces.install(DATA, CONFIG)
     if not preview.install(DATA):
-        print("Quick Look unavailable. Check KF6 KIO and Qt Quick headers.")
+        print(ui("Quick Look unavailable. Check KF6 KIO and Qt Quick headers.", "Быстрый просмотр недоступен. Проверьте заголовочные файлы KF6 KIO и Qt Quick."))
     install_gaming()
     game_icons.install(DATA, CONFIG, HOME)
     for name in ("icon_accent.py","gtk_accent.py","accent.py","tokens.json","install.py","launchers.json","launchers.py",
-                 "runner/__init__.py","profile_switch.py","panel_material.py","widget_palette.py","panels.js","light/tokens.json","windows/__init__.py",
+                 "distribution/language.py","runner/__init__.py","profile_switch.py","panel_material.py","widget_palette.py","panels.js","light/tokens.json","windows/__init__.py",
                  "windows/decoration.py","windows/terminal.py","windows/widgets/__init__.py","motion/__init__.py"):
         (LOCAL/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(HERE/name,LOCAL/name)
@@ -504,8 +505,8 @@ def upgrade_palette(snapshot):
 def install_assets(*, updating=False):
     # A ZIP extraction on platforms without symlink support breaks icon aliases.
     if not (ROOT/"Saiko-T1-Dark/48x48/apps/distributor-logo-cachyos.png").is_symlink():
-        raise SystemExit("Повреждены ссылки значков. Распакуйте архив Desktop.tar.gz в Linux.")
-    progress(12, "Копирую значки, панели и виджеты")
+        raise SystemExit(ui("Broken icon links. Extract Desktop.tar.gz on Linux.", "Повреждены ссылки значков. Распакуйте архив Desktop.tar.gz в Linux."))
+    progress(12, ui("Copying icons, panels and widgets", "Копирую значки, панели и виджеты"))
     original = installed_palette()
     install_effects(DATA)
     # Publish the new version only after both variants and the worker succeed.
@@ -541,14 +542,14 @@ def install_assets(*, updating=False):
     shutil.copy2(ROOT/(SCHEME+".colors"),DATA/"color-schemes")
     install_union()
     import light
-    progress(24, "Собираю стиль окон Dark для вашей версии Qt")
+    progress(24, ui("Building the Dark window style for your version of Qt", "Собираю стиль окон Dark для вашей версии Qt"))
     if not install_window_theme():
-        raise RuntimeError("The Qt style could not be built. Check Qt headers and the compiler.")
-    progress(38, "Собираю стиль окон Light и устанавливаю значки")
+        raise RuntimeError(ui("The Qt style could not be built. Check Qt headers and the compiler.", "Не удалось собрать стиль Qt. Проверьте заголовочные файлы Qt и компилятор."))
+    progress(38, ui("Building the Light window style and installing icons", "Собираю стиль окон Light и устанавливаю значки"))
     light.install(DATA, HOME, widgets, updating=updating)
-    progress(50, "Настраиваю эффекты KWin")
+    progress(50, ui("Configuring KWin effects", "Настраиваю эффекты KWin"))
     install_corners()
-    progress(57, "Устанавливаю поиск KRunner")
+    progress(57, ui("Installing KRunner search", "Устанавливаю поиск KRunner"))
     install_runtime()
     upgrade_palette(original)
 
@@ -562,7 +563,7 @@ def preflight():
     if "pkg-config" not in missing:
         libs = ("Qt6Core","Qt6Widgets","Qt6QuickWidgets","KF6WindowSystem","Qt6Qml","Qt6Quick","Qt6DBus")
         absent = [lib for lib in libs if subprocess.call(["pkg-config","--exists",lib])]
-        missing.extend(lib + " development files" for lib in absent)
+        missing.extend(ui(f"{lib} development files", f"файлы разработки {lib}") for lib in absent)
         if "g++" not in missing and not absent:
             import shlex
             flags = shlex.split(run("pkg-config", "--cflags", "Qt6Qml", "KF6WindowSystem"))
@@ -570,7 +571,7 @@ def preflight():
                                "-lLayerShellQtInterface", "-lQt6Core", "-o", os.devnull],
                               input="#include <LayerShellQt/Window>\nint main() {}\n",
                               text=True, capture_output=True).returncode:
-                missing.append("LayerShellQt development files")
+                missing.append(ui("LayerShellQt development files", "файлы разработки LayerShellQt"))
         if "Qt6Core" not in absent:
             libexec = run("pkg-config","--variable=libexecdir","Qt6Core")
             for tool in ("moc", "rcc"):
@@ -587,7 +588,7 @@ def preflight():
             if "org.kde.plasma.extras" not in missing:
                 plasma_extras(qml)
         except (OSError, RuntimeError, subprocess.CalledProcessError):
-            missing.append("Qt 6 QML and compatible Plasma Extras (SearchField)")
+            missing.append(ui("Qt 6 QML and compatible Plasma Extras (SearchField)", "Qt 6 QML и совместимый модуль Plasma Extras (SearchField)"))
     try:
         import desktop
         desktop.kf6()
@@ -598,7 +599,7 @@ def preflight():
     except ImportError:
         missing.append("python-gobject")
     if not any(path.is_file() for path in STYLES.glob("*breeze*.so")):
-        missing.append("Qt 6 Breeze widget style")
+        missing.append(ui("Qt 6 Breeze widget style", "стиль виджетов Breeze для Qt 6"))
     if not decoration.PLUGIN.is_file():
         missing.append("KWin Aurorae v2")
     try:
@@ -606,10 +607,10 @@ def preflight():
     except ImportError:
         missing.append("python-dbus")
     if missing:
-        raise SystemExit("Установите недостающие зависимости — " + ", ".join(missing))
+        raise SystemExit(ui("Install the missing dependencies — ", "Установите недостающие зависимости — ") + ", ".join(missing))
     check_session()
-    style = "Union" if HAS_UNION else "Breeze (KDE Union unavailable)"
-    print(f"Qt, {style}, KWin и сеанс Plasma доступны.")
+    style = "Union" if HAS_UNION else ui("Breeze (KDE Union unavailable)", "Breeze (KDE Union недоступен)")
+    print(ui(f"Qt, {style}, KWin and the Plasma session are available.", f"Qt, {style}, KWin и сеанс Plasma доступны."))
 
 
 def check_session():
@@ -618,20 +619,20 @@ def check_session():
         run(QDBUS, "org.kde.plasmashell", "/PlasmaShell",
             "org.freedesktop.DBus.Properties.Get", "org.kde.PlasmaShell", "shell")
     except subprocess.CalledProcessError:
-        raise SystemExit("Запустите установщик из сеанса KDE Plasma 6 с пользовательским systemd.")
+        raise SystemExit(ui("Run the installer from a KDE Plasma 6 session with a systemd user manager.", "Запустите установщик из сеанса KDE Plasma 6 с пользовательским systemd."))
     # A running plasmashell can have no compositor. The accent service needs /Effects.
     try:
         run(QDBUS, "org.kde.KWin", "/Effects",
             "org.freedesktop.DBus.Properties.Get", "org.kde.kwin.Effects", "listOfEffects")
     except subprocess.CalledProcessError:
-        raise SystemExit("Эффекты KWin недоступны. Проверьте работу композитора и повторите установку.")
+        raise SystemExit(ui("KWin effects are unavailable. Check the compositor and try again.", "Эффекты KWin недоступны. Проверьте работу композитора и повторите установку."))
 
 
 def check_plasma_dialog():
     """Probe the system QML type without loading the user's theme or session."""
     qml = shutil.which("qml6") or shutil.which("qml-qt6")
     if not qml:
-        return "libplasma — для проверки Dialog.visible нужна утилита qml6 или qml-qt6."
+        return ui("libplasma — qml6 or qml-qt6 is required to check Dialog.visible.", "libplasma — для проверки Dialog.visible нужна утилита qml6 или qml-qt6.")
     paths = {}
     if tools := os.environ.get("SAIKOT1_NIX_TOOLS"):
         paths = {"QML_IMPORT_PATH": tools + "/lib/qt-6/qml", "QT_PLUGIN_PATH": tools + "/lib/qt-6/plugins"}
@@ -646,15 +647,14 @@ def check_plasma_dialog():
                          DBUS_SYSTEM_BUS_ADDRESS="unix:path=/no-system", **paths),
                 text=True, errors="replace", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except subprocess.TimeoutExpired:
-        return "libplasma — проверка Dialog.visible не завершилась за 6 секунд."
+        return ui("libplasma — the Dialog.visible check timed out after 6 seconds.", "libplasma — проверка Dialog.visible не завершилась за 6 секунд.")
     except OSError:
-        return "libplasma — не удалось запустить проверку Dialog.visible."
+        return ui("libplasma — could not start the Dialog.visible check.", "libplasma — не удалось запустить проверку Dialog.visible.")
     if result.returncode or "SAIKOT1_DIALOG_READY" not in result.stdout:
-        return "libplasma — не удалось проверить Dialog.visible в тестовом диалоге KDE."
+        return ui("libplasma — could not check Dialog.visible in the KDE test dialog.", "libplasma — не удалось проверить Dialog.visible в тестовом диалоге KDE.")
     if "Member visible of the object PlasmaQuick::Dialog overrides" in result.stdout:
-        return ("libplasma — Qt предупреждает о переопределении Dialog.visible. "
-                "Это не мешает установке темы. Для libplasma 6.8.4 и Qt 6.12 в архиве есть исходный патч.")
-    return "libplasma — тестовый диалог KDE загрузился без предупреждения о Dialog.visible."
+        return (ui("libplasma — Qt reports an override of Dialog.visible. The theme can still be installed. The archive includes a source patch for libplasma 6.8.4 with Qt 6.12.", "libplasma — Qt предупреждает о переопределении Dialog.visible. Это не мешает установке темы. Для libplasma 6.8.4 и Qt 6.12 в архиве есть исходный патч."))
+    return ui("libplasma — the KDE test dialog loaded without a Dialog.visible warning.", "libplasma — тестовый диалог KDE загрузился без предупреждения о Dialog.visible.")
 
 
 def enable(keep_layout=None):
@@ -678,7 +678,7 @@ def apply_theme(name):
         run("systemctl", "--user", "start", WATCH.removesuffix(".path")+".service")
     state = profile.read(profile.ACTIVE, {})
     if profile.selected() != name or state.get("variant") != name or state.get("pending"):
-        raise SystemExit("Темы установлены, но Plasma не подтвердила выбор. Проверьте глобальную тему в настройках KDE.")
+        raise SystemExit(ui("Both themes are installed, but Plasma did not confirm the selection. Check the global theme in System Settings.", "Темы установлены, но Plasma не подтвердила выбор. Проверьте глобальную тему в настройках KDE."))
 
 
 def restore():
@@ -718,7 +718,7 @@ def _restore():
             run("plasma-apply-lookandfeel","--keep-auto","--apply",target)
             name = profile.selected()
             if not name or name in profile.THEMES:
-                raise RuntimeError("Choose another global theme in KDE before disabling Saiko T1")
+                raise RuntimeError(ui("Choose another global theme in KDE before disabling Saiko T1", "Прежде чем отключить Saiko T1, выберите другую глобальную тему в KDE"))
             if not state:
                 set_values(profile.previous_overrides(previous, name))
         profile.runner.sync(DATA, CONFIG, False)
@@ -744,34 +744,43 @@ def _restore():
     run("systemctl","--user","daemon-reload")
 
 
+class InstallerHelp(argparse.HelpFormatter):
+    def add_usage(self, usage, actions, groups, prefix=None):
+        super().add_usage(usage, actions, groups, prefix or ui("Usage: ", "Запуск: "))
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(add_help=False, formatter_class=InstallerHelp,
+                                     description=ui(__doc__, "Установка обеих глобальных тем Saiko T1 в профиль Plasma 6."))
+    parser._optionals.title = ui("options", "параметры")
+    parser.add_argument("-h", "--help", action="help", help=ui("show this help message and exit", "показать эту справку и выйти"))
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--restore",action="store_true",help="leave Saiko T1 and disable integration")
-    mode.add_argument("--check",action="store_true",help="check prerequisites and Plasma Dialog.visible without installing")
-    mode.add_argument("--update", action="store_true", help="update an installed Desktop without switching themes or changing the layout")
-    mode.add_argument("--dark", dest="theme", action="store_const", const=PACKAGE, help="install both themes and apply Dark")
-    mode.add_argument("--light", dest="theme", action="store_const", const="org.saiko.t1.light", help="install both themes and apply Light")
-    mode.add_argument("--install-only", action="store_true", help="install without switching themes")
+    mode.add_argument("--restore",action="store_true",help=ui("leave Saiko T1 and disable integration", "отключить интеграцию Saiko T1"))
+    mode.add_argument("--check",action="store_true",help=ui("check prerequisites and Plasma Dialog.visible without installing", "проверить зависимости и Dialog.visible в Plasma без установки"))
+    mode.add_argument("--update", action="store_true", help=ui("update an installed Desktop without switching themes or changing the layout", "обновить обе темы без переключения темы и изменения раскладки"))
+    mode.add_argument("--dark", dest="theme", action="store_const", const=PACKAGE, help=ui("install both themes and apply Dark", "установить обе темы и применить Dark"))
+    mode.add_argument("--light", dest="theme", action="store_const", const="org.saiko.t1.light", help=ui("install both themes and apply Light", "установить обе темы и применить Light"))
+    mode.add_argument("--install-only", action="store_true", help=ui("install without switching themes", "установить без смены темы"))
     layout = parser.add_mutually_exclusive_group()
-    layout.add_argument("--keep-layout", dest="keep", action="store_true", default=None, help="keep a stock Plasma panel")
-    layout.add_argument("--t1-layout", dest="keep", action="store_false", help="use the Saiko T1 dock on a stock Plasma layout")
+    layout.add_argument("--keep-layout", dest="keep", action="store_true", default=None, help=ui("keep a stock Plasma panel", "сохранить стандартную панель Plasma"))
+    layout.add_argument("--t1-layout", dest="keep", action="store_false", help=ui("use the Saiko T1 dock on a stock Plasma layout", "заменить стандартную панель Plasma на док Saiko T1"))
     layout.add_argument("--saikot1-layout", dest="keep", action="store_false", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.update and args.keep is not None:
-        parser.error("--update keeps your current layout. Omit the layout option.")
+        parser.error(ui("--update keeps your current layout. Omit the layout option.", "При обновлении с --update сохраняется текущая раскладка. Уберите параметр раскладки."))
     if not args.restore:
         from distribution import update
         try:
             info = update.status(ROOT)
         except (ValueError, KeyError, OSError, TypeError) as error:
-            raise SystemExit(f"Cannot read Saiko T1 versions: {error}")
+            raise SystemExit(ui(f"Cannot read Saiko T1 versions: {error}", f"Не удалось определить версии Saiko T1 — {error}"))
         if args.check or args.update:
-            print(f"Saiko T1 — installed: {info['installed'] or 'none'}, package: {info['package']}", flush=True)
+            installed = info["installed"] or ui("none", "нет")
+            print(ui(f"Saiko T1 — installed: {installed}, package: {info['package']}", f"Saiko T1 — установлено {installed}, в пакете {info['package']}"), flush=True)
         if args.update and not info["installed"]:
-            raise SystemExit("Saiko T1 is not installed. Run the installer without --update first.")
+            raise SystemExit(ui("Saiko T1 is not installed. Run the installer without --update first.", "Saiko T1 не установлена. Сначала запустите установщик без --update."))
         if info["older"] and not args.check:
-            raise SystemExit("This package is older than your installed version. Download the latest release.")
+            raise SystemExit(ui("This package is older than your installed version. Download the latest release.", "Этот пакет старее установленной версии. Скачайте последний выпуск."))
     if not args.restore and os.environ.get("SAIKOT1_SETUP") != "1":
         from distribution.compatibility import distribution_notice
         if notice := distribution_notice(check=args.check):
@@ -785,22 +794,22 @@ def main(argv=None):
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise SystemExit("Другой установщик Saiko T1 уже работает. Дождитесь его завершения.")
+            raise SystemExit(ui("Another Saiko T1 installer is running. Wait for it to finish.", "Другой установщик Saiko T1 уже работает. Дождитесь его завершения."))
         if args.restore:
             restore()
             return
-        progress(3, "Проверяю зависимости и сеанс Plasma")
+        progress(3, ui("Checking dependencies and the Plasma session", "Проверяю зависимости и сеанс Plasma"))
         preflight()
         if args.update:
             if update.status(ROOT) != info:
-                raise SystemExit("The installed version changed. Reopen the installer.")
+                raise SystemExit(ui("The installed version changed. Reopen the installer.", "Установленная версия изменилась. Откройте установщик заново."))
             if (CONFIG/"systemd/user"/WATCH).exists() and subprocess.call(
                     ["systemctl", "--user", "is-enabled", "--quiet", WATCH]):
-                raise SystemExit("Saiko T1 integration is disabled. Use --install-only to enable it again.")
+                raise SystemExit(ui("Saiko T1 integration is disabled. Use --install-only to enable it again.", "Интеграция Saiko T1 отключена. Для повторного включения используйте --install-only."))
         plugin = str(widgets.plugin_path(HOME).parent.parent)
         new_path = plugin not in os.getenv("QT_PLUGIN_PATH","").split(os.pathsep)
         install_assets(updating=args.update)
-        progress(88, "Подключаю пользовательские службы")
+        progress(88, ui("Enabling user services", "Подключаю пользовательские службы"))
         if args.update:
             import profile_switch as profile
             watch()
@@ -811,12 +820,12 @@ def main(argv=None):
         else:
             enable(args.keep)
         if args.theme:
-            progress(96, "Применяю выбранную тему")
+            progress(96, ui("Applying the selected theme", "Применяю выбранную тему"))
             apply_theme(args.theme)
-        print(f"Обновлены Saiko T1 Dark и Light до {info['package']}." if args.update
-              else "Установлены Saiko T1 Dark и Light.")
+        print(ui(f"Updated Saiko T1 Dark and Light to {info['package']}.", f"Обновлены Saiko T1 Dark и Light до {info['package']}.") if args.update
+              else ui("Installed Saiko T1 Dark and Light.", "Установлены Saiko T1 Dark и Light."))
         if new_path or args.update:
-            print("Выйдите из сеанса и войдите снова, чтобы Qt обнаружил новые стили.")
+            print(ui("Sign out and back in so Qt can load the new styles.", "Выйдите из сеанса и войдите снова, чтобы Qt обнаружил новые стили."))
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 import org.kde.ksvg as KSvg
 import org.kde.plasma.components as PC3
+import "Language.js" as Lang
 
 // Keep Plasma's popup, selectable rich text, actions, timeout and swipe handler.
 // Bind only a recognised notification delegate. Jobs keep their native controls.
@@ -285,7 +286,7 @@ Item {
     PC3.Menu {
         id: options
         PC3.MenuItem {
-            text: banner.model?.configureActionLabel || "Настроить уведомления"
+            text: banner.model?.configureActionLabel || Lang.pick("Настроить уведомления", "Configure notifications")
             icon.name: "configure"
             onTriggered: banner.model?.configureClicked()
         }

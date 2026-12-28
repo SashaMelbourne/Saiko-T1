@@ -1,37 +1,37 @@
-# Верхние панели, док и ширина цифр
+# Top panels, dock and clock digit widths
 
-В 92 замерах три верхние панели и док помещались на экране. Подписи без многоточий, переполнения по ширине и пересечений панелей. Ширина панели температур оставалась 195 логических пикселей, трея 150, дока с восемью закреплёнными приложениями 522. Эти значения относятся к тестовому набору виджетов и значков.
+Across 92 measurements, all three top panels and the dock fit on screen. Labels had no ellipses or horizontal overflow, and panels stayed clear of each other. The temperature panel held at 195 logical pixels wide, the tray at 150 and the dock with eight pinned apps at 522. These widths apply to the tested widgets and icons.
 
-## Что меняется после перезапуска Plasma
+## After a Plasma restart
 
-На исходной раскладке Saiko T1 цифровые часы находятся на отдельной панели без погоды. При смене системного шрифта в запущенной оболочке менялся шрифт приложения, а часы сохраняли исходный DejaVu Sans. В серии с перезапуском часы подхватывали каждую из шести гарнитур. Время оставалось размером 12 логических пикселей, дата 10. У показаний температур и индикатора раскладки сохранился Noto Sans, у подписей CPU и GPU остался Inter.
+In the default Saiko T1 layout the digital clock occupies its own panel without weather. Changing the system font while Plasma was running updated the application font but left the clock in its original DejaVu Sans. After a restart, the clock picked up each of the six families. Time and date text stayed at 12 and 10 logical pixels respectively. The temperature readings and keyboard layout indicator retained Noto Sans. The CPU and GPU labels kept Inter.
 
-Снимки при 125% и 10 пт расположены в порядке строк таблицы. Слева светлая тема, справа тёмная. Для сравнения вырезаны только пустые промежутки между плашками. Нули у датчиков появляются до первого опроса после запуска.
+The screenshots at 125% and 10 pt follow the table order, with Light on the left and Dark on the right. Only the empty space between panels was removed. Sensors show zeros before the first poll after startup.
 
-![Панели в двух палитрах после перезапуска Plasma](panels.png)
+![Panels in both themes after a Plasma restart](panels.png)
 
-| Шрифт часов | Ширина левой панели, px | Ширина ЧЧ:ММ, px | Разброс за сутки, px |
+| Clock font | Left panel width, px | HH:MM width, px | Daily range, px |
 |---|---:|---:|---:|
-| Inter | 93 | 34,34 | 0 |
-| Noto Sans | 94 | 30,64 | 0 |
-| Adwaita Sans | 93 | 34,34 | 0 |
-| Cantarell | 90 | 30,88 | 0 |
-| DejaVu Sans | 100 | 34,53 | 0 |
-| Liberation Sans | 92 | 28,23–30,02 | 1,78 |
+| Inter | 93 | 34.34 | 0 |
+| Noto Sans | 94 | 30.64 | 0 |
+| Adwaita Sans | 93 | 34.34 | 0 |
+| Cantarell | 90 | 30.88 | 0 |
+| DejaVu Sans | 100 | 34.53 | 0 |
+| Liberation Sans | 92 | 28.23–30.02 | 1.78 |
 
-## Откуда берётся смещение в Liberation Sans
+## Why the width varies in Liberation Sans
 
-Сами цифры одинаковой ширины. В паре «11» кернинг уменьшает расстояние между знаками. Внутри одних и тех же часов строка «11:11» занимает 28,234375 px, «18:08» занимает 30,015625 px. Под время в обоих случаях отведено 30,015625 px. Внешняя панель сохраняет размер.
+The digits have equal widths, but kerning tightens the pair “11”. In the same clock, 11:11 occupies 28.234375 px and 18:08 occupies 30.015625 px. The clock reserves 30.015625 px for both, so the surrounding panel keeps its size.
 
-![Два показания часов с кернингом и без](clock.png)
+![Two clock readings with and without kerning](clock.png)
 
-Верхний ряд показывает штатную отрисовку, нижний — контрольный опыт без кернинга. В нижнем ряду обе надписи занимают 30,015625 px. Для опыта менялся только текст и параметр шрифта метки внутри временной копии Plasma. Системное время и код темы остались прежними.
+The top row shows normal rendering. The bottom row shows both readings at 30.015625 px with kerning disabled. The control changed only the label text and font setting in a temporary Plasma instance. System time and theme code stayed unchanged.
 
-## Как проверяли
+## Method
 
-- В отдельном сеансе KWin Wayland с русской локалью и виртуальным экраном 1920 × 1080 провели 64 замера при смене шрифта. При 125% и 150% прошли все 14 сочетаний размера и гарнитуры в двух темах. При 100% и 200% сравнили Inter 10 и DejaVu Sans 14.
-- При 125% сделали ещё 28 замеров с новым процессом Plasma для каждой настройки. Семейство и кегль приложения сверяли с запрошенными, у каждой видимой текстовой метки отдельно читали фактическую гарнитуру, ширину содержимого и признак усечения.
-- Для реального объекта шрифта часов рассчитали ширину всех 1440 значений времени через QFontMetricsF. Два крайних случая отдельно проверили по contentWidth живой метки в Plasma. [Данные по каждому запуску](measurements.tsv).
-- Верхняя панель с погодой, нестандартные раскладки и другие форматы времени в эту проверку не входят.
+- An isolated KWin Wayland session with the Russian locale and a virtual 1920 × 1080 display recorded 64 live font changes. At 125% and 150%, both themes covered all 14 family and size combinations. At 100% and 200%, the test compared Inter 10 pt and DejaVu Sans 14 pt.
+- Another 28 measurements at 125% used a fresh Plasma process for each configuration. The test compared the requested and actual application font family and size, then read the rendered family, content width and truncation flag of every visible label.
+- QFontMetricsF measured all 1,440 times of day using the clock's actual font object. The test checked both extremes against the live Plasma label's `contentWidth`. See the [per-run measurements](measurements.tsv).
+- This test excludes the weather panel layout, custom layouts and other time formats.
 
-Из исходного проекта с установленными зависимостями темы, компилятором C++20, Qt6 Quick, KWin, jq, Spectacle, FFmpeg и шестью шрифтами запустите `./run.sh` из этой папки. Скрипт создаёт одноразовое окружение с отдельными HOME, XDG и D-Bus и сохраняет результаты в указанном при запуске каталоге кэша. Для сборки иллюстраций служит `./examples.sh ПУТЬ_К_КАТАЛОГУ`.
+From this directory in a full source checkout, run `./run.sh` with the theme dependencies, a C++20 compiler, Qt 6 Quick, KWin, jq, Spectacle, FFmpeg and all six fonts installed. The script creates a temporary environment with separate HOME, XDG directories and D-Bus, then saves results to the reported cache directory. Use `./examples.sh PATH_TO_DIRECTORY` to assemble the illustrations.

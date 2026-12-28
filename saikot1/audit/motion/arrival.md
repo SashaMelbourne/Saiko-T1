@@ -1,23 +1,23 @@
-# Проверка перехода к рабочему столу
+# Testing the transition to the desktop
 
-[Повторная запись](../../../Saiko-T1-Arrival/Glass-60.mp4) · [Исходная запись](../../../Saiko-T1-Arrival/Glass-13.mp4)
+The full development checkout includes the repeat capture in `Saiko-T1-Arrival/Glass-60.mp4` and the original in `Saiko-T1-Arrival/Glass-13.mp4`. The release archive omits both recordings.
 
-Plasma Login 6.8.4-13 в режиме тестирования, изолированный KWin Wayland с виртуальным экраном 1600 × 900 при 60 Гц. Обе темы с Northstar. Блокировка снята отдельно в тестовом клиенте KDE. Между блокировкой и входом есть монтажный переход. Вход, KSplash и появление панелей записаны непрерывно для каждой палитры.
+The test ran Plasma Login 6.8.4-13 in test mode under isolated KWin Wayland with a 1600 × 900 virtual display at 60 Hz. Both themes used Northstar. The lock screen was recorded separately in KDE’s test client. There is a cut between the lock screen and login. For each palette, the recording runs continuously from login through KSplash to the appearance of the panels.
 
-## Условия повторной записи
+## Reproducing the second capture
 
-- В отдельном HOME до запуска KWin задать `XDG_MENU_PREFIX=plasma-`, `XDG_CURRENT_DESKTOP=KDE`, `KDE_FULL_SESSION=true`, `KDE_SESSION_VERSION=6`. Собрать кэш командой `kbuildsycoca6 --noincremental` в той же среде с той же локалью. В старом тестовом профиле при обновлении горячих клавиш KWin синхронно перестраивал KSycoca. В контрольных запусках наблюдались паузы 31–66 мс.
-- Запускать тестовую шину без автоактивации лишних служб. В окружении без системной шины повторно запускался BlueZ OBEX. Влияние этого фактора отдельно не измерялось.
-- Писать RGBA через кольцо из четырёх буферов OpenGL в заранее выделенный файл tmpfs. Резерв для 324 кадров равен 1 866 240 000 байт. Учитывать задержку кольца и брать только заполненные кадры. Прямая запись на диск из paintScreen в одном контрольном запуске заняла 42,9 мс за кадр.
-- После захвата кодировать по порядку, без интерполяции. Выбранные дубли используют кадры 10–279 включительно. Для каждой палитры в первые 775 мс с закрытия KSplash получено 47 отметок paintScreen с медианой интервала около 16,7 мс и максимумом 17,1 мс. Включены blur, saikot1glass и saikot1scale. Настройки рабочего сеанса не менялись.
+- Use a separate HOME. Before starting KWin, set `XDG_MENU_PREFIX=plasma-`, `XDG_CURRENT_DESKTOP=KDE`, `KDE_FULL_SESSION=true` and `KDE_SESSION_VERSION=6`. Build the cache with `kbuildsycoca6 --noincremental` in the same environment and locale. In the previous test profile, KWin rebuilt KSycoca synchronously during shortcut updates. Control runs showed pauses of 31–66 ms.
+- Start the test bus without automatic activation of unrelated services. BlueZ OBEX repeatedly restarted when the system bus was unavailable. Its impact was not measured separately.
+- Capture RGBA data through a ring of four OpenGL buffers into a preallocated file on tmpfs. Reserve 1,866,240,000 bytes for 324 frames. Account for the ring’s latency and use only completed frames. In one control run, writing directly to disk from paintScreen took 42.9 ms per frame.
+- After capture, encode the frames in order without interpolation. The selected takes use frames 10–279 inclusive. For each palette, the first 775 ms after KSplash closed contained 47 paintScreen timestamps. The median interval was about 16.7 ms and the maximum was 17.1 ms. The blur, saikot1glass and saikot1scale effects were enabled. The active desktop session’s settings were unchanged.
 
-## Проверка готовых файлов
+## Checking the encoded files
 
-Из корня проекта запустить `python3 -B saikot1/audit/motion/arrival.py` с NumPy, FFmpeg и ffprobe. Скрипт сравнивает яркость участка гор в соседних кадрах на интервале 0,6 с во время движения обоев. Порог 0,6 уровня яркости отделяет движение от шума H.264 в этой паре записей. При порогах 0,35 и 0,85 результат совпадает.
+Run `python3 -B saikot1/audit/motion/arrival.py` from the project root with NumPy, FFmpeg and ffprobe installed. During 0.6 seconds of wallpaper motion, the script compares the brightness of a patch of mountains in consecutive frames. A threshold of 0.6 brightness levels separates motion from H.264 noise in these two recordings. Thresholds of 0.35 and 0.85 gave the same result.
 
-| Тема | Было заметных изменений за 36 интервалов | Стало |
+| Theme | Visible changes over 36 intervals, original | Repeat capture |
 |---|---:|---:|
 | Dark | 18 | 36 |
 | Light | 17 | 36 |
 
-Замер относится к этим двум сценам записи. Он не измеряет время авторизации, загрузку реального профиля или частоту обновления физического дисплея.
+These results apply only to the two recorded scenes. The test did not measure authentication time, real user profile loading time or the refresh rate of a physical display.

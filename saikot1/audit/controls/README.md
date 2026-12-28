@@ -1,40 +1,40 @@
-# Контраст текста в Plasma
+# Text contrast in Plasma
 
-При 125%, 150% и 200% все проверенные активные подписи превысили 4,5 к 1. Самым слабым местом остался текст **отключённого выпадающего списка**.
+At 125%, 150% and 200% scale, all tested labels on enabled controls exceeded a contrast ratio of 4.5 to 1. **Disabled combo boxes** still had the lowest text contrast.
 
-## До и после при 125%
+## Before and after at 125% scale
 
-В обеих колонках использованы одинаковые SVG. Слева показана прежняя палитра, справа — новая.
+Both columns use the same SVG files. The left column shows the previous palette and the right column shows the updated palette.
 
-В тёмной теме на белом фоне контраст подсказки «Описание устройства» вырос с 1,33 до 4,93 к 1. У второстепенной подписи он вырос с 3,87 до 4,74 к 1.
+In Dark on a white background, the “Device description” placeholder improved from 1.33∶1 to 4.93∶1. Secondary text improved from 3.87∶1 to 4.74∶1.
 
-![Тёмная тема на белом фоне. Слева прежняя палитра, справа обновлённая](dark.png)
+![Dark theme on white, previous palette on the left and updated palette on the right](dark.png)
 
-В светлой теме на чёрном фоне контраст той же подсказки вырос с 1,40 до 4,87 к 1. У отключённой кнопки он вырос с 1,19 до 3,64 к 1.
+In Light on a black background, the same placeholder improved from 1.40∶1 to 4.87∶1. Disabled button text improved from 1.19∶1 to 3.64∶1.
 
-![Светлая тема на чёрном фоне. Слева прежняя палитра, справа обновлённая](light.png)
+![Light theme on black, previous palette on the left and updated palette on the right](light.png)
 
-## Минимальный контраст после правки
+## Minimum contrast after the change
 
-В таблице приведены отношения к 1. Для каждой строки минимум одинаков на всех трёх масштабах с точностью до сотых.
+Each value is a ratio to 1. The minimum for each row was the same at all three scales to two decimal places.
 
-| Подпись | Тёмная | Светлая |
+| Label | Dark | Light |
 |---|---:|---:|
-| Основной текст | 7,15 | 8,58 |
-| Второстепенный текст | 4,74 | 5,46 |
-| Подсказка в однострочном поле | 6,39 | 6,46 |
-| Подсказка в многострочном поле | 4,93 | 4,87 |
-| Выбранная кнопка с фокусом под курсором | 4,66 | 6,54 |
-| Подписи отключённых флажка, радиокнопки и переключателя | 5,41 | 6,46 |
-| Отключённая кнопка | 3,56 | 3,64 |
-| Отключённое поле ввода | 3,49 | 2,94 |
-| Отключённое числовое поле | 3,06 | 2,43 |
-| Отключённый выпадающий список | 1,69 | 1,55 |
+| Primary text | 7.15 | 8.58 |
+| Secondary text | 4.74 | 5.46 |
+| Single-line field placeholder | 6.39 | 6.46 |
+| Multiline field placeholder | 4.93 | 4.87 |
+| Selected button with focus and hover | 4.66 | 6.54 |
+| Disabled checkbox, radio button and switch labels | 5.41 | 6.46 |
+| Disabled button | 3.56 | 3.64 |
+| Disabled text field | 3.49 | 2.94 |
+| Disabled spin box | 3.06 | 2.43 |
+| Disabled combo box | 1.69 | 1.55 |
 
-**Ограничение Plasma.** В отключённом состоянии штатные `TextField.qml`, `SpinBox.qml` и `ComboBox.qml` снижают непрозрачность до 60%, 50% и 30% соответственно. SVG не управляет этим множителем. Важную информацию лучше продублировать рядом обычной подписью.
+**Plasma limitation.** When disabled, the standard `TextField.qml`, `SpinBox.qml` and `ComboBox.qml` components reduce opacity to 60%, 50% and 30% respectively. The SVG has no control over this multiplier. Repeat essential information in a nearby label at normal opacity.
 
-## Как проверяли
+## Method
 
-В отдельном сеансе KWin Wayland запустили [подписи](../../controls/labels.qml) и [состояния кнопок](../../controls/interactions.qml) на настоящих компонентах Plasma с фоном `dialogs/background`. Использовали OpenGL через llvmpipe. Масштаб задавали в Qt через `QT_SCALE_FACTOR`. Для каждой палитры сравнили чёрную и белую подложки и взяли худший результат.
+The [label](../../controls/labels.qml) and [button state](../../controls/interactions.qml) tests ran on native Plasma components with the `dialogs/background` surface in a separate KWin Wayland session. Rendering used OpenGL via llvmpipe. Qt scaling was set with `QT_SCALE_FACTOR`. For each palette, the tests compared black and white backgrounds and kept the lower contrast result.
 
-В области текста исключили значки и рамки. За фон приняли самый частый оттенок, за цвет букв — самый светлый пиксель в тёмной теме и самый тёмный в светлой. [Проверка](../../controls/check.py) вычисляет контраст по относительной яркости sRGB. Команда `python3 -B saikot1/controls/check.py` повторяет замеры без окна с программным рендером Qt. На полупрозрачных элементах он может дать немного другие значения.
+Measurements excluded icons and borders. The most common shade in the text area represented the background. The brightest pixel in Dark and the darkest pixel in Light represented the text. The [test](../../controls/check.py) computes contrast from relative sRGB luminance. Run `python3 -B saikot1/controls/check.py` to repeat the measurements offscreen with Qt’s software renderer. Results may differ slightly on translucent components.

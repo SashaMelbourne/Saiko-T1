@@ -1,38 +1,40 @@
+.import "../Language.js" as Lang
+
 // Open-Meteo WMO interpretation codes. Use no weather glyph for an unknown
 // observation, never imply sunshine, cloud or precipitation when data is absent.
 const codes = {
-    0: ["Ясно", "clear", "clear-night"],
-    1: ["Малооблачно", "few-clouds", "few-clouds-night"],
-    2: ["Переменная облачность", "few-clouds", "clouds-night"],
-    3: ["Пасмурно", "overcast"],
-    45: ["Туман", "fog"],
-    48: ["Туман с изморозью", "fog"],
-    51: ["Слабая морось", "showers"],
-    53: ["Морось", "showers"],
-    55: ["Сильная морось", "showers"],
-    56: ["Ледяная морось", "freezing-rain"],
-    57: ["Сильная ледяная морось", "freezing-rain"],
-    61: ["Небольшой дождь", "showers"],
-    63: ["Дождь", "showers"],
-    65: ["Сильный дождь", "showers"],
-    66: ["Слабый ледяной дождь", "freezing-rain"],
-    67: ["Ледяной дождь", "freezing-rain"],
-    71: ["Небольшой снег", "snow"],
-    73: ["Снег", "snow"],
-    75: ["Сильный снег", "snow"],
-    77: ["Снежные зёрна", "snow"],
-    80: ["Кратковременный дождь", "showers-scattered-day", "showers-scattered-night"],
-    81: ["Ливень", "showers"],
-    82: ["Сильный ливень", "showers"],
-    85: ["Снежный заряд", "snow-scattered-day", "snow-scattered-night"],
-    86: ["Сильный снежный заряд", "snow"],
-    95: ["Гроза", "storm"],
-    96: ["Гроза с градом", "storm"],
-    99: ["Гроза с сильным градом", "storm"]
+    0: [Lang.pick("Ясно", "Clear"), "clear", "clear-night"],
+    1: [Lang.pick("Малооблачно", "Mostly clear"), "few-clouds", "few-clouds-night"],
+    2: [Lang.pick("Переменная облачность", "Partly cloudy"), "few-clouds", "clouds-night"],
+    3: [Lang.pick("Пасмурно", "Overcast"), "overcast"],
+    45: [Lang.pick("Туман", "Fog"), "fog"],
+    48: [Lang.pick("Туман с изморозью", "Rime fog"), "fog"],
+    51: [Lang.pick("Слабая морось", "Light drizzle"), "showers"],
+    53: [Lang.pick("Морось", "Drizzle"), "showers"],
+    55: [Lang.pick("Сильная морось", "Heavy drizzle"), "showers"],
+    56: [Lang.pick("Ледяная морось", "Freezing drizzle"), "freezing-rain"],
+    57: [Lang.pick("Сильная ледяная морось", "Heavy freezing drizzle"), "freezing-rain"],
+    61: [Lang.pick("Небольшой дождь", "Light rain"), "showers"],
+    63: [Lang.pick("Дождь", "Rain"), "showers"],
+    65: [Lang.pick("Сильный дождь", "Heavy rain"), "showers"],
+    66: [Lang.pick("Слабый ледяной дождь", "Light freezing rain"), "freezing-rain"],
+    67: [Lang.pick("Ледяной дождь", "Freezing rain"), "freezing-rain"],
+    71: [Lang.pick("Небольшой снег", "Light snow"), "snow"],
+    73: [Lang.pick("Снег", "Snow"), "snow"],
+    75: [Lang.pick("Сильный снег", "Heavy snow"), "snow"],
+    77: [Lang.pick("Снежные зёрна", "Snow grains"), "snow"],
+    80: [Lang.pick("Кратковременный дождь", "Light showers"), "showers-scattered-day", "showers-scattered-night"],
+    81: [Lang.pick("Ливень", "Showers"), "showers"],
+    82: [Lang.pick("Сильный ливень", "Heavy showers"), "showers"],
+    85: [Lang.pick("Снежный заряд", "Snow showers"), "snow-scattered-day", "snow-scattered-night"],
+    86: [Lang.pick("Сильный снежный заряд", "Heavy snow showers"), "snow"],
+    95: [Lang.pick("Гроза", "Thunderstorm"), "storm"],
+    96: [Lang.pick("Гроза с градом", "Thunderstorm with hail"), "storm"],
+    99: [Lang.pick("Гроза с сильным градом", "Thunderstorm with heavy hail"), "storm"]
 }
 function condition(code, day) {
     const row = Number.isInteger(code) && codes[code]
-    if (!row) return { text: "Нет данных", icon: "" }
+    if (!row) return { text: Lang.pick("Нет данных", "No data"), icon: "" }
     return {text: row[0], icon: "weather-" + (day === 0 && row[2] ? row[2] : row[1]) + "-symbolic"}
 }
 function temperature(x) {
@@ -43,11 +45,15 @@ function percent(x) {
     return Number.isFinite(x) ? Math.round(x) + "%" : "—"
 }
 function value(x, unit, decimals) {
-    return Number.isFinite(x) ? x.toFixed(decimals || 0).replace(".", ",") + " " + unit : "—"
+    if (!Number.isFinite(x)) return "—"
+    const number = x.toFixed(decimals || 0)
+    return (Lang.russian ? number.replace(".", ",") : number) + " " + unit
 }
 function wind(degrees) {
     if (!Number.isFinite(degrees)) return ""
-    return ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"][Math.round(degrees / 45) % 8]
+    const compass = Lang.russian ? ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"]
+                                 : ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+    return compass[Math.round(degrees / 45) % 8]
 }
 function clock(iso) {
     return typeof iso === "string" && iso.length >= 16 ? iso.slice(11,16) : "—"
@@ -74,7 +80,7 @@ function forecastUrl(s) {
         + "&hourly=temperature_2m,weather_code,precipitation_probability,is_day"
 }
 function citiesUrl(query) {
-    return "https://geocoding-api.open-meteo.com/v1/search?count=6&language=ru&name=" + encodeURIComponent(query)
+    return "https://geocoding-api.open-meteo.com/v1/search?count=6&language=" + Lang.pick("ru", "en") + "&name=" + encodeURIComponent(query)
 }
 function cities(data) {
     return (data.results || []).filter(r => station(r)).slice(0,6).map(r => ({
@@ -85,10 +91,12 @@ function parse(data) {
     const c=data.current, d=data.daily, h=data.hourly || {}
     if (!c || !Number.isFinite(c.temperature_2m) || !d || !Array.isArray(d.time) || !d.time.length)
         throw new Error("forecast")
+    const names = Lang.russian ? ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"]
+                               : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     const days=d.time.slice(0,7).map((iso, i) => {
         // Use the city's calendar date even when the desktop is in a different time zone.
         const weekday=new Date(iso+"T12:00:00Z").getUTCDay()
-        return {label:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][weekday] || "—",
+        return {label:names[weekday] || "—",
             condition:condition(d.weather_code?.[i],1),
             high:temperature(d.temperature_2m_max?.[i]), low:temperature(d.temperature_2m_min?.[i]),
             rain:percent(d.precipitation_probability_mean?.[i])}
@@ -99,18 +107,18 @@ function parse(data) {
         hours.push({label:h.time[i].slice(11,16), condition:condition(h.weather_code?.[i], h.is_day?.[i]),
             high:temperature(h.temperature_2m?.[i]), low:"", rain:percent(h.precipitation_probability?.[i])})
     }
-    const speed=value(c.wind_speed_10m,"м/с",1)
+    const speed=value(c.wind_speed_10m, Lang.pick("м/с", "m/s"), 1)
     return {
         degrees:temperature(c.temperature_2m), feels:temperature(c.apparent_temperature),
         condition:condition(c.weather_code,c.is_day), wind:speed,
         days:days, hours:hours, time:clock(c.time),
         details:[
-            ["Ветер", speed === "—" ? speed : [wind(c.wind_direction_10m),speed].filter(x=>x).join("  ")],
-            ["Влажность",percent(c.relative_humidity_2m)],
-            ["Давление",value(c.surface_pressure,"гПа")],
-            ["Облачность",percent(c.cloud_cover)],
-            ["Восход",clock(d.sunrise?.[0])],
-            ["Закат",clock(d.sunset?.[0])]
+            [Lang.pick("Ветер", "Wind"), speed === "—" ? speed : [wind(c.wind_direction_10m),speed].filter(x=>x).join("  ")],
+            [Lang.pick("Влажность", "Humidity"),percent(c.relative_humidity_2m)],
+            [Lang.pick("Давление", "Pressure"),value(c.surface_pressure,Lang.pick("гПа", "hPa"))],
+            [Lang.pick("Облачность", "Cloud cover"),percent(c.cloud_cover)],
+            [Lang.pick("Восход", "Sunrise"),clock(d.sunrise?.[0])],
+            [Lang.pick("Закат", "Sunset"),clock(d.sunset?.[0])]
         ]
     }
 }

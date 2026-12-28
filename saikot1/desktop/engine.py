@@ -7,6 +7,21 @@ import subprocess
 import tempfile
 import time
 
+# The per-user service carries the same helper next to its executable.
+if Path(__file__).with_name("language.py").is_file():
+    if __package__:
+        from .language import ui
+    else:
+        from language import ui
+else:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    try:
+        from distribution.language import ui
+    finally:
+        sys.path.pop(0)
+
+
 QDBUS = shutil.which("qdbus6") or shutil.which("qdbus-qt6") or "qdbus6"
 HOME = Path.home()
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", HOME/".config"))
@@ -18,11 +33,11 @@ PREFS = CONFIG/"saiko-t1/desktop.json"
 SAVED = Path(os.environ.get("XDG_STATE_HOME", HOME/".local/state"))/"saiko-t1-desktop/session.json"
 THEME = "org.saiko.t1."
 MODE_OPTIONS = [
-    ["normal", "Обычный", "Рабочий стол с твоими настройками", "sliders-symbolic"],
-    ["focus", "Фокус", "Скрывать док и приглушить уведомления", "notifications-disabled-symbolic"],
-    ["cinema", "Кино", "Скрывать панели, приглушить второй экран и уведомления", "camera-video-symbolic"],
-    ["night", "Ночной", "Тёмная тема, тёплый свет и короткие переходы", "weather-clear-night-symbolic"],
-    ["game", "Игровой", "Производительный профиль, без уведомлений и автоматического сна", "input-gamepad-symbolic"]
+    ["normal", ui("Normal", "Обычный"), ui("Desktop with your usual settings", "Рабочий стол с твоими настройками"), "sliders-symbolic"],
+    ["focus", ui("Focus", "Фокус"), ui("Hide the dock and silence notifications", "Скрывать док и приглушить уведомления"), "notifications-disabled-symbolic"],
+    ["cinema", ui("Cinema", "Кино"), ui("Hide panels, dim the second display and silence notifications", "Скрывать панели, приглушить второй экран и уведомления"), "camera-video-symbolic"],
+    ["night", ui("Night", "Ночной"), ui("Dark theme, warm light and shorter transitions", "Тёмная тема, тёплый свет и короткие переходы"), "weather-clear-night-symbolic"],
+    ["game", ui("Gaming", "Игровой"), ui("Use the performance profile, silence notifications and prevent automatic sleep", "Производительный профиль, без уведомлений и автоматического сна"), "input-gamepad-symbolic"]
 ]
 MODES = tuple(row[0] for row in MODE_OPTIONS)
 DEFAULTS = dict(opticalGlass=True, glassDepth=80, refraction=90, glassBlur=35, reflections=65,

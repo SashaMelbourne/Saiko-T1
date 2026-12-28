@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
+import "Language.js" as Lang
 
 FocusScope {
     id: view
@@ -26,11 +27,11 @@ FocusScope {
     readonly property color ink: Kirigami.Theme.textColor
     readonly property bool timerOn: (options.timerEnd ?? 0) > now
     readonly property var modes: [
-        {key: "normal", name: "Обычный", detail: "Ваши настройки рабочего стола"},
-        {key: "focus", name: "Фокус", detail: "Скрывает док и приглушает уведомления"},
-        {key: "cinema", name: "Кино", detail: "Скрывает панели и приглушает второй экран"},
-        {key: "night", name: "Ночной", detail: "Включает тёмную тему и тёплый свет"},
-        {key: "game", name: "Игровой", detail: "Повышает производительность и отключает автосон"}
+        {key: "normal", name: Lang.pick("Обычный", "Normal"), detail: Lang.pick("Ваши настройки рабочего стола", "Your desktop settings")},
+        {key: "focus", name: Lang.pick("Фокус", "Focus"), detail: Lang.pick("Скрывает док и приглушает уведомления", "Hides the dock and silences notifications")},
+        {key: "cinema", name: Lang.pick("Кино", "Cinema"), detail: Lang.pick("Скрывает панели и приглушает второй экран", "Hides panels and dims the second display")},
+        {key: "night", name: Lang.pick("Ночной", "Night"), detail: Lang.pick("Включает тёмную тему и тёплый свет", "Enables the dark theme and warm lighting")},
+        {key: "game", name: Lang.pick("Игровой", "Gaming"), detail: Lang.pick("Повышает производительность и отключает автосон", "Boosts performance and disables automatic sleep")}
     ]
     readonly property var currentMode: modes.find(mode => mode.key === options.mode) ?? modes[0]
     implicitWidth: 430
@@ -127,7 +128,7 @@ FocusScope {
                 glyphSize: 20
                 implicitWidth: 36
                 implicitHeight: 36
-                hint: (selected ? "Выключить " : "Включить ") + tile.text
+                hint: (selected ? Lang.pick("Выключить ", "Turn off ") : Lang.pick("Включить ", "Turn on ")) + tile.text
                 enabled: !!tile.radio?.available
                 onClicked: tile.radio.toggle()
             }
@@ -224,12 +225,12 @@ FocusScope {
                     id: back
                     visible: !!view.page
                     glyph: "go-previous-symbolic"
-                    hint: "Назад"
+                    hint: Lang.pick("Назад", "Back")
                     onClicked: view.reset()
                 }
                 PC3.Label {
-                    text: view.page === "timer" ? "Таймер" : view.page === "outputs" ? "Выход звука"
-                        : view.page === "modes" ? "Режим" : "Управление"
+                    text: view.page === "timer" ? Lang.pick("Таймер", "Timer") : view.page === "outputs" ? Lang.pick("Выход звука", "Audio output")
+                        : view.page === "modes" ? Lang.pick("Режим", "Mode") : Lang.pick("Управление", "Controls")
                     font.pointSize: Kirigami.Theme.defaultFont.pointSize + 3
                     font.weight: Font.DemiBold
                     Layout.fillWidth: true
@@ -240,7 +241,7 @@ FocusScope {
                     id: settings
                     visible: !view.page
                     glyph: "configure-symbolic"
-                    hint: "Настройки Saiko T1"
+                    hint: Lang.pick("Настройки Saiko T1", "Saiko T1 Settings")
                     glyphSize: 19
                     enabled: !view.busy
                     onClicked: view.request("OpenSettings", [])
@@ -254,29 +255,29 @@ FocusScope {
                 rowSpacing: 8
                 Tile {
                     text: view.wifi?.title ?? "Wi-Fi"
-                    detail: view.wifi?.detail ?? "Настройки"
-                    glyph: text === "Сеть" ? "network-wired-symbolic" : "network-wireless-symbolic"
+                    detail: view.wifi?.detail ?? Lang.pick("Настройки", "Settings")
+                    glyph: text !== "Wi-Fi" ? "network-wired-symbolic" : "network-wireless-symbolic"
                     radio: view.wifi
                     onClicked: view.details("org.kde.plasma.networkmanagement", "kcm_networkmanagement")
                 }
                 Tile {
                     text: "Bluetooth"
-                    detail: view.bluetooth?.detail ?? "Настройки"
+                    detail: view.bluetooth?.detail ?? Lang.pick("Настройки", "Settings")
                     glyph: "network-bluetooth-symbolic"
                     radio: view.bluetooth
                     onClicked: view.details("org.kde.plasma.bluetooth", "kcm_bluetooth")
                 }
                 Tile {
-                    text: "Режим"
+                    text: Lang.pick("Режим", "Mode")
                     detail: view.currentMode.name
                     glyph: "sliders-symbolic"
                     onClicked: view.page = "modes"
                 }
                 Tile {
-                    text: "Тема"
-                    detail: view.dark ? "Тёмная" : "Светлая"
+                    text: Lang.pick("Тема", "Theme")
+                    detail: view.dark ? Lang.pick("Тёмная", "Dark") : Lang.pick("Светлая", "Light")
                     glyph: view.dark ? "weather-clear-night-symbolic" : "weather-clear-symbolic"
-                    hint: view.dark ? "Включить светлую тему" : "Включить тёмную тему"
+                    hint: view.dark ? Lang.pick("Включить светлую тему", "Switch to the light theme") : Lang.pick("Включить тёмную тему", "Switch to the dark theme")
                     link: false
                     enabled: !view.busy
                     onClicked: view.request("Theme", [view.dark ? "light" : "dark"])
@@ -288,15 +289,15 @@ FocusScope {
                 spacing: 4
                 CenterScale {
                     Layout.fillWidth: true
-                    title: "Громкость"
-                    caption: "Звук"
-                    detail: view.audio?.title || "Выход звука"
+                    title: Lang.pick("Громкость", "Volume")
+                    caption: Lang.pick("Звук", "Sound")
+                    detail: view.audio?.title || Lang.pick("Выход звука", "Audio output")
                     onDetails: if (view.audio?.available) view.page = "outputs"
                                else view.details("org.kde.plasma.volume", "kcm_pulseaudio")
                     glyph: muted || percent === 0 ? "audio-volume-muted-symbolic" :
                         percent < 55 ? "audio-volume-medium-symbolic" : "audio-volume-high-symbolic"
                     interactive: available
-                    hint: muted ? "Включить звук" : "Выключить звук"
+                    hint: muted ? Lang.pick("Включить звук", "Unmute") : Lang.pick("Выключить звук", "Mute")
                     available: view.audio?.available ?? false
                     percent: view.audio?.percent ?? 0
                     muted: view.audio?.muted ?? false
@@ -317,7 +318,7 @@ FocusScope {
                         // Shorten corporate EDID names. Keep the model for matching brands.
                         readonly property var parts: title.match(/^(.+?) Electric (?:Company|Co\.,? Ltd\.?)\s+(.+)$/i)
                         readonly property string brand: parts?.[1] ?? ""
-                        caption: screenRows.count === 1 ? "Яркость"
+                        caption: screenRows.count === 1 ? Lang.pick("Яркость", "Brightness")
                             : !brand ? title : screenRows.brands.filter(name => name === brand).length > 1
                                 ? parts[2] : brand
                         glyph: "video-display-brightness-symbolic"
@@ -332,7 +333,7 @@ FocusScope {
                     Layout.fillWidth: true
                     leading: true
                     glyph: "video-display-brightness-symbolic"
-                    text: "Яркость и цвет экрана"
+                    text: Lang.pick("Яркость и цвет экрана", "Brightness and color")
                     onClicked: view.details("org.kde.plasma.brightness", "kcm_kscreen")
                 }
             }
@@ -358,25 +359,25 @@ FocusScope {
                 }
                 Shortcut {
                     glyph: "drive-removable-media-symbolic"
-                    text: "Диски"
-                    Accessible.name: "Диски и устройства"
+                    text: Lang.pick("Диски", "Disks")
+                    Accessible.name: Lang.pick("Диски и устройства", "Disks and devices")
                     onClicked: view.details("org.kde.plasma.devicenotifier", "kcm_device_automounter")
                 }
                 Shortcut {
                     glyph: "edit-paste-symbolic"
-                    text: "Буфер"
-                    Accessible.name: "Буфер обмена"
+                    text: Lang.pick("Буфер", "Clipboard")
+                    Accessible.name: Lang.pick("Буфер обмена", "Clipboard")
                     onClicked: view.details("org.kde.plasma.clipboard", "")
                 }
                 Shortcut {
                     glyph: "chronometer-symbolic"
-                    text: view.timerOn ? view.remaining : "Таймер"
+                    text: view.timerOn ? view.remaining : Lang.pick("Таймер", "Timer")
                     onClicked: view.page = "timer"
                 }
                 Shortcut {
                     visible: view.hasItems
                     glyph: "view-grid-symbolic"
-                    text: "Все значки"
+                    text: Lang.pick("Все значки", "All icons")
                     onClicked: view.allItems()
                 }
             }
@@ -412,7 +413,7 @@ FocusScope {
                         required property int modelData
                         Layout.fillWidth: true
                         glyph: "chronometer-symbolic"
-                        text: modelData + " мин"
+                        text: modelData + Lang.pick(" мин", " min")
                         leading: true
                         surface: .025
                         enabled: !view.busy
@@ -423,7 +424,7 @@ FocusScope {
                     Layout.fillWidth: true
                     visible: view.timerOn
                     glyph: "process-stop-symbolic"
-                    text: "Отменить таймер · " + view.remaining
+                    text: Lang.pick("Отменить таймер · ", "Cancel timer · ") + view.remaining
                     leading: true
                     enabled: !view.busy
                     onClicked: { view.request("Timer", ["0"]); view.reset() }
@@ -452,13 +453,13 @@ FocusScope {
                     leading: true
                     Layout.fillWidth: true
                     glyph: "configure-symbolic"
-                    text: "Все настройки звука"
+                    text: Lang.pick("Все настройки звука", "All sound settings")
                     onClicked: { view.reset(); view.details("org.kde.plasma.volume", "kcm_pulseaudio") }
                 }
             }
             PC3.Label {
                 visible: !!view.problem || !!view.options.gameRequest
-                text: view.problem || "Переключается игровой режим…"
+                text: view.problem || Lang.pick("Переключается игровой режим…", "Switching Game Mode…")
                 textFormat: Text.PlainText
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap

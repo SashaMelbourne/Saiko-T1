@@ -6,6 +6,7 @@ import QtQuick.Window
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
+import "Language.js" as Lang
 
 QtObject {
     id: root
@@ -422,7 +423,7 @@ QtObject {
         target: root.menuWindow
         property: "title"
         when: root.isLauncherPopup
-        value: "Cachy · Приложения"
+        value: Lang.pick("Cachy · Приложения", "Cachy · Applications")
     }
     // Let larger fonts use Kickoff's natural width before it elides search
     // or folds all session actions into one button. On smaller outputs keep

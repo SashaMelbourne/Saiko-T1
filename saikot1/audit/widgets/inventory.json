@@ -5,7 +5,7 @@
   "items": [
     {
       "id": "org.kde.desktopcontainment",
-      "name": "Рабочий стол",
+      "name": "Desktop",
       "group": "shell",
       "source": "KPackage",
       "containment": "Desktop"
@@ -19,20 +19,20 @@
     },
     {
       "id": "org.kde.kscreen",
-      "name": "Настройка экранов",
+      "name": "Display Configuration",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.milou",
-      "name": "Поиск",
+      "name": "Search",
       "group": "launchers",
       "source": "Qt"
     },
     {
       "id": "org.kde.panel",
-      "name": "Панель",
+      "name": "Panel",
       "group": "shell",
       "source": "Qt",
       "containment": "Panel",
@@ -40,46 +40,46 @@
     },
     {
       "id": "org.kde.plasma.activitybar",
-      "name": "Панель комнат",
+      "name": "Activity Bar",
       "group": "windows",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.activitypager",
-      "name": "Переключение комнат",
+      "name": "Activity Pager",
       "group": "windows",
       "source": "KPackage",
       "parent": "org.kde.plasma.pager"
     },
     {
       "id": "org.kde.plasma.addons.katesessions",
-      "name": "Kate: сеансы",
+      "name": "Kate Sessions",
       "group": "services",
       "source": "Qt",
       "tray": "ApplicationStatus"
     },
     {
       "id": "org.kde.plasma.analogclock",
-      "name": "Часы с циферблатом",
+      "name": "Analog Clock",
       "group": "clock",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.appmenu",
-      "name": "Меню приложения",
+      "name": "Global Menu",
       "group": "launchers",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.battery",
-      "name": "Питание и батарея",
+      "name": "Power & Battery",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.binaryclock",
-      "name": "Двоичные часы",
+      "name": "Binary Clock",
       "group": "clock",
       "source": "Qt"
     },
@@ -92,85 +92,85 @@
     },
     {
       "id": "org.kde.plasma.brightness",
-      "name": "Яркость и цвет",
+      "name": "Brightness & Color",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.calculator",
-      "name": "Калькулятор",
+      "name": "Calculator",
       "group": "utilities",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.calendar",
-      "name": "Календарь",
+      "name": "Calendar",
       "group": "clock",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.cameraindicator",
-      "name": "Индикатор камеры",
+      "name": "Camera Indicator",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.clipboard",
-      "name": "Буфер обмена",
+      "name": "Clipboard",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.colorpicker",
-      "name": "Выбор цвета",
+      "name": "Color Picker",
       "group": "utilities",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.comic",
-      "name": "Комиксы",
+      "name": "Comic Strip",
       "group": "online",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.devicenotifier",
-      "name": "Диски и устройства",
+      "name": "Disks & Devices",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.digitalclock",
-      "name": "Цифровые часы",
+      "name": "Digital Clock",
       "group": "clock",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.diskquota",
-      "name": "Дисковые квоты",
+      "name": "Disk Quota",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.dwellclicker",
-      "name": "Автонажатие",
+      "name": "Dwell Clicker",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.fifteenpuzzle",
-      "name": "Пятнашки",
+      "name": "Fifteen Puzzle",
       "group": "utilities",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.folder",
-      "name": "Просмотр папки",
+      "name": "Folder View",
       "group": "files",
       "source": "KPackage",
       "containment": "Desktop",
@@ -178,276 +178,276 @@
     },
     {
       "id": "org.kde.plasma.fuzzyclock",
-      "name": "Неточное время",
+      "name": "Fuzzy Clock",
       "group": "clock",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.grouping",
-      "name": "Группирующий виджет",
+      "name": "Grouping Plasmoid",
       "group": "shell",
       "source": "Qt",
       "containment": "CustomEmbedded"
     },
     {
       "id": "org.kde.plasma.icon",
-      "name": "Значок",
+      "name": "Icon",
       "group": "files",
       "source": "Qt",
       "hidden": true
     },
     {
       "id": "org.kde.plasma.icontasks",
-      "name": "Панель задач (только значки)",
+      "name": "Icons-Only Task Manager",
       "group": "windows",
       "source": "KPackage",
       "parent": "org.kde.plasma.taskmanager"
     },
     {
       "id": "org.kde.plasma.keyboardindicator",
-      "name": "Состояние фиксации режимов клавиш",
+      "name": "Lock Keys Status",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.keyboardlayout",
-      "name": "Раскладка клавиатуры",
+      "name": "Keyboard Layout",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.kicker",
-      "name": "Классическое меню приложений",
+      "name": "Application Menu",
       "group": "launchers",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.kickerdash",
-      "name": "Доска приложений",
+      "name": "Application Dashboard",
       "group": "launchers",
       "source": "KPackage",
       "parent": "org.kde.plasma.kicker"
     },
     {
       "id": "org.kde.plasma.kickoff",
-      "name": "Меню запуска приложений",
+      "name": "Application Launcher",
       "group": "launchers",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.kimpanel",
-      "name": "Панель метода ввода",
+      "name": "Input Method Panel",
       "group": "session",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.konsoleprofiles",
-      "name": "Konsole: профили",
+      "name": "Konsole Profiles",
       "group": "session",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.lock_logout",
-      "name": "Блокировка экрана и выход",
+      "name": "Lock/Logout",
       "group": "session",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.manage-inputmethod",
-      "name": "Метод ввода",
+      "name": "Input Method",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.marginsseparator",
-      "name": "Разделитель полей",
+      "name": "Margins Separator",
       "group": "shell",
       "source": "Qt",
       "hidden": true
     },
     {
       "id": "org.kde.plasma.mediacontroller",
-      "name": "Проигрыватель",
+      "name": "Media Player",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.mediaframe",
-      "name": "Фоторамка",
+      "name": "Media Frame",
       "group": "files",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.minimizeall",
-      "name": "Свернуть все окна",
+      "name": "Minimize All Windows",
       "group": "windows",
       "source": "KPackage",
       "parent": "org.kde.plasma.showdesktop"
     },
     {
       "id": "org.kde.plasma.networkmanagement",
-      "name": "Сети",
+      "name": "Networks",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.notes",
-      "name": "Клейкая заметка",
+      "name": "Sticky Note",
       "group": "utilities",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.notifications",
-      "name": "Уведомления",
+      "name": "Notifications",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.pager",
-      "name": "Переключение рабочих столов",
+      "name": "Pager",
       "group": "windows",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.panelspacer",
-      "name": "Разделитель",
+      "name": "Panel Spacer",
       "group": "shell",
       "source": "Qt",
       "hidden": true
     },
     {
       "id": "org.kde.plasma.quicklaunch",
-      "name": "Панель запуска",
+      "name": "Quicklaunch",
       "group": "launchers",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.showActivityManager",
-      "name": "Диспетчер комнат",
+      "name": "Show Activity Manager",
       "group": "windows",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.showdesktop",
-      "name": "Быстрый просмотр рабочего стола",
+      "name": "Peek at Desktop",
       "group": "windows",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.systemmonitor",
-      "name": "Датчик системного монитора",
+      "name": "System Monitor Sensor",
       "group": "sensors",
       "source": "Qt+KPackage"
     },
     {
       "id": "org.kde.plasma.systemmonitor.cpu",
-      "name": "Общая загрузка ЦП",
+      "name": "Total CPU Use",
       "group": "sensors",
       "source": "KPackage",
       "parent": "org.kde.plasma.systemmonitor"
     },
     {
       "id": "org.kde.plasma.systemmonitor.cpucore",
-      "name": "Загрузка ядер ЦП",
+      "name": "Individual Core Usage",
       "group": "sensors",
       "source": "KPackage",
       "parent": "org.kde.plasma.systemmonitor"
     },
     {
       "id": "org.kde.plasma.systemmonitor.diskactivity",
-      "name": "Загрузка дисковой подсистемы",
+      "name": "Hard Disk Activity",
       "group": "sensors",
       "source": "KPackage",
       "parent": "org.kde.plasma.systemmonitor"
     },
     {
       "id": "org.kde.plasma.systemmonitor.diskusage",
-      "name": "Использование дискового пространства",
+      "name": "Disk Usage",
       "group": "sensors",
       "source": "KPackage",
       "parent": "org.kde.plasma.systemmonitor"
     },
     {
       "id": "org.kde.plasma.systemmonitor.memory",
-      "name": "Использование памяти",
+      "name": "Memory Usage",
       "group": "sensors",
       "source": "KPackage",
       "parent": "org.kde.plasma.systemmonitor"
     },
     {
       "id": "org.kde.plasma.systemmonitor.net",
-      "name": "Скорость передачи данных по сети",
+      "name": "Network Speed",
       "group": "sensors",
       "source": "KPackage",
       "parent": "org.kde.plasma.systemmonitor"
     },
     {
       "id": "org.kde.plasma.systemtray",
-      "name": "Системный лоток",
+      "name": "System Tray",
       "group": "shell",
       "source": "Qt",
       "containment": "CustomEmbedded"
     },
     {
       "id": "org.kde.plasma.taskmanager",
-      "name": "Панель задач (значки и текст)",
+      "name": "Icons-and-Text Task Manager",
       "group": "windows",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.timer",
-      "name": "Таймер",
+      "name": "Timer",
       "group": "clock",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.trash",
-      "name": "Корзина",
+      "name": "Trashcan",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.userswitcher",
-      "name": "Переключатель пользователей",
+      "name": "User Switcher",
       "group": "session",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.volume",
-      "name": "Громкость",
+      "name": "Audio Volume",
       "group": "hardware",
       "source": "Qt",
       "tray": "Hardware"
     },
     {
       "id": "org.kde.plasma.weather",
-      "name": "Прогноз погоды",
+      "name": "Weather Report",
       "group": "services",
       "source": "Qt",
       "tray": "SystemServices"
     },
     {
       "id": "org.kde.plasma.webbrowser",
-      "name": "Веб-браузер",
+      "name": "Web Browser",
       "group": "online",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma.windowlist",
-      "name": "Список окон",
+      "name": "Window List",
       "group": "windows",
       "source": "Qt"
     },
     {
       "id": "org.kde.plasma_applet_dict",
-      "name": "Словарь",
+      "name": "Dictionary",
       "group": "online",
       "source": "Qt"
     }

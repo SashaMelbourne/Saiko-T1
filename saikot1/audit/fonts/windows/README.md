@@ -1,39 +1,41 @@
-# Русская типографика в Dolphin и диалоге открытия файла
+# Russian text in Dolphin and the Open File dialog
 
-**При 125% во всех 56 окнах подписи кнопок и заголовки поместились.** При переходе между Saiko T1 Dark и Light положение текста и размеры контролов совпали во всех 28 парах. В тесной боковой панели больше всего места требует DejaVu Sans. На 12 pt только у неё сокращается подпись «Изменены сегодня». На 10 pt боковая панель полностью читается со всеми шестью гарнитурами.
+**At 125% all titles and button labels fit in all 56 windows.** Text positions and control sizes matched across all 28 Dark and Light pairs. DejaVu Sans took the most space in the narrow sidebar. At 12 pt only this family shortened Modified Today. At 10 pt all six families fit the sidebar.
 
-## Что стало короче
+## Labels and filenames shown with ellipses
 
-В таблице указано количество подписей с многоточием. Выбор из шести файлов и папок одинаков для всех пар. Сокращения совпадают между темами.
+Counts below use the same six files and folders in every pair. Both themes shortened the same strings. Label names here are English translations of the Russian text in the test.
 
-| Кегль и гарнитура | Боковая панель Dolphin | Боковая панель диалога | Имена в Dolphin | Имена в диалоге |
+| Size and family | Dolphin sidebar | Dialog sidebar | Dolphin names | Dialog names |
 |---|---:|---:|---:|---:|
-| 10 pt, все шесть | 0 | 0 | 1 | 1 |
-| 12 pt, Cantarell и Liberation Sans | 0 | 0 | 1 | 1 |
-| 12 pt, Inter, Adwaita Sans и Noto Sans | 0 | 0 | 1 | 2 |
+| 10 pt, all six | 0 | 0 | 1 | 1 |
+| 12 pt, Cantarell and Liberation Sans | 0 | 0 | 1 | 1 |
+| 12 pt, Inter, Adwaita Sans and Noto Sans | 0 | 0 | 1 | 2 |
 | 12 pt, DejaVu Sans | 1 | 0 | 2 | 2 |
 | 14 pt, Inter | 2 | 0 | 1 | 2 |
 | 14 pt, DejaVu Sans | 3 | 1 | 2 | 3 |
 
-- При Inter 14 pt Dolphin показывает «Домашняя пап…» и «Изменены сег…». При DejaVu Sans 14 pt добавляется «Изменены вче…», в диалоге сокращается «Домашняя па…».
-- В сетке Dolphin часть слова «Предварительное» переносится на следующую строку при 12 и 14 pt во всех проверенных гарнитурах. При 10 pt такой перенос есть только у DejaVu Sans. Первая строка сохранена в столбце `first_line`. В обоих окнах 85-символьное имя сокращается с сохранением расширения. В поле «Имя» оно полностью доступно через штатную горизонтальную прокрутку. При выделении Qt показывает конец строки.
-- У «Две панели», «Открыть» и «Отмена» осталось минимум 19 логических пикселей по ширине суммарно после учёта текста, значка и зазора 4 px. Минимальный вертикальный зазор до края кнопки составил 4,5 px у «Две панели» с Inter 14 pt, в диалоге — 6 px с Inter 14 pt.
+- At 14 pt, Inter shortened Home and Modified Today in Dolphin. DejaVu Sans also shortened Modified Yesterday in Dolphin and Home in the dialog.
+- In the Dolphin grid, the Russian word for “preliminary” broke across lines in every tested family at 12 and 14 pt. At 10 pt, only DejaVu Sans broke it. The `first_line` column records the first line. Both windows shortened the 85-character filename while preserving its extension. The Name field exposes the full text through horizontal scrolling. Qt displays the end of the string on selection.
+- Split, Open and Cancel each had at least 19 logical pixels of horizontal space left after accounting for the text, icon and 4 px gap. The minimum vertical clearance to a button edge was 4.5 px for Split and 6 px in the dialog, both with Inter at 14 pt.
 
-| Реальные снимки клиентской области | Dolphin | Диалог KDE |
+| Client-area captures | Dolphin | KDE dialog |
 |---|---|---|
-| Dark, Inter 10 pt | [Открыть PNG](examples/dolphin-dark-inter10.png) | [Открыть PNG](examples/dialog-dark-inter10.png) |
-| Light, DejaVu Sans 14 pt | [Открыть PNG](examples/dolphin-light-dejavusans14.png) | [Открыть PNG](examples/dialog-light-dejavusans14.png) |
+| Dark, Inter 10 pt | [PNG](examples/dolphin-dark-inter10.png) | [PNG](examples/dialog-dark-inter10.png) |
+| Light, DejaVu Sans 14 pt | [PNG](examples/dolphin-light-dejavusans14.png) | [PNG](examples/dialog-light-dejavusans14.png) |
 
-## Методика и границы
+## Method and limits
 
-[Таблица замеров](examples/results.csv) содержит отдельную строку для каждого окна. Qt 6.12.1, Dolphin и KDialog 26.12.0, KIO 6.33.0. В каждом новом профиле запускаются штатный Dolphin либо KDialog с `KDEPlatformFileDialog`. Окно 896 × 560 логических пикселей, коэффициент Qt 1,25, PNG 1120 × 700. Тест использует три папки и три файла без личных данных.
+The [results table](examples/results.csv) has one row per window. The tests used Qt 6.12.1, Dolphin and KDialog 26.12.0, and KIO 6.33.0. Each new profile launched stock Dolphin or KDialog with `KDEPlatformFileDialog`. The 896 × 560 logical pixel window at a Qt scale factor of 1.25 produced a 1120 × 700 PNG. The fixture used three folders and three files with no personal data.
 
-[Плагин](capture.cpp) проверяет стиль, масштаб, размер шрифта, семейство через `QFontInfo` и фактическую гарнитуру кириллицы «Документы» через `QGlyphRun`. Во всех 1794 фрагментах текста при повторной отрисовке Qt подтвердил ожидаемую гарнитуру и кегль. У Inter и Adwaita Sans многие метрики совпадают, подстановки гарнитуры нет.
+The [capture plugin](capture.cpp) checked the style, scale, font size and family via `QFontInfo`. It used `QGlyphRun` to identify the actual font for the Cyrillic Documents label. Across all 1,794 text fragments on repaint, Qt confirmed the expected family and size. Inter and Adwaita Sans share many metrics, and the test found no font substitution.
 
-Для проверки наложений используются прямоугольники текста в координатах окна с учётом области отсечения. Одинаковые повторные фрагменты выделения объединены. Допуск 0,6 логического пикселя учитывает целочисленное округление Qt. В `clipped` исключена только прокрутка начала длинной строки в поле имени, её смещение отражено в `edit_scroll`. Во всех строках `clipped` и `overlaps` равны нулю. Замер оценивает метрики текста, без попиксельного анализа отдельных штрихов и значков. Крайние размеры проверены также визуально. В повторных запусках геометрия совпала. В одном кадре диалога изменился мигающий курсор в поле имени, участок 2 × 20 пикселей. Результаты относятся к этому размеру окна, русскому интерфейсу и содержимому. Рамку KWin, размытие, всплывающие меню и поведение под Wayland этот тест не оценивает.
+Overlap checks used text rectangles in window coordinates with clipping applied. Identical repeated selection fragments were merged. A tolerance of 0.6 logical pixels accounted for Qt's integer rounding. The only exclusion from `clipped` was scrolling at the start of the long filename in the Name field. The `edit_scroll` column records that offset. Both `clipped` and `overlaps` were zero in every row.
 
-## Повторить
+The measurements cover text metrics. Individual strokes and icons did not receive pixel-level analysis. The smallest and largest sizes also received visual checks. Repeat runs reproduced the geometry. A blinking caret in the Name field changed a 2 × 20 pixel area in one dialog frame. Results apply to this window size, Russian interface and sample content. KWin frames, blur, popup menus and Wayland behavior were outside the test.
 
-Из корня проекта с собранными темами запустите `python3 -B saikot1/audit/fonts/windows/run.py`. Для сохранения всех 56 снимков отдельно добавьте `--all --output /tmp/saikot1-qt-font-examples`.
+## Reproduce
 
-Нужны шесть указанных гарнитур, Qt 6 с инструментами сборки, KF6WindowSystem, KDE Integration, Union Breeze, Dolphin, KDialog, русский перевод, Bubblewrap, D-Bus и компилятор C++20. Скрипт собирает обе версии QStyle во временной папке. Каждое окно работает через Qt Offscreen в отдельной песочнице с закрытой сетью, собственными HOME и шиной D-Bus. Локальный каталог Inter при наличии копируется во временный профиль только для этой гарнитуры.
+From the project root with built themes, run `python3 -B saikot1/audit/fonts/windows/run.py`. Add `--all --output /tmp/saikot1-qt-font-examples` to save all 56 screenshots separately.
+
+Install the six fonts, Qt 6 build tools, KF6WindowSystem, KDE Integration, Union Breeze, Dolphin, KDialog, Russian translations, Bubblewrap, D-Bus and a C++20 compiler. The script builds both QStyle variants in a temporary directory. Each Qt Offscreen window runs in a separate sandbox with networking disabled, its own HOME and a private D-Bus. If available, the local Inter directory is copied into the temporary profile only for Inter tests.

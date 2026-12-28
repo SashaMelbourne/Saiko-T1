@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC
 import org.kde.kirigami as K
+import "../Language.js" as Lang
 
 Item {
     id: view
@@ -94,28 +95,28 @@ Item {
             spacing: 4
             IconButton {
                 visible: view.searching && !!view.provider?.station
-                text: "К прогнозу"
+                text: Lang.pick("К прогнозу", "Back to forecast")
                 glyph: "go-previous-symbolic"
                 onClicked: view.searching=false
             }
             Label {
                 Layout.fillWidth: true
                 Layout.leftMargin: 5
-                text: view.location ? "Выбрать город" : view.name
+                text: view.location ? Lang.pick("Выбрать город", "Choose a city") : view.name
                 font.pixelSize: view.px + 4
                 font.weight: Font.DemiBold
             }
             IconButton {
                 visible: !view.location && view.canSearch
                 glyph: "find-location-symbolic"
-                text: "Изменить город"
+                text: Lang.pick("Изменить город", "Change city")
                 onClicked: view.searching=true
             }
             IconButton {
                 visible: !view.location && !!view.provider?.station
                 enabled: !view.provider?.loading
                 glyph: "view-refresh-symbolic"
-                text: "Обновить прогноз"
+                text: Lang.pick("Обновить прогноз", "Refresh forecast")
                 onClicked: view.provider.refresh()
             }
         }
@@ -135,13 +136,13 @@ Item {
             QQC.BusyIndicator { Layout.alignment: Qt.AlignHCenter; running: visible && !!view.provider?.loading; visible: !!view.provider?.loading }
             Label {
                 Layout.fillWidth: true; horizontalAlignment: Text.AlignHCenter
-                text: view.provider?.loading ? "Обновляем прогноз…" : (view.provider?.problem || "Выберите город")
+                text: view.provider?.loading ? Lang.pick("Обновляем прогноз…", "Updating forecast…") : (view.provider?.problem || Lang.pick("Выберите город", "Choose a city"))
                 wrapMode: Text.Wrap
             }
             QQC.Button {
                 Layout.alignment: Qt.AlignHCenter
                 visible: !!view.provider?.problem && !view.provider?.loading
-                text: "Повторить"
+                text: Lang.pick("Повторить", "Retry")
                 onClicked: view.provider.refresh()
             }
             Item { Layout.fillHeight: true }
@@ -166,7 +167,7 @@ Item {
                 }
                 Note {
                     Layout.fillWidth: true
-                    text: "Ощущается как "+ (view.report?.feels ?? "—")
+                    text: Lang.pick("Ощущается как ", "Feels like ")+ (view.report?.feels ?? "—")
                 }
             }
             RowLayout {
@@ -185,12 +186,12 @@ Item {
                 anchors.margins: 3
                 spacing: 3
                 Repeater {
-                    model: ["7 дней","По часам","Подробности"]
+                    model: [Lang.pick("7 дней", "7 days"),Lang.pick("По часам", "Hourly"),Lang.pick("Подробности", "Details")]
                     delegate: Tap {
                         required property int index
                         required property string modelData
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.preferredWidth: 1
-                        text: index === 2 && view.narrow ? "Детали" : modelData
+                        text: index === 2 && view.narrow ? Lang.pick("Детали", "Details") : modelData
                         picked: view.page === index
                         Accessible.role: Accessible.PageTab
                         Accessible.selected: picked
@@ -223,8 +224,8 @@ Item {
                         activeFocusOnTab: true
                         Accessible.role: Accessible.StaticText
                         Accessible.name: [modelData.label, modelData.condition.text, modelData.high,
-                            modelData.low, "Осадки "+modelData.rain].join(" ")
-                        readonly property string description: modelData.condition.text + (modelData.rain === "—" ? "" : " · Осадки " + modelData.rain)
+                            modelData.low, Lang.pick("Осадки ", "Precipitation ")+modelData.rain].join(" ")
+                        readonly property string description: modelData.condition.text + (modelData.rain === "—" ? "" : Lang.pick(" · Осадки ", " · Precipitation ") + modelData.rain)
                         function explain() {
                             if (hover.hovered || activeFocus) view.hint = description
                             else if (view.hint === description) view.hint=""
@@ -271,7 +272,7 @@ Item {
             }
             Note {
                 visible: view.page<2 && !view.sequence.length
-                anchors.centerIn: parent; text: "Нет данных для этого периода"
+                anchors.centerIn: parent; text: Lang.pick("Нет данных для этого периода", "No data for this period")
             }
             GridLayout {
                 visible: view.page===2
@@ -304,8 +305,8 @@ Item {
             Note {
                 Layout.fillWidth: true
                 font.pixelSize: Math.max(11,view.px-2)
-                text: view.location ? "Поиск города" : view.provider?.problem || view.hint ||
-                    (view.report ? "Данные на "+view.report.time : "")
+                text: view.location ? Lang.pick("Поиск города", "City search") : view.provider?.problem || view.hint ||
+                    (view.report ? Lang.pick("Данные на ", "As of ")+view.report.time : "")
             }
             Tap {
                 text: "Open-Meteo"
@@ -315,7 +316,7 @@ Item {
                     id: credit; text: "Open-Meteo"; horizontalAlignment: Text.AlignHCenter
                     font.pixelSize: Math.max(11,view.px-2)
                 }
-                Accessible.name: "Источник прогноза Open-Meteo"
+                Accessible.name: Lang.pick("Источник прогноза Open-Meteo", "Forecast source Open-Meteo")
                 onClicked: Qt.openUrlExternally("https://open-meteo.com/")
             }
         }

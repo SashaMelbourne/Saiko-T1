@@ -37,7 +37,7 @@ function reveal(w, opening) {
     if (effects.hasActiveFullScreenEffect || !w.visible || (!opening && w.skipsCloseAnimation)) return;
     // Tagged applets own their anchored scale. Keep ordinary menus and
     // tooltips on KWin's linear 150 ms entrance and a shorter fade out.
-    const launcher = w.appletPopup && w.caption === "Cachy · Приложения";
+    const launcher = w.appletPopup && (w.caption === "Cachy · Applications" || w.caption === "Cachy · Приложения");
     if (w.appletPopup) {
         if (!w.windowClass.startsWith("plasmashell ") ||
                 (!launcher && !w.caption.endsWith(" · Saiko T1") && !w.caption.endsWith(" · SaikoT1"))) return;

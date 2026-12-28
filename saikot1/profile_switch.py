@@ -12,6 +12,7 @@ import time
 
 import install as app
 import runner
+from distribution.language import ui
 from accent import CONFIG, DATA, GLASS, HERE, kread, load_config
 from gtk_accent import sync_gtk
 from motion import OUTLINE
@@ -379,7 +380,7 @@ def apply(state, name):
     apply_terminal(state, name)
     import widget_palette
     if not widget_palette.sync(state, palette(name), app.plasma, CONFIG):
-        raise RuntimeError("Plasma could not apply the widget palette")
+        raise RuntimeError(ui("Plasma could not apply the widget palette", "Plasma не смогла применить палитру виджетов"))
     put(ACTIVE, state)
     run_accent()
     pack = kread("kdeglobals", "Icons", "Theme")
@@ -474,7 +475,7 @@ def leave(state, name):
     sync_gtk(CONFIG, None)
     import widget_palette
     if not widget_palette.sync(state, None, app.plasma, CONFIG):
-        raise RuntimeError("Plasma could not restore the widget palette")
+        raise RuntimeError(ui("Plasma could not restore the widget palette", "Plasma не смогла восстановить палитру виджетов"))
     app.refresh()
     import icon_accent
     for pack in (app.TOKENS["icons"], read(HERE/"light/tokens.json")["icons"], GLASS):
@@ -513,7 +514,7 @@ def reconcile(*, watched=False):
                 remember(name)
             if selected() == name:
                 return
-        raise RuntimeError("Global theme is still changing")
+        raise RuntimeError(ui("Global theme is still changing", "Глобальная тема ещё меняется"))
 
 
 if __name__ == "__main__":

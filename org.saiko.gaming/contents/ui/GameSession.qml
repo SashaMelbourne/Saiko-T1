@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import org.kde.plasma.workspace.dbus as DBus
+import "SaikoT1/Language.js" as Lang
 
 // Each service issues its own cookie. Releasing it leaves other apps' requests intact.
 QtObject {
@@ -9,17 +10,17 @@ QtObject {
     property var sessionBus: DBus.SessionBus
     property var systemBus: DBus.SystemBus
     property string sessionKey: ""
-    readonly property string reason: "Игровой режим Saiko T1"
+    readonly property string reason: Lang.pick("Игровой режим Saiko T1", "Saiko T1 Game Mode")
     readonly property var actions: [
         {service: "org.freedesktop.Notifications", path: "/org/freedesktop/Notifications",
          start: "Inhibit", args: ["org.kde.plasmashell", reason, {}],
-         stop: "UnInhibit", label: "Уведомления"},
+         stop: "UnInhibit", label: Lang.pick("Уведомления", "Notifications")},
         {service: "org.freedesktop.PowerManagement.Inhibit", path: "/org/freedesktop/PowerManagement/Inhibit",
          start: "Inhibit", args: ["Saiko T1", reason],
-         stop: "UnInhibit", label: "Блокировка сна"},
+         stop: "UnInhibit", label: Lang.pick("Блокировка сна", "Sleep inhibition")},
         {service: "org.freedesktop.UPower.PowerProfiles", path: "/org/freedesktop/UPower/PowerProfiles",
          start: "HoldProfile", args: ["performance", reason, "org.kde.plasmashell"],
-         stop: "ReleaseProfile", label: "Профиль питания", system: true}
+         stop: "ReleaseProfile", label: Lang.pick("Профиль питания", "Power profile"), system: true}
     ]
     property var holds: []
     property bool busy: false
@@ -144,7 +145,7 @@ QtObject {
         const action = actions[i]
         waitFor(send(action), reply => {
             if (reply.isError || !Number.isInteger(reply.value?.value ?? reply.value)) {
-                problem = action.label + " — запрос отклонён"
+                problem = action.label + Lang.pick(" — запрос отклонён", " — request denied")
                 const again = attempt >= 0 && attempt < retryDelays.length
                 if (!again) console.warn(action.label, reply.error?.message)
                 release(holds.length-1, again ? attempt : -1)
@@ -170,7 +171,7 @@ QtObject {
             if (!reply.isError || /not found|no such|unknown|invalid/i.test(reply.error.message))
                 holds = holds.filter((v, idx) => idx !== i)
             else {
-                problem = h.action.label + " — не удалось отключить. Нажми ещё раз"
+                problem = h.action.label + Lang.pick(" — не удалось отключить. Нажми ещё раз", " — could not disable. Click to retry")
                 console.warn(h.action.label, reply.error.message)
             }
             release(i-1, attempt)

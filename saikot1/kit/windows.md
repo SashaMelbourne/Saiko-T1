@@ -1,73 +1,73 @@
-# Окна и меню Saiko T1
+# Saiko T1 windows and menus
 
-![Окно Dolphin на ярких обоях](examples/dolphin-sunset.png)
+![Dolphin window on a bright wallpaper](examples/dolphin-sunset.png)
 
-Снимок Dolphin 26.12 в отдельном сеансе KWin Wayland при 125%. [Тот же экран на тёмных обоях](examples/dolphin.png) и [тестовый макет с базовой рамкой Breeze](examples/window.png). Данные тестовые.
+This screenshot shows Dolphin 26.12 in a separate KWin Wayland session at 125% scale. Compare [the same view on a dark wallpaper](examples/dolphin.png) and the [test layout with the default Breeze decoration](examples/window.png). All examples use test data.
 
-## Поверхность и навигация
+## Surfaces and navigation
 
-Верхняя часть окна отвечает за перемещение между папками, выбор вида и поиск. В боковой панели остаются постоянные места. Содержимое открытой папки получает больше пространства, а состояние текущего раздела видно даже при переходе в поиск. Такой подход опирается на рекомендации Apple о [панелях инструментов](https://developer.apple.com/design/human-interface-guidelines/toolbars) и [боковой навигации](https://developer.apple.com/design/human-interface-guidelines/sidebars).
+The top of the window holds folder navigation, view controls and search. The sidebar keeps frequently used locations in a fixed position. This leaves more space for the open folder and keeps the current location visible during a search. The layout follows Apple’s guidance on [toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) and [sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars).
 
-| Элемент | Спецификация Saiko T1 |
+| Component | Saiko T1 specification |
 | --- | --- |
-| Заголовок и панель инструментов | Один цвет `#202020` при 68%. Порядок кнопок и шрифт заголовка задаёт KDE. Кнопка 30 × 30, фон наведения 24 × 24, отступ до каждого внешнего края 6. У развёрнутого окна край остаётся активным. |
-| Рамка KWin | Aurorae v2 и [модуль скругления](../windows/corners/README.md). Радиус 12 у свободных окон и диалогов. Без модуля скругление остаётся только сверху. Для плиток и полного экрана форму определяет KWin. Тень лежит за пределами рамки. |
-| Содержимое и боковая панель | «Точки входа» от 220 px. Поля 12 по горизонтали и 8 по вертикали. Шаг строки от 36. Сетка файлов добавляет `#1B1B1B` при 42% поверх стекла. Толщина ползунка 6, белая заливка при 22%, на наведении 40%. |
-| Поле и фокус | Поле пути затемняет фон на 21%. Радиус 8, контур 1. На стекле используют белый при 10,5%, при наведении 21%, в фокусе 44%. |
-| Подсветка | Поверх фона накладывается белый слой. Наведение 8,5 %, выбор 13,5 %, радиус 8. У клиентов, использующих только палитру KDE, выделение непрозрачное `#363636`. |
+| Title bar and toolbar | Both use `#202020` at 68% opacity. KDE controls the button order and title font. Buttons measure 30 × 30 with a 24 × 24 hover background and 6 pixels of clearance from each outer edge. On maximized windows, the screen edge remains clickable. |
+| KWin decoration | Aurorae v2 and the [corner rounding module](../windows/corners/README.md) give floating windows and dialogs a radius of 12. Without the module, only the top corners are rounded. KWin determines the shape of tiled and full-screen windows. The shadow sits outside the frame. |
+| Content and sidebar | The Places panel starts at 220 px wide. Allow 12 pixels of horizontal padding, 8 vertically and a minimum row pitch of 36. The file grid adds `#1B1B1B` at 42% opacity over the glass. The scrollbar thumb is 6 pixels thick, with a white fill at 22% opacity that rises to 40% on hover. |
+| Field and focus | The location field darkens the background by 21%. Its radius is 8 and the border is 1 pixel wide. On glass, the white border uses 10.5% opacity at rest, 21% on hover and 44% on focus. |
+| Highlight | The white overlay has a radius of 8 and uses 8.5% opacity on hover and 13.5% on selection. Applications that use only the KDE palette show an opaque `#363636` selection. |
 
-При переходе в поиск текущая папка остаётся выбранной. Клавиатурный фокус показывает, куда поступит следующая команда. [Фокус и выбор в Apple HIG](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection/).
+The current folder stays selected when search takes focus. Keyboard focus shows which control will receive the next command. [Apple HIG · Focus and selection](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection/).
 
-У непрозрачных миниатюр Dolphin сам [выбирает рамку](https://github.com/KDE/dolphin/blob/v26.12.0/src/kitemviews/kfileitemmodelrolesupdater.cpp#L1041-L1083) и [добавляет чёрную тень](https://github.com/KDE/dolphin/blob/v26.12.0/src/kitemviews/private/kpixmapmodifier.cpp#L220-L255). Тема не меняет сгенерированные превью.
+For opaque thumbnails, Dolphin [chooses the frame](https://github.com/KDE/dolphin/blob/v26.12.0/src/kitemviews/kfileitemmodelrolesupdater.cpp#L1041-L1083) and [adds a black shadow](https://github.com/KDE/dolphin/blob/v26.12.0/src/kitemviews/private/kpixmapmodifier.cpp#L220-L255). The theme leaves generated previews intact.
 
-## Настройки виджетов Plasma
+## Plasma widget settings
 
-[Тёмная тема](examples/widget-settings.png) · [Светлая тема](examples/widget-light.png) · [Раскрытый список](examples/widget-dropdown.png)
+[Dark theme](examples/widget-settings.png) · [Light theme](examples/widget-light.png) · [Open drop-down list](examples/widget-dropdown.png)
 
-Снимки сделаны в KWin Wayland при 125%. Область навигации, форма и основание окна используют одну подложку. В тёмной теме это `#202020` при 68%, в светлой `#F5F5F5` при 72%. За миниатюрами видно то же стекло. У кнопок поверх изображений есть контрастная подложка. Непрозрачность подписей, иконок и изображений не меняется.
+These screenshots were captured in KWin Wayland at 125% scale. The navigation area, form and window background share a single surface, `#202020` at 68% opacity in Dark and `#F5F5F5` at 72% in Light. The same glass shows through behind thumbnails. Buttons over images have a contrasting background. Labels, icons and images keep their original opacity.
 
-Высота кнопки и поля выбора начинается с 32 px. У обоих радиус 8 px. Для кнопки оставляем по 10 px сбоку, для поля учитываем отдельную область стрелки. Фон кнопки заметнее фона поля. При наведении сначала усиливается заливка. Для навигации с клавиатуры сохраняется отдельная рамка. Кнопки поверх изображений получают свою подложку.
+Buttons and combo boxes have a minimum height of 32 px and an 8 px corner radius. Buttons have 10 px of padding on either side. Combo boxes reserve a separate area for the arrow. A button’s fill is more prominent than a field’s. On hover, the fill intensifies first. Keyboard navigation retains a distinct focus ring.
 
-Встроенное меню перекрывает текст той же сцены. KWin размывает только содержимое за окном. Фон меню имеет непрозрачность 98,5%, радиус 14 px. У пункта радиус 8 px. Тон выделения зависит от светлой или тёмной палитры.
+A menu embedded in a window must cover text in the same scene. KWin blurs only the content behind the window. The menu background uses 98.5% opacity and a 14 px radius. Menu items use an 8 px radius. The selection color follows the light or dark palette.
 
-## Системные параметры и выбор файлов
+## System Settings and file dialogs
 
-[Настройка экранов](examples/display-dark.png) · [Светлый вариант](examples/display-light.png) · [Шрифты](examples/fonts-dark.png) · [Файловый диалог](examples/open-light.png) · [Проверка всех шести зон](../audit/glass.md)
+[Display configuration](examples/display-dark.png) · [Light variant](examples/display-light.png) · [Fonts](examples/fonts-dark.png) · [File dialog](examples/open-light.png) · [Checks for all six areas](../audit/glass.md)
 
-У формы, навигации и схемы мониторов общее основание. При смене страницы KDE может повторно применить системные цвета. Стиль проверяет изменившиеся подложки и возвращает стекло, сохраняя маски, иллюстрации и подписи. В файловом диалоге сквозь свободные области таблицы и панелей видна одна поверхность.
+The form, navigation area and monitor diagram share one background. KDE can reapply system colors when the page changes. The style checks which backgrounds changed and restores the glass while preserving masks, illustrations and labels. In a file dialog, empty areas of the table and panels reveal a single surface.
 
-В окнах открытия и сохранения группы отделены свободным местом. В панели инструментов значки до 18 px, подложка выбранного инструмента до 30 px. У ползунка масштаба дорожка 3 px и круглый бегунок. Размер области нажатия задаёт KDE. В «Точках входа» значки по умолчанию 20 px, строки от 36 px. В таблице к правому краю числовой ячейки добавляем 12 px. Выделение остаётся общим для всей строки.
+Spacing separates groups in the Open and Save dialogs. Toolbar icons measure up to 18 px and the selected tool’s background up to 30 px. The zoom slider has a 3 px track and a round thumb. KDE controls the click target size. In Places, icons default to 20 px and rows are at least 36 px high. Numeric table cells have 12 px of right padding. Selection spans the entire row.
 
-Контраст обычной надписи проверяем на противоположном по яркости фоне. Цель от 4,5 к 1. В тёмном окне подсветка строки использует нейтральный серый с ограниченной яркостью. У заголовков разделов сохраняется полная непрозрачность текста. Отключённые действия обозначаются приглушённым текстом.
+Check normal text against a background at the opposite end of the brightness range. Aim for a contrast ratio of at least 4.5 to 1. In a dark window, row highlights use a neutral gray with limited brightness. Section headings keep fully opaque text. Muted text indicates disabled actions.
 
-## Контекстное меню
+## Context menu
 
-![Контекстное меню папки с подсвеченной командой открытия в новой вкладке](examples/menu.png)
+![Folder context menu with Open in New Tab highlighted](examples/menu.png)
 
-Команды относятся к выбранной папке. Открытие находится сверху, операции с объектом сгруппированы, свойства вынесены вниз. Стрелки перемещают подсветку, Esc закрывает меню. Частые действия должны оставаться доступными через обычные команды приложения. [Контекстные меню в Apple HIG](https://developer.apple.com/design/human-interface-guidelines/context-menus).
+Commands apply to the selected folder. Put Open at the top, group operations on the folder together and place Properties at the bottom. Arrow keys move the highlight and Esc closes the menu. Keep common actions accessible through the application’s regular commands. [Apple HIG · Context menus](https://developer.apple.com/design/human-interface-guidelines/context-menus).
 
-Union использует фон `#191919` с непрозрачностью 79 %, радиус 14 и внутренний отступ 6. В CSS для пункта заданы высота 28, отступ 5 и расстояние между элементами 6. Ширина учитывает текст и сочетания клавиш. У обычных меню Qt Widgets со стилем Breeze непрозрачность 79 %, форма и плотность отличаются.
+Union uses `#191919` at 79% opacity with a corner radius of 14 and 6 pixels of padding. The CSS specifies an item height of 28, padding of 5 and a gap of 6 between elements. The width accounts for both labels and keyboard shortcuts. Standard Qt Widgets menus with Breeze also use 79% opacity, with different geometry and spacing.
 
-Радиусы указаны в логических пикселях. В Union поля, отдельные кнопки, строки и плитки получают радиус 8. Радиус меню и подсказок равен 14, отдельных всплывающих панелей и встроенных диалогов — 16. У таблиц и составных кнопок сохраняются прямые стыки, у переключателей и ползунков — собственная геометрия. Радиус внешней рамки Breeze определяет сам декоратор.
+Corner radii are in logical pixels. In Union, fields, standalone buttons, rows and tiles use a radius of 8. Menus and tooltips use 14, while standalone popups and embedded dialogs use 16. Tables and segmented buttons keep straight joins. Switches and sliders retain their own geometry. The Breeze window decoration determines the outer frame radius.
 
-## Подсказки
+## Tooltips
 
-В тёмной теме фон подсказки `#282828` при 75%, в светлой `#FBFBFB` при 82%. У отдельных окон Qt Widgets с Union размытие следует скруглению радиусом 14 px. Приложения с собственными подсказками могут задавать другие размеры и фон.
+Tooltips use `#282828` at 75% opacity in Dark and `#FBFBFB` at 82% in Light. For standalone Qt Widgets tooltip windows with Union, blur follows the 14 px corner radius. Applications with custom tooltips can choose different sizes and backgrounds.
 
-## Установка и границы поддержки
+## Installation and scope
 
-- Глобальная тема Saiko T1 Dark или Light выбирает системную рамку и стиль Qt через глобальные настройки. Для окон KDE нет отдельных ярлыков или записей в конфигурациях программ. Уже запущенные приложения могут прочитать стиль при следующем запуске. Консоль сохраняет собственную прозрачность и размытие рабочей области.
-- Встроенный диалог выбора файлов использует стиль приложения. Диалог через портал зависит от процесса `xdg-desktop-portal-kde`. Для него обновление может стать видимым при следующем входе в сеанс.
-- В совместимых профилях Breeze GTK 3 и 4 секция Saiko T1 в `gtk.css` обновляет ссылки, меню и переключатели. При откате удаляется только эта секция. Собственные интерфейсы Firefox, Electron и приложений с клиентской рамкой могут отличаться.
-- Подробности и откат описаны в [руководстве темы](../../SAIKO-T1.md). Исходные цвета, прозрачности и размеры находятся в [tokens.json](../tokens.json).
+- The Saiko T1 Dark or Light global theme sets the window decoration and Qt style through KDE’s global settings. KDE windows need no separate launchers or application-specific settings. Running applications may pick up the style on their next launch. Konsole retains its own workspace transparency and blur.
+- A built-in file dialog uses the application’s style. Portal dialogs depend on the `xdg-desktop-portal-kde` process, so the change may first appear at the next login.
+- In compatible Breeze GTK 3 and 4 profiles, the Saiko T1 section in `gtk.css` updates links, menus and switches. Rollback removes only that section. Firefox, Electron and applications with client-side decorations can have their own appearance.
+- The [theme guide](../../SAIKO-T1.md) covers installation and rollback. See [tokens.json](../tokens.json) for the source colors, opacity values and dimensions.
 
-## Проверка
+## Verification
 
-Из корня проекта в среде Plasma 6.8 с Qt 6, Union, KDecoration3, `g++`, `pkg-config` и библиотеками Qt Widgets и Qt Test можно воспроизвести тестовые макеты Qt и меню. Команды используют временные настройки.
+To reproduce the Qt test layouts and menus, run these commands from the project root on Plasma 6.8 with Qt 6, Union, KDecoration3, `g++`, `pkg-config` and the Qt Widgets and Qt Test libraries. Both commands use temporary settings.
 
 ```sh
 python3 -B saikot1/windows/check.py
 python3 -B saikot1/kit/native-windows/render.py
 ```
 
-Первая проверка охватывает сохранение настроек и восстановление GTK. Вторая проверяет попадание всех 12 плиток в видимую область, переход вправо и обратно, фокус поиска через Ctrl+F с сохранением выбора, подсветку следующего пункта меню и закрытие через Esc.
+The first check covers settings preservation and GTK restoration. The second verifies that all 12 tiles fit in the viewport, navigation moves right and back, Ctrl+F focuses search without losing the selection, the next menu item highlights, and Esc closes the menu.

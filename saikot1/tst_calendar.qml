@@ -80,6 +80,9 @@ Item {
             clock.fullRepresentationItem = null
             tryCompare(month, "visible", true)
         }
+        function test_monthLanguage() {
+            compare(pane.heading, Qt.locale().name.startsWith("ru_") ? "Декабрь" : "December")
+        }
         function test_grid() {
             const next = findChild(pane, "date-2027-1-2")
             verify(!!next)

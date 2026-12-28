@@ -1,29 +1,29 @@
-# Правая панель и отступ подсказок
+# Right panel and tooltip spacing
 
-**У всех проверенных подсказок зазор от панели 10 px, до края экрана минимум 10 px.** Проверены обе темы в изолированных KWin и Plasma при 1920 × 1080. Координаты в логических пикселях. Взяты QML из проекта, тестовые значки и демонстрационный текст. [42 замера](results.csv) · [Прежние результаты](../README.md).
+**Every tested tooltip kept 10 px from the panel and at least 10 px from the screen edge.** Both themes ran in isolated KWin and Plasma at 1920 × 1080. Coordinates are in logical pixels. The test used project QML, test icons and sample text. [42 measurements](results.csv) · [Earlier findings](../README.md).
 
-## Быстрый переход между значками
+## Moving quickly between icons
 
-При переходе с короткой подписи на буфер обмена подсказку по очереди показывали вложенный `CompactApplet` и ячейка трея. У первого появлялась штатная рамка шириной 384 px, затем окно сужалось до 284 px и на кадр теряло зазор. Теперь [PanelTips](../../../../templates/PanelTips.qml.in) учитывает обе области наведения. [Тест](../../../../tst_center.qml) проверяет совпадение размеров, текст и возврат к подсказке виджета при появлении собственного содержимого.
+Moving from a short label to the clipboard previously triggered two tooltip owners in succession, the nested `CompactApplet` and the tray cell. The first showed a stock frame 384 px wide. The popup then narrowed to 284 px and lost its gap for one frame. [PanelTips](../../../../templates/PanelTips.qml.in) now handles both hover regions. The [test](../../../../tst_center.qml) checks matching dimensions, the text and the return to the widget's tooltip when custom content appears.
 
-В отдельном сеансе Plasma 6.8.4 переводили указатель с ChatGPT на буфер обмена и обратно каждые 150 мс. По шесть наведений на буфер в Dark и Light при 100, 125, 150, 175 и 200%. Во всех 60 случаях окно с тестовым текстом сохраняло размер 284 × 76 и зазор 10 px. При 125% дополнительно провели указателем от края ячейки к центру значка. При шрифте 14 пт высота выросла до 100 px, ширина и зазор остались прежними.
+In a separate Plasma 6.8.4 session, the pointer moved between ChatGPT and the clipboard every 150 ms. Each theme received six clipboard hovers at each of 100%, 125%, 150%, 175% and 200%. In all 60 cases the tooltip with sample text stayed at 284 × 76 with a 10 px gap. At 125%, a further check moved the pointer from the cell edge to the center of the icon. With a 14 pt font, height increased to 100 px while width and spacing stayed fixed.
 
-Три последовательных кадра при 125%. Отсчёт начинается с появления текста буфера в каждом прогоне.
+These three consecutive frames at 125% start when the clipboard text first appears in each run.
 
-![Переход к буферу обмена до и после исправления](tray-tooltip-handoff.png)
+![Moving to the clipboard before and after the fix](tray-tooltip-handoff.png)
 
-## Трей при 100% и 125%
+## Tray at 100% and 125%
 
-[PanelTips](../../../../../org.saiko.paneltype/contents/ui/PanelTips.qml) сохраняет привязки существующих подсказок при добавлении и удалении значков. Размеры при повторном наведении после смены состава совпали во всех четырёх прогонах.
+[PanelTips](../../../../../org.saiko.paneltype/contents/ui/PanelTips.qml) preserves existing tooltip bindings when icons appear or disappear. Hovering again after the icon list changed gave the same sizes in all four runs.
 
-| Элемент | До исправления | Сейчас |
+| Element | Before | After |
 |---|---|---|
-| Стрелка после обновления трея | 190 × 40 при 125% | 173 × 29 [до](dark-125-arrow-tip.png) и [после](dark-125-arrow-after.png) обновления |
-| Буфер и значок приложения с длинным текстом | 384 × 107, четыре строки | 284 × 76, три строки с многоточием. [Буфер](dark-125-clipboard-tip.png) · [Значок](light-125-tip.png) |
-| [Раскладка](light-125-keyboard-tip.png) | Вплотную к панели | 157 × 46, отступы сверху и справа по 10 px |
+| Arrow after a tray update | 190 × 40 at 125% | 173 × 29 [before](dark-125-arrow-tip.png) and [after](dark-125-arrow-after.png) the update |
+| Clipboard and application icon with long text | 384 × 107, four lines | 284 × 76, three lines with an ellipsis. [Clipboard](dark-125-clipboard-tip.png) · [Icon](light-125-tip.png) |
+| [Keyboard layout](light-125-keyboard-tip.png) | Touched the panel | 157 × 46 with 10 px top and right margins |
 
-Переключение ru → us → ru, [открытие трея](light-125-open.png), [наведение на скрытый элемент](dark-125-hidden-hover.png), клик и закрытие прошли во всех прогонах. Клик получил тестовый обработчик Dolphin. При удалении значка панель сузилась с 314 до 284 px и вернулась к прежним размерам. У панели и раскрытого лотка осталось 8 px до края экрана. Примеры при 100% — [стрелка](dark-1-arrow-after.png) и [буфер](light-1-clipboard-after.png).
+Every run passed layout switching from ru → us → ru, [opening the tray](light-125-open.png), [hovering over a hidden item](dark-125-hidden-hover.png), clicking and closing. The Dolphin test handler received the click. Removing an icon narrowed the panel from 314 to 284 px. Restoring it restored the original size. The panel and open tray kept 8 px from the screen edge. See the [arrow](dark-1-arrow-after.png) and [clipboard](light-1-clipboard-after.png) at 100%.
 
-## Другие панели при 125%
+## Other panels at 125%
 
-У штатной подсказки часов, [мониторинга](dark-125-central-cpu.png), плеера и [геймпада](light-125-central-game.png) верх окна на y = 54 при нижней границе панели y = 44. В отдельной проверке на одной панели разместили часы и значки задач. При переводе указателя с часов на задачу и обратно отступ сохранился. Предпросмотр задач по-прежнему оформляет DockPreviews.
+The standard clock, [monitor](dark-125-central-cpu.png), player and [gamepad](light-125-central-game.png) tooltips started at y = 54 with the panel bottom at y = 44. A separate check placed the clock and task icons on one panel. Moving from the clock to a task and back preserved the gap. DockPreviews still handles task previews.

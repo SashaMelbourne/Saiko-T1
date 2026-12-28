@@ -22,6 +22,12 @@ GAMES = {"fortniteclient-win64-shipping.exe", "cs2", "dota2", "eldenring.exe",
          "cyberpunk2077.exe", "gta5.exe", "rdr2.exe", "rocketleague.exe"}
 
 
+def ui(english, russian):
+    locale = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG", "")
+    language = locale.split(".", 1)[0].split("@", 1)[0].replace("-", "_").split("_", 1)[0]
+    return russian if language.lower() == "ru" else english
+
+
 def cpu_list(text):
     cpus = set()
     for block in text.strip().split(","):
@@ -283,9 +289,9 @@ class Placement:
             except OSError:
                 errors.append(tid)
         if errors:
-            print(f"CPU placement: {len(errors)} thread(s) unavailable", file=sys.stderr)
+            print(ui(f"CPU placement: {len(errors)} thread(s) unavailable", f"Распределение CPU · недоступно потоков: {len(errors)}"), file=sys.stderr)
             if closing:
-                raise RuntimeError("CPU affinity rollback incomplete")
+                raise RuntimeError(ui("CPU affinity rollback incomplete", "Не удалось полностью восстановить привязку к ядрам CPU"))
         elif not closing and self.entries != updated:
             self.entries = updated
             self.save()

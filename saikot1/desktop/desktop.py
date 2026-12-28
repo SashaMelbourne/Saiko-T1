@@ -18,7 +18,7 @@ except ImportError:
     on_signal=GLib.unix_signal_add
 
 from engine import (DEFAULTS, MODES, MODE_OPTIONS, HERE, RUNTIME, CONFIG, DATA, PREFS, THEME,
-                    Changes, accepted, call, config_get, preferences, put, read, selected)
+                    Changes, accepted, call, config_get, preferences, put, read, selected, ui)
 from stats import SessionStats, latest
 import optics
 import login_scene
@@ -37,6 +37,29 @@ GLASS_SLIDERS = {"glass", "glassDepth", "refraction", "glassBlur", "reflections"
                  "windowBlur", "windowSaturation", "windowRefraction"}
 SYNC_ALL = frozenset(("native", "panels", "mode", "surfaces", "windows"))
 sys.path.insert(0,str(HERE.parent))
+
+
+# Keep error recovery keyed by the operation, independently of its translated label.
+ERROR_LABELS = {
+    "theme": ui("Theme switch", "Смена темы"),
+    "notifications": ui("Notifications", "Уведомления"),
+    "login": ui("Login screen", "Экран входа"),
+    "native": ui("System settings", "Системные настройки"),
+    "panels": ui("Panels", "Панели"),
+    "mode": ui("Brightness", "Яркость"),
+    "surfaces": ui("Appearance", "Оформление"),
+    "windows": ui("Window management", "Управление окнами"),
+}
+
+
+def error_message(context):
+    if not context:
+        return ""
+    if context == "game":
+        return ui("Could not switch modes. Check that the Game Mode widget is available.",
+                  "Не удалось переключить режим. Проверь, доступен ли виджет игрового режима.")
+    return ERROR_LABELS[context] + ui(" · Check that this feature is available in Plasma.",
+                                      " · проверь доступность функции в Plasma")
 
 
 def clear_dock(theme):
@@ -122,7 +145,7 @@ class Desktop(dbus.service.Object):
                            "timerEnd": self.timer, "timerRemaining":max(0,self.timer-int(time.time())),
                            "gameRequest":self.request, "fullscreenGame":self.fullscreen,
                            "pauseActive":bool(self.theme and self.pref["pauseWallpaper"] and self.fullscreen),
-                           "error":self.lastError, "stats":self.stats.last,
+                           "errorKey": self.lastError, "error":error_message(self.lastError), "stats":self.stats.last,
                            "loginAvailable":self.login_available, "clearDock":clear_dock(self.theme),
                            "glassStatus":self.glass_status, "surfaces":self.backend},ensure_ascii=False, default=str)
 
@@ -190,7 +213,7 @@ class Desktop(dbus.service.Object):
             self.ensure_tick()
             return "ok"
         except OSError:
-            return "error: модуль настроек не установлен"
+            return "error: " + ui("The settings module is not installed", "модуль настроек не установлен")
 
     def clear_preview(self):
         self.preview = None
@@ -209,9 +232,9 @@ class Desktop(dbus.service.Object):
         try:
             value = json.loads(encoded)
         except ValueError:
-            return "error: неверное значение"
+            return "error: " + ui("Invalid value", "неверное значение")
         if key not in GLASS_SLIDERS or not accepted(key, value):
-            return "error: параметр вне диапазона"
+            return "error: " + ui("Value out of range", "параметр вне диапазона")
         if not self.theme or not self.pref["opticalGlass"] or self.fullscreen:
             return "ok"
         if not self.preview or self.preview[0] != sender:
@@ -228,9 +251,9 @@ class Desktop(dbus.service.Object):
         try:
             value = json.loads(encoded)
         except ValueError:
-            return "error: неверное значение"
+            return "error: " + ui("Invalid value", "неверное значение")
         if not accepted(key, value):
-            return "error: параметр вне диапазона"
+            return "error: " + ui("Value out of range", "параметр вне диапазона")
         if self.preview and self.preview[1] == key:
             self.clear_preview()
         if self.pref[key] == value:
@@ -271,7 +294,7 @@ class Desktop(dbus.service.Object):
     @dbus.service.method(API, in_signature="s", out_signature="s")
     def Timer(self, seconds):
         if not seconds.isdecimal() or len(seconds)>6 or int(seconds)>86400:
-            return "error: выбери время до 24 часов"
+            return "error: " + ui("Choose a duration of up to 24 hours", "выбери время до 24 часов")
         self.timer = int(time.time())+int(seconds) if int(seconds) else 0
         if not DEMO:
             put(TIMER,self.timer)
@@ -282,7 +305,7 @@ class Desktop(dbus.service.Object):
     @dbus.service.method(API, in_signature="s", out_signature="s")
     def Theme(self, name):
         if name not in ("light","dark"):
-            return "error: неизвестная тема"
+            return "error: " + ui("Unknown theme", "неизвестная тема")
         if DEMO:
             self.theme = str(name)
             self.send()
@@ -300,19 +323,19 @@ class Desktop(dbus.service.Object):
             self.send()
             self.sync_later()
         except Exception as error:
-            self.report("Смена темы",error)
+            self.report("theme",error)
 
     @dbus.service.method(API, in_signature="s", out_signature="s")
     def Mode(self, name):
         if name not in MODES or not self.theme:
-            return "error: сначала включи Saiko T1"
+            return "error: " + ui("Enable Saiko T1 first", "сначала включи Saiko T1")
         if DEMO:
             self.mode=str(name)
             self.send()
             return "ok"
         self.lastError = ""
         if self.request:
-            return "error: идёт переключение игрового режима"
+            return "error: " + ui("Game mode is switching", "идёт переключение игрового режима")
         if self.mode != name:
             self.choose(str(name))
         return "ok"
@@ -328,7 +351,7 @@ class Desktop(dbus.service.Object):
                     return False
                 self.request=""
                 if self.next_theme:
-                    self.lastError = "Не удалось переключить режим. Проверь, доступен ли виджет игрового режима."
+                    self.lastError = "game"
                     self.next_theme=None
                 self.send()
                 return False
@@ -344,7 +367,7 @@ class Desktop(dbus.service.Object):
             try:
                 self.alerts.UnInhibit(dbus.UInt32(self.cookie),timeout=2)
             except dbus.DBusException as error:
-                self.report("Уведомления",error)
+                self.report("notifications",error)
             self.cookie=None
         if prev=="night":
             original=read(NIGHT,"")
@@ -370,10 +393,11 @@ class Desktop(dbus.service.Object):
 
     def inhibit(self):
         try:
-            self.cookie=self.alerts.Inhibit("org.kde.plasmashell","Saiko T1 · "+self.mode,
+            label = next(row[1] for row in MODE_OPTIONS if row[0] == self.mode)
+            self.cookie=self.alerts.Inhibit("org.kde.plasmashell","Saiko T1 · "+label,
                                             dbus.Dictionary({},signature="sv"),timeout=2)
         except dbus.DBusException as error:
-            self.report("Уведомления",error)
+            self.report("notifications",error)
 
     def power_changed(self, iface, changes, invalidated=()):
         if iface==PPD and ("ActiveProfileHolds" in changes or "ActiveProfile" in changes
@@ -397,7 +421,7 @@ class Desktop(dbus.service.Object):
             holds=proxy(self.system,PPD,"/org/freedesktop/UPower/PowerProfiles",PROP).Get(PPD,"ActiveProfileHolds",timeout=1)
         except dbus.DBusException:
             return
-        active=any(h.get("Reason") in ("Игровой режим Saiko T1", "Игровой режим SaikoT1")
+        active=any(h.get("Reason") in ("Saiko T1 Game Mode", "Игровой режим Saiko T1", "Игровой режим SaikoT1")
                    and h.get("Profile")=="performance"
                    and h.get("ApplicationId")=="org.kde.plasmashell" for h in holds)
         if active != (self.mode=="game"):
@@ -435,8 +459,8 @@ class Desktop(dbus.service.Object):
         Thread(target=worker, name="MangoHud", daemon=True).start()
 
     def report(self, context, error):
-        print(context, str(error), file=sys.stderr, flush=True)
-        self.lastError = context+" · проверь доступность функции в Plasma"
+        print(ERROR_LABELS[context], str(error), file=sys.stderr, flush=True)
+        self.lastError = context
         self.send()
 
     @dbus.service.method(API, out_signature="")
@@ -479,6 +503,7 @@ class Desktop(dbus.service.Object):
         path = RUNTIME/"saiko-t1-desktop.js"
         source = (HERE/"windows.js").read_text().replace("__SHORTCUTS__", json.dumps(self.pref["shortcuts"]))
         source = source.replace("__REMEMBER__",json.dumps(self.pref["rememberWindows"]))
+        source = source.replace("__LANGUAGE__", ui("en", "ru"))
         path.write_text(source)
         index = self.scripting.loadScript(str(path), SCRIPT, timeout=2)
         if index>=0:
@@ -517,7 +542,7 @@ class Desktop(dbus.service.Object):
                 join_clock = login_scene.can_join_clock(self.pref, media, DATA)
                 login_wallpaper = login_scene.publish(self.theme, self.pref, media, join_clock=join_clock)
             except Exception as error:
-                self.report("Экран входа",error)
+                self.report("login",error)
         self.backend=surfaces.sync(DATA, CONFIG, enabled=enabled,wallpaper=media, material=self.pref,
             login_wallpaper=login_wallpaper, join_clock=join_clock,
             **{k:self.pref[k] for k in ("osd","switcher","lockScreen","splash","motion")}) or {}
@@ -574,33 +599,33 @@ class Desktop(dbus.service.Object):
                 try:
                     login_scene.withdraw()
                 except OSError as error:
-                    self.report("Экран входа",error)
+                    self.report("login",error)
         if "mode" in parts and enabled and self.shellowner and self.mode in ("focus","cinema") and self.cookie is None:
             if self.bus.name_has_owner(NOTIFICATIONS):
                 self.inhibit()
-                if self.cookie is not None and self.lastError.startswith("Уведомления · "):
+                if self.cookie is not None and self.lastError == "notifications":
                     self.lastError=""
         js=lambda s: str(self.shell.evaluateScript(s,timeout=3))
-        for part, label, fn in [
-            ("native","Системные настройки",lambda:self.native(enabled)),
-            ("panels","Панели",lambda:self.shellowner and self.overlay.panels(js,self.pref,self.mode,enabled)),
-            ("mode","Яркость",lambda:self.overlay.dim(self.bus,enabled and self.mode=="cinema")),
-            ("surfaces","Оформление",lambda:(self.shellowner or not enabled) and self.surfaces(enabled))]:
+        for part, fn in [
+            ("native",lambda:self.native(enabled)),
+            ("panels",lambda:self.shellowner and self.overlay.panels(js,self.pref,self.mode,enabled)),
+            ("mode",lambda:self.overlay.dim(self.bus,enabled and self.mode=="cinema")),
+            ("surfaces",lambda:(self.shellowner or not enabled) and self.surfaces(enabled))]:
             if part not in parts:
                 continue
             try:
                 fn()
-                if self.lastError.startswith(label+" · ") and (label!="Панели" or self.shellowner):
+                if self.lastError == part and (part != "panels" or self.shellowner):
                     self.lastError=""
             except Exception as error:
-                self.report(label,error)
+                self.report(part,error)
         opts=(enabled,self.pref["shortcuts"],self.pref["rememberWindows"],self.kwinowner)
         if "windows" in parts and self.kwinowner and getattr(self,"script_opts",None)!=opts:
             try:
                 self.script(enabled)
                 self.script_opts=opts
             except Exception as error:
-                self.report("Управление окнами",error)
+                self.report("windows",error)
         self.send()
         return False
 
@@ -758,7 +783,7 @@ class Desktop(dbus.service.Object):
                     put(TIMER,0)
                 self.send()
                 if not DEMO:
-                    subprocess.Popen(["notify-send","-a","Saiko T1","-i","chronometer","Таймер","Время вышло"])
+                    subprocess.Popen(["notify-send","-a","Saiko T1","-i","chronometer",ui("Timer", "Таймер"), ui("Time’s up", "Время вышло")])
             if self.window is not None and self.window.poll() is not None:
                 self.window = None
             if not DEMO and self.mode=="game":

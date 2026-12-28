@@ -9,29 +9,36 @@ import org.kde.plasma.workspace.dbus as DBus
 
 KCM.SimpleKCM {
     id: win
+    readonly property bool russian: Qt.locale().name.split("_")[0] === "ru"
+    function ui(english, russianText) { return win.russian ? russianText : english }
     implicitWidth: Kirigami.Units.gridUnit * 40
     implicitHeight: Kirigami.Units.gridUnit * 37
     property var snapshot: ({})
     property string errorText: ""
+    readonly property int windowsPage: 2
+    readonly property int modesPage: 3
     property int page: 0
     readonly property int defaultDensity: 75
     property int preview: defaultDensity
     property var pending: []
     readonly property string bus: "org.saiko.T1"
-    readonly property var pages: ["Оформление", "Панели", "Окна", "Режимы", "Игры"]
+    readonly property var pages: [
+        win.ui("Appearance", "Оформление"), win.ui("Panels", "Панели"),
+        win.ui("Windows", "Окна"), win.ui("Modes", "Режимы"), win.ui("Games", "Игры")
+    ]
     readonly property var modes: snapshot.modeOptions ?? []
     function ingest(raw) {
         try {
             snapshot=JSON.parse(String(raw?.value ?? raw))
             if (!density.pressed) preview=snapshot.glass ?? defaultDensity
             errorText=snapshot.error || ""
-        } catch(e) { errorText="Не удалось прочитать настройки" }
+        } catch(e) { errorText=win.ui("Could not read settings", "Не удалось прочитать настройки") }
     }
     function send(method, args=[]) {
         const call=DBus.SessionBus.asyncCall({service:bus, path:"/SaikoT1", iface:bus,member:method,arguments:args})
         pending=pending.concat([call])
         function done() {
-            if (call.isError) errorText="Служба Saiko T1 недоступна"
+            if (call.isError) errorText=win.ui("The Saiko T1 service is unavailable", "Служба Saiko T1 недоступна")
             else if (method==="GetState") ingest(call.value)
             else if (String(call.value).startsWith("error")) errorText=String(call.value).slice(7)
             pending=pending.filter(c=>c!==call)
@@ -54,12 +61,12 @@ KCM.SimpleKCM {
         watchedService: win.bus
         onRegisteredChanged: {
             if (registered) win.send("GetState")
-            else win.errorText="Служба Saiko T1 недоступна"
+            else win.errorText=win.ui("The Saiko T1 service is unavailable", "Служба Saiko T1 недоступна")
         }
     }
     Component.onCompleted: {
-        if (Qt.application.arguments.includes("saikot1-modes")) page = pages.indexOf("Режимы")
-        else if (Qt.application.arguments.includes("saikot1-windows")) page = pages.indexOf("Окна")
+        if (Qt.application.arguments.includes("saikot1-modes")) page = modesPage
+        else if (Qt.application.arguments.includes("saikot1-windows")) page = windowsPage
         send("GetState")
     }
     onPageChanged: if(flickable) flickable.contentY=flickable.originY
@@ -69,8 +76,8 @@ KCM.SimpleKCM {
     }
     Kirigami.PromptDialog {
         id: confirmation
-        title: "Вернуть настройки Saiko T1 по умолчанию?"
-        subtitle: "Тема, обои и закреплённые приложения сохранятся."
+        title: win.ui("Reset Saiko T1 settings to their defaults?", "Вернуть настройки Saiko T1 по умолчанию?")
+        subtitle: win.ui("Your theme, wallpaper and pinned apps will stay the same.", "Тема, обои и закреплённые приложения сохранятся.")
         standardButtons: QQC2.Dialog.Ok | QQC2.Dialog.Cancel
         onAccepted: win.send("Reset")
     }
@@ -159,7 +166,7 @@ KCM.SimpleKCM {
         Layout.fillWidth: true
         Layout.preferredWidth: Kirigami.Units.gridUnit*15
         padding: Kirigami.Units.smallSpacing
-        text: kind==="dark" ? "Тёмная" : "Светлая"
+        text: kind==="dark" ? win.ui("Dark", "Тёмная") : win.ui("Light", "Светлая")
         Accessible.role: Accessible.RadioButton
         Accessible.checked: selected
         onClicked: win.send("Theme",[kind])
@@ -230,7 +237,7 @@ KCM.SimpleKCM {
         spacing: Kirigami.Units.smallSpacing
         Kirigami.InlineMessage {
             visible: !!win.errorText || win.snapshot.enabled===false
-            text: win.errorText || "Выбери тему Saiko T1, чтобы применить настройки"
+            text: win.errorText || win.ui("Select a Saiko T1 theme to apply these settings", "Выбери тему Saiko T1, чтобы применить настройки")
             Layout.fillWidth: true
         }
         ColumnLayout {
@@ -241,41 +248,41 @@ KCM.SimpleKCM {
                 Variant { kind: "dark" }
             }
             Group {
-                Option { key: "autoTheme"; head: "Светлая днём, тёмная вечером"; info: "По расписанию дня и ночи KDE. Парные обои меняются вместе с темой." }
+                Option { key: "autoTheme"; head: win.ui("Light by day, dark at night", "Светлая днём, тёмная вечером"); info: win.ui("Follow KDE’s day and night schedule. Paired wallpapers switch with the theme.", "По расписанию дня и ночи KDE. Парные обои меняются вместе с темой.") }
             }
-            Section { title: "Стекло" }
+            Section { title: win.ui("Glass", "Стекло") }
             Group {
-                Range { id: density; key: "glass"; head: "Плотность стекла"; start: 60;end: 140 }
-                Option { key: "adaptiveGlass"; head: "Подстраивать контраст под фон" }
-                Option { key: "glint"; head: "Мягкий блик у курсора" }
+                Range { id: density; key: "glass"; head: win.ui("Glass density", "Плотность стекла"); start: 60;end: 140 }
+                Option { key: "adaptiveGlass"; head: win.ui("Adjust contrast to the background", "Подстраивать контраст под фон") }
+                Option { key: "glint"; head: win.ui("Soft highlight near the pointer", "Мягкий блик у курсора") }
             }
             Group {
                 id: optics
                 readonly property bool available: win.snapshot.glassStatus==="ready"
                 Option {
-                    key: "opticalGlass"; head: "Оптическое стекло"
+                    key: "opticalGlass"; head: win.ui("Optical glass", "Оптическое стекло")
                     enabled: win.snapshot.opticalGlass!==undefined
-                    info: !enabled ? "Параметры появятся после следующего входа в Plasma."
-                        : win.snapshot.glassStatus==="relogin" ? "KWin увидит модуль стекла после следующего входа в Plasma."
-                        : win.snapshot.glassStatus==="unavailable" ? "Эффект KWin недоступен. Используется обычное размытие."
-                        : win.snapshot.glassStatus==="blur" ? "Включи эффект «Размытие» в KWin."
-                        : win.snapshot.fullscreenGame ? "Приостановлено на время полноэкранной игры"
-                        : "Преломление фона в окнах, на панелях, в доке и меню"
+                    info: !enabled ? win.ui("These options will appear the next time you sign in to Plasma.", "Параметры появятся после следующего входа в Plasma.")
+                        : win.snapshot.glassStatus==="relogin" ? win.ui("KWin will detect the glass plugin the next time you sign in to Plasma.", "KWin увидит модуль стекла после следующего входа в Plasma.")
+                        : win.snapshot.glassStatus==="unavailable" ? win.ui("The KWin effect is unavailable. Using standard blur.", "Эффект KWin недоступен. Используется обычное размытие.")
+                        : win.snapshot.glassStatus==="blur" ? win.ui("Enable the Blur effect in KWin.", "Включи эффект «Размытие» в KWin.")
+                        : win.snapshot.fullscreenGame ? win.ui("Paused during fullscreen games", "Приостановлено на время полноэкранной игры")
+                        : win.ui("Refract the background in windows, panels, the dock and menus", "Преломление фона в окнах, на панелях, в доке и меню")
                 }
-                Range { visible: optics.available && win.snapshot.opticalGlass; key: "glassDepth"; head: "Ширина грани"; start: 0; end: 100 }
-                Range { id: saturationControl; visible: win.snapshot.windowSaturation !== undefined; key: "windowSaturation"; head: "Насыщенность стекла"; start: 0; end: 160 }
-                Range { visible: optics.available && win.snapshot.opticalGlass; key: "refraction"; head: "Преломление панелей и меню"; start: 0; end: 100 }
-                Range { visible: optics.available && win.snapshot.opticalGlass; key: "glassBlur"; head: "Размытие панелей и меню"; start: 0; end: 100 }
-                Range { visible: optics.available && win.snapshot.opticalGlass; key: "reflections"; head: "Отражения"; start: 0; end: 100 }
+                Range { visible: optics.available && win.snapshot.opticalGlass; key: "glassDepth"; head: win.ui("Edge width", "Ширина грани"); start: 0; end: 100 }
+                Range { id: saturationControl; visible: win.snapshot.windowSaturation !== undefined; key: "windowSaturation"; head: win.ui("Glass saturation", "Насыщенность стекла"); start: 0; end: 160 }
+                Range { visible: optics.available && win.snapshot.opticalGlass; key: "refraction"; head: win.ui("Panel and menu refraction", "Преломление панелей и меню"); start: 0; end: 100 }
+                Range { visible: optics.available && win.snapshot.opticalGlass; key: "glassBlur"; head: win.ui("Panel and menu blur", "Размытие панелей и меню"); start: 0; end: 100 }
+                Range { visible: optics.available && win.snapshot.opticalGlass; key: "reflections"; head: win.ui("Reflections", "Отражения"); start: 0; end: 100 }
             }
-            Section { title: "Движение" }
-            Group { Range { key: "motion"; head: "Длительность анимаций";start: 0;end: 150 } }
-            Section { title: "Обновления Saiko T1" }
+            Section { title: win.ui("Motion", "Движение") }
+            Group { Range { key: "motion"; head: win.ui("Animation duration", "Длительность анимаций");start: 0;end: 150 } }
+            Section { title: win.ui("Saiko T1 updates", "Обновления Saiko T1") }
             Group {
                 FormCard.FormButtonDelegate {
                     objectName: "checkSaikoUpdates"
-                    text: kcm.availableVersion ? "Скачать Saiko T1 " + kcm.availableVersion : "Проверить обновления"
-                    description: kcm.updateStatus || "Проверить последнюю версию на GitHub"
+                    text: kcm.availableVersion ? win.ui("Download Saiko T1 ", "Скачать Saiko T1 ") + kcm.availableVersion : win.ui("Check for updates", "Проверить обновления")
+                    description: kcm.updateStatus || win.ui("Check GitHub for the latest release", "Проверить последнюю версию на GitHub")
                     icon.name: kcm.availableVersion ? "download" : "view-refresh"
                     enabled: !kcm.checkingUpdates
                     onClicked: kcm.checkUpdates()
@@ -285,34 +292,34 @@ KCM.SimpleKCM {
         ColumnLayout {
             visible: win.page===1; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing
             Group {
-                Option { key:"smartCenter";head:"События рядом с часами"; info:"Музыка, загрузки, устройства и таймер" }
-                Option { key:"controlCenter";head:"Центр управления";info:"Открывать по стрелке в трее" }
-                Option { key:"privacy";head:"Индикаторы камеры и микрофона" }
-                Option { key:"playerWheel";head:"Менять громкость колёсиком над плеером" }
+                Option { key:"smartCenter";head:win.ui("Activity next to the clock", "События рядом с часами"); info:win.ui("Music, downloads, devices and the timer", "Музыка, загрузки, устройства и таймер") }
+                Option { key:"controlCenter";head:win.ui("Control Center", "Центр управления");info:win.ui("Open with the arrow in the system tray", "Открывать по стрелке в трее") }
+                Option { key:"privacy";head:win.ui("Camera and microphone indicators", "Индикаторы камеры и микрофона") }
+                Option { key:"playerWheel";head:win.ui("Scroll over the player to adjust volume", "Менять громкость колёсиком над плеером") }
             }
-            Section { title:"Док" }
+            Section { title:win.ui("Dock", "Док") }
             Group {
-                Option { key:"dockHide";head:"Скрывать док при перекрытии окном" }
-                Option { key:"downloads";head:"Последние загрузки в доке" }
-                Option { key:"dockWheel";head:"Переключать окна приложения колёсиком" }
-                Option { key:"dockStartup";head:"Анимация запуска приложений" }
+                Option { key:"dockHide";head:win.ui("Hide the dock when a window overlaps it", "Скрывать док при перекрытии окном") }
+                Option { key:"downloads";head:win.ui("Recent downloads in the dock", "Последние загрузки в доке") }
+                Option { key:"dockWheel";head:win.ui("Scroll to switch between windows of the same app", "Переключать окна приложения колёсиком") }
+                Option { key:"dockStartup";head:win.ui("Animate app launches", "Анимация запуска приложений") }
             }
         }
         ColumnLayout {
-            visible: win.page===2; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing
-            Section { title: "Стекло окон" }
+            visible: win.page===win.windowsPage; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing
+            Section { title: win.ui("Window glass", "Стекло окон") }
             Loader {
                 Layout.fillWidth: true
                 Layout.leftMargin: Kirigami.Units.smallSpacing * 2
                 Layout.rightMargin: Kirigami.Units.smallSpacing * 2
                 Layout.bottomMargin: Kirigami.Units.smallSpacing
                 Layout.preferredHeight: active ? Kirigami.Units.gridUnit * 6 : 0
-                active: win.page===2 && windowGlass.available && !!kcm.hasGlassPreview
+                active: win.page===win.windowsPage && windowGlass.available && !!kcm.hasGlassPreview
                         && GraphicsInfo.api !== GraphicsInfo.Software
                 visible: active
                 sourceComponent: ShaderEffect {
                     Accessible.role: Accessible.Graphic
-                    Accessible.name: "Предпросмотр стекла окна на цветном фоне"
+                    Accessible.name: win.ui("Preview of window glass on a colorful background", "Предпросмотр стекла окна на цветном фоне")
                     readonly property real power: refractionControl.currentValue/100
                     readonly property real bevel: (2 + 15 * (win.snapshot.glassDepth ?? 80) / 100) * (1 + .5*power)
                     readonly property vector2d sizePx: Qt.vector2d(width,height)
@@ -331,38 +338,38 @@ KCM.SimpleKCM {
                 readonly property bool available: optics.available && !!win.snapshot.opticalGlass
                     && win.snapshot.fullWindowGlass !== undefined
                 Option {
-                    key: "fullWindowGlass"; head: "Стекло по всей поверхности"
+                    key: "fullWindowGlass"; head: win.ui("Full-window glass", "Стекло по всей поверхности")
                     enabled: windowGlass.available
-                    info: !win.snapshot.opticalGlass ? "Включи оптическое стекло в разделе «Оформление»."
-                        : !enabled ? "Ожидание модуля стекла KWin"
-                        : checked ? "Размытие и преломление по всей прозрачной части окна"
-                        : "Стекло только по краям, в центре — матовый фон"
+                    info: !win.snapshot.opticalGlass ? win.ui("Enable optical glass under Appearance.", "Включи оптическое стекло в разделе «Оформление».")
+                        : !enabled ? win.ui("Waiting for the KWin glass plugin", "Ожидание модуля стекла KWin")
+                        : checked ? win.ui("Blur and refraction across the transparent area of the window", "Размытие и преломление по всей прозрачной части окна")
+                        : win.ui("Glass around the edges with a matte center", "Стекло только по краям, в центре — матовый фон")
                 }
-                Range { id: blurControl; visible: windowGlass.available; key: "windowBlur"; head: "Размытие фона"; start: 0; end: 100 }
-                Range { id: refractionControl; visible: windowGlass.available && win.snapshot.windowRefraction !== undefined; key: "windowRefraction"; head: "Преломление"; start: 0; end: 100 }
+                Range { id: blurControl; visible: windowGlass.available; key: "windowBlur"; head: win.ui("Background blur", "Размытие фона"); start: 0; end: 100 }
+                Range { id: refractionControl; visible: windowGlass.available && win.snapshot.windowRefraction !== undefined; key: "windowRefraction"; head: win.ui("Refraction", "Преломление"); start: 0; end: 100 }
             }
-            Section { title: "Поведение окон" }
+            Section { title: win.ui("Window behavior", "Поведение окон") }
             Group {
-                Option { key:"quickLook";head:"Быстрый просмотр в Dolphin"; info:"Пробел открывает и закрывает просмотр выбранного файла" }
-                Option { key:"switcher";head:"Переключатель окон Saiko T1"; info:"Alt + Tab" }
-                Option { key:"osd";head:"Компактные системные индикаторы" }
-                Option { key:"lockScreen";head:"Стеклянные часы на экране блокировки" }
+                Option { key:"quickLook";head:win.ui("Quick Look in Dolphin", "Быстрый просмотр в Dolphin"); info:win.ui("Press Space to open or close a preview of the selected file", "Пробел открывает и закрывает просмотр выбранного файла") }
+                Option { key:"switcher";head:win.ui("Saiko T1 window switcher", "Переключатель окон Saiko T1"); info:"Alt + Tab" }
+                Option { key:"osd";head:win.ui("Compact on-screen displays", "Компактные системные индикаторы") }
+                Option { key:"lockScreen";head:win.ui("Glass clock on the lock screen", "Стеклянные часы на экране блокировки") }
                 Option {
                     key: "loginScreen"
                     visible: !!win.snapshot.loginAvailable
-                    head: "Оформление Plasma Login"
-                    info: "Показывать обои и стекло Saiko T1 до входа в систему. Экран общий для всех пользователей."
+                    head: win.ui("Plasma Login appearance", "Оформление Plasma Login")
+                    info: win.ui("Show Saiko T1 wallpaper and glass before sign-in. All users see this screen.", "Показывать обои и стекло Saiko T1 до входа в систему. Экран общий для всех пользователей.")
                 }
-                Option { key:"splash";head:"Стеклянная заставка при запуске Plasma" }
+                Option { key:"splash";head:win.ui("Glass splash screen when Plasma starts", "Стеклянная заставка при запуске Plasma") }
             }
-            Section { title:"Несколько мониторов" }
+            Section { title:win.ui("Multiple displays", "Несколько мониторов") }
             Group {
-                Option { key:"shortcuts";head:"Перенос окна между экранами";info:"Meta + Shift + ↑ или ↓" }
-                Option { key:"rememberWindows";head:"Запоминать расположение окон";info:"Вернуть открытые окна на монитор после подключения" }
+                Option { key:"shortcuts";head:win.ui("Move a window between displays", "Перенос окна между экранами");info:win.ui("Meta + Shift + ↑ or ↓", "Meta + Shift + ↑ или ↓") }
+                Option { key:"rememberWindows";head:win.ui("Remember window positions", "Запоминать расположение окон");info:win.ui("Return open windows to a display when it reconnects", "Вернуть открытые окна на монитор после подключения") }
             }
         }
         ColumnLayout {
-            visible: win.page===3; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing
+            visible: win.page===win.modesPage; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing
             Group {
                 Repeater {
                     model: win.modes.length
@@ -379,28 +386,28 @@ KCM.SimpleKCM {
                     }
                 }
             }
-            QQC2.Label { text:"Выбери «Обычный», чтобы вернуть прежние настройки.";opacity:.8;wrapMode:Text.Wrap;Layout.fillWidth:true;Layout.margins:8 }
+            QQC2.Label { text:win.ui("Select Normal to restore your previous settings.", "Выбери «Обычный», чтобы вернуть прежние настройки.");opacity:.8;wrapMode:Text.Wrap;Layout.fillWidth:true;Layout.margins:8 }
         }
         ColumnLayout {
             visible: win.page===4; Layout.fillWidth: true; Layout.maximumWidth: Kirigami.Units.gridUnit*38; Layout.alignment: Qt.AlignHCenter; spacing: Kirigami.Units.smallSpacing
             Group {
-                Option { key:"pauseWallpaper"; head:"Останавливать живые обои в игре"; info:"Для полноэкранных игр в игровом режиме" }
-                Option { key:"gameStats"; head:"Итоги игровой сессии"; info:"Сохранять последний отчёт на этом компьютере" }
+                Option { key:"pauseWallpaper"; head:win.ui("Pause live wallpapers while gaming", "Останавливать живые обои в игре"); info:win.ui("For fullscreen games in Gaming mode", "Для полноэкранных игр в игровом режиме") }
+                Option { key:"gameStats"; head:win.ui("Gaming session summary", "Итоги игровой сессии"); info:win.ui("Save the latest report on this computer", "Сохранять последний отчёт на этом компьютере") }
             }
-            Section { title:"Последняя сессия" }
+            Section { title:win.ui("Last session", "Последняя сессия") }
             Group {
                 QQC2.Label {
                     Layout.fillWidth:true;Layout.margins:14
                     property var dataRow: win.snapshot.stats ?? ({})
                     wrapMode: Text.Wrap;lineHeight:1.55
-                    text: !dataRow.ended ? "После игры здесь появятся длительность и пиковые температуры." :
-                        dataRow.ended+"    ·    "+Math.floor(dataRow.seconds/60)+" мин "+ dataRow.seconds%60+" с"+
+                    text: !dataRow.ended ? win.ui("Session length and peak temperatures will appear here after you play.", "После игры здесь появятся длительность и пиковые температуры.") :
+                        dataRow.ended+"    ·    "+Math.floor(dataRow.seconds/60)+win.ui(" min ", " мин ")+ dataRow.seconds%60+win.ui(" s", " с")+
                         (dataRow.cpu ? "\nCPU    "+dataRow.cpu+" °C":"")+(dataRow.gpu ? "    GPU    "+dataRow.gpu+" °C":"")+
-                        (dataRow.throttle !==undefined ? "\nТроттлинг CPU    "+dataRow.throttle+" мс":"")+
-                        (dataRow.fps ? "\nСредний FPS    "+dataRow.fps+"    ·    1% Low    "+dataRow.low:"")
+                        (dataRow.throttle !==undefined ? win.ui("\nCPU throttling    ", "\nТроттлинг CPU    ")+dataRow.throttle+win.ui(" ms", " мс"):"")+
+                        (dataRow.fps ? win.ui("\nAverage FPS    ", "\nСредний FPS    ")+dataRow.fps+"    ·    1% Low    "+dataRow.low:"")
                 }
             }
-            QQC2.Label { text:"Для замеров FPS нужен журнал MangoHud. В Steam укажи в параметрах запуска игры"; opacity:.8; wrapMode:Text.Wrap;Layout.fillWidth:true;Layout.margins:6 }
+            QQC2.Label { text:win.ui("FPS tracking requires a MangoHud log. In Steam, add this to the game’s launch options", "Для замеров FPS нужен журнал MangoHud. В Steam укажи в параметрах запуска игры"); opacity:.8; wrapMode:Text.Wrap;Layout.fillWidth:true;Layout.margins:6 }
             QQC2.TextField { Layout.fillWidth: true;readOnly: true;selectByMouse:true;text:"~/.local/bin/saiko-t1-log %command%";font.family:"monospace" }
         }
     }

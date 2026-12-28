@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
+import "Language.js" as Lang
 
 RowLayout {
     id: row
@@ -58,7 +59,7 @@ RowLayout {
             CenterTip {
                 visible: labelHover.hovered && text.length > 0
                 text: displayLabel.truncated || row.caption !== row.title
-                    ? "Яркость · " + row.title : ""
+                    ? Lang.pick("Яркость · ", "Brightness · ") + row.title : ""
             }
         }
         CenterButton {
@@ -70,7 +71,7 @@ RowLayout {
             rightPadding: arrow.width + arrow.anchors.rightMargin
             leading: true
             text: row.caption
-            hint: "Выбрать устройство вывода · " + row.detail
+            hint: Lang.pick("Выбрать устройство вывода · ", "Choose audio output · ") + row.detail
             onClicked: row.details()
             Kirigami.Icon {
                 id: arrow
@@ -87,7 +88,7 @@ RowLayout {
     }
     QQC.Slider {
         id: slider
-        Accessible.name: row.detail ? row.title : "Яркость · " + row.title
+        Accessible.name: row.detail ? row.title : Lang.pick("Яркость · ", "Brightness · ") + row.title
         enabled: row.available
         from: 0
         to: 100

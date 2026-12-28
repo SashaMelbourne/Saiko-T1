@@ -1,51 +1,51 @@
-# Saiko T1 · согласованность Plasma и Qt
+# Saiko T1 consistency across Plasma and Qt
 
-> Исходное состояние до обновления 1.4. Текущие результаты и повторные проверки см. в [сводке](README.md).
+> Baseline before 1.4. See the [summary](README.md) for subsequent results.
 
-Проверка 27 декабря 2026 года, 03:04–03:07. Пути указаны от корня проекта. В изолированной копии собраны тема, плазмоиды и CSS Union. Измерены программные рендеры Qt 6 при 100, 125, 150 и 200%. Использованы компоненты Plasma, QMenu, QPushButton и QLineEdit. Окно Dolphin и эффекты композитора на рабочем экране не проверялись.
+December 27, 2026, 03:04–03:07. Paths are relative to the project root. We built the theme, widgets and Union CSS in an isolated copy. Qt 6 software rendering tests covered Plasma controls, QMenu, QPushButton and QLineEdit at 100%, 125%, 150% and 200%. This pass excluded live Dolphin windows and compositor effects.
 
-## 1. Фокус теряется при наведении
+## 1. Hover hides keyboard focus
 
-На верхней границе обычной кнопки Plasma во всех четырёх масштабах у прямого участка контура получены одинаковые значения.
+The straight part of the top border on a standard Plasma button had the same values at all four scales.
 
-| Состояние | Покой | Наведение | Фокус | Фокус + наведение | Фокус + выбранная кнопка |
-|---|---|---|---|---|---|
-| Цвет | `#383838` | `#505050` | `#828282` | `#505050` | `#505050` |
+| State | Idle | Hover | Focus | Focus + hover | Focus + checked |
+| --- | --- | --- | --- | --- | --- |
+| Color | `#383838` | `#505050` | `#828282` | `#505050` | `#505050` |
 
-![Состояния кнопок Plasma при масштабе 125%](evidence/states-1.25.png)
+![Plasma button states at 125%](evidence/states-1.25.png)
 
-Порядок столбцов совпадает с таблицей. Сверху обычная кнопка, снизу плоская. Сравните третий и четвёртый столбцы.
+The columns follow the table. Compare columns three and four for standard buttons above and flat buttons below.
 
-В `/usr/lib/qt6/qml/org/kde/plasma/components/private/RaisedButtonBackground.qml` слои hover и pressed следуют за focus. В `saikot1/controls/__init__.py` у них непрозрачный контур в той же позиции. При движении мыши теряется признак клавиатурного фокуса. У плоской кнопки такого эффекта нет.
+In `/usr/lib/qt6/qml/org/kde/plasma/components/private/RaisedButtonBackground.qml`, hover and pressed layers follow the focus layer. In `saikot1/controls/__init__.py` their opaque outlines cover the focus border when the pointer moves. Flat buttons retain the indicator.
 
-**Рекомендация.** Вынести контур focus за край основной рамки с помощью отступов SVG. Добавить в `saikot1/controls/check.py` сочетания фокуса с наведением и выбором. Сейчас образец в `preview.qml` показывает отдельные состояния.
+Use SVG margins to move the focus outline outside the main border. Add focus with hover and focus with selection to `saikot1/controls/check.py`. The original `preview.qml` shows individual states.
 
-## 2. Мониторинг и дополнительные виджеты сохраняют собственную палитру
+## 2. Monitoring and extra widgets use a separate palette
 
-В `widgets/shared/Frame.qml` заданы фон от `#eb202326` до `#f016181b` и акцент `#79dcd2`. Те же бирюзовые значения есть в `widgets/shared/Action.qml` и `Meter.qml`. В `org.saiko.temps/contents/ui/main.qml` при повторной проверке точка между датчиками использует `#79dcd2`, открытая кнопка — `#1679dcd2`. Их цвета не меняются вместе с обоями. Точка у часов в `paneltype.qml.in` уже получает `palette.link`.
+`widgets/shared/Frame.qml` uses a background from `#eb202326` to `#f016181b` with accent `#79dcd2`. The same turquoise appears in `widgets/shared/Action.qml` and `Meter.qml`. We confirmed that `org.saiko.temps/contents/ui/main.qml` uses `#79dcd2` for the separator dot and `#1679dcd2` for the expanded button. They ignore wallpaper changes. The clock dot in `paneltype.qml.in` already uses `palette.link`.
 
-**Рекомендация.** Унаследовать акцент палитры для графиков и пиктограмм, применять белый с прозрачностью для выбора. Убрать синий сдвиг у обеих точек градиента. Цвета предупреждений сохранить.
+Use the palette accent for charts and icons, translucent white for selection, and neutral colors at both gradient stops. Preserve warning colors.
 
-## 3. Кнопки Union и Plasma расходятся в форме и выбранном состоянии
+## 3. Union and Plasma buttons differ in shape and selection
 
-В `saikot1/templates/dolphin.css.in` радиус 8 применяется к полям. Кнопка Union наследует 5 из `/usr/share/union/styles/breeze/contents/css/variables.css`. Кнопка Plasma имеет радиус 8. У выбранной кнопки Union граница `#4a4a4a`, у Plasma — `#505050`. В покое обе границы `#383838`, у полей в фокусе обе `#828282`.
+`saikot1/templates/dolphin.css.in` applies radius 8 to fields. Union buttons inherit 5 from `/usr/share/union/styles/breeze/contents/css/variables.css`. Plasma buttons use 8. Checked borders are `#4a4a4a` in Union and `#505050` in Plasma. Both use `#383838` at rest and `#828282` for focused fields.
 
-**Рекомендация.** Подключить `radius.field` к обычным кнопкам Union и явно задать `button:checked`. Отдельно проверить плоские кнопки панели инструментов. Параметры Union из `saikot1/install.py` распространяются на Dolphin и Plasma при наличии плагина. Другие Qt-программы сохраняют Breeze.
+Use `radius.field` for standard Union buttons and define `button:checked` explicitly. Test flat toolbar buttons separately. When the plugin is present, `saikot1/install.py` configures Union for Dolphin and Plasma. Other Qt applications keep Breeze.
 
-## 4. Разделители используют две разные сетки
+## 4. Dividers use different pixel grids
 
-В `saikot1/templates/PopupStyle.qml.in` линия Kickoff рассчитана на один физический пиксель с непрозрачностью 10,5%. В `saikot1/templates/menus.css.in` высота линии QMenu — одна логическая единица с непрозрачностью 8,5%. Измерение яркости соседних рядов на ровном фоне 25 даёт следующую картину.
+`saikot1/templates/PopupStyle.qml.in` draws a one-physical-pixel Kickoff line at 10.5% opacity. `saikot1/templates/menus.css.in` uses one logical pixel at 8.5% for QMenu. The background gray level was 25.
 
-| Масштаб | 100% | 125% | 150% | 200% |
-|---|---:|---:|---:|---:|
-| QMenu, значения серого | 45 | 30 и 45 | 35 и 45 | 45 и 45 |
+| Scale | 100% | 125% | 150% | 200% |
+| --- | ---: | ---: | ---: | ---: |
+| QMenu gray levels | 45 | 30 and 45 | 35 and 45 | 45 and 45 |
 
-В QMenu дробная толщина распределяется между рядами. Это результат растеризации. Для схожего контраста использовать `alpha.divider` в обоих шаблонах. Для одинаковой толщины потребуется отдельно согласовать физические и логические единицы. В меню проверены фон `#191919`, подсветка `#2d2d2d` и отключённый текст `#b5b5b5`. Эти состояния стабильны на всех масштабах.
+Rasterization spreads a fractional line over neighboring rows. Use `alpha.divider` in both templates to match contrast. Align physical and logical units separately for matching thickness. Menu backgrounds `#191919`, highlights `#2d2d2d` and disabled text `#b5b5b5` were stable at all scales.
 
-## 5. Отступы, шрифты и повторная сборка
+## 5. Spacing, fonts and reproducibility
 
-Верхние панели и док используют радиусы 18 и 24 при высоте 36 и 48. В `saikot1/templates/panel-background.svg.in` отступы дока слева и справа равны 5 и 1. Асимметрия компенсирует геометрию Plasma. После изменения состава дока стоит проверять расстояние от центров крайних значков до края.
+The top panels and dock have radii of 18 and 24 at heights of 36 and 48. In `saikot1/templates/panel-background.svg.in`, left and right dock margins of 5 and 1 compensate for Plasma geometry. Check the center-to-edge distance of the first and last icons after changing dock contents.
 
-Часы и погода получают Noto Sans 9 из `saikot1/tokens.json`. У датчиков те же параметры и интервал 16 заданы прямо в QML. Текущие значения согласованы, будущие изменения разойдутся. Рекомендуется генерировать небольшой файл констант для `widgets/shared`.
+Clock and weather use Noto Sans 9 from `saikot1/tokens.json`. Sensors hardcode the same values and a gap of 16 in QML. Generate shared constants in `widgets/shared` to keep these in sync.
 
-Первая сборка воспроизвела потерю графиков из-за старого `saikot1/templates/temps.qml.in`. Во время проверки генерацию виджета отключили и добавили `widgets/shared` в упаковку. Повторная сборка в свежей копии сохранила QML, SVG, CSS и палитру без изменений. Стоит закрепить это тестом сборки из распакованного архива.
+The first rebuild lost the graphs because of an old `saikot1/templates/temps.qml.in`. We disabled generation for that widget and added `widgets/shared` to the package. A fresh rebuild preserved QML, SVG, CSS and palette files. Add a regression test that rebuilds an extracted archive.

@@ -1,8 +1,8 @@
-# Saiko T1 • экран входа
+# Saiko T1 login screen
 
-Этот набор устанавливается отдельно от пользовательской темы. Настройки входа действуют до открытия домашнего каталога и касаются всех пользователей. Экспорт создаёт файлы в новом каталоге и оставляет текущий менеджер входа и активные сеансы без изменений.
+Install this package separately from the desktop theme. Login settings apply before the home directory opens and affect all users. Export creates a new directory and leaves the current display manager and active sessions unchanged.
 
-Проверьте, какой вариант уже работает на машине с systemd.
+On a systemd machine, identify the active display manager first.
 
 ```sh
 readlink -f /etc/systemd/system/display-manager.service
@@ -10,53 +10,53 @@ readlink -f /etc/systemd/system/display-manager.service
 
 ## Plasma Login Manager
 
-Эта инструкция описывает статичный фон в штатном клиенте. Для автоматической смены оформления, стеклянных полей и возврата при выходе из темы предусмотрен самостоятельный пакет Saiko T1 для Plasma Login 6.8.4 в каталоге проекта `saikot1/plasmalogin`.
+These steps set a static background in the stock greeter. The separate Saiko T1 package for Plasma Login 6.8.4 in `saikot1/plasmalogin` supports automatic theme changes, glass fields and automatic restoration when you leave the theme.
 
-Если путь оканчивается на `plasmalogin.service`, используется встроенный экран KDE. В Plasma Login 6.8 список модулей обоев в настройках фиксирован. Темы SDDM этот менеджер не загружает. [Исходный выбор обоев KDE](https://github.com/KDE/plasma-login-manager/blob/master/src/frontend/settings/plasmaloginsettings.cpp)
+A path ending in `plasmalogin.service` indicates KDE's built-in login screen. Plasma Login 6.8 offers a [fixed list of wallpaper plugins](https://github.com/KDE/plasma-login-manager/blob/master/src/frontend/settings/plasmaloginsettings.cpp) and cannot load SDDM themes.
 
-1. Откройте «Параметры системы» → «Экран входа» → «Внешний вид». Запустите этот модуль напрямую командой `kcmshell6 kcm_plasmalogin`, если он установлен.
-2. Запомните текущий тип обоев и картинку. Выберите тип «Изображение», откройте `plasma-login/Light.png` либо `plasma-login/Dark.png` из набора. При экспорте своей фотографии расширение файла сохраняется.
-3. Оставьте часы включёнными и примените только настройки оформления. Вход, выбор пользователя, сеанса и раскладки остаются штатными. Статичный фон не содержит нарисованных часов, формы пароля и логотипа. Стеклянный знак остался на заставке запуска Plasma.
+1. Open **System Settings → Login Screen → Appearance**. If installed, you can launch this module directly with `kcmshell6 kcm_plasmalogin`.
+2. Note the current wallpaper type and image. Select **Image**, then open `plasma-login/Light.png` or `plasma-login/Dark.png` from the package. Exporting your own photo preserves its file extension.
+3. Keep the clock enabled and apply only appearance settings. Login, user selection, sessions and keyboard layouts keep their standard behavior. The static background has no embedded clock, password form or logo. The glass logo appears on the Plasma startup splash.
 
-Чтобы вернуть прежнее оформление, выберите сохранённые тип обоев и картинку в том же модуле. Целостность профиля не зависит от размещения папки SDDM.
+To restore the previous appearance, select the saved wallpaper type and image in the same module. The profile works independently of the SDDM folder's location.
 
-## SDDM с Qt 6
+## SDDM with Qt 6
 
-В версии 1.2 светлая и тёмная темы используют встроенные контурные значки Saiko T1. Кнопка гибернации со снежинкой появляется, когда SDDM сообщает о поддержке этого режима. Полумесяц обозначает сон. Стрелка рядом с силуэтом открывает ручной ввод имени пользователя.
+Version 1.2 includes built-in Saiko T1 outline icons for both themes. The snowflake button appears when SDDM reports hibernation support. The crescent means sleep. The arrow beside the silhouette opens manual username entry.
 
-Если путь оканчивается на `sddm.service`, выберите пакет в каталоге `sddm`. Этот вариант предназначен для KDE Plasma с SDDM 0.21, Qt 6.8 или новее и Kirigami 6. Поддержка экранной клавиатуры зависит от KWin или Qt Virtual Keyboard.
+If the path ends in `sddm.service`, use a package from the `sddm` directory. This variant targets KDE Plasma with SDDM 0.21, Qt 6.8 or later and Kirigami 6. On-screen keyboard support depends on KWin or Qt Virtual Keyboard.
 
-1. Запомните имя действующей темы. Для предварительного просмотра откройте распакованную папку тестовым клиентом. В тесте не вводите настоящий пароль.
-2. В «Параметрах системы» → «Экран входа (SDDM)» нажмите «Установить из файла». Выберите `sddm/Saiko-T1-SDDM-Light.tar.gz` или `sddm/Saiko-T1-SDDM-Dark.tar.gz`. Установите нужный вариант, выберите его и примените. [Модуль SDDM KDE](https://github.com/KDE/sddm-kcm/blob/master/src/ui/main.qml)
-3. Новая тема появится при очередном входе. После минуты бездействия или по Esc на обоях остаются дата и часы, если они включены. Движение мыши возвращает форму. Список пользователей и сеансов, раскладки и доступные команды питания сообщает SDDM. Скрытые учётные записи доступны через «Другой пользователь».
+1. Note the current theme name. From the exported package root, preview the extracted theme with the test greeter using the command below. **Never enter a real password during a test.**
+2. In [System Settings → Login Screen (SDDM)](https://github.com/KDE/sddm-kcm/blob/master/src/ui/main.qml), click **Install from File**. Choose `sddm/Saiko-T1-SDDM-Light.tar.gz` or `sddm/Saiko-T1-SDDM-Dark.tar.gz`. Install, select and apply the desired variant.
+3. The theme appears at the next login. After one minute of inactivity or when you press Esc, only the date and clock remain over the wallpaper if enabled. Move the mouse to bring back the form. SDDM supplies users, sessions, layouts and available power actions. Use **Other User** for hidden accounts.
 
 ```sh
 sddm-greeter-qt6 --test-mode --theme "$PWD/sddm/saiko-t1-dark"
 ```
 
-В обеих палитрах цифры часов преломляют фон и при вводе пароля, и в режиме ожидания. При выключенной оптике или программной отрисовке время остаётся обычным текстом. Чтобы скрыть часы, укажите `showClock=false` в разделе `[General]` файла `theme.conf.user` установленной темы.
+In both palettes, the clock digits refract the background during password entry and idle mode. The time appears as plain text with optics disabled or software rendering active. To hide it, set `showClock=false` in the `[General]` section of the installed theme's `theme.conf.user`.
 
-Для отката сначала выберите прежнюю тему в том же модуле и примените. Затем можно удалить неактивный вариант Saiko T1. Менять менеджер, включать автологин, править PAM или перезапускать службу не требуется.
+To roll back, first select and apply the previous theme in the same module. You can then remove the inactive Saiko T1 variant. Leave the display manager, automatic login and PAM unchanged. No service restart is required.
 
-## Экспорт из проекта
+## Export from source
 
-Запускайте из корня проекта обычным пользователем. Укажите новую папку. В существующую папку экспорт ничего не записывает.
+Run as your regular user from the project root. Supply a new directory. Export leaves existing directories untouched.
 
 ```sh
 python3 -B saikot1/sddm/export.py "$HOME/Saiko-T1-Login"
 ```
 
-Экспорт читает параметры из модуля «Цвета и темы → Saiko T1». В `theme.conf` обеих палитр и в `manifest.json` сохраняются только визуальные значения. В набор входят плотность стекла, оптика, глубина, преломление, размытие, отражения, блик и длительность анимации. При отсутствии сохранённых значений используются стандартные параметры Saiko T1. Ключ `--defaults` позволяет собрать такой вариант в любом профиле.
+Export reads **Colors & Themes → Saiko T1** and saves only visual settings in each palette's `theme.conf` and in `manifest.json`. These include glass density, optics, depth, refraction, blur, reflections, highlight and animation duration. Missing settings use Saiko T1 defaults. Pass `--defaults` to use them in any profile.
 
-SDDM работает до запуска рабочего стола и использует свой материал поверх выбранной фотографии. Геометрия и свет зависят от движка отрисовки. Экран входа не обращается к домашнему каталогу. После изменения оформления повторите экспорт в новую папку и обновите системную тему входа. Одно изменение ползунка в пользовательском сеансе не затрагивает экран входа остальных пользователей. У Plasma Login меняется только выбранный фон.
+SDDM runs before the desktop and renders its own material over the selected photo. Geometry and lighting depend on the renderer. The greeter never reads your home directory. To change the shared login screen, export to a fresh directory and update the system login theme. Changing a desktop slider alone leaves other users' login screens unchanged. The static Plasma Login option changes only the chosen background.
 
-По умолчанию создаются два оригинальных градиента в PNG 3840 × 2160. Для них требуется `rsvg-convert`. Чтобы заменить оба фона собственными локальными PNG, JPEG или WebP, передайте `--light /путь/дневной.png --dark /путь/ночной.png`. Если файлы содержат личные данные или метаданные, перед экспортом подготовьте публичные копии. Экспорт повторяет файлы как есть. Не публикуйте изображения без прав на распространение.
+By default, `rsvg-convert` generates two original 3840 × 2160 PNG gradients. To replace both with local PNG, JPEG or WebP images, pass `--light /path/to/day.png --dark /path/to/night.png`. Export copies files unchanged. Prepare public copies first if the files contain private data or metadata. Publish only images you have permission to distribute.
 
-Для SDDM шейдеры часов и полей ввода собираются локальной утилитой `qsb` из Qt Shader Tools. При отсутствии утилиты либо с `--software` включается упрощённая отрисовка. Параметр `--motion 0` отключает плавные переходы.
+For SDDM, the local Qt Shader Tools utility `qsb` compiles clock and input field shaders. The exporter uses simplified rendering if the tool is missing or you pass `--software`. Pass `--motion 0` to disable smooth transitions.
 
-Проверка экспорта выполняется командой `python3 -B saikot1/sddm/test_export.py`. Реальная аутентификация в проверку не входит.
+Run `python3 -B saikot1/sddm/test_export.py` to test export. This excludes real authentication.
 
-Для проверки отрисовки и центровки значков в обеих темах входа выполните из корня проекта
+To check icon rendering and centering in both login themes, run this command from the project root.
 
 ```sh
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_SCALE_FACTOR=1 /usr/lib/qt6/bin/qmltestrunner -input saikot1/sddm/tests

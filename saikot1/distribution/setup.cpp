@@ -11,6 +11,7 @@
 #include <QJsonObject>
 #include <QLabel>
 #include <QLayout>
+#include <QLocale>
 #include <QPainter>
 #include <QPainterPath>
 #include <QPlainTextEdit>
@@ -19,6 +20,12 @@
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
+
+// Only Russian has a translation. Do not select a third language from Qt's
+// fallback list when the message locale is neither Russian nor English.
+static QString uiText(const QString &english, const QString &russian) {
+    return QLocale::system().language() == QLocale::Russian ? russian : english;
+}
 
 static QByteArray readFile(const QString &path) {
     QFile f(path);
@@ -82,13 +89,13 @@ public:
 class Setup : public QDialog {
     QProcess worker;
     ThemeCard *dark = new ThemeCard("Dark"), *light = new ThemeCard("Light");
-    QCheckBox *apply = new QCheckBox("Применить тему сразу");
-    QCheckBox *dock = new QCheckBox("Добавить док и верхние панели Saiko T1");
+    QCheckBox *apply = new QCheckBox(uiText("Apply the theme now", "Применить тему сразу"));
+    QCheckBox *dock = new QCheckBox(uiText("Add the Saiko T1 dock and top panels", "Добавить док и верхние панели Saiko T1"));
     QLabel *subtitle = new QLabel, *note = new QLabel;
     QProgressBar *progress = new QProgressBar;
     QPlainTextEdit *log = new QPlainTextEdit;
-    QPushButton *details = new QPushButton("Подробности"), *cancel = new QPushButton("Отмена");
-    QPushButton *action = new QPushButton, *settings = new QPushButton("Настройки Saiko T1");
+    QPushButton *details = new QPushButton(uiText("Details", "Подробности")), *cancel = new QPushButton(uiText("Cancel", "Отмена"));
+    QPushButton *action = new QPushButton, *settings = new QPushButton(uiText("Saiko T1 Settings", "Настройки Saiko T1"));
     bool busy = false, done = false;
     const QJsonObject versions = QJsonDocument::fromJson(qgetenv("SAIKOT1_VERSIONS")).object();
     const QString installed = versions["installed"].toString();
@@ -97,11 +104,11 @@ class Setup : public QDialog {
     QString warning;
     QString theme() const { return light->isChecked() ? "Light" : "Dark"; }
     void updateChoice() {
-        apply->setText("Сразу применить " + theme());
+        apply->setText(uiText("Apply %1 now", "Сразу применить %1").arg(theme()));
         if (updating())
-            action->setText(installed == package ? "Переустановить " + package : "Обновить до " + package);
+            action->setText(installed == package ? uiText("Reinstall ", "Переустановить ") + package : uiText("Update to ", "Обновить до ") + package);
         else
-            action->setText(apply->isChecked() ? "Установить и применить" : "Установить обе темы");
+            action->setText(apply->isChecked() ? uiText("Install and apply", "Установить и применить") : uiText("Install both themes", "Установить обе темы"));
     }
     void start() {
         if (busy) return;
@@ -117,10 +124,10 @@ class Setup : public QDialog {
         progress->setValue(0);
         progress->show();
         action->setEnabled(false);
-        action->setText(updating() ? "Обновление…" : "Установка…");
+        action->setText(updating() ? uiText("Updating…", "Обновление…") : uiText("Installing…", "Установка…"));
         dark->setEnabled(false);
         light->setEnabled(false);
-        subtitle->setText(updating() ? "Подготовка к обновлению" : "Подготовка к установке");
+        subtitle->setText(updating() ? uiText("Preparing the update", "Подготовка к обновлению") : uiText("Preparing the installation", "Подготовка к установке"));
         QStringList args{"-B", "-u", "saikot1/install.py"};
         if (updating()) {
             args << "--update";
@@ -145,12 +152,12 @@ class Setup : public QDialog {
                     progress->setValue(percent);
                 }
             }
-            if (line.startsWith("Saiko T1 Glass needs vulkan-headers"))
-                warning = "Используется штатное размытие KWin. Для Saiko T1 Glass нужен пакет vulkan-headers.";
-            else if (line.startsWith("Keeping the current Saiko T1 Glass"))
-                warning = "Сохранена текущая версия Saiko T1 Glass. Для обновления нужен пакет vulkan-headers.";
-            else if (warning.isEmpty() && line.contains("unavailable"))
-                warning = "Некоторые дополнения недоступны. Откройте подробности.";
+            if (line.startsWith("Saiko T1 Glass needs vulkan-headers") || line.startsWith("Для Saiko T1 Glass нужен пакет vulkan-headers"))
+                warning = uiText("Using KWin blur. Install vulkan-headers to enable Saiko T1 Glass.", "Используется штатное размытие KWin. Для Saiko T1 Glass нужен пакет vulkan-headers.");
+            else if (line.startsWith("Keeping the current Saiko T1 Glass") || line.startsWith("Сохранена текущая сборка Saiko T1 Glass"))
+                warning = uiText("Kept the current Saiko T1 Glass effect. Install vulkan-headers to update it.", "Сохранена текущая версия Saiko T1 Glass. Для обновления нужен пакет vulkan-headers.");
+            else if (warning.isEmpty() && (line.contains("unavailable") || line.contains("недоступ", Qt::CaseInsensitive)))
+                warning = uiText("Some optional components are unavailable. Open Details for more information.", "Некоторые дополнения недоступны. Откройте подробности.");
             if (!line.isEmpty()) log->appendPlainText(line);
         }
     }
@@ -163,20 +170,20 @@ class Setup : public QDialog {
         note->show();
         if (success) {
             progress->setValue(100);
-            subtitle->setText(updating() ? "Saiko T1 " + package + " установлен. Текущая тема сохранена."
-                                : apply->isChecked() ? "Обе темы установлены. Выбрана " + theme() + "."
-                                                 : "Обе темы установлены. Текущая тема сохранена.");
+            subtitle->setText(updating() ? uiText("Saiko T1 %1 is installed. Your current theme is unchanged.", "Установлена Saiko T1 %1. Текущая тема сохранена.").arg(package)
+                                : apply->isChecked() ? uiText("Both themes are installed. %1 is active.", "Обе темы установлены. Выбрана %1.").arg(theme())
+                                                 : uiText("Both themes are installed. Your current theme is unchanged.", "Обе темы установлены. Текущая тема сохранена."));
             note->setText((warning.isEmpty() ? QString() : warning+"\n") +
-                          QString("Чтобы обновить стили и виджеты, выйдите из сеанса и войдите снова."));
+                          uiText("Sign out and back in to reload the styles and widgets.", "Чтобы обновить стили и виджеты, выйдите из сеанса и войдите снова."));
             settings->setVisible(QFile::exists(QDir::homePath()+"/.local/bin/saikot1-settings"));
-            action->setText("Готово");
+            action->setText(uiText("Done", "Готово"));
         } else {
-            subtitle->setText(updating() ? "Не удалось завершить обновление" : "Не удалось завершить установку");
-            note->setText("Проверьте сообщения ниже и повторите попытку.");
+            subtitle->setText(updating() ? uiText("Could not finish the update", "Не удалось завершить обновление") : uiText("Could not finish the installation", "Не удалось завершить установку"));
+            note->setText(uiText("Check the messages below and try again.", "Проверьте сообщения ниже и повторите попытку."));
             progress->hide();
             cancel->show();
             details->setChecked(true);
-            action->setText("Повторить");
+            action->setText(uiText("Try again", "Повторить"));
         }
         action->setFocus();
     }
@@ -187,7 +194,7 @@ class Setup : public QDialog {
     }
 public:
     Setup() {
-        setWindowTitle("Установка Saiko T1");
+        setWindowTitle(uiText("Install Saiko T1", "Установка Saiko T1"));
         setWindowIcon(QIcon("saikot1/desktop/SaikoT1.svg"));
         setObjectName("installer");
         setStyleSheet(R"(
@@ -223,8 +230,8 @@ public:
         auto title = new QLabel("Saiko T1");
         title->setObjectName("title");
         subtitle->setObjectName("subtitle");
-        subtitle->setText(installed.isEmpty() ? "Установим обе темы для Plasma 6. Выберите оформление рабочего стола."
-                                              : "Установлена версия " + installed + ". Версия в пакете — " + package + ".");
+        subtitle->setText(installed.isEmpty() ? uiText("Both themes will be installed for Plasma 6. Choose one for your desktop.", "Установим обе темы для Plasma 6. Выберите оформление рабочего стола.")
+                                              : uiText("Installed version %1. Package version %2.", "Установлена версия %1. Версия в пакете — %2.").arg(installed, package));
         heading->addWidget(title);
         heading->addWidget(subtitle);
         header->addLayout(heading, 1);
@@ -267,11 +274,11 @@ public:
         layout->addWidget(apply);
         layout->addWidget(dock);
         note->setObjectName("note");
-        note->setText(!installed.isEmpty() ? "Обновятся обе темы. Чтобы сохранить текущую тему, обои, значки и панели, оставьте выбор без изменений." :
-                       active ? "При обновлении сохранятся обои и расположение панелей." :
-                       "Док заменит только стандартную нижнюю панель. Обои и закреплённые приложения сохранятся.");
+        note->setText(!installed.isEmpty() ? uiText("Both themes will be updated. Leave the selection unchanged to keep your theme, wallpaper, icons and panels.", "Обновятся обе темы. Чтобы сохранить текущую тему, обои, значки и панели, оставьте выбор без изменений.") :
+                       active ? uiText("The update keeps your wallpaper and panel layout.", "При обновлении сохранятся обои и расположение панелей.") :
+                       uiText("The dock only replaces the stock bottom panel. Your wallpaper and pinned apps stay in place.", "Док заменит только стандартную нижнюю панель. Обои и закреплённые приложения сохранятся."));
         if (versions["older"].toBool()) {
-            note->setText("Этот пакет старее установленной версии. Загрузите последний выпуск Saiko T1.");
+            note->setText(uiText("This package is older than your installed version. Download the latest Saiko T1 release.", "Этот пакет старее установленной версии. Загрузите последний выпуск Saiko T1."));
             action->setEnabled(false);
         }
         note->setWordWrap(true);

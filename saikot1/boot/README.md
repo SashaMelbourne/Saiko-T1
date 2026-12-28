@@ -1,12 +1,12 @@
-# Saiko T1 для Plymouth на CachyOS
+# Saiko T1 for Plymouth on CachyOS
 
-Этот модуль оформляет раннюю загрузку до запуска Plasma. Экспорт и предварительная проверка доступны обычному пользователю. Только отдельная команда `install` меняет системную тему Plymouth и запускает пересборку. Смена оформления рабочего стола не затрагивает загрузку.
+This component styles early boot before Plasma starts. Export and preliminary checks run as a regular user. Applying the system Plymouth theme and rebuilding boot images requires a separate `install` command. Switching desktop themes leaves boot unchanged.
 
-В центре тёмного градиента слегка поворачивается стеклянная «С» из [шейдера рабочего стола](../surfaces/glass/contents/ui/crystal.frag). Собственный студийный свет подчёркивает грани. Положение источника света и угол поворота замыкаются плавно за 60 кадров. Обои, фотографии и снимки экрана пользователя в экспорт не попадают. Ранней загрузке нужны только готовые PNG и штатный модуль Plymouth.
+A glass “C” from the [desktop shader](../surfaces/glass/contents/ui/crystal.frag) rotates slightly in the center of a dark gradient. Studio lighting brings out the facets. The light position and rotation loop smoothly over 60 frames. The export excludes user wallpapers, photos and screenshots. Early boot needs only the rendered PNG files and the stock Plymouth plugin.
 
-## Как создать и проверить
+## Build and check
 
-Из корня проекта выполните от обычного пользователя
+Run these commands from the project root as a regular user.
 
 ```bash
 package="$(nice -n 19 bash saikot1/boot/export.sh)"
@@ -15,51 +15,51 @@ bash saikot1/boot/export.sh --verify "$package"
 /usr/bin/python3 -I -B saikot1/boot/system.py plan "$package"
 ```
 
-Команда печатает полный путь к новому каталогу `saikot1` внутри `$XDG_CACHE_HOME` или `~/.cache`. Каждая сборка создаётся отдельно. Проверку можно повторить с тем же каталогом. Код возврата 0 означает успех.
+The commands print the full path to a new `saikot1` directory under `$XDG_CACHE_HOME` or `~/.cache`. Each build has its own directory. You can repeat verification with the same directory. Exit code 0 indicates success.
 
-Экспорт рассчитан на установленную тему `/usr/share/plymouth/themes/cachyos-bootanimation` и её модуль `/usr/lib/plymouth/two-step.so`. Для сборки нужны Bash, компилятор C++17, pkg-config, Qt 6 Gui, libepoxy, Mesa с программным OpenGL 4.4 и заголовки Plymouth. Скрипт проверяет модули `Qt6Gui`, `epoxy` и `ply-splash-graphics`. Он собирает временный инструмент в кэше и удаляет его по завершении. Для воспроизведения сборки используйте те же версии системных библиотек и локальной темы.
+The export targets the installed `/usr/share/plymouth/themes/cachyos-bootanimation` theme and its `/usr/lib/plymouth/two-step.so` plugin. Building requires Bash, a C++17 compiler, pkg-config, Qt 6 Gui, libepoxy, Mesa with software OpenGL 4.4 and Plymouth headers. The script checks for `Qt6Gui`, `epoxy` and `ply-splash-graphics`. It builds a temporary tool in the cache and removes it on completion. To reproduce a build, use the same system library and local theme versions.
 
-## Установка на CachyOS с Limine
+## Install on CachyOS with Limine
 
-Поддерживается штатный профиль с явно выбранной темой `cachyos-bootanimation`, параметром ядра `splash`, хуком `plymouth` в mkinitcpio, ядрами семейства `linux-cachyos`, ESP на `/boot` и отдельными образами initramfs без UKI. Для остальных конфигураций оставьте только экспорт. Команда `plan` читает общедоступные настройки и проверяет пакет. Проверка закрытого ESP и содержимого всех образов требует прав администратора и выполняется перед применением.
+Installation supports the stock setup with `cachyos-bootanimation` explicitly selected, the `splash` kernel parameter, the `plymouth` mkinitcpio hook, `linux-cachyos` family kernels, the EFI system partition (ESP) at `/boot` and separate initramfs images without UKIs. **Use export only on other configurations.** The `plan` command reads publicly accessible settings and checks the package. Before applying changes, the installer needs administrator access to inspect a restricted ESP and all boot images.
 
-Закончите обновление ОС, подключите питание и подготовьте способ аварийной загрузки. Убедитесь, что доверяете файлу `system.py`. В том же терминале из корня проекта запустите
+Finish OS updates, connect power and prepare a recovery boot method. Make sure you trust `system.py`. In the same terminal, run these commands from the project root.
 
 ```bash
 sudo /usr/bin/python3 -I -B "$PWD/saikot1/boot/system.py" install "$package"
 sudo /usr/bin/python3 -I -B "$PWD/saikot1/boot/system.py" verify
 ```
 
-1. Установщик проверяет состав экспорта, формат и размеры каждого PNG, права, пути, свободное место и текущую тему в образах. Дескриптор и шесть файлов ввода берутся из штатной темы. Посторонний каталог `/usr/share/plymouth/themes/saikot1` установщик не заменит.
-2. В приватный каталог `/var/lib/saiko-t1-plymouth/backup-*` копируются исходный `/etc/plymouth/plymouthd.conf`, `/boot/limine.conf` и текущие initramfs, включая имеющиеся резервные образы. Путь печатается перед переключением. Храните резервные копии закрытыми, поскольку в образах могут быть системные секреты.
-3. Установщик размещает ресурсы в `/usr/share/plymouth/themes/saikot1`, меняет только значение `Theme` и запускает штатную `/usr/bin/limine-mkinitcpio` вместе с её системными хуками. Так учитываются ядра без индивидуального пресета, обновление записей и проверки Limine.
-4. Проверка сверяет хеши установленных файлов, активную тему, пути Limine и наличие конфигурации, модуля и всех 67 ресурсов в каждом образе через `lsinitcpio --list`. Повторный запуск с тем же пакетом только проверяет установку. Для замены версии сначала выполните возврат.
+1. The installer checks the export contents, each PNG's format and dimensions, permissions, paths, free space and the current theme in the boot images. The descriptor and six input assets come from the stock theme. The installer refuses to replace an unrelated `/usr/share/plymouth/themes/saikot1` directory.
+2. It backs up the original `/etc/plymouth/plymouthd.conf`, `/boot/limine.conf` and current initramfs images, including existing backup images, in a private `/var/lib/saiko-t1-plymouth/backup-*` directory. It prints the path before switching. Keep backups private because boot images may contain system secrets.
+3. It installs resources in `/usr/share/plymouth/themes/saikot1`, changes only the `Theme` setting and runs the stock `/usr/bin/limine-mkinitcpio` with its system hooks. This covers kernels without individual presets, boot entry updates and Limine checks.
+4. Verification checks installed file hashes, the active theme and Limine paths. It uses `lsinitcpio --list` to confirm that every image includes the configuration, plugin and all 67 resources. Running the installer again with the same package only verifies it. Restore the original first to install a different version.
 
-## Возврат
+## Restore
 
-Из корня проекта выполните
+Run this command from the project root.
 
 ```bash
 sudo /usr/bin/python3 -I -B "$PWD/saikot1/boot/system.py" restore
 ```
 
-Возврат сохраняет последующие изменения других параметров Plymouth, выбирает штатную тему, пересобирает образы для **текущих** ядер и проверяет результат. Только после этого удаляются проверенные файлы Saiko T1. Каталог резервных копий сохраняется. Копировать старые образы вручную поверх ESP опасно из-за версий ядер и контрольных сумм Limine.
+Restore preserves subsequent changes to other Plymouth settings, selects the stock theme, rebuilds images for the **current** kernels and verifies the result. Only then does it remove verified Saiko T1 files. It keeps the backup directory. Manually copying old images over the ESP risks kernel version and Limine checksum mismatches.
 
-При ошибке после начала применения установщик автоматически пытается вернуть штатную тему. **Если возврат прервался или проверка завершилась ошибкой, не перезагружайтесь.** Устраните причину, например нехватку места, и повторите `restore`. Для прерванной установки сохраняется журнал `/var/lib/saiko-t1-plymouth/active.json`. Изменённые вручную файлы темы или повреждённая копия настроек блокируют автоматическое удаление. Если штатная пересборка остаётся неисправной, понадобится восстановление загрузки средствами CachyOS.
+If applying changes fails, the installer attempts to restore the stock theme automatically. **Do not reboot if restoration was interrupted or verification failed.** Resolve the cause, such as insufficient space, and repeat `restore`. An interrupted installation leaves a journal at `/var/lib/saiko-t1-plymouth/active.json`. Manually modified theme files or a damaged configuration backup block automatic removal. If the stock rebuild still fails, use CachyOS boot recovery tools.
 
-## Состав и границы проверки
+## Contents and test coverage
 
-- В `saikot1.plymouth` сохранены режимы, шрифты, расположение и поведение сообщений из установленной темы. Изменены имя, описание, целевой `ImageDir` и фон от `#202020` до `#101010`.
-- Скрипт создаёт прозрачные кадры от `throbber-00.png` до `throbber-59.png`. Каждый кадр рассчитывается в 600 × 600 и уменьшается до 300 × 300 пикселей. На проверенной версии Plymouth цикл идёт две секунды.
-- Шесть штатных PNG для запроса пароля, блокировки регистра и раскладки копируются из локальной установки. Они не входят в репозиторий. Проверка сопоставляет эти файлы и параметры с исходной темой CachyOS.
-- Скрипт сверяет количество, размеры, прозрачные края и содержимое кадров. Он загружает их через `ply_throbber_load`, создаёт экземпляр `two-step` и проверяет наличие обработчиков пароля и сообщений.
+- `saikot1.plymouth` preserves modes, fonts, layout and message behavior from the installed theme. Changes cover the name, description, target `ImageDir` and a gradient from `#202020` to `#101010`.
+- The script generates transparent frames `throbber-00.png` through `throbber-59.png`. It renders each at 600 × 600 and downsamples to 300 × 300 pixels. On the tested Plymouth version, one loop lasts two seconds.
+- Six stock PNG files for the password prompt, Caps Lock and keyboard layout come from the local installation. The repository excludes them. Verification compares these files and settings with the original CachyOS theme.
+- The script checks frame count, dimensions, transparent edges and contents. It loads frames through `ply_throbber_load`, creates a `two-step` instance and checks for password and message handlers.
 
-Для отдельного теста на виртуальном экране 1280 × 720 штатный модуль успешно отрисовал кадры, сообщение и запрос пароля с тестовыми точками. Проверки не запускают системную загрузку и не запрашивают настоящий пароль. Выбор темы в Plasma не активирует этот пакет.
+In a separate test on a 1280 × 720 virtual display, the stock plugin rendered the frames, a message and a password prompt with dummy dots. These checks do not boot the system or ask for a real password. Selecting a Plasma theme leaves this package inactive.
 
-Логику установки можно проверить без привилегий и обращения к реальным загрузочным утилитам
+Test installation logic without elevated privileges or calls to real boot tools.
 
 ```bash
 nice -n 19 /usr/bin/python3 -I -B saikot1/boot/test_system.py
 ```
 
-Тест создаёт одноразовое дерево с тремя ядрами, резервным образом и имитацией команд Limine и Plymouth. Проверяются повторная установка, ошибки пересборки, прерывание, восстановление из журнала, ссылки, подмены файлов и сохранность сторонних настроек. Фактический старт машины этой проверкой не подтверждается.
+The test creates a disposable tree with three kernels, a backup image and simulated Limine and Plymouth commands. It checks reinstallation, rebuild errors, interruptions, journal recovery, links, file substitution and preservation of unrelated settings. A real machine boot remains unverified.

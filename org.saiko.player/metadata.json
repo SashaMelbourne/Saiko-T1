@@ -7,11 +7,13 @@
             }
         ],
         "Category": "Multimedia",
-        "Description": "Обложка, исполнитель и управление текущим медиаплеером",
+        "Description": "Album art, artist and playback controls for the active media player",
+        "Description[ru]": "Обложка, исполнитель и управление текущим медиаплеером",
         "Icon": "media-playback-start",
         "Id": "org.saiko.player",
         "License": "GPL-2.0+",
-        "Name": "Saiko T1 · Мини-плеер",
+        "Name": "Saiko T1 · Mini Player",
+        "Name[ru]": "Saiko T1 · Мини-плеер",
         "Version": "1.2.0"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

@@ -168,14 +168,14 @@ class BootTests(unittest.TestCase):
         for fault in ("generator", "missing", "interrupt"):
             with self.subTest(fault=fault):
                 self.d.actions = [fault]
-                with self.assertRaisesRegex(boot.Refuse, "возврат проверен"):
+                with self.assertRaisesRegex(boot.Refuse, boot.ui("rollback verified", "возврат проверен")):
                     self.install()
                 self.assert_restored()
 
     def test_recover_after_second_failure(self):
         d = self.d
         d.actions = ["generator", "generator"]
-        with self.assertRaisesRegex(boot.Refuse, "Не перезагружайтесь"):
+        with self.assertRaisesRegex(boot.Refuse, boot.ui("Do not reboot", "Не перезагружайтесь")):
             self.install()
         self.assertTrue(d.active.exists() and d.theme.exists())
         d.paths[-1].unlink()

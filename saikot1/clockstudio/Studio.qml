@@ -8,6 +8,8 @@ import QtQuick.Effects
 
 C.ApplicationWindow {
     id: win
+    readonly property bool russian: Qt.locale().name.split("_")[0] === "ru"
+    function ui(english, russianText) { return win.russian ? russianText : english }
     required property QtObject storage
     required property var photos
     required property var globals
@@ -22,7 +24,7 @@ C.ApplicationWindow {
     required property bool initialDay
     required property real density
     required property bool hasGlint
-    title: "Saiko T1 · Стекло часов"
+    title: win.ui("Saiko T1 · Clock glass", "Saiko T1 · Стекло часов")
     width: 1400
     height: 850
     minimumWidth: 1050
@@ -32,14 +34,14 @@ C.ApplicationWindow {
     readonly property var flat: ({relief:0, glassDepth:30, refraction:51, glassBlur:35,
         reflections:65, transmission:52, edge:90, brightness:50})
     readonly property var fields: [
-        ["relief", "Выпуклость", "Слева плоское стекло, справа округлая линза"],
-        ["glassDepth", "Ширина грани", "Толщина преломляющей кромки"],
-        ["edge", "Свет на грани", "Яркость тонкого блика по контуру"],
-        ["reflections", "Отражения", "Интенсивность отражённого света"],
-        ["transmission", "Прозрачность", "Сколько фона пропускает стекло"],
-        ["refraction", "Преломление", "Смещение рисунка обоев на кромке"],
-        ["glassBlur", "Размытие", "Мягкость деталей под стеклом"],
-        ["brightness", "Яркость цифр", "50 — исходная яркость материала"]
+        ["relief", win.ui("Curvature", "Выпуклость"), win.ui("From flat glass on the left to a rounded lens on the right", "Слева плоское стекло, справа округлая линза")],
+        ["glassDepth", win.ui("Edge width", "Ширина грани"), win.ui("Thickness of the refracting edge", "Толщина преломляющей кромки")],
+        ["edge", win.ui("Edge highlight", "Свет на грани"), win.ui("Brightness of the thin highlight around the edge", "Яркость тонкого блика по контуру")],
+        ["reflections", win.ui("Reflections", "Отражения"), win.ui("Intensity of reflected light", "Интенсивность отражённого света")],
+        ["transmission", win.ui("Transparency", "Прозрачность"), win.ui("How much of the background shows through the glass", "Сколько фона пропускает стекло")],
+        ["refraction", win.ui("Refraction", "Преломление"), win.ui("How far the wallpaper shifts at the edge", "Смещение рисунка обоев на кромке")],
+        ["glassBlur", win.ui("Blur", "Размытие"), win.ui("Softness of details under the glass", "Мягкость деталей под стеклом")],
+        ["brightness", win.ui("Digit brightness", "Яркость цифр"), win.ui("50 keeps the original brightness", "50 — исходная яркость материала")]
     ]
     property var chosen: storage.read(true)
     property var values: flat
@@ -57,7 +59,7 @@ C.ApplicationWindow {
     readonly property string sourceUrl: userImage || (day ? photo.light : photo.dark)
     readonly property bool failure: digits.shaderFailed || (ready && !digits.layer.enabled)
     readonly property bool loaded: !sourceUrl || image.status === Image.Ready
-    readonly property var times: ["20:58","12:34","09:17","16:11","23:46","Сейчас"]
+    readonly property var times: ["20:58","12:34","09:17","16:11","23:46",win.ui("Now", "Сейчас")]
     function data() {
         return {values:values, wallpaper:photo.name, customImage:userImage, light:day, lock:locked,
                 time:sample, zoom:zoom, density:density, glint:hasGlint, baseline:installed}
@@ -92,8 +94,8 @@ C.ApplicationWindow {
         if (compare || failure || !loaded) return
         if (storage.write(true, data())) {
             chosen = storage.read(true)
-            message = "Вариант сохранён"
-        } else message = "Ошибка сохранения"
+            message = win.ui("Preset saved", "Вариант сохранён")
+        } else message = win.ui("Could not save preset", "Ошибка сохранения")
     }
     function edited() {
         if (!ready) return
@@ -119,8 +121,8 @@ C.ApplicationWindow {
     Shortcut { sequence: "Ctrl+B"; onActivated: win.compare = !win.compare }
     FileDialog {
         id: picker
-        title: "Выбери фон для проверки"
-        nameFilters: ["Изображения (*.jpg *.jpeg *.png *.webp *.avif *.jxl *.bmp)"]
+        title: win.ui("Choose a background to preview", "Выбери фон для проверки")
+        nameFilters: [win.ui("Images (*.jpg *.jpeg *.png *.webp *.avif *.jxl *.bmp)", "Изображения (*.jpg *.jpeg *.png *.webp *.avif *.jxl *.bmp)")]
         onAccepted: win.userImage = selectedFile.toString()
     }
 
@@ -145,18 +147,18 @@ C.ApplicationWindow {
                         model: win.photos
                         textRole: "name"
                         currentIndex: win.photoIndex
-                        displayText: win.userImage ? "Свой фон" : win.photo.name
+                        displayText: win.userImage ? win.ui("Custom background", "Свой фон") : win.photo.name
                         onActivated: index => { win.userImage = ""; win.photoIndex = index }
                     }
-                    C.Button { icon.name: "document-open"; display: C.AbstractButton.IconOnly; text: "Свои обои"; onClicked: picker.open() }
+                    C.Button { icon.name: "document-open"; display: C.AbstractButton.IconOnly; text: win.ui("Custom wallpaper", "Свои обои"); onClicked: picker.open() }
                     C.ComboBox {
-                        model: ["Тёмная", "Светлая"]
+                        model: [win.ui("Dark", "Тёмная"), win.ui("Light", "Светлая")]
                         currentIndex: win.day ? 1 : 0
                         onActivated: index => win.day = !!index
                     }
                     Item { Layout.fillWidth: true }
                     C.ComboBox {
-                        model: ["Экран входа", "Блокировка"]
+                        model: [win.ui("Login screen", "Экран входа"), win.ui("Lock screen", "Блокировка")]
                         currentIndex: win.locked ? 1 : 0
                         onActivated: index => win.locked = !!index
                     }
@@ -283,8 +285,8 @@ C.ApplicationWindow {
                         anchors.centerIn: parent
                         visible: win.failure || !win.loaded
                         color: "white"
-                        text: win.failure ? "Не удалось запустить шейдер стекла" :
-                            (image.status === Image.Error ? "Не удалось открыть фон. Выбери другие обои." : "Загрузка…")
+                        text: win.failure ? win.ui("Could not start the glass shader", "Не удалось запустить шейдер стекла") :
+                            (image.status === Image.Error ? win.ui("Could not open the background. Choose another wallpaper.", "Не удалось открыть фон. Выбери другие обои.") : win.ui("Loading…", "Загрузка…"))
                     }
                 }
                 RowLayout {
@@ -295,13 +297,13 @@ C.ApplicationWindow {
                         onActivated: index => win.sample = index
                     }
                     C.ComboBox {
-                        model: ["Весь экран", "100 %", "150 %", "200 %"]
+                        model: [win.ui("Fit to screen", "Весь экран"), "100 %", "150 %", "200 %"]
                         currentIndex: win.zoom
                         onActivated: index => win.zoom = index
                     }
                     Item { Layout.fillWidth: true }
                     C.Button {
-                        text: win.compare ? "Вернуться к настройке" : "Сравнить с оригиналом"
+                        text: win.compare ? win.ui("Back to editing", "Вернуться к настройке") : win.ui("Compare with original", "Сравнить с оригиналом")
                         icon.name: "view-compare"
                         checked: win.compare
                         onClicked: win.compare = !win.compare
@@ -317,16 +319,16 @@ C.ApplicationWindow {
                 Layout.fillHeight: true
                 spacing: 12
                 C.Label {
-                    text: "Стекло часов"
+                    text: win.ui("Clock glass", "Стекло часов")
                     font.pixelSize: 24
                     font.weight: Font.DemiBold
                 }
                 RowLayout {
                     spacing: 6
-                    C.Button { text: "Плоское"; Layout.fillWidth: true; onClicked: win.preset(win.flat) }
-                    C.Button { text: "Исходное"; Layout.fillWidth: true; onClicked: win.preset(win.installed) }
+                    C.Button { text: win.ui("Flat", "Плоское"); Layout.fillWidth: true; onClicked: win.preset(win.flat) }
+                    C.Button { text: win.ui("Original", "Исходное"); Layout.fillWidth: true; onClicked: win.preset(win.installed) }
                     C.Button {
-                        text: "Сохранённое"; Layout.fillWidth: true
+                        text: win.ui("Saved", "Сохранённое"); Layout.fillWidth: true
                         enabled: !!win.chosen.values
                         onClicked: win.restore(win.chosen)
                     }
@@ -380,14 +382,14 @@ C.ApplicationWindow {
                 }
                 C.Label {
                     Layout.fillWidth: true
-                    text: win.compare ? "На экране исходное стекло" : win.message || "Только предпросмотр. Тема не изменится."
+                    text: win.compare ? win.ui("Showing the original glass", "На экране исходное стекло") : win.message || win.ui("Preview only. Your theme will stay the same.", "Только предпросмотр. Тема не изменится.")
                     opacity: win.message || win.compare ? 1 : .72
                     wrapMode: Text.Wrap
                 }
                 C.Button {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 44
-                    text: "Сохранить вариант"
+                    text: win.ui("Save preset", "Сохранить вариант")
                     highlighted: true
                     icon.name: "document-save"
                     enabled: !win.compare && win.loaded && !win.failure

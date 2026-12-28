@@ -2,10 +2,16 @@
 #include <KPluginFactory>
 #include <QFile>
 #include <QFileInfo>
+#include <QLocale>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QProcess>
 #include <QStandardPaths>
+
+static QString ui(const char *english, const char *russian)
+{
+    return QString::fromUtf8(QLocale().language() == QLocale::Russian ? russian : english);
+}
 
 class SaikoT1Module final : public KQuickConfigModule
 {
@@ -24,7 +30,7 @@ class SaikoT1Module final : public KQuickConfigModule
         while (updater.canReadLine()) {
             const auto data = QJsonDocument::fromJson(updater.readLine()).object();
             if (data.contains("progress")) {
-                status = tr("Загрузка установщика — %1%").arg(data["progress"].toInt());
+                status = ui("Downloading installer — %1%", "Загрузка установщика — %1%").arg(data["progress"].toInt());
                 Q_EMIT updateChanged();
             } else {
                 release = data;
@@ -43,11 +49,11 @@ public:
         QStringList args{"-I", "-B", data + "/saiko-t1/desktop/update.py"};
         if (availableVersion().isEmpty()) {
             args << "--latest";
-            status = tr("Проверяю выпуски на GitHub…");
+            status = ui("Checking GitHub releases…", "Проверяю выпуски на GitHub…");
         } else {
             args << "--download" << availableVersion() << release["digest"].toString()
                  << QString::number(release["size"].toInteger());
-            status = tr("Подготовка к загрузке…");
+            status = ui("Preparing to download…", "Подготовка к загрузке…");
         }
         release = {};
         busy = true;
@@ -65,13 +71,13 @@ public:
                        + "/plasma/look-and-feel/org.saiko.t1.dark/metadata.json");
         if (metadata.open(QIODevice::ReadOnly)) {
             const auto version = QJsonDocument::fromJson(metadata.readAll()).object()["KPlugin"].toObject()["Version"].toString();
-            if (!version.isEmpty()) status = tr("Установлена %1. Проверка выполняется по запросу через GitHub.").arg(version);
+            if (!version.isEmpty()) status = ui("Version %1 is installed. Check GitHub manually for updates.", "Установлена %1. Проверка выполняется по запросу через GitHub.").arg(version);
         }
         connect(&updater, &QProcess::readyReadStandardOutput, this, &SaikoT1Module::readUpdates);
         connect(&updater, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
             if (error == QProcess::FailedToStart) {
                 busy = false;
-                status = tr("Не удалось запустить Python для проверки обновлений.");
+                status = ui("Could not start Python to check for updates.", "Не удалось запустить Python для проверки обновлений.");
                 Q_EMIT updateChanged();
             }
         });
@@ -80,18 +86,18 @@ public:
             busy = false;
             if (code != 0 || exit != QProcess::NormalExit || release.isEmpty()) {
                 release = {};
-                status = tr("Не удалось получить или проверить выпуск. Повторите попытку или скачайте его с GitHub.");
+                status = ui("Could not fetch or verify the release. Try again or download it from GitHub.", "Не удалось получить или проверить выпуск. Повторите попытку или скачайте его с GitHub.");
             } else if (release.contains("file")) {
                 const auto file = release["file"].toString();
                 status = QProcess::startDetached("/usr/bin/bash", {file, "--gui"})
-                    ? tr("Файл проверен. Подтвердите обновление в окне установщика.")
-                    : tr("Не удалось открыть установщик.");
+                    ? ui("File verified. Confirm the update in the installer.", "Файл проверен. Подтвердите обновление в окне установщика.")
+                    : ui("Could not open the installer.", "Не удалось открыть установщик.");
                 release = {};
             } else if (!availableVersion().isEmpty()) {
-                status = tr("Установлена %1. Загрузить %2 МиБ и открыть установщик.")
+                status = ui("Version %1 is installed. Download %2 MiB and open the installer.", "Установлена %1. Загрузить %2 МиБ и открыть установщик.")
                     .arg(release["installed"].toString()).arg((release["size"].toInteger()+1048575)/1048576);
             } else {
-                status = tr("Установлена %1. Новых выпусков нет.").arg(release["installed"].toString());
+                status = ui("Version %1 is installed. No updates available.", "Установлена %1. Новых выпусков нет.").arg(release["installed"].toString());
             }
             Q_EMIT updateChanged();
         });

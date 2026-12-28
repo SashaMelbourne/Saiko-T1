@@ -1,77 +1,77 @@
-# Оболочка Plasma
+# Plasma shell
 
-![Меню вывода звука, шкала громкости, подсказка, док и верхние панели](examples/shell.png)
+![Audio output menu, volume slider, tooltip, dock and top panels](examples/shell.png)
 
-Заголовок, список и кнопки виджета лежат на общей поверхности. У неё одна тень и одна маска размытия. Нейтральная заливка пропускает цвет обоев. В KWin задано `BlurStrength=8`. Насыщенность размытия зависит от цветности обоев, от 18 до 100% в Dark и от 46 до 100% в Light. [Сравнение на светлых и тёмных обоях](design-qa.md#стекло-в-kwin).
+A widget’s heading, list and buttons share a single surface with one shadow and one blur mask. The neutral background lets the wallpaper color show through. KWin uses `BlurStrength=8`. Blur saturation varies with the wallpaper’s color intensity, from 18% to 100% in Dark and from 46% to 100% in Light. [Compare light and dark wallpapers](design-qa.md#glass-in-kwin).
 
-## Кромка панели
+## Panel edges
 
-[Снимки KWin в двух палитрах](../audit/panels/README.md) показывают разницу между состояниями покоя и наведения. Форма, размытие и ввод принадлежат Plasma. [PanelLight](../templates/PanelLight.qml.in) рисует поверх фона две мягкие дуги и добавляет локальный блик под указателем. Когда панель [прижата к краю экрана](../audit/polish/attachment/README.md), блик и затемнение следуют за размерами и видимыми гранями фона Plasma. Внешняя тень не затемняет нижний край изнутри. При наведении свет появляется за 125 мс и уходит за 205 мс с учётом системной скорости анимации.
+[KWin screenshots in both palettes](../audit/panels/README.md) show the idle and hover states. Plasma handles the shape, blur and input. [PanelLight](../templates/PanelLight.qml.in) draws two soft arcs over the background and adds a local highlight under the pointer. When the [panel touches the screen edge](../audit/polish/attachment/README.md), the highlight and shading follow the size and visible edges of the Plasma background. The outer shadow leaves the inside of the bottom edge clear. The hover highlight fades in over 125 ms and out over 205 ms, adjusted for the system animation speed.
 
-[Модуль вычисления плотности стекла](../panel_material.py) берёт яркость у краёв обоев основного экрана. В Light на светлых участках уменьшается плотность подложки. В Dark она увеличивается под светлым текстом на ярком фоне. Положение и выравнивание каждой панели определяют область замера.
+The [glass opacity module](../panel_material.py) samples wallpaper brightness near the edges of the primary display. Each panel’s position and alignment determine the sample area. Light reduces background opacity over bright areas. Dark increases it where light text sits over a bright background.
 
-## Виджеты
+## Widgets
 
-В [галерее Plasma](../audit/widgets/samples.md) собраны пары примеров в обеих палитрах. Акцент выделяет действие или показание. На часах он отведён для секундной стрелки, у таймера одинаковый шаг цифр. Активная вкладка календаря повторяет радиус строки и сохраняет скругления при растяжении. Заметки сохраняют выбранный цвет бумаги. В панели прозрачная заметка использует поверхность панели.
+The [Plasma gallery](../audit/widgets/samples.md) pairs examples from both palettes. The accent draws attention to an action or a reading. The clock uses it for the second hand. Timer digits have equal widths. The active calendar tab matches the row’s corner radius and keeps its rounded corners when stretched. Notes keep the chosen paper color. A transparent note on a panel uses the panel surface.
 
-У плазмоидов с собственной отрисовкой цвет графика, медиаобложки и содержимое веб-страницы задаёт источник. Пользовательская раскраска виджетов сохраняется. [Методика проверки и ограничения](../audit/widgets/README.md).
+For plasmoids that draw their own content, the source controls chart colors, album art and web page content. Custom widget colors are preserved. [Test method and limitations](../audit/widgets/README.md).
 
-## Размеры и отступы
+## Dimensions and spacing
 
-Все размеры в логических пикселях. Шрифты указаны в пунктах. Уровни заливки обозначают непрозрачность.
+Dimensions are in logical pixels, font sizes in points and fill values in percent opacity.
 
-| Элемент | Размеры | Оформление |
+| Component | Dimensions | Appearance |
 |---|---|---|
-| Верхняя панель | Высота 36, радиус 18 | Фон `#282828` при 46%, мягкое осветление сверху |
-| Док | Высота 48, радиус 24 | Фон `#282828` при 41,5%. Сверху точка запущенного приложения или метка 8 × 3 активного. Снизу отдельная шкала загрузки высотой 2 |
-| Меню виджета | Радиус 16, поля 10 | Фон `#191919` при 76%. В режимах `solid` и `opaque` заливка 100% |
-| Отдельная подсказка | Радиус 14, поля рамки 4 | Фон `#282828` при 75% в Dark и `#fbfbfb` при 82% в Light |
-| Встроенные списки, меню и подсказки Plasma | Радиус 14, поля рамки 4 | Варианты `solid` и `opaque` полностью закрывают текст под ними. Внешняя тень и блик сохраняются в `solid` |
-| Скрытые значки | Ячейка от 50, значок 22, до текста 9 | Inter Medium от 11 пт. Высота сетки зависит от числа строк, максимум семь до прокрутки |
-| Нижний ряд меню приложений | Значки 19, зазор 5, высота подсветки до 32, радиус 8 | Inter Medium от 10 пт. Поля вкладок 13 с каждой стороны, у действий 7. Между действиями 4 |
-| Системная шкала | Толщина 6, радиус 3 | Акцент обоев на заполненной части, белый 13% на пустой |
-| Шкала мониторинга | Высота 5 | Акцент на фоне из белого 12%. Значения ограничены диапазоном от 0 до 100% |
+| Top panel | Height 36, radius 18 | `#282828` at 46% with a soft highlight along the top |
+| Dock | Height 48, radius 24 | `#282828` at 41.5%. A dot at the top marks a running app, or an 8 × 3 bar marks the active app. A separate 2-pixel progress bar sits at the bottom. |
+| Widget menu | Radius 16, padding 10 | `#191919` at 76%. The `solid` and `opaque` variants use 100% opacity. |
+| Standalone tooltip | Radius 14, frame margins 4 | `#282828` at 75% in Dark and `#fbfbfb` at 82% in Light |
+| Built-in Plasma lists, menus and tooltips | Radius 14, frame margins 4 | Both `solid` and `opaque` fully hide any text underneath. The `solid` variant retains the outer shadow and highlight. |
+| Hidden tray icons | Minimum cell size 50, icon 22, gap to label 9 | Inter Medium at 11 pt or larger. The grid grows with the row count and scrolls after seven rows. |
+| Application menu footer | Icons 19, gap 5, highlight height up to 32, radius 8 | Inter Medium at 10 pt or larger. Allow 13 pixels of padding on each side of a tab and 7 for actions. Leave 4 pixels between actions. |
+| System bar | Thickness 6, radius 3 | Wallpaper accent for the filled portion, white at 13% for the remaining track |
+| Monitor bar | Height 5 | Accent over a white track at 12%. Values are clamped to 0–100%. |
 
-Часы используют Noto Sans Medium 9 пт. В мониторинге подписи CPU и GPU, температуры и °C набраны Inter Medium одного размера на общей базовой линии. Размер рассчитывается по плотности экрана из 8,5 пт, минимум 12 логических px. Числа центрируются в полях на три цифры. При 99 → 100 °C сохраняются позиции подписей, разделителя и единиц измерения.
+The clock uses Noto Sans Medium at 9 pt. The system monitor uses Inter Medium at a single size on a shared baseline for the CPU and GPU labels, temperatures and °C units. It converts 8.5 pt to pixels using the screen density, with a minimum of 12 logical pixels. Values are centered in fields three digits wide. When a temperature changes from 99 to 100 °C, the labels, separator and units stay in place.
 
-Код раскладки на правой панели использует цвет текста текущей темы без отдельной заливки. В ряду высотой 36 подсветка обычного значка занимает 28 × 26 с отступами по 5 сверху и снизу. У краёв панели ширина подсветки зависит от расстояния до торца.
+The keyboard layout code on the right panel uses the current theme’s text color without a separate background. In a 36-pixel row, a standard icon has a 28 × 26 highlight with 5 pixels above and below. Near the ends of the panel, highlight width depends on the distance to the edge.
 
-[Игровой режим](../audit/polish/gaming/README.md) восстанавливается после перезапуска Plasma в текущем сеансе. Подсветка включённого режима появляется после подтверждения всех трёх запросов. При ручном выключении или новом входе в систему режим остаётся выключенным. Временные веса CPU действуют до выключения режима. Запрос пароля для дополнительного профиля видеокарты возможен только при ручном включении. Подсказка показывает смещение ядра после подтверждения драйвера.
+[Game Mode](../audit/polish/gaming/README.md) resumes after a Plasma restart within the same session. Its active highlight appears once all three requests succeed. It stays off after manual deactivation or a new login. Temporary CPU weights apply until Game Mode ends. Only manual activation can trigger a password prompt for the optional GPU profile. The tooltip shows the core clock offset once the driver confirms it.
 
-У мини-плеера оставляйте свободный промежуток до соседней панели. В тесном месте сначала убирайте подпись, затем управление. При ширине от 58 до 88 остаются обложка и кнопка, при ширине от 28 до 57 только обложка. При меньшей ширине виджет скрыт и исключён из обхода клавишей Tab. [Проверка плеера](../audit/polish/player/README.md).
+Leave a gap between the mini player and the next panel. As space shrinks, hide the label first, then the controls. At widths of 58–88, keep the cover art and button. At 28–57, show only the cover art. Below that, hide the widget and remove it from the Tab order. [Player checks](../audit/polish/player/README.md).
 
-## Подсказки и всплывающие панели
+## Tooltips and popups
 
-[CompactTip](../templates/CompactTip.qml.in) ограничивает ширину текста 264 пикселями. Заголовок занимает до двух строк, описание до трёх. Между ними 2 пикселя. К полям рамки добавляются 6 пикселей по бокам и 3 сверху и снизу. Итого от края до текста 10 по горизонтали и 7 по вертикали. Inter начинается с 9 пт. Длинный текст переносится и завершается многоточием.
+[CompactTip](../templates/CompactTip.qml.in) limits text width to 264 pixels. Allow up to two lines for the heading and three for the description, separated by 2 pixels. Add 6 pixels at the sides and 3 at the top and bottom to the frame margins. This leaves 10 pixels horizontally and 7 vertically between the edge and the text. Inter starts at 9 pt. Long text wraps and ends with an ellipsis.
 
-У подсказки оставляйте 10 логических пикселей до кромки стекла панели или дока. В углу экрана оставляйте ещё 10 до бокового края. Для открытой карточки виджета действует отдельный зазор 8 px. На одной кнопке показывайте одну подсказку. В плеере при переходе с названия на транспортную кнопку одним окном пользуются трек и действие. У кнопки должно быть доступное имя и при скрытой подсказке.
+Leave 10 logical pixels between a tooltip and the glass edge of a panel or dock. At screen corners, leave another 10 pixels to the side of the screen. An open widget card uses a separate 8-pixel gap. Show one tooltip per button. In the player, the track and action share a single tooltip window as the pointer moves from the title to a playback button. Give the button an accessible name even when its tooltip is hidden.
 
-[Подсветка верхней панели](../templates/PanelHighlight.qml.in) имеет высоту 26 px. Задавайте один радиус для обоих концов подсветки, в том числе со стороны точки. У края панели дуги стекла и подсветки имеют общий центр. Вычитайте вертикальный отступ из наружного радиуса и оставляйте такой же отступ сбоку. На панели 36 px у стекла радиус 18 px, у подсветки 13 px, просвет по всей дуге 5 px. [Сравнение торцов](../audit/polish/insets/edges.png).
+The [top panel highlight](../templates/PanelHighlight.qml.in) is 26 px high. Use the same radius at both ends, including the end next to the dot. At the panel edge, the glass and highlight arcs share a center. Subtract the vertical inset from the outer radius and use the same inset at the side. On a 36 px panel, the glass radius is 18 px and the highlight radius is 13 px. This leaves a 5 px gap along the entire arc. [Compare panel ends](../audit/polish/insets/edges.png).
 
-У мониторинга внутренние поля по 8 px плюс место до внешней дуги. В полном плеере перед обложкой 7 px. Область нажатия и клавиатурный фокус сохраняются. Подсветка остаётся видимой, пока карточка открыта.
+The monitor has 8 px of padding on each side plus clearance for the outer arc. The full player leaves 7 px before the cover art. Keep the click target and keyboard focus intact. The highlight stays visible while the card is open.
 
-[Разделитель](../templates/PanelCenter.qml.in) занимает 3 px по центру видимого промежутка между показанием и часами. При расчёте учитывайте свободное место внутри текстовых полей и боковые поля крайних символов. С каждой стороны точки оставляйте 3 px до подсветки. Если температуры нет, скрывайте точку. [Сравнение обеих тем](../audit/polish/insets/README.md).
+Center the 3 px [separator](../templates/PanelCenter.qml.in) in the visible gap between the reading and the clock. Account for unused space in the text fields and the side bearings of the outermost characters. Leave 3 px between each side of the dot and the highlight. Hide the dot when no temperature is available. [Compare both themes](../audit/polish/insets/README.md).
 
-[PanelTips](../templates/PanelTips.qml.in) заменяет только обычные текстовые подсказки панелей и трея. Содержимое буфера обмена выводится как простой текст. Предпросмотр окон, календарь и собственные подсказки виджетов сохраняют штатную компоновку и управление.
+[PanelTips](../templates/PanelTips.qml.in) replaces only standard text tooltips on panels and in the tray. Clipboard content appears as plain text. Window previews, the calendar and custom widget tooltips keep their native layout and controls.
 
-Для штатного меню Cachy исходный размер в теме составляет 636 × 470, ориентир для содержимого 590 × 454. При крупном шрифте оставляйте место для поиска и действий. Ширину ограничивайте свободным местом на экране. Если по высоте не хватает места, для нового меню используйте доступное пространство между панелями. На экране 960 × 540 до каждого края стекла остаётся по 8 px. Пользовательский размер имеет приоритет. Если действия не помещаются, оставляйте штатную группировку Plasma. [Проверка размеров](../audit/polish/consistency/README.md).
+The default Cachy menu starts at 636 × 470 with a target content area of 590 × 454. At larger font sizes, reserve space for search and actions. Limit the width to the available screen space. If the default height will not fit, size a new menu to the space between panels. A 960 × 540 screen leaves 8 px to each glass edge. A user-defined size takes priority. If the actions do not fit, keep Plasma’s standard grouping. [Sizing checks](../audit/polish/consistency/README.md).
 
- [Блики](../popups/glass.py) лежат внутри маски и затухают за 5 пикселей. При [открытии и закрытии](motion.md) нижняя кромка остаётся на месте.
+[Highlights](../popups/glass.py) stay inside the mask and fade over 5 pixels. The bottom edge stays fixed as the menu [opens and closes](motion.md).
 
-У фона виджета рабочего стола и маски размытия радиус 16. Для встроенной тени сохранён отступ 8. Рамке с такой тенью нужно минимум 48 × 48, иначе KSvg обрезает углы. У миниатюр рабочих столов радиус 4, чтобы углы помещались и при размере 12 × 9.
+The desktop widget background and blur mask have a radius of 16. The built-in shadow needs an 8-pixel margin. A frame with this shadow must measure at least 48 × 48 to prevent KSvg from clipping the corners. Virtual desktop thumbnails use a radius of 4 so their corners fit even at 12 × 9.
 
-## Состояния
+## States
 
-Для подсветки используйте белый в тёмной теме и чёрный в светлой. Регулируйте непрозрачность по состоянию. В списке при наведении 8,5%, у выделенной строки 13,5%. У выбранной вкладки при наведении 17,5%, во время нажатия кнопки нижнего ряда 21%. Переход занимает 80 мс. У выключенной кнопки слой скрыт. Клавиатурный фокус рисует Plasma. При наведении и выборе категории меню подсветка занимает ширину колонки с отступами по 12 px с обеих сторон. Область клика занимает всю строку.
+Use white highlights in Dark and black in Light. Adjust opacity by state. List rows use 8.5% on hover and 13.5% when selected. A selected tab uses 17.5% on hover and a pressed footer button uses 21%. The transition takes 80 ms. Disabled buttons hide the highlight. Plasma draws keyboard focus. A hovered or selected menu category has a highlight spanning the column with 12 px insets on both sides. The entire row is clickable.
 
-Акцент служит для коротких индикаторов, заполнения шкал и точек событий без собственного цвета. Бирюзовый #64dbce используется как запасной цвет и в демонстрации. Цвет критического предупреждения сохраняется.
+Use the accent for short indicators, bar fills and event dots without their own color. Turquoise #64dbce is the fallback and demo color. Critical alerts keep their own color.
 
-В [баннере уведомления](../../org.saiko.paneltype/contents/ui/PanelBanner.qml) значок занимает 40 × 40 px слева. Название приложения, заголовок и текст стоят в одной колонке. Таймер Plasma работает без видимой полосы. При наведении появляется крестик, правый клик по значку или заголовку открывает меню настроек, если они доступны. Повтор одинакового уведомления без действий обновляет счётчик и таймер на месте. Стекло берёт скругления 24 px из южной части фона дока. Штатная тень Plasma отключается только для этой подложки. При выезде KWin смещает маску вместе с карточкой. Высота с отступами округляется по масштабу окна. Для задач с прогрессом и неизвестной структуры окна сохраняется штатная карточка Plasma.
+The [notification banner](../../org.saiko.paneltype/contents/ui/PanelBanner.qml) places a 40 × 40 px icon on the left. The application name, heading and body share one column. Plasma’s timer runs without a visible bar. A close button appears on hover. Right-clicking the icon or heading opens the settings menu when available. Repeating an identical notification without actions updates the counter and timer in place. The glass uses the 24 px corners from the south section of the dock background. Only this surface disables Plasma’s native shadow. KWin moves the mask with the card as it slides in. Height including padding is rounded to the window scale. Tasks with progress indicators and windows with an unrecognized structure keep the standard Plasma card.
 
-## Проверка
+## Verification
 
-- На Plasma 6.8.4 и Qt 6.12.1 тест `saikot1/tst_footer.qml` прошёл при 100, 125, 150 и 200%. Проверены обе стороны каждой из шести кнопок, уход указателя и переключение между вкладками.
-- В отдельной копии теста при 125% проверены нажатие, выключение кнопок и клавиатурный фокус. `saikot1/check_dock.qml` прошёл при 125%. Для прогресса 0, 50 и 100% ширина видимого индикатора составила 0, 28 и 58 физических пикселей при ширине задачи 60.
-- В образце на подложке #191919 цвета пустой и активной шкал равны #373737 и #64dbce. Контраст 7,12 к 1 относится к этому акценту. С обоями другого цвета его нужно проверять отдельно.
+- On Plasma 6.8.4 and Qt 6.12.1, `saikot1/tst_footer.qml` passed at 100%, 125%, 150% and 200% scale. It covered both sides of each of the six buttons, pointer exit and tab switching.
+- A separate copy of the test covered presses, disabled buttons and keyboard focus at 125%. The `saikot1/check_dock.qml` test also passed at 125%. For a task 60 physical pixels wide, progress values of 0%, 50% and 100% produced visible indicators 0, 28 and 58 physical pixels wide.
+- In the sample on #191919, the empty track rendered as #373737 and the active bar as #64dbce. The contrast ratio of 7.12 to 1 applies to that accent. Check contrast again when the wallpaper changes color.
 
-[Исходник образца](native-shell/Shell.qml) объединяет рамки KSvg, ProgressBar, CompactTip и локальные значки на демонстрационных данных. Рендер вне экрана не воспроизводит размытие KWin. Для пересборки из корня проекта запустите `bash saikot1/kit/native-shell/render.sh`.
+The [sample source](native-shell/Shell.qml) combines KSvg frames, ProgressBar, CompactTip and local icons with sample data. Offscreen rendering omits KWin blur. To regenerate the sample, run `bash saikot1/kit/native-shell/render.sh` from the project root.

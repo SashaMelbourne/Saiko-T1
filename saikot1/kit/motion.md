@@ -1,48 +1,48 @@
-# Движение Saiko T1
+# Saiko T1 motion
 
-Обе темы используют один ритм. В таблице приведены длительности при системном множителе 1. Если в ячейке два значения, первое относится к появлению, второе к исчезновению.
+Both themes use the same timing. The table assumes a system animation multiplier of 1. Where two times appear, the first is for showing the component and the second for hiding it.
 
-| Действие | Движение | Время |
+| Action | Motion | Duration |
 |---|---|---:|
-| Открыть или закрыть окно | [Saiko T1 Scale](../motion/saikot1scale/contents/code/main.js), от 96% до 100% с OutCubic и от 100% до 98% с InOutSine | 210 / 140 мс |
-| Свернуть окно | К значку в доке с сохранением пропорций, до 12%, InOutSine | 185 мс |
-| Вернуть окно из дока | От 12% до 100% с замедлением OutQuad | 210 мс |
-| Нажать на Cachy | Меню раскрывается от нижней кромки | 140 / 95 мс |
-| Открыть лоток, погоду, календарь, плеер или другой виджет панели | Масштаб от 97,5% до 100% и плавное появление. Край рядом с панелью остаётся на месте | 140 / 95 мс |
-| Навести указатель на прозрачную панель или док | Блик следует за указателем, яркость меняется по OutCubic | 125 / 205 мс |
-| Навести указатель на кнопку внизу меню | Подсветка по OutCubic | до 80 мс |
-| Развернуть окно или перейти в полный экран | Maximize и Fullscreen | 250 мс |
-| Перейти на другой рабочий стол | Выбранный в KDE эффект. Для Slide время зависит от жеста и скорости пружины | Переменное |
-| Показать системную поверхность со штатным сдвигом за пределами виджетов Saiko T1 | Sliding Popups | 200 мс |
-| Открыть контекстное меню, выпадающий список или подсказку | Линейное появление и закрытие по InOutSine | 150 / 100 мс |
-| Показать уведомление | Sliding Notifications | около 400 мс в тесте |
+| Open or close a window | [Saiko T1 Scale](../motion/saikot1scale/contents/code/main.js) scales from 96% to 100% with OutCubic and from 100% to 98% with InOutSine | 210 / 140 ms |
+| Minimize a window | Shrink to 12% toward the dock icon, preserving the aspect ratio with InOutSine easing | 185 ms |
+| Restore a window from the dock | Scale from 12% to 100%, slowing down with OutQuad | 210 ms |
+| Click Cachy | Reveal the menu from the bottom edge | 140 / 95 ms |
+| Open the tray, weather, calendar, player or another panel widget | Fade in and scale from 97.5% to 100%. The edge next to the panel stays fixed. | 140 / 95 ms |
+| Hover over a transparent panel or dock | The highlight follows the pointer. Brightness changes with OutCubic easing. | 125 / 205 ms |
+| Hover over a footer button | Highlight with OutCubic easing | Up to 80 ms |
+| Maximize a window or enter full screen | Maximize and Fullscreen | 250 ms |
+| Switch virtual desktops | The effect selected in KDE. Slide timing depends on the gesture and spring speed. | Variable |
+| Show other system surfaces with KDE’s standard slide effect outside Saiko T1 widgets | Sliding Popups | 200 ms |
+| Open a context menu, drop-down list or tooltip | Fade in linearly and close with InOutSine | 150 / 100 ms |
+| Show a notification | Sliding Notifications | About 400 ms in the test |
 
-## Прерывание и отключение
+## Interrupting or disabling animations
 
-При открытии Cachy и виджетов Saiko T1 Glass размывает фон с первого кадра. Масштаб, текст, тонировка и блики плавно проявляются за 140 мс.
+When Cachy or a widget opens, Saiko T1 Glass blurs the background from the first frame. The scale, text, tint and highlights ease in over 140 ms.
 
-В окнах и диалогах размытие и преломление меняются вместе с непрозрачностью содержимого. Saiko T1 Glass обновляет фон каждый кадр и учитывает собственную заливку приложения. У раскрытых виджетов и меню размытие сохраняется под текстом и уходит на последних 16% непрозрачности. В обоих случаях контур следует за масштабом до последнего кадра, даже если приложение уже удалило поверхность Wayland.
+In windows and dialogs, blur and refraction follow content opacity. Saiko T1 Glass updates the background every frame and accounts for the application’s own fill. In open widgets and menus, blur stays behind the text and fades out over the last 16% of opacity. In both cases the outline follows the scale through the final frame, even if the application has already destroyed the Wayland surface.
 
-Если закрыть окно во время появления, движение разворачивается от текущей позиции и прозрачности. При повторном нажатии на значок дока незавершённое сворачивание также можно развернуть. После завершения каждое новое движение использует свою кривую.
+Closing a window while it opens reverses the animation from its current position and opacity. Clicking the dock icon again can also reverse a minimize animation in progress. Once an animation finishes, the next one uses its own easing curve.
 
-У окон активен один эффект масштабирования. Если KWin не смог загрузить Saiko T1 Scale, остаётся штатный Scale. При выходе из темы возвращается выбранный ранее эффект. Нулевой множитель анимаций KDE сохраняется при включении темы и переходе между палитрами.
+Only one window scaling effect runs at a time. If KWin cannot load Saiko T1 Scale, the built-in Scale effect remains active. Switching away from the theme restores the previous effect. If KDE’s animation multiplier is zero, applying the theme or switching palettes preserves that setting.
 
-## Покадровая проверка
+## Frame-by-frame checks
 
-Виртуальный KWin, экран 1920 × 1080, масштаб Plasma 125%, 60 Гц. Все расстояния ниже даны в логических пикселях. Координаты значка и панели передала Plasma.
+The test used virtual KWin with a 1920 × 1080 display at 60 Hz and 125% Plasma scale. Distances below are in logical pixels. Plasma supplied the icon and panel coordinates.
 
-**Док.** На окне Dolphin 760 × 586,4 первый шаг верхней кромки при возврате уменьшился со 123,92 до 85,84 пикселя после перехода с OutCubic на OutQuad. Длительность осталась прежней. При быстрых повторных нажатиях окно меняло направление с текущей позиции. Минимальный зазор до дока на видимых кадрах составил 10,4 пикселя при сворачивании и 20,2 при возврате. Расчётный зазор в полностью прозрачной точке равен 10 пикселям.
+**Dock.** When restoring a 760 × 586.4 Dolphin window, switching from OutCubic to OutQuad reduced the top edge’s first step from 123.92 to 85.84 pixels. The duration stayed the same. Rapid clicks reversed the window from its current position. Across visible frames, the minimum gap above the dock was 10.4 pixels while minimizing and 20.2 while restoring. The calculated gap at full transparency was 10 pixels.
 
-**Трей и Cachy.** Обе поверхности раскрываются с 97,5% до 100% по OutCubic и закрываются по InOutSine. В 25 замерах трея верхняя кромка оставалась на `y = 52`. Раньше сдвиг достигал 144 пикселей и заголовок обрезался. В 22 замерах меню нижняя кромка оставалась на `y = 796,4` с отклонением менее 0,01 пикселя.
+**Tray and Cachy.** Both surfaces open from 97.5% to 100% with OutCubic and close with InOutSine. Across 25 tray measurements, the top edge stayed at `y = 52`. Previously it moved by up to 144 pixels, clipping the heading. Across 22 menu measurements, the bottom edge stayed at `y = 796.4` with less than 0.01 pixels of deviation.
 
-| Трей при открытии со сдвигом | Трей с привязкой к панели |
+| Tray with the slide effect | Tray anchored to the panel |
 |---|---|
-| ![Верхняя часть лотка срезана вместе с заголовком](../audit/motion/tray-slide.png) | ![При раскрытии видны заголовок и обе кнопки](../audit/motion/tray-reveal.png) |
+| ![The top of the tray and its heading are clipped](../audit/motion/tray-slide.png) | ![The heading and both buttons are visible as the tray opens](../audit/motion/tray-reveal.png) |
 
-## Границы применения
+## Scope and fallback behavior
 
-[Сворачивание](../motion/saikot1minimize/contents/code/main.js) ограничивает положение миниатюры у концов панели. Если нет координат значка или окно уже выступает за край дока, оно затухает на месте до 96% и возвращается по OutCubic.
+The [minimize effect](../motion/saikot1minimize/contents/code/main.js) constrains the thumbnail position near the ends of the panel. If the icon coordinates are unavailable or the window already extends past the edge of the dock, the window fades in place while shrinking to 96% and returns with OutCubic.
 
-[PopupStyle](../templates/PopupStyle.qml.in) отвечает за Cachy и верхний системный лоток. [PanelPopupMotion](../../org.saiko.paneltype/contents/ui/PanelPopupMotion.qml) подключает тот же [эффект раскрытия](../motion/saikot1launcher/contents/code/main.js) к стандартным всплывающим окнам виджетов на панелях Saiko T1. Край выбирается по расположению панели на текущем мониторе и сохраняется до закрытия. Быстрое повторное нажатие разворачивает уже начатое движение. Подсказки плавно исчезают без масштабирования. Уведомления сохраняют свой эффект.
+[PopupStyle](../templates/PopupStyle.qml.in) handles Cachy and the top system tray. [PanelPopupMotion](../../org.saiko.paneltype/contents/ui/PanelPopupMotion.qml) applies the same [reveal effect](../motion/saikot1launcher/contents/code/main.js) to standard widget popups on Saiko T1 panels. The panel’s location on the current monitor determines which edge stays fixed until the popup closes. Clicking again quickly reverses the animation in progress. Tooltips fade out without scaling. Notifications keep their own effect.
 
-Время окон и меню задаёт группа `motion` в [тёмной](../tokens.json) и [светлой](../light/tokens.json) теме. [Блик панели](../templates/PanelLight.qml.in) учитывает скорость анимаций Kirigami. Частота кадров на физическом мониторе зависит от оборудования. Автономные тесты запускаются из корня проекта командой `python3 -B -m unittest saikot1.motion.test_motion`.
+The `motion` group in the [Dark](../tokens.json) and [Light](../light/tokens.json) themes sets window and menu timings. The [panel highlight](../templates/PanelLight.qml.in) follows Kirigami’s animation speed. The frame rate on a physical display depends on the hardware. Run the standalone tests from the project root with `python3 -B -m unittest saikot1.motion.test_motion`.

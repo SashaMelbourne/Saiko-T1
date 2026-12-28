@@ -43,6 +43,11 @@ Item {
     TestCase {
         name: "Temperatures"
         when: windowShown
+        function test_language() {
+            const russian = Qt.locale().name.startsWith("ru_")
+            compare(widget.toolTipMainText, russian ? "Мониторинг системы" : "System Monitor")
+            compare(widget.fmt(46.5, 1, "°C"), russian ? "46,5 °C" : "46.5 °C")
+        }
         function test_history() {
             const cpu = widget.probes[2], gpu = widget.probes[3]
             const cpus = widget.cpuHistory, gpus = widget.gpuHistory
@@ -204,7 +209,12 @@ class MonitorTest(unittest.TestCase):
                 with self.subTest(theme=theme, scale=scale), tempfile.TemporaryDirectory() as path:
                     self.run_qml(Path(path), theme, scale)
 
-    def run_qml(self, path, theme, scale):
+    def test_language_fallback(self):
+        for locale in ("en_US.UTF-8", "de_DE.UTF-8"):
+            with self.subTest(locale=locale), tempfile.TemporaryDirectory() as path:
+                self.run_qml(Path(path), "Light", "1.25", locale)
+
+    def run_qml(self, path, theme, scale, locale="ru_RU.UTF-8"):
         shutil.copytree(ROOT / "org.saiko.temps/contents/ui", path, dirs_exist_ok=True)
         make_widget(path)
         qml = path / "Widget.qml"
@@ -220,7 +230,7 @@ class MonitorTest(unittest.TestCase):
         (path / "plasmarc").write_text(f"[Theme]\nname={shell}\n")
         shutil.copyfile(ROOT / f"SaikoT1{theme}.colors", path / "kdeglobals")
         (path / "run").mkdir(mode=0o700)
-        env = dict(PATH="/usr/bin:/bin", LANG="ru_RU.UTF-8", HOME=path, XDG_CONFIG_HOME=path,
+        env = dict(PATH="/usr/bin:/bin", LANG=locale, HOME=path, XDG_CONFIG_HOME=path,
                    XDG_DATA_HOME=path / "data", XDG_CACHE_HOME=path / "cache",
                    XDG_RUNTIME_DIR=path / "run", QT_QPA_PLATFORM="offscreen", QT_SCALE_FACTOR=scale,
                    QT_QUICK_BACKEND="software", QT_QPA_PLATFORMTHEME="kde", QT_FORCE_STDERR_LOGGING="1",

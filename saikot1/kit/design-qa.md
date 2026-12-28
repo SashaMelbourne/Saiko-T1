@@ -1,46 +1,46 @@
-# Проверка UI kit
+# UI kit verification
 
-## Нативные элементы
+## Native components
 
-Отправной точкой были снимки трея размером 586 × 385 и нижней строки Cachy размером 860 × 81, в том числе фрагмент с вытянутой меткой 174 × 73. Ниже показаны области самой Plasma при 125%. Для приватности оставлены только проверяемые элементы на нейтральном фоне. У трея показаны заголовок и сетка без внешней рамки.
+The original reference images showed the system tray at 586 × 385 and the Cachy footer at 860 × 81, including a 174 × 73 crop of an elongated marker. The images below show Plasma at 125% scale. To protect privacy, they show only the components under test on a neutral background. The tray image includes the heading and grid without the outer frame.
 
-![Нижняя строка Cachy](examples/footer.png)
+![Cachy footer](examples/footer.png)
 
-![Сетка трея](examples/tray.png)
+![System tray grid](examples/tray.png)
 
-- В нижнем ряду у вкладки своя скруглённая подложка. Полоса между вкладками скрыта. Проверены вход указателя с обоих краёв всех шести кнопок, уход, восстановление исходной яркости и переключение двух вкладок. Тестовые кнопки питания не вызывают системных действий.
-- У значков размером 19 при масштабе 125% толщина штриха около 1,75 физического пикселя. У вертикалей текста около 1,78–1,84. В трее размер символов уменьшен с 32 до 22, кегль подписей увеличен с 10 до 11 пт.
-- Образцы [полей и кнопок](examples/controls.png), [окна](examples/window.png), [меню](examples/menu.png), [панелей](examples/shell.png) и [заставки](examples/splash.png) получены нативным рендером. Переходы проверены в [виртуальном KWin](motion.md). Ограничения отдельных компонентов перечислены в [аудите](../audit/README.md).
+- Each footer tab has its own rounded background. The bar between tabs is hidden. Tests moved the pointer into all six buttons from both edges, checked that brightness returned to its original level on exit, and switched between the two tabs. The test power buttons trigger no system actions.
+- At 125% scale, the 19-pixel icons have strokes about 1.75 physical pixels wide. Vertical letter strokes measure about 1.78–1.84 physical pixels. Tray icons went from 32 to 22 pixels and labels from 10 to 11 pt.
+- Native rendering produced the [fields and buttons](examples/controls.png), [window](examples/window.png), [menu](examples/menu.png), [panels](examples/shell.png) and [splash screen](examples/splash.png). Transitions were tested in a [virtual KWin session](motion.md). The [audit](../audit/README.md) lists limitations by component.
 
-## Стекло в KWin
+## Glass in KWin
 
-До обновления виджетов в KWin при 125% проверялись всплывающая панель `#191919` с непрозрачностью 58% и подсказка `#282828` с непрозрачностью 68%. Сила размытия 8, насыщенность 100. На обоих снимках измерен контраст значения «72 %» в выделенной строке «Звук».
+Before the widget update, the KWin test at 125% scale used a `#191919` popup at 58% opacity and a `#282828` tooltip at 68%. Blur strength was 8 and saturation was 100. Both measurements used the “72 %” value in the selected Sound row.
 
-| Тёмные обои GreenFeathers | Светлые обои OrangeFeathers |
+| Dark GreenFeathers wallpaper | Light OrangeFeathers wallpaper |
 |---|---|
-| ![Подсказка и быстрые настройки на тёмных обоях](examples/glass-dark.png) | ![Подсказка и быстрые настройки на светлых обоях](examples/glass-light.png) |
-| Контраст 8,6 к 1 | Контраст 5,0 к 1 |
+| ![Tooltip and quick settings on the dark wallpaper](examples/glass-dark.png) | ![Tooltip and quick settings on the light wallpaper](examples/glass-light.png) |
+| Contrast of 8.6 to 1 | Contrast of 5.0 to 1 |
 
-Для повторной проверки возьмите на исходных PNG участок от `(789, 296)` размером 38 × 17 пикселей. Сравните относительную яркость самого светлого пикселя текста и медианного цвета фона в этом участке. При смене обоев или положения окна контраст меняется.
+To reproduce the measurement, sample a 38 × 17 pixel rectangle starting at `(789, 296)` in each original PNG. Compare the relative luminance of the brightest text pixel with that of the median background color in the rectangle. Changing the wallpaper or moving the window changes the contrast.
 
-## Геометрия и движение
+## Geometry and motion
 
-- У флажка 16 × 16 внешний радиус 8 сохраняется при выборе. Центр штриха проходит на 0,5 пикселя внутри контура. [Проверка состояний](controls.md).
-- В [изолированном KWin](motion.md) у меню Cachy нижняя кромка сохранила положение в 101 замере при быстрых переключениях. Тестовое окно раньше заходило на док на 52 пикселя. После исправления осталось минимум 10 пикселей при сворачивании и 14 при восстановлении. Геометрия дока задана в тесте.
+- The 16 × 16 checkbox keeps an outer radius of 8 when checked. The stroke centerline sits 0.5 pixels inside the outline. [Control state checks](controls.md).
+- In [isolated KWin](motion.md), the bottom edge of the Cachy menu stayed fixed across 101 measurements during rapid toggling. The test window previously overlapped the dock by 52 pixels. After the fix, the minimum gap was 10 pixels while minimizing and 14 while restoring. The test supplied the dock geometry.
 
-## Автономный справочник
+## Standalone guide
 
-| Размер области браузера | Что проверено |
+| Browser viewport | Checks |
 |---|---|
-| 1265 × 712 | Основной вид, панель навигации и демонстрация рабочего стола |
-| 736 × 946 | Все 11 разделов, раскрытие навигации, отсутствие горизонтальной прокрутки страницы |
-| 390 × 844 | Все 11 разделов, свёрнутое меню, читаемость подписей, отсутствие горизонтальной прокрутки страницы |
+| 1265 × 712 | Main view, navigation bar and desktop demo |
+| 736 × 946 | All 11 sections, expandable navigation and no horizontal page scrolling |
+| 390 × 844 | All 11 sections, collapsed menu, readable labels and no horizontal page scrolling |
 
-Проверены смена обоев, обновление акцента, сворачивание и восстановление окна, выбор вкладки, поиск `footerIcon` со значением 19 и счётчик списка проверок. Все иллюстрации загрузились, ошибок в консоли браузера не возникло. Узкие режимы относятся к справочнику. Макет Plasma остаётся настольным.
+The checks covered wallpaper changes, accent updates, minimizing and restoring the window, tab selection, searching for `footerIcon` with a value of 19, and the checklist counter. All illustrations loaded and the browser console reported no errors. The narrow layouts apply only to the guide. Plasma retains its desktop layout.
 
-## Повторная проверка нижней строки, рамок и эффектов
+## Rechecking the footer, frames and effects
 
-Из корня проекта в окружении с Qt Quick Test и Plasma 6 выполните следующие команды.
+Run these commands from the project root with Qt Quick Test and Plasma 6 available.
 
 ```sh
 for scale in 1 1.25 1.5 2; do
@@ -51,12 +51,12 @@ done
 python3 -B -m unittest saikot1.popups.test_popups saikot1.motion.test_motion
 ```
 
-Проверка геометрии дока в JavaScript требует Node.js. Эти тесты выполняются без подключения к рабочему сеансу. Покадровые замеры и снимки с размытием требуют отдельного KWin.
+The JavaScript dock geometry check requires Node.js. These tests run without connecting to the active desktop session. Frame-by-frame measurements and screenshots with blur require a separate KWin session.
 
-## Системные окна и насыщенность
+## System windows and saturation
 
-В отдельном сеансе KWin при 125% применены Breeze и Saiko T1 Dark. KDE выбрал `org.kde.kwin.aurorae.v2` и `SaikoT1` без переопределений в приложениях. Проверены Dolphin, Kate и Konsole. Для проверки полей заголовка использован кадр состояния наведения. Область 24 × 24 отстоит от краёв на 6 логических пикселей.
+The test applied Breeze and Saiko T1 Dark in a separate KWin session at 125% scale. KDE selected `org.kde.kwin.aurorae.v2` and `SaikoT1` without per-application overrides. The checks covered Dolphin, Kate and Konsole. A frame captured on hover showed the title bar margins around a 24 × 24 area inset 6 logical pixels from the edges.
 
-На [ярких обоях](examples/dolphin-sunset.png) насыщенность размытия прошла цикл 100 → 20 → 100. В точке (427, 171) цвет заголовка изменился с (112, 66, 42) на (82, 73, 68) и вернулся к исходному. Иконки и надписи сохраняют собственную палитру. На [тёмном фиолетовом фоне](examples/dolphin.png) расчёт дал 88%. В Konsole приложение сохраняет фон профиля. При выключенном размытии терминала и скрытой строке меню проверенная область размытия заняла только верхние 42 логических пикселя клиентской части.
+On the [bright wallpaper](examples/dolphin-sunset.png), blur saturation cycled through 100 → 20 → 100. At (427, 171), the title bar color changed from (112, 66, 42) to (82, 73, 68) and back. Icons and labels retained their own colors. On the [dark purple background](examples/dolphin.png), the calculated saturation was 88%. Konsole kept its profile background. With terminal blur off and the menu bar hidden, the blur region covered only the top 42 logical pixels of the client area.
 
-В штатном `Kirigami.Separator` при 125% проверены горизонтальная и вертикальная линии. На фоне `#202020` смена `KDE/frameContrast` с 0,2 на 0,09 даёт `#333333` вместо `#4a4a4a`. У облегчённой линии результат `#292929`. Уровень записан в цветовую схему и возвращается при переключении с Breeze.
+Both horizontal and vertical lines were tested in the standard `Kirigami.Separator` at 125% scale. On `#202020`, changing `KDE/frameContrast` from 0.2 to 0.09 changed the divider from `#4a4a4a` to `#333333`. The subtle divider rendered as `#292929`. The color scheme stores the setting and reapplies it when switching back from Breeze.

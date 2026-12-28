@@ -1,27 +1,27 @@
-# Повторная проверка центральной панели
+# Center panel retest
 
-Прошли все 26 проверок в двух темах. Размеры панели и окон сохранились. Часы и погода реагируют на наведение, открывают свои окна по нажатию и закрывают их при повторном нажатии.
+All 26 checks passed across both themes. Panel and popup sizes stayed the same. The clock and weather responded to hover, opened on click and closed on a second click.
 
-На снимках слева Dark, справа Light. Верхняя пара строк показывает открытые часы до и после исправления, нижняя — погоду в том же порядке.
+Dark appears on the left and Light on the right. The first pair of rows shows the active clock before and after the fix. The second pair shows weather in the same order.
 
-![Сравнение подсветки часов и погоды](compare.png)
+![Clock and weather highlights compared](compare.png)
 
-| Что проверяли | До | После |
+| Check | Before | After |
 |---|---|---|
-| Подсветка на панели высотой 36 px | Доходила до краёв | 28 px, сверху и снизу по 4 px. Скругление берётся из `widgets/button`, как у плеера |
-| Точка между погодой и временем | Фон погоды заходил на точку на 1 px | До каждой из двух активных областей по 3 px |
-| Боковые поля до значка и метки времени | 15 и 21,78 px | 18 и 18,78 px |
-| [Подсказки часов и погоды](tips.png) | Касались панели | Зазор 10 px, до открытого окна по-прежнему 8 px |
-| [Выбор местоположения](weather.png) | Буфер обмена | Геометка в обеих палитрах |
+| Highlight on a 36 px panel | Touched both edges | 28 px with 4 px above and below. Rounded corners come from `widgets/button`, matching the player. |
+| Dot between weather and time | Weather background overlapped the dot by 1 px | 3 px to each active area |
+| Side margins to icon and time label | 15 and 21.78 px | 18 and 18.78 px |
+| [Clock and weather tooltips](tips.png) | Touched the panel | 10 px gap. Open popups keep their 8 px gap. |
+| [Location picker](weather.png) | Clipboard | Location pin in both palettes |
 
-## Устойчивость цифр и компоновки
+## Digit and layout stability
 
-[Замеры панели](metrics.csv) подтверждают одинаковую ширину стекла при 0, 7, −28 и −100 °C — 156 логических пикселей. С секундами ширина увеличивается до 174 px, панель остаётся по центру. В обеих темах при 125% фактический шрифт времени и температуры — Noto Sans 500.
+[Panel measurements](metrics.csv) show a constant glass width of 156 logical pixels at 0, 7, −28 and −100 °C. Enabling seconds increases the width to 174 px while keeping the panel centered. Both themes used Noto Sans 500 for the time and temperature at 125%.
 
-[Дополнительные 20 кадров](digits.csv) проверяют каждую последнюю цифру от 11:10 до 11:19. Положение и ширина метки одинаковы. Префикс «11:1» совпал попиксельно. У цифры 4 на правом краю один дополнительный пиксель. Эта разница видна в `content_dp` и `clock_width`, текст не обрезается. Ширина метки `layout_dp` — 33,21875 px. Она совпадает с расчётной шириной всех 1440 показаний без секунд.
+[Another 20 frames](digits.csv) cover every final digit from 11:10 to 11:19. The label position and width stayed fixed. The “11:1” prefix matched pixel for pixel. The digit 4 extended one extra pixel to the right, visible in `content_dp` and `clock_width`, without clipping. The label width `layout_dp` was 33.21875 px, matching the calculated width of all 1,440 times without seconds.
 
-Проверка выполнена в [том же изолированном стенде](../README.md) с KWin Wayland и настоящими виджетами Plasma. Данные прогноза от поставщика недоступны. Крайние температуры передавались как тестовые значения в штатную компактную разметку. В окне погоды и её подсказке виден штатный сценарий без выбранной станции. Размеры и отступы приведены в логических пикселях, координаты изменённых пикселей в `digits.csv` — в физических.
+The [same isolated setup](../README.md) ran KWin Wayland and real Plasma widgets. Provider forecasts were unavailable. The test supplied extreme temperatures to the stock compact layout. The weather popup and tooltip show the standard state without a selected station. Dimensions and spacing are in logical pixels. Coordinates of changed pixels in `digits.csv` are physical.
 
-[Все состояния](compact.png) · [Календарь Dark](calendar-dark.png) · [Календарь Light](calendar-light.png) · [Исходные снимки](../README.md)
+[All states](compact.png) · [Dark calendar](calendar-dark.png) · [Light calendar](calendar-light.png) · [Original captures](../README.md)
 
-Для проверки генерации шаблоны отрисованы в отдельный каталог. Полученные `main.qml`, `PanelCenter.qml` и `PanelTips.qml` совпадают с исходными файлами виджета. Обе темы прошли проверку 2040 исходных SVG и 6015 ссылок по каталогу. Основной файл геометки — `symbolic/actions/mark-location.svg`, имя `mark-location-symbolic.svg` ссылается на него.
+A separate directory held the rendered templates. Generated `main.qml`, `PanelCenter.qml` and `PanelTips.qml` matched the widget source files. Both themes passed validation of 2,040 source SVG files and 6,015 links per directory. The primary location pin is `symbolic/actions/mark-location.svg`. `mark-location-symbolic.svg` links to it.

@@ -1,144 +1,160 @@
-# Оптическое стекло Saiko T1
+# Saiko T1 optical glass
 
-### Скругления всплывающих окон
+[Panels, dock, menus and windows in KWin](../audit/glass-review/README.md) · [Early Cutefish comparison](../audit/optics/index.html)
 
-Plasma и Qt наносят полупрозрачную заливку после эффекта KWin. В углах она покрывает лишь часть пикселя. Шейдер учитывает непрозрачность заливки `a`, долю покрытия маски клиента `m` и сглаженную долю покрытия дуги `q`. Стекло смешивается с фоном с весом `q·(1−a)/(1−m·a)`. Поправка цвета заливки равна `(q−m)·a/(1−m·a)` от разности цветов заливки и фона. Так преломление и блик затухают вместе. При дробном масштабе шейдер учитывает округление размера окна.
+Open **Saiko T1 → Appearance → Glass → Optical glass**. Light and Dark share these settings. Turning optics off restores KWin's standard blur. When you change themes, the service restores the previous value of `kwinrc/Plugins/saikot1glassEnabled` while preserving later manual changes.
 
-У тёмных всплывающих панелей верхняя кромка подхватывает цвет прошедшего света. Отдельная белая полоса на ней даёт серый оттенок. Док и верхние панели сохраняют собственный профиль света.
-
-[Панели, док, меню и окна в KWin](../audit/glass-review/README.md) · [Раннее сравнение с Cutefish](../audit/optics/index.html)
-
-Откройте **Saiko T1 → Оформление → Стекло → Оптическое стекло**. Настройки общие для Light и Dark. Выключение возвращает штатное размытие KWin. При смене темы служба возвращает прежнее значение ключа `kwinrc/Plugins/saikot1glassEnabled`, сохраняя последующие ручные изменения.
-
-| Параметр | По умолчанию | Что меняет |
+| Setting | Default | Effect |
 |---|---:|---|
-| Плотность стекла | 75% | Нейтральную подложку панелей, дока и раскрытых виджетов |
-| Ширина грани | 80% | Ширину и глубину изогнутого края. У прозрачного дока ширина от 2 до 9,8 логического пикселя |
-| Преломление панелей и меню | 90% | Изгиб фона по всей площади панелей, дока, меню и всплывающих элементов |
-| Размытие панелей и меню | 35% | Радиус размытия за панелями, доком и всплывающими элементами |
-| Отражения | 65% | Яркость направленного блика на грани |
-| Насыщенность стекла | 120% | Общая настройка в «Оформлении» для панелей, меню, поиска и окон. При 0% фон под стеклом монохромный, при 100% исходный, при 160% усиленный. Цвет текста и значков сохраняется |
+| Glass density | 75% | Adjusts the neutral backing of panels, the dock and expanded widgets. |
+| Edge width | 80% | Sets the width and depth of the curved edge. The transparent dock ranges from 2 to 9.8 logical pixels. |
+| Panel and menu refraction | 90% | Bends the background across panels, the dock, menus and popups. |
+| Panel and menu blur | 35% | Sets the blur radius behind panels, the dock and popups. |
+| Reflections | 65% | Controls the brightness of the directional edge highlight. |
+| Glass saturation | 120% | The shared Appearance setting for panels, menus, search and windows. At 0% the background under glass is monochrome, at 100% it retains its original saturation and at 160% saturation increases. Text and icon colors stay intact. |
 
-В разделе **Saiko T1 → Окна → Стекло окон** есть отдельные параметры для приложений и диалогов. Открыть вкладку напрямую можно командой `kcmshell6 --args saikot1-windows kcm_saikot1`.
+**Saiko T1 → Windows → Window glass** has separate settings for applications and dialogs. Open the tab directly with `kcmshell6 --args saikot1-windows kcm_saikot1`.
 
-| Параметр | По умолчанию | Что меняет |
+| Setting | Default | Effect |
 |---|---:|---|
-| Стекло по всей поверхности | Включено | Равномерное размытие и плавный изгиб фона по всей площади стекла. При выключении сохраняется стеклянная кромка с плавным переходом в матовый центр |
-| Размытие фона | 35% | Сила размытия в окнах от 0 до 100%. При обновлении используется прежнее общее значение, пока не сохранены отдельные настройки |
-| Преломление | 90% | Сила изгиба фона от 0 до 100% на всей поверхности или только у края, в зависимости от выбранного режима. При обновлении наследует прежнюю настройку преломления. Затем регулируется отдельно от дока |
+| Full-window glass | On | Uniform blur and a smooth bend across the glass. When off, the glass edge blends into a matte center. |
+| Background blur | 35% | Window blur strength from 0 to 100%. Upgrades use the previous shared value until you save a separate setting. |
+| Refraction | 90% | Background bending from 0 to 100%, across the surface or only at its edge depending on the mode. Upgrades inherit the previous refraction setting. You can then adjust it independently of the dock. |
 
-В обеих темах при включённой оптике KWin показывает изменение стекла во время перетаскивания. Отпустите ползунок, чтобы сохранить значение. Преломление лучше видно на границе цветных участков обоев при небольшом размытии. Содержимое окна остаётся резким.
+With optics enabled in either theme, KWin previews changes as you drag. Release the slider to save. Refraction is easiest to see between areas of different wallpaper colors at low blur. Window content stays sharp.
 
-Над ползунками показан цветной образец. Преломление изгибает линии внутри образца и на кромке, а насыщенность меняет цвета внутри стекла. Внешняя часть рисунка остаётся неизменной для сравнения. Образец использует профиль поверхности KWin и приближённое размытие, поэтому результат на обоях зависит от их цвета и детализации. Для образца нужны Qt Shader Tools (`qsb`) при установке и аппаратное ускорение Qt Quick. Без них ползунки продолжают менять реальные окна.
+A color sample appears above the sliders. Refraction bends lines inside the sample and along its edge. Saturation changes the colors inside the glass. The outside stays unchanged for comparison. The preview uses KWin's surface profile and an approximation of blur, so the final result depends on wallpaper color and detail. The preview needs Qt Shader Tools (`qsb`) at install time and Qt Quick hardware acceleration. Without them the sliders still affect real windows.
 
-Насыщенность и плотность доступны и при выключенной оптике. Остальные четыре регулятора появляются при её включении.
+Saturation and density remain available with optics off. The other four controls appear when the effect is available and you turn optics on.
 
-### Прозрачный док и верхние панели
+## Rounded popup corners
 
-У дока и верхних панелей общая прозрачная линза. При плотности 75% непрозрачность нейтрального слоя QML в обеих темах составляет 3,2% у дока и 4% у верхних панелей. Это доля краски поверх уже преломлённого изображения. Адаптивный контраст учитывает цвет после насыщения и удерживает близкий тон всех панелей даже на полностью белом или чёрном фоне. Тень верхней панели вдвое слабее тени дока и не зависит от плотности.
+Plasma and Qt draw a translucent fill after the KWin effect. At corners it covers only part of each pixel. The shader accounts for fill opacity `a`, client mask coverage `m` and antialiased arc coverage `q`. It blends glass with the background using a weight of `q·(1−a)/(1−m·a)`. The fill color correction is `(q−m)·a/(1−m·a)` times the difference between the fill and background colors. This lets refraction and the highlight fade together. At fractional scales the shader accounts for window size rounding.
 
-KWin преломляет фон и рассчитывает одно мягкое отражение с учётом освещения. На прозрачных панелях нет дополнительного градиента QML и второго блика для всплывающих окон. Локальный блик под указателем остаётся отдельной настройкой. У края экрана отражение скрывается. При выключенной оптике возвращается обычный материал Plasma.
+The top edge of dark popups picks up the color of transmitted light. A separate white stripe there would introduce a gray cast. The dock and top panels keep their own lighting profile.
 
-При включённом адаптивном контрасте Light отделяет плавающие панели от обоев мягкой внешней тенью. Она полностью вырезана внутри стекла. На очень светлых участках KWin ослабляет отражение. У прижатых панелей внешняя тень исчезает, поэтому шейдер слегка затемняет открытые края в пределах трёх логических пикселей. [Сравнение на разных обоях](../audit/glass-review/v19-panels.png)
+## Transparent dock and top panels
 
-В Dark адаптивный контраст мягко высветляет тёмные участки за стеклом. Яркость плавно меняется от центра к скруглениям. Это сохраняет форму панели на ночных обоях при слабых отражениях и естественной насыщенности 100%. [Проверка в KWin](../audit/glass-review/README.md)
+The dock and top panels share a transparent lens. In the tested implementation at 75% density, the neutral QML layer had 3.2% opacity on the dock and 4% on the top panels in both themes. These figures describe the amount of paint over the refracted image. Adaptive contrast takes the color after saturation into account to keep panels close in tone on white and black backgrounds. The top panel shadow is half as strong as the dock shadow and independent of density.
 
-У баннера Plasma с маской дока радиусом 24 собственная защита контраста под названием приложения и сообщением. При выключенной адаптации остаётся нейтральная подложка. Маски других уведомлений сохраняют собственный материал.
+KWin refracts the background and computes one soft reflection based on lighting. Transparent panels have no extra QML gradient or second popup highlight. The local highlight under the pointer remains a separate setting. The reflection disappears at the screen edge. Turning optics off restores the standard Plasma material.
 
-## Параметры Cutefish
+In Light, adaptive contrast separates floating panels from the wallpaper with a soft outer shadow, cut away completely inside the glass. KWin reduces reflections over very bright areas. When panels touch the screen edge, the outer shadow disappears. The shader slightly darkens exposed edges within three logical pixels. See the [wallpaper comparison](../audit/glass-review/v19-panels.png).
 
-Основа оптической модели — [шейдер Cutefish](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/render/shaders/glass_fragment_shader.glsl). Использованы [среднее положение настройки дока](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/shell/dock/dock_window.cpp#L512-L580) и [параметры FishUI для меню и подсказок](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/shell/shell_data.cpp#L38-L88). Условия использования приведены в [LICENSE.cutefish](LICENSE.cutefish).
+In Dark, adaptive contrast gently brightens dark areas behind the glass. Brightness changes gradually from the center to the rounded corners. This keeps the panel shape visible on night wallpapers with weak reflections and natural 100% saturation. See the [KWin review](../audit/glass-review/README.md).
 
-| Поверхность | Грань / глубина | Показатель преломления | Профиль | Смещение | Размытие σ | Насыщенность | Дисперсия |
+Plasma banners using the dock mask with a radius of 24 have separate contrast protection beneath the application name and message. With adaptation off, the neutral backing remains. Other notification masks keep their own material.
+
+## Cutefish parameters
+
+The optical model uses the [Cutefish shader](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/render/shaders/glass_fragment_shader.glsl), the [middle dock setting](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/shell/dock/dock_window.cpp#L512-L580) and [FishUI menu and tooltip parameters](https://github.com/cutefishos/cutefish-compositor/blob/1140e1204f21f9ba75d1221a5c87db1da2d8cf66/src/shell/shell_data.cpp#L38-L88). See [LICENSE.cutefish](LICENSE.cutefish) for terms.
+
+| Surface | Edge / depth | Refractive index | Profile | Offset | Blur σ | Saturation | Dispersion |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Прозрачный док и верхние панели | 11 / 12,57 | 1,7 | 2,5 | 31 | 0,22 | 1,2 | 0,012 |
-| Обычные скруглённые панели и баннеры с маской дока | 7,4 / 8,46 | 1,7 | 2,5 | 23 | 1,65 | 1,2 | 0 |
-| Раскрытые виджеты Plasma и Cachy | 7,88 / 9,01 | 1,7 | 2,5 | 25,92 | 2,65 | 1,2 | 0,018 |
-| KRunner | 9,2 / 10,51 | 1,7 | 2,5 | 30,96 | 2,85 | 1,2 | 0,018 |
-| Меню Qt с маской Saiko T1 | 7,88 / 9,01 | 1,7 | 2,5 | 19,44 | 3,1 | 1,2 | 0,018 |
-| Подсказки Plasma и Qt | до 4,5 / 5,06 | 1,7 | 2,5 | 4,5 | 2,85 + 4 | 1,2 | 0 |
-| Окна и диалоги | 20,3 / 23,2 | 1,7 | 2,5 | 54 | 8 | 1,2 | 0,03 |
-| Панели Firefox без собственной маски размытия | 20,3 / 23,2 | 1,7 | 2,5 | 54 | 11 | 1,2 | 0,03 |
+| Transparent dock and top panels | 11 / 12.57 | 1.7 | 2.5 | 31 | 0.22 | 1.2 | 0.012 |
+| Standard rounded panels and banners with the dock mask | 7.4 / 8.46 | 1.7 | 2.5 | 23 | 1.65 | 1.2 | 0 |
+| Expanded Plasma widgets and Cachy | 7.88 / 9.01 | 1.7 | 2.5 | 25.92 | 2.65 | 1.2 | 0.018 |
+| KRunner | 9.2 / 10.51 | 1.7 | 2.5 | 30.96 | 2.85 | 1.2 | 0.018 |
+| Qt menus with the Saiko T1 mask | 7.88 / 9.01 | 1.7 | 2.5 | 19.44 | 3.1 | 1.2 | 0.018 |
+| Plasma and Qt tooltips | up to 4.5 / 5.06 | 1.7 | 2.5 | 4.5 | 2.85 + 4 | 1.2 | 0 |
+| Windows and dialogs | 20.3 / 23.2 | 1.7 | 2.5 | 54 | 8 | 1.2 | 0.03 |
+| Firefox panels without their own blur mask | 20.3 / 23.2 | 1.7 | 2.5 | 54 | 11 | 1.2 | 0.03 |
 
-По всей поверхности окна, включая кромку, преломление смещает уже размытый фон. Радиус размытия сохраняется до самого края. Грань расширяется с ростом преломления. При 0% смещения нет. Для проверки расположите Dolphin над диагональной линией на обоях. Сравните 0%, 65% и 100% при неизменном размытии. С включённым «Стеклом по всей поверхности» изгиб виден и внутри окна, и на кромке. Точка в самом центре остаётся на месте. Отключите этот режим и повторите тест. Теперь преломление меняется только у края.
+These are nominal values at the Saiko T1 defaults. Some coefficients round to 1/256, matching Cutefish's Wayland transport. In both themes panel height limits the offset at the edge. A gentle bend through the center steepens near rounded corners. Check text legibility after Plasma or Qt applies the client fill.
 
-Приведены номинальные значения при стандартных настройках Saiko T1. Часть коэффициентов округляется до 1/256, как при передаче через Wayland в Cutefish. В обеих темах высота панели ограничивает смещение у кромки. Плавный изгиб в середине переходит в более крутой у скруглений. Читаемость текста проверяется после наложения клиентской заливки Plasma или Qt.
+### Windows and panels
 
-Чтобы проверить панели и док, выберите обои с диагональными линиями и сравните преломление при 0% и 90%. Линии изгибаются и между значками, и у края. Точка в центре линзы остаётся на месте. Текст и значки не смещаются. Переключатель «Стекло по всей поверхности» в разделе окон не влияет на панели, док, меню и всплывающие элементы.
+Refraction shifts the already blurred background across the window, including the edge. The blur radius stays constant right up to the edge. The edge widens as refraction increases. At 0% there is no displacement.
 
-Полупрозрачные панели сохраняют линзу при касании окна и смене SVG. Плотная подложка в этом режиме не включается. В режиме прозрачной линзы при стандартном размытии 35% над обоями σ = 0,22, над окнами и при примыкании σ = 8,05. Так на обоях видны мелкие детали, а контуры букв и значков из окна не дублируются на кромке. При нулевом размытии оба фильтра отключаются.
+Place Dolphin over a diagonal line in the wallpaper. Compare 0%, 65% and 100% refraction at constant blur. With full-window glass enabled, bending is visible both inside the window and around its edge. The exact center stays fixed. Turn off this mode and repeat. Refraction should now change only near the edge.
 
-У всплывающих окон виджетов Plasma за отражения отвечает тот же шейдер, что и у дока. В рамках `dialogs/background.svgz` и `widgets/tooltip.svgz` остались нейтральная заливка, маска и внешняя тень. Для читаемости текста шейдер учитывает непрозрачность заливки KSvg и усиливает размытие виджетов до σ = 6,65 над окнами или при примыкании к панели. На стыке с панелью отражение не рисуется. Встроенные элементы внутри виджета оформляет сам виджет.
+For panels and the dock, compare 0% and 90% refraction over diagonal lines. Lines bend between icons and along the edge. The center of the lens stays fixed. Text and icons keep their positions. The full-window glass switch under Windows has no effect on panels, the dock, menus or popups.
 
-У отдельных подсказок ширина грани ограничена одной шестой короткой стороны и пятью логическими пикселями. Фон плавно изгибается по всей площади подсказки. У коротких подсказок смещение слабее, чтобы сохранялась читаемость текста. У Plasma шейдер даёт один мягкий блик. У Qt Widgets блик уже рисует стиль приложения. На Wayland пассивная подсказка Qt с маской Saiko T1 отличается от меню и выпадающего списка отсутствием захвата ввода. Проверяйте короткую и многострочную подсказки поверх контрастного текста, затем откройте меню и список для сравнения.
+Translucent panels keep their lens when they touch a window or change SVG files. The dense backing stays off. At the default 35% blur, the transparent lens uses σ = 0.22 over wallpaper and σ = 8.05 over windows or when touching an edge. This preserves fine wallpaper details while preventing letters and icons from repeating along the edge. Zero blur disables both filters.
 
-## Как работает эффект
+### Widgets and tooltips
 
-Эффект получает фон до размытия KWin. Два прохода гауссова фильтра подготавливают изображение. Шейдер смещает координаты размытого фона по плавной кривой. У скруглённого края он дополнительно рассчитывает преломление для четырёх лучей на пиксель. После штатного размытия KWin шейдер выводит оптический слой, затем композитор отрисовывает содержимое приложения. Текст и значки сохраняют резкость.
+Plasma widget popups use the dock shader for reflections. The frames in `dialogs/background.svgz` and `widgets/tooltip.svgz` retain a neutral fill, mask and outer shadow. To keep text readable, the shader accounts for KSvg fill opacity and increases widget blur to σ = 6.65 over windows or next to a panel. It omits reflections where the surfaces meet. The widget styles its own internal controls.
 
-Клиент Wayland и декорация окна задают область стекла. Заголовок и прозрачные участки под ним используют одну сетку размытия. Линза охватывает все прозрачные участки окна. Блики остаются на внешней кромке. Непрозрачные части окна, включая фон терминала при непрозрачном профиле, сохраняют свой вид.
+Standalone tooltip edge width is capped at one sixth of the shorter side and five logical pixels. The background bends smoothly across the entire tooltip. Short tooltips have less displacement for readability. Plasma gets a single soft shader highlight. For Qt Widgets, the application style already draws it.
 
-В Firefox на Wayland полупрозрачные панели GTK могут оставаться без запроса на размытие. Тогда Saiko T1 определяет границы страницы по непрозрачной области поверхности и размывает фон за верхней панелью и вертикальными вкладками слева или справа. Эффект следует за шириной панели. Если Firefox сам запрашивает размытие, приоритет получает его маска. Полноэкранный режим и «Картинка в картинке» исключены.
+On Wayland, a passive Qt tooltip with a Saiko T1 mask lacks the input grab used by menus and dropdowns. Test a short tooltip and a multiline tooltip over high-contrast text, then open a menu and a dropdown for comparison.
 
-Сетка выборки привязана к физическим пикселям экрана. В больших окнах эффект уменьшает фон по целым блокам, сохраняя углы в полном разрешении. Для проверки медленно сдвигайте Konsole, Dolphin или Firefox над неподвижным текстом на контрастном фоне. Фон должен смещаться плавно вместе с линзой, без мерцания. Верните окно на исходное место и сравните рисунок с начальным кадром.
+## How the effect works
 
-Это часть оптического эффекта обеих тем. При выходе из Saiko T1 или отключении оптики обработка прекращается. Профиль Firefox и `userChrome.css` остаются без изменений. Команда `qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.debug saikot1glass firefox` показывает число кешированных областей браузера по окнам и экранам. Ноль возможен, если тема браузера полностью непрозрачна или после запуска эффекта окно ещё не было видно.
+The effect captures the background before KWin blur. Two Gaussian filter passes prepare the image. The shader shifts coordinates in the blurred background along a smooth curve. At rounded edges it also calculates refraction for four rays per pixel. After KWin's standard blur the shader draws the optical layer, then the compositor draws application content. Text and icons stay sharp.
 
-Бюджет кеша текстур составляет 32 МиБ. Эффект не запрашивает непрерывную перерисовку и не блокирует прямой вывод. При блокировке экрана кеш очищается. Полноэкранная игра, распознанная Saiko T1, приостанавливает эффект. Для HDR используется отдельный формат текстуры с плавающей точкой и опорная яркость экрана. На физическом HDR-дисплее результат не проверялся.
+The Wayland client and window decoration define the glass region. The title bar and transparent areas below it share one blur grid. The lens covers all transparent parts of the window. Highlights stay on the outer edge. Opaque areas, including the terminal background in an opaque profile, retain their appearance.
 
-Для частично видимых окон фильтр ограничивает отрисовку, когда с учётом запаса для преломления и размытия нужно меньше 75% текстуры. Сетка, разрешение и все выборки внутри видимой области сохраняются. При нулевом размытии освобождаются две промежуточные текстуры. Отключение эффекта и переход в полноэкранную игру очищают кеш.
+Firefox on Wayland may leave translucent GTK panels without a blur request. In that case Saiko T1 detects the page bounds from the surface's opaque region and blurs the background behind the top bar and vertical tabs on either side. The effect tracks the panel width. Firefox's own blur mask takes priority when present. Fullscreen and picture-in-picture windows are excluded.
 
-Команда `qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.debug saikot1glass filter` показывает число обработанных и пропущенных пикселей по всем проходам фильтра с момента загрузки модуля. При полностью видимых окнах `skipped` может оставаться нулём. Эти счётчики описывают только фильтр Saiko T1. Загрузку всего GPU измеряют отдельно.
+The sampling grid aligns with physical screen pixels. For large windows the effect downsamples the background in whole blocks while keeping the corners at full resolution. Slowly move Konsole, Dolphin or Firefox over stationary high-contrast text. The background should move smoothly with the lens without flickering. Return the window to its original position and compare the pattern with the first frame.
 
-## Установка
+This behavior is part of both themes' optical effect. Processing stops when you leave Saiko T1 or turn optics off. The Firefox profile and `userChrome.css` stay unchanged. Run `qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.debug saikot1glass firefox` to see how many browser regions are cached across windows and displays. The count can be zero if the browser theme is fully opaque or the window has yet to become visible since the effect started.
 
-Установщик Saiko T1 собирает `saikot1glass.so` локально. Нужны заголовки установленного KWin 6.8, KDecoration3, Qt 6 Quick, Widgets и D-Bus, KF6, libepoxy, libdrm, Wayland, Vulkan, компилятор C++23, moc и pkg-config. На CachyOS заголовки Vulkan входят в `vulkan-headers`. Рендер работает через OpenGL. Модуль проверен с KWin 6.8.4 и Qt 6.12.1 на Wayland.
+### Texture cache and filtering
 
-Служба Saiko T1 проверяет версию KWin и контрольную сумму модуля. Если текущий сеанс начался до установки темы и KWin ещё не видит стекло, служба подключает расширение QML через интерфейс сценариев KWin. Оно временно добавляет в пути Qt приватный каталог с одной ссылкой на `saikot1glass.so`. При выключении оптики или выходе из темы расширение убирает каталог. При следующем входе KWin находит модуль обычным способом.
+The texture cache budget is 32 MiB. The effect allows direct scanout and requests no continuous repaint. Locking the screen clears the cache. A fullscreen game recognized by Saiko T1 suspends the effect. HDR uses a separate floating-point texture format and the display's reference luminance. Results on a physical HDR display remain unverified.
 
-Если расширение не собралось, войдите в Plasma заново. После обновления KWin повторите установку с актуальными заголовками. До подключения эффекта остаётся стандартное размытие. Проверить работу можно командой `qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.activeEffects`. На разблокированном рабочем столе вне полноэкранной игры в списке должны быть `blur` и `saikot1glass`.
+For partially visible windows, the filter restricts rendering when the required area, including margins for refraction and blur, is less than 75% of the texture. The grid, resolution and all samples within the visible area stay intact. Zero blur frees two intermediate textures. Disabling the effect or entering a fullscreen game clears the cache.
 
-## Проверка
+Run `qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.debug saikot1glass filter` to see processed and skipped pixel counts across all filter passes since plugin load. With fully visible windows, `skipped` can stay at zero. These counters cover only the Saiko T1 filter. Measure total GPU load separately.
 
-В Light и Dark откройте и закройте меню Cachy, календарь, лоток и виджет на панели. При замедлении анимации в KWin проверьте последний кадр раскрытия и первый кадр закрытия. Яркость стекла должна меняться плавно. Эффект следует за масштабом окна виджета и сохраняет положение фона на экране.
+## Installation
 
-Несколько раз переключитесь между погодой и календарём, в том числе до конца раскрытия. Сравните яркость на пустом участке, общем для обеих карточек. На время перехода обе карточки берут фон из одного кадра до отрисовки первого виджета. Шейдер учитывает прозрачность заливки Plasma, чтобы в месте перекрытия сохранялась одна тонировка. Вне пересечения проверьте плавное затухание краёв более широкой карточки.
+The Saiko T1 installer builds `saikot1glass.so` locally. Use development headers matching the installed KWin version. The source supports the KWin 6.6 and 6.8 APIs. Other requirements include KDecoration3, Qt 6 Quick, Widgets and D-Bus, KF6, libepoxy, libdrm, Wayland and Vulkan headers, a C++23 compiler, moc and pkg-config. On CachyOS, `vulkan-headers` provides the Vulkan headers. Rendering uses OpenGL. The plugin was tested with KWin 6.8.4 and Qt 6.12.1 on Wayland.
 
-На полосатом фоне смените два контекстных меню Qt в одном месте, затем повторите со списками выбора. Через общую часть стекла не должны проступать резкие полосы. При раскрытии подменю родительское меню остаётся видимым. Проверьте также первый кадр короткой подсказки Qt и подсказок часов и дока.
+The Saiko T1 service checks the KWin version and plugin checksum. If your session predates theme installation and KWin cannot discover the effect yet, the service loads a QML extension through KWin's scripting interface. The extension temporarily adds a private directory containing a single link to `saikot1glass.so` to Qt's search paths. It removes the directory when you disable optics or leave the theme. At the next sign-in, KWin discovers the plugin normally.
 
-Проведите окно через правую половину плавающего дока и обратно, затем наведите указатель на несколько значков. При переходе к краю экрана док использует один буфер фона для всей панели. Обе половины и нижняя кромка окна должны обновляться одновременно. После остановки движения эффект не должен сам запрашивать новые кадры.
+If the extension failed to build, sign out and back in to Plasma. After a KWin update, rerun the installer with matching headers. Standard blur remains active until the optical effect loads. Run `qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.activeEffects` to check. On an unlocked desktop outside a fullscreen game, the list should include `blur` and `saikot1glass`.
 
-Проверьте также закрытие подсказки у правого края дока. Если обновление затрагивает только часть панели, Saiko T1 расширяет область до её границ на текущем экране до отрисовки окон под стеклом. Это позволяет обновить фон, стекло и значки за один проход. На втором мониторе повторите проверку при другом масштабе.
+## Visual checks
 
-[Сравнение углов на пяти масштабах](../audit/optics/index.html#edges)
+### Popups and transitions
 
-При проверке примыкания разверните окно, затем восстановите его размер. У дока должна исчезать только нижняя грань, у верхних панелей — верхняя и примыкающие к краям экрана боковые грани. Остальные углы должны сохранять сглаживание. Для проверки преломления поместите под панель контрастные цифры и вертикальные линии. Контуры символов не должны повторяться на противоположном краю. В обеих темах этот переход проверен на пяти масштабах, а также на двух виртуальных экранах, расположенных друг над другом, с масштабами 100% и 125%.
+In Light and Dark, open and close the Cachy menu, calendar, tray and a panel widget. Slow down KWin animations and inspect the last opening frame and first closing frame. Glass brightness should change smoothly. The effect follows widget window scaling and keeps the background anchored to the screen.
 
-У плавающих панелей с круглым контуром шейдер учитывает долю каждого физического пикселя внутри дуги. На кромке он смешивает материал с исходным фоном до размытия KWin. Положение панели округляется после масштабирования, а исходный фон сохраняется в полном разрешении даже при сильном размытии. У прямоугольных панелей и нестандартных масок сохраняется исходная область размытия.
+Switch between weather and calendar several times, including before opening finishes. Compare brightness in a blank area shared by both cards. During transitions both cards sample the same frame captured before drawing the first widget. The shader accounts for Plasma fill opacity so the overlap receives a single tint. Outside the overlap, check that the wider card's edges fade smoothly.
 
-Для дока высотой 48 логических пикселей радиус равен 24, для верхней панели высотой 36 пикселей — 18. При другой высоте эффект сверяет оба профиля с маской клиента. Сглаживание также применяется к подходящим меню, подсказкам, уведомлениям и окнам с радиусом KWin 12 пикселей. В нижних углах окна шейдер продолжает тень Aurorae под скруглением. На увеличенном снимке при 200% у стыка с растровой тенью может оставаться слабый перепад яркости шириной в физический пиксель.
+Over a striped background, switch between two Qt context menus in the same position, then repeat with dropdowns. Sharp stripes should stay hidden through the shared glass area. Opening a submenu should leave its parent visible. Check the first frame of a short Qt tooltip and of clock and dock tooltips.
 
-Отдельная проверка в изолированных сеансах Plasma на Wayland охватывает обе темы при 100%, 125%, 150%, 175% и 200%. При рабочей области 1536 × 960 проверялись три панели и док, Dolphin, меню приложений, центр управления, календарь, контекстные меню Dolphin и дока, подсказка, уведомление, диалог выбора файла и настройки Saiko T1. В каждой конфигурации дополнительно сравнивались снимки одного окна с оптикой и со штатным размытием KWin.
+### Dock and panel edges
 
-Две темы, док и верхняя панель, четыре угла, масштабы 100%, 125%, 150%, 175% и 200%. В изолированном KWin на полосатом фоне при размытии 0%, 35% и 100% на всех 80 углах за пределами перехода (от 0,85 физического пикселя наружу) кадр совпал с фоном. При стандартном размытии проверка повторена с масками KSvg из обеих тем. Для этого прогона контрольный кадр включал ту же полупрозрачную подложку KSvg с отключённым размытием.
+Move a window across the right half of the floating dock and back, then hover over several icons. As the dock moves to the screen edge it uses one background buffer across the panel. Both halves and the lower edge of the window should update together. Once motion stops, the effect should stop requesting frames on its own.
 
-Для сравнения исходный фрагментный шейдер Cutefish собран отдельно в тестовой обёртке KWin. При масштабе 125% оба варианта получали одинаковую текстуру фона после фильтрации и одинаковую маску. На полосатом фоне в обеих темах максимальное отклонение составило 1 из 255 на канал RGB в центральной области дока 624 × 85 пикселей. Торцы исключены из этой метрики, поскольку контур и блик Saiko T1 теперь следуют дуге SVG.
+Also close a tooltip at the right edge of the dock. When an update affects only part of the panel, Saiko T1 expands the area to the panel bounds on the current screen before drawing windows behind the glass. This refreshes the background, glass and icons in one pass. Repeat on a second monitor at another scale.
 
-### Замеры производительности до обновления сглаживания
+[Corner comparison at five scales](../audit/optics/index.html#edges)
 
-Тестовая среда — изолированный KWin Wayland с OpenGL ES 3.2, масштабом 125% и виртуальным выходом 60 Гц. На движущемся полосатом фоне располагались полупрозрачные поверхности с масками размытия, верхняя панель 270 × 46, док 576 × 68 и окно в две трети ширины и высоты экрана. В тестовой сборке перерисовка запускалась принудительно.
+Maximize and restore a window to check how panels meet the screen edges. Only the bottom facet of the dock should disappear. Top panels lose the top facet and any side facets touching screen edges. Other corners should stay smooth. Place high-contrast digits and vertical lines beneath the panel to check refraction. Character outlines should never repeat at the opposite edge. This transition was tested in both themes at five scales and on two vertically stacked virtual displays at 100% and 125%.
 
-Отдельный прогон с метками времени GPU охватывает захват фона, фильтрацию и отрисовку оптического слоя. На каждую сцену приходится 289–292 кадра после 60 кадров прогрева. Замеры обычного размытия в эти интервалы не входят. Ошибок OpenGL не было.
+For rounded floating panels, the shader accounts for the fraction of each physical pixel inside the arc. At the edge it blends the material with the original background captured before KWin blur. The panel position rounds after scaling. The original background stays at full resolution even with strong blur. Rectangular panels and custom masks keep their original blur region.
 
-Второй замер охватывает весь проход `paintScreen` с ожиданием GPU на границах. Для каждой сцены чередовались четыре интервала с обычным размытием и четыре с эффектом, по 1,25 секунды каждый, около 300 кадров на состояние. Время включает работу CPU и GPU.
+A 48-logical-pixel dock has a radius of 24. A 36-pixel top panel has a radius of 18. At other heights the effect compares both profiles with the client mask. It also smooths compatible menus, tooltips, notifications and windows with a KWin radius of 12 pixels. At the lower window corners, the shader extends the Aurorae shadow beneath the curve. A magnified capture at 200% may show a faint brightness step one physical pixel wide at the join with the raster shadow.
 
-| Сцена | Оптика на GPU, медиана / p95, мс | Весь проход KWin без оптики, медиана, мс | С оптикой, медиана, мс | Частота с оптикой |
+### Previous test coverage
+
+Separate isolated Plasma Wayland sessions covered both themes at 100%, 125%, 150%, 175% and 200%. On a 1536 × 960 workspace, checks included three panels and the dock, Dolphin, the application launcher, Control Center, the calendar, Dolphin and dock context menus, a tooltip, a notification, a file dialog and Saiko T1 settings. Each configuration also included captures of the same window with optical glass and with standard KWin blur.
+
+The corner test covered both themes, the dock and top panel, four corners and the same five scales. In isolated KWin over a striped background at 0%, 35% and 100% blur, all 80 corners matched the background outside the transition, starting 0.85 physical pixels outward. At default blur the test was repeated with KSvg masks from both themes. The reference frame for that run included the same translucent KSvg backing with blur disabled.
+
+For comparison, the original Cutefish fragment shader was built separately in a KWin test wrapper. At 125% scale both variants received the same filtered background texture and mask. On a striped background in both themes, the maximum difference was 1 out of 255 per RGB channel in the central 624 × 85 pixels of the dock. The ends were excluded because the Saiko T1 outline and highlight now follow the SVG arc.
+
+### Performance before the antialiasing update
+
+The test ran in isolated KWin Wayland with OpenGL ES 3.2 at 125% scale on a virtual 60 Hz output. Translucent surfaces with blur masks sat over a moving striped background. These included a 270 × 46 top panel, a 576 × 68 dock and a window covering two thirds of the screen width and height. The test build forced repaints.
+
+A separate GPU timestamp run measured background capture, filtering and optical layer rendering. It recorded 289–292 frames per scene after 60 warm-up frames. These intervals excluded standard blur. OpenGL reported no errors.
+
+A second measurement covered the entire `paintScreen` pass with GPU waits at both boundaries. Each scene alternated four intervals with standard blur and four with the effect. Each interval lasted 1.25 seconds, giving about 300 frames per state. These times include CPU and GPU work.
+
+| Scene | GPU optics, median / p95 (ms) | Full KWin pass without optics, median (ms) | With optics, median (ms) | Rate with optics (Hz) |
 |---|---:|---:|---:|---:|
-| RTX 4070 Ti, 4K, только панель и док | 0,075 / 0,237 | 0,597 | 0,854 | 59,97 |
-| RTX 4070 Ti, 4K, Light с окном | 0,180 / 0,473 | 0,858 | 1,696 | 59,98 |
-| RTX 4070 Ti, 4K, Dark с окном | 0,258 / 0,820 | 0,879 | 1,662 | 59,96 |
-| Intel RPL-S, 1080p, Light с окном | 1,382 / 1,529 | 2,928 | 4,570 | 59,97 |
+| RTX 4070 Ti, 4K, panel and dock only | 0.075 / 0.237 | 0.597 | 0.854 | 59.97 |
+| RTX 4070 Ti, 4K, Light with window | 0.180 / 0.473 | 0.858 | 1.696 | 59.98 |
+| RTX 4070 Ti, 4K, Dark with window | 0.258 / 0.820 | 0.879 | 1.662 | 59.96 |
+| Intel RPL-S, 1080p, Light with window | 1.382 / 1.529 | 2.928 | 4.570 | 59.97 |
 
-Частоту измеряли по интервалам тестового композитора. Физический вывод 160 Гц и FPS игры не измерялись.
+Rates came from the test compositor's frame intervals. Physical 160 Hz output and game FPS were outside the measurements.
 
-В обеих темах проверены крайние значения четырёх регуляторов и выключение оптики. В симуляции полноэкранной игры снимок совпал с отключённым эффектом, а после выхода совпал с исходным снимком. Расчёт контраста текста выполнен на 216 однотонных фонах при трёх уровнях плотности. Порог 4,5 к 1 пройден во всех расчётных сочетаниях. Это не гарантирует тот же результат на произвольном рисунке обоев.
+Both themes were tested at the extremes of four controls and with optics disabled. In a simulated fullscreen game, the capture matched the effect-off reference. After leaving the game it matched the original frame. Text contrast calculations covered 216 solid backgrounds at three density levels. All calculated combinations passed the 4.5 to 1 threshold. Results can vary with patterned wallpapers.

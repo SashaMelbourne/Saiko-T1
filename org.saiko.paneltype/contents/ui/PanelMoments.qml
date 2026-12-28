@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import org.kde.kirigami as Kirigami
+import "Language.js" as Lang
 
 // A real layout slot. The native panel stretches with it and continues to own
 // its shadow, blur, accessible controls, clock and weather hit targets.
@@ -43,9 +44,9 @@ Item {
     readonly property bool capture: camera || microphone
     readonly property string caption: activeNotice ? title : timing ? timeText(seconds) : ""
     readonly property string hint: capture ?
-        (camera && microphone ? "Камера и микрофон используются" :
-         camera ? "Камера используется" : "Микрофон используется")
-        : (timing ? "Осталось " : "") + caption
+        (camera && microphone ? Lang.pick("Камера и микрофон используются", "Camera and microphone in use") :
+         camera ? Lang.pick("Камера используется", "Camera in use") : Lang.pick("Микрофон используется", "Microphone in use"))
+        : (timing ? Lang.pick("Осталось ", "Time left ") : "") + caption
     // 46 = divider and inset (11), artwork (20), gap (6), trailing padding (9).
     // If even a useful elision won't fit, show a centred icon. A genuinely
     // short title should still be legible, regardless of that elision limit.

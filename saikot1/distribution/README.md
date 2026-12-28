@@ -4,6 +4,10 @@ Use a Wayland session with Plasma, KWin and a systemd user manager. The tested s
 
 Download [Saiko-T1-Setup.sh](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh). Run it as your regular user from the download folder. For the extracted Desktop archive or source ZIP, use `bash install.sh` with the same options. Keep split archive parts and `SHA256SUMS` together.
 
+## Language
+
+Starting with 1.6.4, Saiko T1 uses Russian for Russian locales and English everywhere else. To update from an older Russian-only installer, download the latest installer and run it with `--update`. Sign out and back in to reload the widgets. The installer leaves your Plasma language settings unchanged.
+
 ## Prepare your system
 
 ### Arch Linux and CachyOS

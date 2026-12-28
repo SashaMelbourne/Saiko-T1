@@ -62,7 +62,7 @@ Window {
                 width: 34
                 height: 34
                 focusPolicy: Qt.NoFocus
-                Accessible.name: Qt.locale().name.startsWith("ru") ? "Закрыть" : "Close"
+                Accessible.name: Qt.locale().name.split("_")[0] === "ru" ? "Закрыть" : "Close"
                 onClicked: preview.close()
                 background: Rectangle {
                     radius: width / 2
@@ -109,7 +109,7 @@ Window {
         Text {
             anchors.centerIn: parent
             visible: preview.failure
-            text: Qt.locale().name.startsWith("ru") ? "Просмотр недоступен" : "Preview unavailable"
+            text: Qt.locale().name.split("_")[0] === "ru" ? "Просмотр недоступен" : "Preview unavailable"
             color: preview.ink
         }
     }
@@ -129,7 +129,7 @@ Window {
         id: textPreview
         Flickable {
             id: scroll
-            readonly property string info: !preview.truncated ? "" : Qt.locale().name.startsWith("ru")
+            readonly property string info: !preview.truncated ? "" : Qt.locale().name.split("_")[0] === "ru"
                 ? "Первые 256 КБ" : "First 256 KB"
             contentWidth: width
             contentHeight: body.implicitHeight

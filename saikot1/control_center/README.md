@@ -1,34 +1,36 @@
-# Центр управления Saiko T1
+# Saiko T1 Control Center
 
-Нажмите стрелку справа в верхней панели. Шестерёнка в заголовке открывает настройки Saiko T1.
+Click the arrow on the right of the top panel. The gear in the header opens Saiko T1 settings.
 
-* Нажмите значок Wi-Fi или Bluetooth, чтобы включить или выключить адаптер. Подпись открывает список сетей или устройств. Если на компьютере есть только Ethernet, раздел называется «Сеть».
-* «Режим» открывает список с описанием каждого варианта. Галочка отмечает выбор, подтверждённый службой Saiko T1. Сообщение об ошибке появится внизу. «Тема» сразу переключает светлое и тёмное оформление.
-* Наведите указатель на «Звук», чтобы увидеть текущий аудиовыход, или нажмите, чтобы выбрать другой. Кнопка динамика выключает звук, ползунок регулирует общую громкость от 0 до 100 %.
-* Для каждого экрана, доступного PowerDevil, появляется отдельный ползунок яркости. Если вместо полного имени видна короткая подпись, наведите на неё указатель, чтобы прочитать имя целиком. Если таких экранов нет, остаётся переход в настройки дисплеев.
-* «Диски» в нижнем ряду открывают штатный виджет «Диски и устройства».
-* «Буфер» открывает штатный Klipper с поиском и предпросмотром. Историю хранит только Klipper. Если история пуста или виджет отключён, центр сообщает об этом.
-* «Таймер» запускает отсчёт на 5, 15 или 25 минут. Нажмите оставшееся время, чтобы отменить или заменить таймер.
-* «Все значки» возвращает стандартную сетку Plasma. Нажмите кнопку с ползунками в её заголовке, чтобы вернуться в центр.
-* Колесо над мини-плеером или его раскрытой карточкой меняет громкость текущего проигрывателя MPRIS. Одно деление соответствует 4 %, мелкие шаги суммируются. Поддержка громкости зависит от проигрывателя. Общая громкость сохраняется.
+- Click the Wi-Fi or Bluetooth icon to toggle the adapter. Click its label to list networks or devices. On Ethernet-only systems the section is called **Network**.
+- **Mode** lists each option with a description. A check mark shows the selection confirmed by the Saiko T1 service. Errors appear at the bottom. **Theme** switches between Dark and Light immediately.
+- Hover over **Sound** to see the current audio output or click to choose another. The speaker button mutes audio. The slider controls system volume from 0 to 100%.
+- Each display available to PowerDevil gets a brightness slider. Hover over a shortened label to read the full name. If no displays are available, use the link to display settings.
+- **Disks** in the bottom row opens Plasma's **Disks and devices** widget.
+- **Clipboard** opens Klipper with search and previews. Only Klipper stores history. Control Center tells you if the history is empty or the widget is disabled.
+- **Timer** starts a countdown for 5, 15 or 25 minutes. Click the remaining time to cancel or replace the timer.
+- **All icons** returns to the standard Plasma grid. Click the sliders in its header to return to Control Center.
+- Scroll over the mini player or its expanded card to change the current MPRIS player's volume. Each wheel step changes it by 4%. Smaller steps accumulate. Volume support depends on the player. System volume stays unchanged.
 
-## Интеграция
+## Integration
 
-Обе темы используют один комплект файлов. Скрытый виджет `org.saiko.trayicons` должен находиться на одной верхней панели со штатным лотком `org.kde.plasma.systemtray` и `org.saiko.paneltype`. Последний задаёт высоту стандартного всплывающего окна через `PopupStyle.qml`. После загрузки устройств `CenterHost.qml` проверяет фактическую высоту открытого центра. При нехватке места на экране под полосу прокрутки отводится отдельное поле. При отключении центра, пропаже службы, несовместимой структуре окна или недоступных значках Saiko T1 продолжает работать штатная сетка. Для колеса нужен `org.saiko.player`.
+Both themes share one set of files. The hidden `org.saiko.trayicons` widget, the stock `org.kde.plasma.systemtray` and `org.saiko.paneltype` must share the same top panel. The last widget sets the standard popup height through `PopupStyle.qml`. After devices load, `CenterHost.qml` checks the actual height of the open center. It reserves a separate scrollbar gutter when space is limited.
 
-Сеансовая служба и интерфейс `org.saiko.T1`, объект `/SaikoT1`. Виджеты следят за строковым свойством `State` с JSON-полями `enabled`, `controlCenter`, `playerWheel`, `theme`, `mode`, `timerEnd`, `gameRequest`, `error`. Изменения приходят через `org.freedesktop.DBus.Properties.PropertiesChanged`. Запросы к службе идут асинхронно.
+The standard grid remains available if the center is disabled, the service disappears, the popup structure is incompatible or Saiko T1 icons are unavailable. Player volume scrolling requires `org.saiko.player`.
 
-| Метод | Аргумент |
+The session service and interface are both `org.saiko.T1` at `/SaikoT1`. Widgets watch the string property `State` with JSON fields `enabled`, `controlCenter`, `playerWheel`, `theme`, `mode`, `timerEnd`, `gameRequest` and `error`. Changes arrive through `org.freedesktop.DBus.Properties.PropertiesChanged`. Service requests are asynchronous.
+
+| Method | Argument |
 | --- | --- |
-| OpenSettings | Нет |
-| Theme | dark, light |
-| Mode | normal, game, focus, cinema, night |
-| Timer | Строка с числом секунд. Ноль отменяет таймер |
+| `OpenSettings` | None |
+| `Theme` | `dark`, `light` |
+| `Mode` | `normal`, `game`, `focus`, `cinema`, `night` |
+| `Timer` | Seconds as a string. Zero cancels the timer. |
 
-Интеграции звука, экрана, сети и Bluetooth загружаются отдельно через модули Plasma 6. При отсутствии модуля аппаратное управление недоступно, остаётся переход в соответствующий виджет или системные настройки KDE, если они установлены.
+Audio, display, networking and Bluetooth integrations load independently through Plasma 6 modules. If a module is missing, direct hardware control is unavailable. The center can still open the corresponding KDE widget or settings page when installed.
 
-## Проверка
+## Tests
 
-Запустите `saikot1/control_center/test.sh` из корня проекта. Понадобятся Qt 6 Quick Test, компоненты Plasma 6, Kirigami и dbus-run-session. Скрипт создаёт временный домашний каталог и отдельную шину D-Bus. В тесте используются подставные устройства, события колеса и нажатия кнопок.
+Run `saikot1/control_center/test.sh` from the project root. It requires Qt 6 Quick Test, Plasma 6 components, Kirigami and dbus-run-session. The script creates a temporary home directory and private D-Bus session. Tests simulate devices, scroll events and button presses.
 
-Перед выпуском дополнительно проверьте в отдельном сеансе Plasma обе темы при масштабе 125 %. Откройте лоток без службы, запустите службу, измените профиль и таймер, отключите и снова включите центр. Проверьте два выхода PipeWire, дисплеи с разными диапазонами яркости, переключение между Klipper, дисками и центром. Закройте меню, смените тему и повторите проверку.
+Before release, test both themes in a separate Plasma session at 125% scale. Open the tray without the service, start the service, change the profile and timer, then disable and re-enable Control Center. Try two PipeWire outputs, displays with different brightness ranges and switching between Klipper, disks and Control Center. Close the menu, change themes and repeat.

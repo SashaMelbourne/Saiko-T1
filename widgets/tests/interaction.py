@@ -49,6 +49,9 @@ Item {
 }'''
     if kind=='downloads':
         test=test.replace('TEST','''
+            const russian = Qt.locale().name.startsWith("ru_")
+            compare(widget.toolTipMainText, russian ? "Загрузки" : "Downloads")
+            compare(widget.sizeText(1536), russian ? "1,5 КБ" : "1.5 KB")
             compare(popup.item.paths.length,2)
             const icon=panel.item.children[0]
             const dims=()=>[icon.x,icon.y,icon.width,icon.height,icon.scale].join()
@@ -225,15 +228,16 @@ Item {
             tryCompare(transport.background.children[0], "opacity", 1)
             compare(surface.opacity, 1)
             compare(transport.hint, "")
-            compare(transport.Accessible.name, "Пауза")
-            compare(widget.toolTipMainText, "Пауза")
+            const russian = Qt.locale().name.startsWith("ru_")
+            compare(transport.Accessible.name, russian ? "Пауза" : "Pause")
+            compare(widget.toolTipMainText, russian ? "Пауза" : "Pause")
             compare(widget.toolTipSubText, "")
             mouseClick(transport, 14, 14)
             tryVerify(()=>!widget.playing,2000)
             wait(200)
             verify(widget.expanded)
             verify(widget.showPlayer)
-            compare(widget.toolTipMainText, "Продолжить")
+            compare(widget.toolTipMainText, russian ? "Продолжить" : "Resume")
             mouseMove(track, 12, 12)
             tryCompare(widget, "toolTipMainText", widget.title)
             console.log("expanded while paused",widget.expanded)

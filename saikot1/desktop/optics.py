@@ -7,6 +7,11 @@ import shlex
 import subprocess
 import tempfile
 
+if __package__:
+    from .engine import ui
+else:
+    from engine import ui
+
 EFFECT = "saikot1glass"
 SCRIPT = "saiko-t1-glass-discovery"
 KEY = "kwinrc/Plugins/saikot1glassEnabled"
@@ -56,7 +61,7 @@ def install_discovery(data):
             os.replace(stage/"sha256", root/"sha256")
         return True
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        print(f"Saiko T1 Glass will use the normal Qt path at next login. {error}")
+        print(ui(f"Saiko T1 Glass will use the normal Qt path at next login. {error}", f"При следующем входе Saiko T1 Glass будет использовать стандартный путь Qt. {error}"))
         return False
 
 
@@ -131,9 +136,9 @@ def install(home, data):
         includes.extend(Path(entry) for entry in os.environ.get(name, "").split(os.pathsep) if entry)
     if not any((d/"vulkan/vulkan_core.h").is_file() for d in includes):
         if managed(home, data):
-            print("Keeping the current Saiko T1 Glass build. Install vulkan-headers to rebuild.")
+            print(ui("Keeping the current Saiko T1 Glass build. Install vulkan-headers to rebuild.", "Сохранена текущая сборка Saiko T1 Glass. Для пересборки установите vulkan-headers."))
             return True
-        print("Saiko T1 Glass needs vulkan-headers. Keeping native KWin blur.")
+        print(ui("Saiko T1 Glass needs vulkan-headers. Keeping native KWin blur.", "Для Saiko T1 Glass нужен пакет vulkan-headers. Сохранено штатное размытие KWin."))
         return False
     try:
         from windows.corners.build import build_plugin
@@ -150,5 +155,5 @@ def install(home, data):
         os.replace(out.name, stamp)
         return True
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
-        print(f"Saiko T1 Glass unavailable. Check KWin and Vulkan headers. Keeping native blur. {error}")
+        print(ui(f"Saiko T1 Glass unavailable. Check KWin and Vulkan headers. Keeping native blur. {error}", f"Saiko T1 Glass недоступен. Проверьте заголовочные файлы KWin и Vulkan. Сохранено штатное размытие. {error}"))
         return False

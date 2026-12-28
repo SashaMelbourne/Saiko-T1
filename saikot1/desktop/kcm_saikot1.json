@@ -2,10 +2,12 @@
     "KPlugin": {
         "Icon": "org.saiko.T1Settings",
         "Name": "Saiko T1",
-        "Description": "Настройки Saiko T1 для рабочего стола и окон",
+        "Description": "Saiko T1 desktop and window settings",
+        "Description[ru]": "Настройки Saiko T1 для рабочего стола и окон",
         "License": "GPL-2.0-or-later"
     },
-    "X-KDE-Keywords": "Saiko T1,Saiko,T1,glass,панели,док,стекло,окна,оформление,режимы,игры",
+    "X-KDE-Keywords": "Saiko T1,Saiko,T1,glass,panels,dock,windows,appearance,modes,games",
+    "X-KDE-Keywords[ru]": "Saiko T1,Saiko,T1,glass,панели,док,стекло,окна,оформление,режимы,игры",
     "X-KDE-System-Settings-Parent-Category": "themes",
     "X-KDE-Weight": 12
 }

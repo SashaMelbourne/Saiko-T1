@@ -1,37 +1,35 @@
-# Проверка Saiko T1
+# Saiko T1 test reports
 
-[Панели и док, меню, окна и уведомления после повторной проверки стекла](glass-review/README.md)
+[Glass review for panels, dock, menus, windows and notifications](glass-review/README.md) · [Final checks for both palettes](polish/README.md) · [Installation and restore](polish/system/README.md)
 
-[Итоговая проверка обеих палитр](polish/README.md) · [Установка и возврат к прежней теме](polish/system/README.md)
+[Plasma widgets in both themes](widgets/README.md) · [Native screenshots by group](widgets/samples.md) · [Glass and contrast](glass.md)
 
-[Виджеты Plasma в обеих темах](widgets/README.md) · [Нативные снимки по группам](widgets/samples.md)
+These are historical results from the 1.4 follow-up checks on December 27, 2026 with Plasma 6.8.4 and Qt 6.12.1. Measurements use logical pixels unless specified. Open the [UI kit](../../Saiko-T1-UI-Kit.html) locally to explore the examples.
 
-[Стекло в обеих темах и проверка контраста](glass.md) дополняют результаты первоначальной проверки версии 1.4.
+| Area | Change | Verification |
+| --- | --- | --- |
+| Cachy footer | Each button has its own neutral background. Tabs have 13 px padding and actions have 7 px, with a 4 px gap. | Both tabs, three commands and the session menu fit at 125%. The automated test checks both edges of all six buttons, pointer exit and switching. |
+| Icons and text | The footer uses 19 px icons and 10 pt Inter Medium. The tray uses 22 px icons and 11 pt labels. Footer icons no longer snap to a smaller standard size. | The app grid stroke measured about 1.75 physical pixels and the vertical letter stroke 1.78–1.84. We checked seven tray rows. The longest label wraps to two lines. |
+| Glass and tooltips | Popups use `#191919` at 76% with a 16 px radius. Tooltips use `#282828` at 75% with a 14 px radius. Tray tooltips allow 264 px of text and three description lines. | [KWin at 125%](../kit/design-qa.md#glass-in-kwin) showed contrast of 8.6 to 1 for “72 %” on GreenFeathers and 5.0 to 1 on OrangeFeathers. Blur strength was 8 and saturation 100. |
+| Controls | Buttons, items and fields have an 8 px radius. A 16 × 16 checkbox keeps its 8 px radius when checked. The focus border stays `#828282`. | [Before](evidence/states-1.25.png) and [after](evidence/states-after-125.png). [Corner tests](../kit/controls.md) cover four scales. |
+| Dividers | Qt menus and Cachy use a 1 px line at 10.5% white. | At 100%, 125%, 150% and 200%, brightness increases in adjacent rows were [24], [24,5], [24,12] and [24,24] respectively. |
+| Tasks and meters | Only the dock hides the startup ring. Progress and the fallback background remain available. Volume and brightness use the accent for the filled area. | The [task render](evidence/progress-125.png) shows 0%, 50%, 100%, focus and hover. At 125% the widths were 0, 28 and 58 px. |
+| Lists, notifications and calendar | Rows and menus share fills. Widget backgrounds and opaque panels were updated. The panel editor has a [rail](evidence/rail-125.png) with an accent marker. | We tested native KSvg and ProgressBar at four scales. Calendar markers and the notification timer used simulated data. Unavailable components kept their default behavior. |
+| Title bar and Dolphin | [Aurorae v2](../windows/decoration.py) and [Saiko T1 Dark](../windows/widgets/style.cpp) use 68% opacity for title bars and panels. The top radius is 12 px. | Wayland tests at 125% covered switching from Breeze, file grid blur, scrollbar adaptation and saturation restore. [Screenshot](../kit/examples/dolphin-sunset.png). |
+| Menus and dialogs | Breeze uses 79% opacity for Qt menus. Theme menus have a 14 px radius. The KDE global theme selects the Saiko T1 style. | A test session covered the portal file picker, GTK 3 and 4 link colors, palette changes and rollback. See [windows](../kit/windows.md). |
+| Icons | The build converted 819 SVG paths. Nine already used fills. | GTK 3 tests covered 823 images under 2327 `*-symbolic` names at 16 and 24 px. No masks were empty. We also checked 55 previously missing names and four window actions at 16, 20, 24 and 32 px. |
+| Monitoring | Four metrics share the accent. The card uses the native background without an expansion strip. The build preserves the source and shared files. | We compared the packaged and installed files. Installation respects widgets the user has removed. |
+| Motion | `saikot1launcher` opens and closes Cachy in 165 and 125 ms. `saikot1minimize` minimizes and restores windows in 185 and 210 ms. | In [isolated KWin](../kit/motion.md), the bottom edge stayed fixed in 101 measurements. The original window overlapped the test dock by 52 px. The minimum gap reached 10 px on minimize and 14 px on restore. |
 
-27 декабря 2026 года. Plasma 6.8.4, Qt 6.12.1. Ниже зафиксирован повторный проход после исправлений. Внутренние размеры даны в логических пикселях. [UI kit](../../Saiko-T1-UI-Kit.html) открывается локально.
+## System limitations at the time of this test
 
-| Область | Изменение | Контроль |
-|---|---|---|
-| Нижний ряд Cachy | Вместо акцентной полосы отдельная нейтральная подложка каждой кнопки. Вкладки получили поля 13, действия 7, расстояние между действиями 4. | В открытом меню при 125% помещаются обе вкладки, три команды и меню сеанса. Автотест проходит левый и правый край всех шести кнопок, проверяет уход указателя и переключение. |
-| Вес значков и подписей | Внизу 19 px и Inter Medium 10 пт. В трее 22 px и 11 пт. Отключена привязка к меньшему стандартному размеру пиктограммы внизу меню. | На прямой грани сетки приложений измерено около 1,75 физического пикселя, у буквы «П» 1,78–1,84. Семь строк трея проверены в оболочке. Самая длинная подпись переносится на две строки. |
-| Стекло и подсказки | Фон всплывающей панели `#191919` при 76%, подсказки `#282828` при 75%. Радиусы 16 и 14. Для текста подсказки в трее доступно 264 пикселя по ширине и до трёх строк описания. | [В KWin при 125%](../kit/design-qa.md#стекло-в-kwin) контраст значения «72 %» составил 8,6 к 1 на GreenFeathers и 5,0 к 1 на OrangeFeathers. Сила размытия 8, насыщенность 100. |
-| Элементы управления | У кнопок, пунктов и полей радиус 8. Флажок 16 × 16 сохраняет внешний радиус 8 при выборе. Рамка фокуса сохраняет цвет `#828282`. | [Раньше](evidence/states-1.25.png) и [после](evidence/states-after-125.png). [Проверка скруглений](../kit/controls.md) охватывает четыре масштаба. |
-| Границы | Меню Qt и Cachy используют одну логическую единицу и 10,5% белого. | При 100, 125, 150 и 200% прибавки яркости соседних рядов у разделителя составили соответственно [24], [24,5], [24,12] и [24,24]. |
-| Задачи и шкалы | Круг запуска скрыт только в доке. Прогресс и резервный фон доступны. Активная часть шкал громкости и яркости использует акцент. | [Рендер задач](evidence/progress-125.png) показывает 0, 50, 100%, фокус и наведение. При 125% ширина заполнения 0, 28 и 58 px. |
-| Списки, уведомления, календарь | Единые заливки для строк и меню, обновлены фон виджетов и плотные панели. Редактор панелей получил [линейку](evidence/rail-125.png) с акцентным маркером. | Нативные KSvg и ProgressBar проверены на четырёх масштабах. Отметки календаря и таймер уведомления проверены на модели. Для недоступных компонентов сохранено штатное поведение. |
-| Заголовок и Dolphin | [Aurorae v2](../windows/decoration.py) и [Saiko T1 Dark](../windows/widgets/style.cpp) используют 68% для заголовка и панелей. Радиус верхних углов 12. | В Wayland при 125% проверены переключение Breeze → Saiko T1, размытие сетки, адаптация скроллбара и возврат насыщенности. [Снимок](../kit/examples/dolphin-sunset.png). |
-| Меню и диалоги | В Breeze для меню Qt задано 79%, радиус меню темы 14. Стиль Saiko T1 выбирается глобальной темой KDE. | В тестовой сессии проверены выбор файла через портал и цвета ссылок GTK 3 и 4, смена палитры и откат. См. [окна](../kit/windows.md). |
-| Значки | Преобразованы контуры 819 SVG. Девять уже использовали заливку. | В GTK 3 при 16 и 24 px проверено 823 рисунка с 2327 именами вида `*-symbolic`. Пустых масок нет. Все 55 ранее исчезавших имён и четыре оконных действия проверены отдельно при 16, 20, 24 и 32 px. |
-| Мониторинг | Общий акцент для четырёх показателей, штатный фон карточки, без полосы раскрытия. Сборка сохраняет исходник и общие файлы. | При упаковке сверены исходник и установленная копия. Удалённые пользователем виджеты не добавляются. |
-| Движение | `saikot1launcher` открывает и закрывает Cachy за 165 и 125 мс. `saikot1minimize` сворачивает и возвращает окно за 185 и 210 мс. | [В изолированном KWin](../kit/motion.md) нижняя кромка меню не сдвинулась в 101 замере. Раньше окно перекрывало заданный в тесте док на 52 пикселя. Теперь зазор при сворачивании минимум 10, при возврате 14. |
+- WindowHeapDelegate hardcodes the 6 px KWin overview frame. Alt+Tab and parts of the panel editor inherit the neutral selection.
+- Aurorae v2 draws system title bars with Breeze as a fallback. Applications control their own custom frames. SaikoT1 blurs main KDE windows with system frames. Dialogs and QML surfaces manage their own backgrounds.
+- Session startup used a custom splash. Login, lock and logout kept system layouts. Third-party applications had partial coverage. System Settings and Filelight kept Breeze after Union produced warnings.
+- We tested session menu actions without shutting down the computer. Some widget bindings depend on Plasma 6.8 internals.
 
-## Что ограничено системными компонентами
+## Original reports
 
-- Рамка обзора KWin в 6 px зашита в компонент WindowHeapDelegate. Alt+Tab и часть редактора панелей получают нейтральное выделение темы.
-- Aurorae v2 оформляет системные заголовки. Резервная рамка — Breeze. Приложения с собственным заголовком управляют его формой сами. Стиль SaikoT1 применяет размытие к основным окнам KDE с системной рамкой. Диалоги и поверхности QML управляют своим фоном отдельно.
-- При запуске сеанса используется своя заставка. Вход, блокировка и выход сохранили системные макеты. Внутренние элементы сторонних приложений не покрываются целиком. В «Параметрах системы» и Filelight оставлен Breeze из-за предупреждений при тестировании Union.
-- Действия меню сеанса проверялись без реального выключения компьютера. Часть привязок виджетов зависит от структуры Plasma 6.8.
+[Plasma shell](plasma.md) · [Windows](windows.md) · [Consistency](consistency.md)
 
-## Исходные отчёты
-
-[Оболочка](plasma.md) · [Окна](windows.md) · [Согласованность](consistency.md). Первоначальный эксперимент `check_segments.py` касался только прямых линий. В готовом наборе `design/masks.cpp` разворачивает также кривые, окружности и прямоугольники. Для пересборки самих значков из корневого проекта с `build.sh` требуется Qt 6.12 с заголовком `qguisvg_p.h`. Готовой теме этот заголовок не нужен.
+The initial `check_segments.py` experiment covered straight lines. The final `design/masks.cpp` also expands curves, circles and rectangles. Rebuilding the icons from the full source with `build.sh` requires Qt 6.12 and `qguisvg_p.h`. Installing the finished theme requires no private SVG header.

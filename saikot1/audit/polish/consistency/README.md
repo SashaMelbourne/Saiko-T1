@@ -1,52 +1,52 @@
-# Панели, трей и меню Cachy
+# Panels, system tray and Cachy menu
 
-Проверил обе палитры в двух изолированных сеансах Plasma 6 на виртуальном KWin, экран 1920 × 1080. Геометрия и реакции сняты с настоящих компонентов. Изменения находятся в [PopupStyle.qml](../../../../org.saiko.paneltype/contents/ui/PopupStyle.qml) и [его шаблоне](../../../../saikot1/templates/PopupStyle.qml.in). Размеры указаны в логических пикселях.
+Both themes ran in separate Plasma 6 sessions on virtual KWin at 1920 × 1080. The tests measured geometry and behavior on real components. Changes are in [PopupStyle.qml](../../../../org.saiko.paneltype/contents/ui/PopupStyle.qml) and [its template](../../../../saikot1/templates/PopupStyle.qml.in). Dimensions use logical pixels.
 
-## Верхняя панель
+## Top panel
 
-У значка уведомлений открытая карточка давала подложку 44 × 36, выходившую за скругление. Теперь на стандартной панели высотой 36 подложка 28 × 28, по 4 сверху и снизу. Как у часов, погоды и мини-плеера, используется `widgets/button`. Фон появляется при наведении и сохраняется, пока карточка открыта. Значок остаётся 22 × 22, область ввода ячейки 30 × 22. Стрелка по-прежнему поворачивается.
+Opening Notifications used to produce a 44 × 36 highlight that extended past the rounded edge. On the standard 36 px panel it now measures 28 × 28, leaving 4 px above and below. As with the clock, weather and mini player, the highlight uses `widgets/button`. It appears on hover and stays while the popup is open. The icon remains 22 × 22, its cell accepts input over 30 × 22 and the arrow still rotates.
 
-В обоих сравнениях слева прежнее состояние, справа результат. Вверху Dark, внизу Light.
+The comparisons show the original on the left and the result on the right, with Dark above Light.
 
-![Открытые уведомления в трее](tray.png)
+![Open notifications in the tray](tray.png)
 
-Для Light над чёрным фоном дополнительный эффект Plasma при наведении осветлял штрихи с #202020 до #555555. В открытом буфере обмена это давало контраст 2,96. При сохранении обычного цвета на наведении получилось **6,46**. В Dark над белым фоном осталось 4,60. Состояние заглушенного звука, раскладка и пиктограммы приложений сохранены. Поправка цвета исключает выключенные значки, раскладку, индикаторы внимания и наложенные значки.
+In Light over black, Plasma's extra hover effect lightened the icon strokes from #202020 to #555555. With Clipboard open, that produced a contrast ratio of 2.96. Keeping the normal color on hover raised it to **6.46**. Dark over white retained 4.60. The muted audio state, keyboard layout indicator and app icons were preserved. The color adjustment skips disabled icons, keyboard layouts, attention indicators and overlay icons.
 
 ## Kickoff
 
-При создании бокового списка старые привязки Plasma успевали вернуть подсветке категорий 60% интенсивности. Теперь привязки включаются после инициализации списка. При наведении на приложение обе строки используют один и тот же `widgets/viewitem` с полной интенсивностью. Ширина колонки 274, поля теперь 12 и 12, прежде 10 и 12. При переходе фокуса в поиск штатная подсветка списка результатов по-прежнему приглушается.
+While the sidebar initialized, Plasma's original bindings reset the category highlight to 60% intensity. The new bindings take effect after list initialization. Hovering over an application now gives both rows the same full-intensity `widgets/viewitem`. The 274 px column has 12 px margins on both sides, previously 10 and 12. Focusing search still dims the results list highlight as Plasma normally does.
 
-![Выделение категории и строки приложения](launcher.png)
+![Category and application row highlights](launcher.png)
 
-В пустой выдаче вместо пустого квадрата 96 × 96 теперь лупа `edit-find-symbolic` 48 × 48. Проверяются область поиска, нулевое количество строк и исходный символ `edit-none`. Текст и положение сообщения остаются штатными. При изменении структуры Plasma сохраняется исходное оформление.
+For empty results, a 48 × 48 `edit-find-symbolic` magnifier replaces a blank 96 × 96 square. The change checks the search area, zero row count and original `edit-none` symbol. The message keeps its stock text and position. If the Plasma structure changes, the original appearance is preserved.
 
-![Пустая выдача поиска в Dark и Light](empty.png)
+![Empty search results in Dark and Light](empty.png)
 
-### Ширина меню при крупном тексте
+### Menu width with large text
 
-При 960 × 540 и Inter 12 pt прежний минимум 590 оставлял окно шириной 656. Подсказка в строке поиска обрывалась, три действия скрывались под «Управление сеансами». Без PopupStyle те же настройки давали окно 745 и все три кнопки. Теперь для увеличенного шрифта тема учитывает естественную ширину меню и свободное место на экране.
+At 960 × 540 and Inter 12 pt, the previous 590 px minimum kept the window at 656 px. That truncated the search hint and grouped three actions under Session Management. Without PopupStyle the same settings produced a 745 px window with all three buttons visible. For larger text the theme now accounts for the menu's natural width and the available screen space.
 
-Слева и справа фрагменты верхней и нижней строк до и после изменения. Вверху Dark, внизу Light.
+The crops show the top and bottom rows before and after the change, with Dark above Light.
 
-![Поиск и управление сеансами при 960 × 540](fit.png)
+![Search and session controls at 960 × 540](fit.png)
 
-| Экран | Inter | Ширина окна | Результат с тремя действиями |
-| --- | --- | --- | --- |
-| 1536 × 864 | 10 pt | 656 | Сохранилась обычная ширина |
-| 1536 × 864 и 960 × 540 | 12 pt | 763 | Полная подсказка поиска и три кнопки |
-| 768 × 432 | 12 pt | 744 | Все три кнопки, по краям 11 и 13 |
-| 640 × 360 и 600 × 338 | 12 pt | 608 и 570 | Строка поиска сокращается. Подпись «Управление сеансами» видна полностью |
+| Display | Inter | Window width | Result with three actions |
+|---|---|---|---|
+| 1536 × 864 | 10 pt | 656 | Standard width retained |
+| 1536 × 864 and 960 × 540 | 12 pt | 763 | Full search hint and three buttons |
+| 768 × 432 | 12 pt | 744 | Three buttons with outer gaps of 11 and 13 |
+| 640 × 360 and 600 × 338 | 12 pt | 608 and 570 | Search hint shortens. Session Management remains fully visible. |
 
-В [36 замерах](fit.csv) учтены обе палитры, ручные размеры, Noto Sans 12 pt и DejaVu Sans 14 pt. Внутренние размеры 762 × 573 и 672 × 573 при явной настройке сохраняются, к каждому измерению окна добавляется 20 px рамки. После поиска Dolphin, пустой выдачи, очистки и повторного открытия ширина в обеих темах осталась 763.
+The [36 measurements](fit.csv) cover both themes, manual sizes, Noto Sans 12 pt and DejaVu Sans 14 pt. Explicit content sizes of 762 × 573 and 672 × 573 were preserved, with 20 px of frame added to each window dimension. After searching for Dolphin, producing empty results, clearing the search and reopening, both themes kept the width at 763.
 
-При добавлении четвёртого действия «Гибернация» Plasma группирует действия даже в окне 840 px. Это воспроизвелось и без PopupStyle. Последние категории доступны прокруткой. В лотке с двенадцатью дополнительными значками длинные русские подписи в обоих вариантах занимают до двух строк и заканчиваются многоточием.
+Adding Hibernate as a fourth action caused Plasma to group the buttons even at 840 px, including without PopupStyle. Scrolling still reaches the final categories. In a tray with twelve extra icons, long Russian labels use up to two lines and end in an ellipsis in both themes.
 
-## Контрольные прогоны
+## Additional checks
 
-* При 125% проверены [переходы стрелками и Tab](keys.png), ввод с клавиатуры, [возвращение Dolphin](search.png), повторная пустая выдача, очистка и Escape. Только для воспроизведения пустого списка в тестовом профиле выключена строка веб-поиска KRunner. [QtTest нижней строки](../../../../saikot1/tst_footer.qml) прошёл для обеих тем.
-* В [серии при 125%](items.png) проверены ru → us → ru, стрелка, скрытая сетка, удаление и повторное добавление тестового значка. В [серии при 150%](movement.png) указатель проходит через весь ряд до стрелки и обратно. При удалении значка под указателем окно панели сужается с 330 до 300, при возврате восстанавливает 330. На многострочной и вертикальной панелях новый слой отсутствует. Обычный и скрытый значки при клике вызвали тестовые обработчики.
-* Для верхней панели сохранены подписи Inter и табличные цифры Noto Sans. В списке приложений при системном Inter 10 pt основной текст 13 px обычного начертания, в нижней строке 13 px средней насыщенности. Значки категорий 22 px, в нижней строке 19 px. Эти размеры и отступы соседних элементов не менялись.
+- At 125%, the tests covered [arrow keys and Tab](keys.png), typing, [finding Dolphin again](search.png), repeated empty results, clearing search and Escape. The test profile disabled KRunner's web search row only to reproduce empty results. The [footer QtTest](../../../../saikot1/tst_footer.qml) passed for both themes.
+- The [125% sequence](items.png) covered switching ru → us → ru, the arrow, hidden icon grid and removing and restoring a test icon. The [150% sequence](movement.png) moved the pointer across the entire row to the arrow and back. Removing the hovered icon reduced panel width from 330 to 300. Restoring it returned the width to 330. Multi-row and vertical panels omit the new layer. Clicking regular and hidden icons triggered the test handlers.
+- Top panel labels kept Inter and tabular digits kept Noto Sans. With system Inter at 10 pt, the app list used regular 13 px text and the bottom row used medium 13 px text. Category icons stayed at 22 px and bottom-row icons at 19 px. Neighboring margins stayed unchanged.
 
-[38 замеров геометрии](geometry.csv) · [66 состояний трея](sni.csv) · [20 замеров контраста](contrast.csv)
+[38 geometry measurements](geometry.csv) · [66 tray states](sni.csv) · [20 contrast measurements](contrast.csv)
 
-Контраст рассчитан по относительной яркости пикселей верхней половины значка и локальной подложки при 150%. Колонка `native-active` показывает дополнительное осветление Plasma при уже исправленной геометрии. Для исключения курсора бралась область над его остриём. Эта выборка относится к проверенным фонам и значкам. У сторонних приложений свои полноцветные рисунки и реакции. Для испытания использованы заглушки SNI, отдельные D-Bus и Wayland, без действий в рабочем профиле.
+At 150%, contrast was calculated from the relative luminance of the upper half of the icon and the local background. The `native-active` column records Plasma's extra lightening after the geometry fix. Sampling above the pointer tip excluded the cursor. Results apply to the tested backgrounds and icons. Third-party apps may provide their own full-color artwork and hover behavior. The tests used mock SNI items, private D-Bus and Wayland sessions and left the active profile untouched.

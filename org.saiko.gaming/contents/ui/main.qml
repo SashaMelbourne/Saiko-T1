@@ -6,6 +6,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import "SaikoT1" as P
+import "SaikoT1/Language.js" as Lang
 
 PlasmoidItem {
     id: root
@@ -25,11 +26,11 @@ PlasmoidItem {
         heading: root.toolTipMainText
         detail: root.toolTipSubText
     }
-    toolTipMainText: session.busy ? "Переключение…" :
-        session.active ? "Игровой режим включён" : "Игровой режим"
+    toolTipMainText: session.busy ? Lang.pick("Переключение…", "Switching…") :
+        session.active ? Lang.pick("Игровой режим включён", "Game Mode is on") : Lang.pick("Игровой режим", "Game Mode")
     toolTipSubText: session.problem || (session.active ?
-        (session.gpuStatus ? session.gpuStatus + "\n" : "") + "Нажми, чтобы вернуть настройки" :
-        "Производительный профиль, без всплывающих уведомлений и автоматического сна")
+        (session.gpuStatus ? session.gpuStatus + "\n" : "") + Lang.pick("Нажми, чтобы вернуть настройки", "Click to restore your settings") :
+        Lang.pick("Производительный профиль, без всплывающих уведомлений и автоматического сна", "Performance profile with notifications and automatic sleep disabled"))
     GameSession {
         id: session
         settings: root.Plasmoid.configuration

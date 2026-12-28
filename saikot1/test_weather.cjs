@@ -3,8 +3,29 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const ui = path.join(__dirname, "../org.saiko.weather/contents/ui/Weather");
-const api = {};
-vm.runInNewContext(fs.readFileSync(path.join(ui,"Forecast.js"),"utf8"),api);
+// Node does not understand QML .pragma / .import directives. Supply the
+// same JS helper with a deterministic QLocale for each test.
+function forecast(locale) {
+    const Lang = {Qt: {locale: (name = locale) => ({name})}};
+    const helper = fs.readFileSync(path.join(ui, "../Language.js"), "utf8");
+    vm.runInNewContext(helper.replace(/^\.pragma library/, ""), Lang);
+    const api = {Lang};
+    const source = fs.readFileSync(path.join(ui, "Forecast.js"), "utf8");
+    vm.runInNewContext(source.replace(/^\.import .* as Lang/, ""), api);
+    return api;
+}
+const api = forecast("ru_RU");
+for (const locale of ["ru_RU", "ru_KZ", "en_US", "de_DE", "C"]) {
+    const w = forecast(locale);
+    const russian = locale.startsWith("ru_");
+    const report = w.parse({current: {temperature_2m: 0, weather_code: 3, wind_speed_10m: 2.5},
+                            daily: {time: ["2026-12-27"]}});
+    assert.equal(report.days[0].label, russian ? "Вс" : "Sun");
+    assert.equal(report.condition.text, russian ? "Пасмурно" : "Overcast");
+    assert.equal(report.wind, russian ? "2,5 м/с" : "2.5 m/s");
+    assert.equal(w.wind(45), russian ? "СВ" : "NE");
+    assert.equal(new URL(w.citiesUrl("a&b")).searchParams.get("language"), russian ? "ru" : "en");
+}
 for (const code of [0,1,2,3,45,48,51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99]) {
     for (const isDay of [0,1]) {
         const {icon,text} = api.condition(code,isDay);

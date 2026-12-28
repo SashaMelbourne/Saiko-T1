@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """KRunner activation for the installed, source-independent profile worker."""
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -35,7 +36,11 @@ def sync(data, config, enabled):
     qml, drop, contents = paths(data, config)
     managed = owned(drop, contents)
     if not managed and (drop.exists() or drop.is_symlink()):
-        print(f"Keeping custom KRunner override: {drop}", file=sys.stderr)
+        # This worker also runs independently of the desktop settings service.
+        locale = os.getenv("LC_ALL") or os.getenv("LC_MESSAGES") or os.getenv("LANG") or "C"
+        message = ("Пользовательские настройки KRunner сохранены"
+                   if re.match(r"^ru(?:[_.@-]|$)", locale, re.I) else "Keeping custom KRunner override")
+        print(f"{message}: {drop}", file=sys.stderr)
         return
     ready = not qml.is_symlink() and (qml / ".saikot1").is_file()
     wanted = enabled and ready

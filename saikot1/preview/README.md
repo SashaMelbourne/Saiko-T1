@@ -1,24 +1,24 @@
-# Быстрый просмотр в Dolphin
+# Quick Look in Dolphin
 
-Выделите один локальный файл и нажмите пробел. Повторный пробел или Esc закрывает просмотр. Настройка `quickLook` в `saiko-t1/desktop.json` действует со следующего нажатия. По умолчанию просмотр включён для обеих палитр Saiko T1.
+Select one local file and press **Space**. Press **Space** again or **Esc** to close the preview. The `quickLook` setting in `saiko-t1/desktop.json` takes effect on the next keypress. Both Saiko T1 palettes enable it by default.
 
-| Файл | Управление |
+| File | Controls |
 | --- | --- |
-| JPEG, PNG, GIF, WebP, TIFF, BMP, AVIF | Масштаб под размер экрана с сохранением пропорций. GIF показывает первый кадр. Поддержка форматов зависит от модулей Qt. |
-| MP4, MOV, WebM, MKV, AVI | Тихое воспроизведение. Щелчок ставит на паузу и возобновляет просмотр. Стрелки вправо и влево перематывают на пять секунд. |
-| PDF | Стрелки или Page Up и Page Down перелистывают страницы. |
-| Текст UTF-8 | Колесо и Page Up или Page Down. Отображаются первые 256 КБ без интерпретации разметки. |
+| JPEG, PNG, GIF, WebP, TIFF, BMP, AVIF | Images fit the screen and keep their aspect ratio. GIF previews show the first frame. Format support depends on Qt plugins. |
+| MP4, MOV, WebM, MKV, AVI | Videos play muted. Click to pause or resume. Use the left and right arrow keys to seek by five seconds. |
+| PDF | Use the arrow keys or Page Up and Page Down to turn pages. |
+| UTF-8 text | Scroll with the wheel or Page Up and Page Down. The viewer shows the first 256 KB as plain text. |
 
-Папки, символические ссылки, удалённые URL, групповой выбор, поиск при вводе и редактирование имени сохраняют штатное поведение Dolphin. Предпросмотр применяется к обычному DolphinView. Другие представления, например режим колонок, управляют пробелом самостоятельно.
+Dolphin keeps its default behavior for folders, symbolic links, remote URLs, multiple selections, type-ahead search and renaming. Quick Look applies to the standard DolphinView. Other views, such as column view, handle Space themselves.
 
-## Как устроено
+## How it works
 
-`preview.install(DATA)` собирает локальный модуль и отдельное приложение в `saiko-t1/preview` внутри каталога данных. Нужны компилятор C++20, pkg-config, Qt6Quick, Qt6Widgets, KF6WindowSystem и заголовки KF6 KIO. Для документов нужен модуль QtQuick.Pdf, для видео QtMultimedia, для изображений соответствующие плагины Qt. Интерфейс использует Kirigami.
+`preview.install(DATA)` builds a local plugin and standalone viewer under `saiko-t1/preview` in the data directory. It requires a C++20 compiler, pkg-config, Qt6Quick, Qt6Widgets, KF6WindowSystem and KF6 KIO headers. Documents require QtQuick.Pdf, videos require QtMultimedia and images require the corresponding Qt plugins. The interface uses Kirigami.
 
-Стиль Saiko T1 проверяет фокус файлового списка, клавишу и предпочтения. Только в Dolphin загружается мост к уже открытой `libdolphinprivate.so.6`. Он читает выбор через `DolphinView::selectedItems()` и проверяет `handleSpaceAsNormalKey()`. Эти экспорты относятся к частному ABI Dolphin. Если библиотека или методы отсутствуют, клавишу получает Dolphin. После обновления Dolphin с изменением ABI может потребоваться обновление моста.
+The Saiko T1 style checks file list focus, the key and your preferences. Only Dolphin loads the bridge to the already loaded `libdolphinprivate.so.6`. The bridge reads the selection through `DolphinView::selectedItems()` and checks `handleSpaceAsNormalKey()`. These exports belong to Dolphin's private ABI. If the library or methods are missing, Dolphin handles the key. An ABI change in a Dolphin update may require a bridge update.
 
-Выбранный путь передаётся дочернему процессу одним аргументом. Буфер обмена, команды оболочки и глобальные горячие клавиши не используются. Просмотрщик повторно проверяет тип файла и локальный путь. Декодирование медиа выполняется вне процесса Dolphin.
+The selected path goes to a child process as a single argument. This uses no clipboard, shell commands or global shortcuts. The viewer validates the file type and local path again. Media decoding runs outside Dolphin.
 
-## Проверка
+## Tests
 
-`python3 -B saikot1/preview/test_preview.py` собирает модуль во временном каталоге и запускает приложение с заэкранным выводом. В тесте видео используется ffmpeg. В отдельном сеансе KWin также проверяйте пробел с одиночным выбором, его работу после выключения настройки, открытие папки и закрытие окна обеими клавишами.
+`python3 -B saikot1/preview/test_preview.py` builds the plugin in a temporary directory and runs the viewer offscreen. The video test uses ffmpeg. In a separate KWin session, also test Space with a single selection, behavior after disabling the setting, opening a folder and closing the viewer with each key.

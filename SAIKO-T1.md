@@ -1,106 +1,120 @@
-# Saiko T1 для Plasma 6
+# Saiko T1 for Plasma 6
 
-[Последняя проверка обеих тем](saikot1/audit/polish/README.md) · [Все проверки интерфейса](saikot1/audit/README.md)
+[Latest review of both themes](saikot1/audit/polish/README.md) · [All interface checks](saikot1/audit/README.md)
 
-[Интерактивный UI kit](Saiko-T1-UI-Kit.html) · [Правила для разработчиков](saikot1/kit/README.md) · [Анимации](saikot1/kit/motion.md)
+[Interactive UI kit](Saiko-T1-UI-Kit.html) · [Developer guide](saikot1/kit/README.md) · [Motion](saikot1/kit/motion.md)
 
-## Два варианта
+## Two themes
 
-Установщик добавляет **Saiko T1 Dark** и **Saiko T1 Light**. При обновлении с прежней версии сохраняются идентификаторы тем и настройки. В именах некоторых каталогов по-прежнему встречается `saikot1`. Установщик сохраняет текущую тему до вашего выбора. В «Оформлении рабочей среды» можно переключать их вместе с оформлением окон, палитрой, стилем приложений и значками. Обои сохраняются. У пакетов с парой изображений светлая тема сначала ищет `contents/images`, тёмная — `contents/images_dark`. Если доступен только один вариант, обе используют его.
+The installer adds **Saiko T1 Dark** and **Saiko T1 Light**. Updates keep the theme IDs and your settings. Some directories use the name `saikot1`. Your current theme stays active until you choose another. In **System Settings → Global Theme**, you can switch window decorations, colors, application style and icons together.
 
-[Настройки Saiko T1 в KDE](saikot1/audit/settings/README.md) · [Оптическое стекло и производительность](saikot1/optics/README.md) · [Светлая тема](saikot1/audit/settings/app-light.png) · [Тёмная тема](saikot1/audit/settings/app-dark.png)
+Your wallpaper stays in place. For wallpaper packs with paired images, Light looks in `contents/images` first and Dark looks in `contents/images_dark` first. Both use the same image if only one is available.
 
-[Настройки виджета в тёмной теме](saikot1/kit/examples/widget-settings.png) · [в светлой теме](saikot1/kit/examples/widget-light.png) · [раскрытый список](saikot1/kit/examples/widget-dropdown.png) · [проверка покрытия стеклом](saikot1/audit/glass.md)
+[Saiko T1 settings in KDE](saikot1/audit/settings/README.md) · [Optical glass and performance](saikot1/optics/README.md) · [Light](saikot1/audit/settings/app-light.png) · [Dark](saikot1/audit/settings/app-dark.png)
 
-[Светлая палитра](saikot1/light/tokens.json) задаёт основу окна `#F5F5F5` при 72%, панель при 64% и док при 61%, текст `#202020`. Кнопки, списки и системные значки используют цвета активной схемы. Знак Cachy на светлом доке одноцветный, буква и точки следуют акценту обоев. Акценты ссылок и индикаторов зависят от обоев, у светлой темы нейтральные серебристые папки, у тёмной графитовые.
+[Widget settings in Dark](saikot1/kit/examples/widget-settings.png) · [Widget settings in Light](saikot1/kit/examples/widget-light.png) · [Open dropdown](saikot1/kit/examples/widget-dropdown.png) · [Glass coverage](saikot1/audit/glass.md)
 
-В двух вариантах темы файловые диалоги, настройки программ и типовые страницы «Параметров системы» получают общее стекло через один стиль Qt. В [отчёте](saikot1/audit/glass.md) собраны снимки и замеры контраста.
+The [Light palette](saikot1/light/tokens.json) defines a `#F5F5F5` window base at 72% opacity, panels at 64%, the dock at 61% and text in `#202020`. Buttons, lists and system icons follow the active color scheme. The Cachy logo on the light dock uses one wallpaper accent for its letter and dots. Links and indicators also follow the accent. Light uses neutral silver folders and Dark uses graphite.
 
-## Как устроена тема
+Both themes use the same Qt style for glass in file dialogs, application preferences and standard System Settings pages. See the [screenshots and contrast measurements](saikot1/audit/glass.md).
 
-В файле [saikot1/tokens.json](saikot1/tokens.json) собраны цвета, уровни прозрачности, размеры, шрифты и параметры окон. Файлы в [saikot1/templates](saikot1/templates) служат исходниками. Сборка обновляет SVG, QML, палитру KDE, стиль Union и пакет глобальной темы.
+## Theme structure
 
-| Элемент | Правило |
+[saikot1/tokens.json](saikot1/tokens.json) defines colors, opacity, dimensions, fonts and window parameters. The build uses [templates](saikot1/templates) to update SVG, QML, the KDE color scheme, the Union style and the global theme package.
+
+| Component | Behavior |
 | --- | --- |
-| Док и верхние панели | Нейтральная подложка, мягкий переход сверху, ровный нижний край. Насыщенность размытия KWin составляет 18–100% в Dark и 46–100% в Light. |
-| Запуск из дока | Помощник DockStartup скрывает круг запуска поверх значка. Счётчики и индикаторы в других элементах сохраняются. |
-| Выделение в Plasma | Белый с прозрачностью, без цветной обводки. Непрозрачность при наведении 8,5%, при выборе 13,5%. |
-| Обводка кнопок и полей | Один логический пиксель. Обычная граница #383838, наведение #505050, фокус #828282. Более яркая линия заменяет предыдущую. |
-| Меню | Отдельный фон для Plasma и Qt. В оболочке и поддерживаемых приложениях за контекстные меню отвечает Union. Меню запуска сохраняет штатные поиск, категории и избранное. |
-| Категории Cachy | При наведении и выборе подсветка занимает ширину колонки с отступами по 12 px с обеих сторон. Нажимать можно на всю строку. Разделитель занимает один логический пиксель с учётом дробной части масштаба. |
-| Показания | Noto Sans Medium с одинаковой шириной цифр, фиксированные поля температур. Подписи Inter. |
-| Окна | Заголовок Aurorae и панели Qt используют #202020 при 68%. Над стеклом поля и сетка файлов получают собственные полупрозрачные слои. |
-| Значки | Saiko T1 Dark и Light. В каждой версии 863 цветных значка, включая 54 рисунка для каталога виджетов, 2 117 контурных рисунков, 25 дополнительных версий для 16 пикселей и индикатор загрузки. Для монохромных значков при экспорте формируются замкнутые контуры с заливкой, чтобы GTK правильно строил маски. |
+| Dock and top panels | A neutral base with a soft transition at the top and a level lower edge. KWin blur saturation ranges from 18–100% in Dark and 46–100% in Light. |
+| Launching from the dock | DockStartup hides the startup ring over the icon. Other counters and indicators stay visible. |
+| Plasma highlights | Translucent white with no colored outline. Opacity is 8.5% on hover and 13.5% for selection. |
+| Buttons and fields | One logical pixel for the border. Normal `#383838`, hover `#505050`, focus `#828282`. A brighter line replaces the previous line. |
+| Menus | Separate backgrounds for Plasma and Qt. Union handles context menus in the shell and supported applications where available. The launcher retains native search, categories and favorites. |
+| Cachy categories | Hover and selection highlights fill the column with 12 px insets on both sides. The whole row is clickable. The divider takes one logical pixel even at fractional scales. |
+| Readouts | Noto Sans Medium with tabular digits, fixed-width temperature fields and Inter labels. |
+| Windows | The Aurorae title bar and Qt panels use `#202020` at 68% in Dark. Fields and the file grid have their own translucent layers above the glass. |
+| Icons | Each of Saiko T1 Dark and Light contains 863 color icons including 54 widget catalog illustrations, 2,117 outline drawings, 25 additional 16 px variants and a loading indicator. Monochrome icons export as closed, filled paths so GTK can generate masks correctly. |
 
-## Кнопка меню
+## Launcher button
 
-В настройках кнопки доступны `cachyos`, `start-here-kde` (знак Plasma), `archlinux`, `fedora` и `debian`. Все пять знаков поддерживают автоцвет. При выборе файла по абсолютному пути Plasma загружает его напрямую, поэтому для автоцвета выбери значок из темы.
+The button settings offer `cachyos`, `start-here-kde` (Plasma), `archlinux`, `fedora` and `debian`. All five support automatic coloring. Choose an icon from the theme to use this feature. Plasma loads absolute file paths directly.
 
-## Цвет обоев
+## Wallpaper and accents
 
-[Сравнение дока в KWin](saikot1/audit/panels/README.md) · [Контраст текста](saikot1/audit/controls/README.md)
+[Dock comparison in KWin](saikot1/audit/panels/README.md) · [Text contrast](saikot1/audit/controls/README.md)
 
-Верхний и нижний края обоев делятся на левую, центральную и правую области. На светлом участке Light сильнее пропускает фон. В Dark поверх яркой подложки появляется дополнительное нейтральное затемнение. Расчёт выполняется при смене обоев. Блик под указателем обновляется только при движении и затухании. Полосы, окна и указатель не попадают в анализ изображения. Приоритет имеет выбранная пользователем непрозрачность панели.
+The theme samples the left, center and right sections of the top and bottom wallpaper edges. Light lets more of a bright background through. Dark reduces brightness over bright areas. These calculations run when the wallpaper changes. The pointer highlight updates only during movement and fade-out. Image analysis excludes panels, windows and the pointer. Your panel opacity setting takes precedence.
 
-Цвет акцента и насыщенность размытия рассчитываются независимо. Для второго параметра берётся усреднённое изображение 20 × 12. У насыщенных светлых обоев доля цвета в стекле снижается. На основном экране образцы OrangeFeathers и PurpleFeathers дают 20% и 88% соответственно. Параметр KWin общий для всех мониторов и всех поверхностей с размытием. Сами обои не изменяются.
+Accent color and blur saturation are separate calculations. Saturation uses an averaged 20 × 12 image. Bright, saturated wallpapers reduce saturation through glass. On the primary display, OrangeFeathers and PurpleFeathers produced 20% and 88% respectively. KWin uses one setting across all screens and blurred surfaces. The wallpaper file stays unchanged.
 
-Служба пользователя реагирует на изменение настроек Plasma через systemd.path и запускает короткую задачу. Она берёт локальные обои экрана 0, группирует пиксели по тону и учитывает площадь и насыщенность видимого цвета. Для строк и маленьких индикаторов подбирается контрастный вариант, для цветных деталей значков — отдельный оттенок. Цвет применяется к индикаторам и переключателям темы, точке у часов и ссылкам KDE. Ссылки Breeze GTK 3 и 4 и графики мониторинга получают тот же цвет, что и ссылки KDE. Для активных маркеров используется более насыщенный вариант акцента. Цвета фона, выделения, предупреждений и логотипы остаются независимыми. На серых обоях используется запасной бирюзовый. Для «Алого ветра · Порыв» служба берёт дневной или ночной кадр установленного пакета. Для локальных видео без кадра нужен FFmpeg. Если плагин не отдаёт локальный файл, используется базовый акцент.
+A user `systemd.path` unit watches Plasma settings and triggers a short task. It groups pixels in the local wallpaper on screen 0 by hue, weighting visible colors by area and saturation. It selects a high-contrast accent for text and small indicators and a separate shade for icon details. The accent applies to theme indicators and switches, the dot by the clock and KDE links. Breeze GTK 3 and 4 links and monitoring charts match KDE links. Active markers use a more saturated accent. Backgrounds, selections, warnings and brand colors remain independent.
 
-В Saiko T1 Dark матовый графит получает 18% оттенка обоев. Это работает на 237 значках приложений, папок, категорий, устройств и файлов, а также на 66 иллюстрациях в каталоге виджетов. На нейтральных обоях возвращается исходный графит. Логотип CachyOS, плавник Dolphin, регуляторы и индикаторы сохраняют отдельный акцент. У небольших отметок в трее остаётся примесь акцента в 5%. Фирменные цвета приложений, игровые обложки, цветные метки папок и форматов сохраняются.
+Gray wallpapers use a fallback teal. For the *Scarlet Wind · Gust* wallpaper, the service uses the daytime or nighttime frame in the installed pack. Local videos without a still frame require FFmpeg. Wallpaper plugins that provide no local file use the base accent.
 
-В Saiko T1 Light акцент меняется у 62 значков, включая знак CachyOS целиком, силуэт дельфина на папке Dolphin и регуляторы. Серебристые папки, бумага, цветные метки форматов и фирменные цвета других логотипов сохраняются. Автоцвет работает, когда у схемы цветов, темы Plasma и значков выбрана одна версия Saiko T1.
+- **Saiko T1 Dark** blends 18% of the wallpaper hue into matte graphite on 237 application, folder, category, device and file icons and 66 widget catalog illustrations. Neutral wallpapers restore the original graphite. The CachyOS logo, Dolphin fin, controls and indicators keep a separate accent. Small tray marks use a 5% accent blend. Application branding, game covers, folder labels and file format colors stay intact.
+- **Saiko T1 Light** adjusts the accent on 62 icons including the entire CachyOS logo, the dolphin silhouette on the Dolphin folder and controls. Silver folders, paper, format labels and other brand colors stay intact. For automatic coloring, match the Saiko T1 variant across the color scheme, Plasma style and icons.
+- **Saiko Liquid Glass** is a separate icon set compatible with both schemes. Select it under **Icons** after applying Dark or Light. The wallpaper hue affects 128 glass icon surfaces including application backplates, categories, devices, neutral documents and widget illustrations. In Dark, the icons show a local highlight. In Light, the light panel shows through. Folders and system locations keep their matte relief. Application branding and format labels keep their colors.
 
-Отдельный набор значков **Saiko Liquid Glass** совместим с обеими схемами Saiko T1. Выберите его в разделе «Значки» после применения Dark или Light. Оттенок обоев получают 128 стеклянных поверхностей, включая подложки приложений, категории, устройства, нейтральные документы и иллюстрации виджетов. В Dark у стекла локальный блик, в Light сквозь него видна светлая панель. У папок и системных мест сохраняется матовый рельеф. Фирменные цвета приложений и цветные метки форматов не меняются.
+If the wallpaper is gray or unavailable, the base teal returns to `#64dbce` in Dark or `#00655f` in Light. The service reads originals from `.saikot1-originals` inside the installed icon theme so repeated runs do not accumulate color. Changes refresh application icons and the launcher button without restarting Plasma.
 
-При серых или недоступных обоях возвращается базовый бирюзовый цвет `#64dbce` для Dark или `#00655f` для Light. Служба берёт исходники из скрытой папки `.saikot1-originals` внутри установленной темы, поэтому цвет не накапливается. Если рисунки изменились, обновляются значки приложений и кнопка меню. Перезапуск Plasma не требуется.
+Run `python3 saikot1/accent.py` to recalculate the accent. To preview an image without writing settings, run `python3 saikot1/accent.py --preview /path/to/image.jpg`.
 
-Пересчитать акцент вручную можно командой `python3 saikot1/accent.py`. Для проверки изображения без записи настроек подходит `python3 saikot1/accent.py --preview /путь/к/файлу.jpg`.
+## Install, update and switch
 
-## Установка и переключение
+Read the [platform instructions](saikot1/distribution/README.md) first. Use an x86-64 Plasma 6 Wayland session and run the installer as your regular user. Starting with 1.6.4, Saiko T1 uses Russian for Russian locales and English for other locales.
 
-Для одного файла из GitHub Releases запустите `bash Saiko-T1-Setup.sh` прямо в папке загрузок. Если скачали архив Desktop или ZIP репозитория, распакуйте его целиком. Откройте в Dolphin папку с `install.sh`, нажмите F4 и запустите в сеансе Plasma без sudo
+For the single file from GitHub Releases, run `bash Saiko-T1-Setup.sh` in your download folder. For the Desktop archive or repository ZIP, extract everything, open the folder containing `install.sh` in Dolphin, press F4 and run the following command.
 
 ```sh
 bash install.sh
 ```
 
-В окне выберите Dark или Light, режим панелей и применение сразу или позже. В CachyOS и Arch установка недостающих пакетов через pacman требует отдельного подтверждения. Для проверки без установки выполните `bash install.sh --check`. Для установки без переключения используйте `bash install.sh --install-only`. Для автоматического выбора палитры доступны `--dark` и `--light`. Повторная установка сохраняет предпочтение раскладки. Команда `bash install.sh --restore` отключает интеграцию, оставляя файлы тем на диске.
+On Bazzite KDE 45, put `--bazzite` first. On NixOS 26.11 with Plasma, put `--nixos` first. Use the same flag for dependency checks and updates. Restoring settings requires neither flag.
 
-Установщик добавит обе глобальные темы и оба набора значков в пользовательские каталоги. Для стекла нужны Plasma 6.8, KWin, Aurorae v2, Breeze, KDE Union, systemd пользователя, Python 3 с Pillow и dbus-python, g++ с C++20, pkg-config, moc, заголовки Qt 6 Widgets, Qt 6 Quick Widgets и KF6 WindowSystem. Шрифты для панелей — Inter и Noto Sans. Модули для текущей версии Qt устанавливаются через `environment.d`. После первой установки выйдите из сеанса и войдите снова. Перезапустите открытые приложения, если они сохранили прежний вид.
+Choose Dark or Light, a panel layout and whether to apply the theme now or later. On CachyOS and Arch Linux, installing missing packages through pacman requires separate confirmation. Use `bash install.sh --check` to check dependencies or `bash install.sh --install-only` to install without switching. Use `--dark` or `--light` to select a theme from the command line. Reinstalling keeps your layout preference.
 
-Позже выбрать **Saiko T1 Dark** или **Saiko T1 Light** можно в разделе глобальных тем KDE. Пользовательская служба следит за выбором через systemd.path. Исходные параметры находятся в `~/.local/state/saiko-t1-desktop/`. При выборе другой глобальной темы возвращаются прежние параметры, пока их значения совпадают с последними правками Saiko T1. При возврате к прежней теме восстанавливаются также её пользовательские переопределения значков и стиля. KDE управляет оформлением новой темы.
+For an existing installation, use the **new** installer with `--update`. It preserves the active theme, icons, panels and settings. Since 1.6.2 you can also check for updates manually in **System Settings → Saiko T1 → Appearance**. Run `bash install.sh --restore` to disable integration and keep the installed themes.
 
-Стандартная нижняя панель Plasma с семью штатными виджетами становится доком. Вверху появляются часы, индикаторы и лоток. Изначальные виджеты сохраняются на месте и снова видны при возврате. Чтобы оставить расположение стандартной панели, добавьте `--keep-layout` при установке до первого включения. Другие раскладки сохраняют расположение панелей. Различия в избранном, погоде, датчиках и закреплённых программах зависят от профиля и оборудования.
+The installer adds both global themes and icon sets to your user directories. The desktop uses KWin, Aurorae v2, Breeze, a systemd user manager, Python 3 with Pillow, PyGObject and dbus-python, g++ with C++20, pkg-config, qmake6, moc, rcc and Qt 6, KF6 and LayerShellQt development files. These include Qt Widgets, Quick Widgets and KF6 WindowSystem. The original Plasma 6.8 setup used KDE Union. Where Union is unavailable, menus and tooltips fall back to Breeze. Optional optical glass needs compatible KWin development files and GPU acceleration. The panels use Inter and Noto Sans.
 
-Если размер значков «Точек входа» ещё не задан, профиль временно задаёт 20 px для файловых диалогов KDE. Настройки отдельных приложений имеют приоритет. Подробнее в [руководстве по окнам](saikot1/windows/README.md).
+The installer registers plugins for the current Qt version through `environment.d`. Sign out and back in after installing or updating. Restart open applications that still show their old style.
 
-## Экран входа и загрузка
+Choose **Saiko T1 Dark** or **Saiko T1 Light** later under **Global Theme**. A user service watches selection changes through `systemd.path` and saves the original settings in `~/.local/state/saiko-t1-desktop/`. When you select another global theme, the service restores settings that still match the last values written by Saiko T1. Returning to the original theme also restores its custom icons and application style. KDE handles the new theme's appearance.
 
-[Plasma Login](saikot1/plasmalogin/README.md) автоматически получает настройки стекла и обои после однократного подключения отдельного пакета. При выходе из темы возвращается штатное оформление. [Экспорт SDDM](saikot1/sddm/README.md) сохраняет параметры на момент сборки. [Ранняя загрузка Plymouth](saikot1/boot/README.md) устанавливается отдельно.
+A stock bottom Plasma panel with seven standard widgets becomes a dock. The clock, indicators and tray appear at the top. Original widgets stay in place and reappear when you switch back. To keep the stock panel, pass `--keep-layout` before first activation. Other layouts keep their panel positions. Favorites, weather, sensors and pinned applications depend on the profile and hardware.
 
-## Виджеты
+If no Places icon size is set, the profile temporarily sets it to 20 px in KDE file dialogs. Application-specific preferences take priority. See the [window guide](saikot1/windows/README.md).
 
-В [галерее](saikot1/audit/widgets/README.md) собраны пары нативных снимков и границы проверки. В HTML-справочнике откройте «Панели и док» и выберите виджет. Общие фоны, кнопки и индикаторы поставляются в двух темах Plasma. Профиль дополнительно настраивает стандартные цвета игры «Пятнашки». Пользовательские цвета и картинка сохраняются.
+## Login and boot
 
-В двух палитрах проверены [68 системных компонентов](saikot1/audit/widgets/samples.md) и [раскрытые списки Plasma](saikot1/audit/fonts/dropdowns/README.md).
+After you connect its separate package once, [Plasma Login](saikot1/plasmalogin/README.md) follows glass settings and wallpaper changes automatically. Leaving the theme restores the default appearance. The [SDDM export](saikot1/sddm/README.md) captures settings at build time. Install the [Plymouth boot theme](saikot1/boot/README.md) separately.
 
-Для изменения исходников сначала соберите ресурсы командой `python3 -B saikot1/build.py` с установленными Qt SVG, Node.js и rsvg-convert. Готовый пакет этого шага не требует. Скрипт `bash saikot1/package.sh --github` собирает архив Desktop, отдельное дерево исходников для Git и вариант для загрузки через браузер. Повторный экспорт укажите в новом каталоге вторым параметром.
+## Widgets
 
-## Движение
+The [gallery](saikot1/audit/widgets/README.md) shows paired native screenshots and test coverage. Open **Panels and dock** in the HTML reference and select a widget. Both Plasma themes provide shared backgrounds, buttons and indicators. The profile also adjusts the default colors in the Fifteen Puzzle game while preserving custom colors and images.
 
-KWin использует Saiko T1 Scale с переходом 96–100% при открытии и 100–98% при закрытии за 210 мс. Если закрыть появляющееся окно, движение разворачивается плавно. При недоступности Saiko T1 Scale используется штатный Scale. Отключённые в KDE анимации остаются отключёнными. Saiko T1 сворачивает окно к доку за 185 мс и восстанавливает его за 210 мс. Пропорции сохраняются, ближайшая граница окна остаётся в 10 px от дока. Отдельный эффект `saikot1launcher` открывает и закрывает Cachy за 165 и 125 мс с неподвижной нижней кромкой. У верхнего системного лотка закреплена верхняя кромка с теми же длительностями. Установщик размещает эффект в `~/.local/share/kwin/effects/saikot1minimize/` и отключает параллельный Squash. Глобальный множитель длительности KDE равен 1. Вариант с отключёнными анимациями можно выбрать в настройках скорости анимации Plasma. Заставка сеанса использует три точки логотипа Cachy для отображения стадий загрузки.
+Checks in both palettes covered [68 system components](saikot1/audit/widgets/samples.md) and [Plasma dropdowns](saikot1/audit/fonts/dropdowns/README.md).
 
-## Возврат
+To work on the source, install Qt SVG, Node.js and rsvg-convert and run `python3 -B saikot1/build.py`. The prebuilt package needs no build step. From the full project, `bash saikot1/package.sh --github` creates a Desktop archive, a Git source tree and a browser upload package. For another export, pass a fresh directory as the second argument.
+
+## Motion
+
+KWin uses Saiko T1 Scale to open windows from 96% to 100% and close them from 100% to 98% over 210 ms. Closing a window while it opens reverses the motion smoothly. KWin falls back to its standard Scale effect if Saiko T1 Scale is unavailable. KDE's disabled animations stay disabled.
+
+Saiko T1 minimizes windows to the dock in 185 ms and restores them in 210 ms. It keeps the aspect ratio and a 10 px gap between the nearest window edge and the dock. The installer places the effect in `~/.local/share/kwin/effects/saikot1minimize/` and disables the competing Squash effect.
+
+The separate `saikot1launcher` effect opens Cachy in 165 ms and closes it in 125 ms with the bottom edge fixed. The top system tray uses the same timings with the top edge fixed. The global KDE duration multiplier is 1. Use Plasma's animation speed setting to disable animation. The session splash uses the three dots of the Cachy logo to show startup stages.
+
+## Restore settings
 
 ```sh
 python3 -B saikot1/install.py --restore
 ```
 
-Для обычной смены оформления достаточно выбрать другую глобальную тему. Команда выше нужна, чтобы отключить службу, снять подключение пути Qt и завершить работу профиля. Пакеты остаются на диске. Повторный запуск установщика включает интеграцию.
+To change appearance, simply choose another global theme. The command above also disables the service, removes the Qt path registration and deactivates the profile. Packages stay installed. Running the installer again re-enables integration.
 
-## Проверки
+## Checks
 
-Виджет мониторинга хранится в `org.saiko.temps` и использует `widgets/shared`. Сборка не генерирует его заново. В архив входят оба каталога.
+The monitoring widget lives in `org.saiko.temps` and uses `widgets/shared`. The build leaves it intact. Both directories ship in the archive.
 
 ```sh
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software qml6 saikot1/check_dock.qml
@@ -112,9 +126,10 @@ python3 -B saikot1/windows/preview.py /tmp/saikot1-windows.png
 python3 -B saikot1/check_gtk.py
 ```
 
-Для последней проверки нужен PyGObject с GTK 3. Сборка проверяет SVG и запускает qmllint при наличии. В архив входят UI kit, демонстрационные окна и отдельные образцы меню без личного содержимого. Резервные копии и полные снимки рабочего стола в него не входят.
+The last check requires PyGObject with GTK 3. The build validates SVG and runs qmllint when available. The archive includes the UI kit, demo windows and individual menu samples without personal content. It excludes backups and full desktop screenshots.
 
+## Steam game icons
 
-### Значки игр Steam
+Both themes include 15 hand-crafted icons from the [monthly Steam Deck chart](https://store.steampowered.com/charts/steamdecktopplayed/pastmonth?l=english) for November 27 through December 26, 2026. Other games get locally generated images when a local source is available. If you remove the source, the handler clears the cache and preserves manual edits.
 
-В обе темы включены 15 ручных значков из [месячного рейтинга Steam Deck](https://store.steampowered.com/charts/steamdecktopplayed/pastmonth?l=english) за 27 ноября — 26 декабря 2026 года. Для остальных игр изображения создаются на компьютере при наличии локального исходника. После удаления исходника обработчик очищает кэш и сохраняет ручные изменения. В полной установке пользовательский модуль systemd `saiko-t1-games.path` отслеживает появление ярлыков и значков hicolor. По событию и при входе в сеанс запускается короткая локальная обработка изображений. Скругление применяется к квадратным картинкам. У прозрачных значков сохраняется силуэт. Обработчик не меняет файлы Steam и не требует сети. Отключить его можно командой `systemctl --user disable --now saiko-t1-games.path saiko-t1-games.service`.
+In a full installation, the `saiko-t1-games.path` user unit watches for shortcuts and hicolor icons. A short local task runs at sign-in and on changes. It rounds square images and preserves the silhouettes of transparent icons. Steam files stay unchanged and no network connection is required. To disable processing, run `systemctl --user disable --now saiko-t1-games.path saiko-t1-games.service`.

@@ -1,31 +1,31 @@
-# Системные элементы Saiko T1
+# Saiko T1 system components
 
-Обе палитры используют одни макеты. Цвет текста, пиктограммы и скорость анимаций приходят из Plasma и Kirigami.
+Both palettes share the same layouts. Plasma and Kirigami supply text colors, icons and animation speed.
 
-- **Индикатор на экране** показывает уровень звука, микрофона и яркости, раскладку и другие события, которые передаёт Plasma. Можно сменить вид в работающем сеансе. Следующее событие перечитает настройку.
-- **Alt+Tab** показывает до семи миниатюр с иконками. При большом числе окон список прокручивается. Переключение и активация окон остаются за KWin.
-- **Заставка запуска Plasma** показывает стеклянный знак CachyOS на текущих обоях. Стадии запуска определяет KSplash. Логотип плавно гаснет к готовности рабочего стола.
-- **Блокировка** показывает дату над системным временем. В режиме ожидания на обоях остаются только дата и время. Плеер находится слева внизу, действия сеанса справа внизу, раскладка справа вверху. [Примеры в обеих палитрах](../audit/settings/README.md#экран-блокировки-и-запуск).
+- **On-screen display (OSD)** shows volume, microphone level, brightness, keyboard layout and other Plasma events. You can change its appearance during a session. The next event reads the new setting.
+- **Alt+Tab** shows up to seven thumbnails with icons. The list scrolls when there are more windows. KWin handles switching and activation.
+- **Plasma startup splash** shows the glass CachyOS logo over the current wallpaper. KSplash determines startup stages. The logo fades as the desktop becomes ready.
+- **Lock screen** shows the date above the system time. Only the date and time remain over the wallpaper when idle. The player sits at the bottom left, session actions at the bottom right and keyboard layout at the top right. See [both palettes](../audit/settings/README.md#lock-screen-and-startup).
 
-## Форма входа
+## Sign-in form
 
-Вариант для Plasma с Breeze использует штатные элементы управления. Модуль обоев меняет их расположение и оформление на время блокировки. Ввод, отображение пароля, сообщения об ошибках и проверку учётной записи обслуживает KDE. Плеер отображается только при доступности источника MPRIS и разрешении показа музыки на заблокированном экране.
+The Breeze version for Plasma uses standard controls. The wallpaper plugin adjusts their position and appearance while the screen is locked. KDE handles input, password visibility, error messages and authentication. The player appears only when an MPRIS source is available and the lock screen permits media information.
 
-Для стеклянных поверхностей локальный шейдер размывает небольшие участки исходных обоев. Блики следуют за формой края. Входные данные шейдера ограничены текстурой обоев и геометрией. При отсутствии Qt Shader Baker используются полупрозрачные подложки. На экранах уже 720 или ниже 480 логических пикселей, при программном рендеринге и при неизвестной структуре интерфейса сохраняется штатная компоновка.
+A local shader blurs small regions of the original wallpaper for glass surfaces. Highlights follow the edges. The shader receives only the wallpaper texture and geometry. Without Qt Shader Baker, the theme uses translucent backgrounds. The standard layout stays in place on displays under 720 logical pixels wide or 480 high, with software rendering or when the interface structure is unfamiliar.
 
-Контуры на блокировке совпадают с Plasma Login и SDDM. При установке файл `LoginGlyph.qml` попадает в модуль обоев. Для команд сеанса в меню выключения KDE использует SVG из активного набора значков. При сборке Dark, Light и Liquid Glass контуры берутся из того же компонента. В светлом оформлении группа цветов `Complementary` сохраняет светлые подписи и значки на затемнённом фоне меню выключения.
+Lock screen icons match Plasma Login and SDDM. Installation copies `LoginGlyph.qml` to the wallpaper plugin. For session actions in the shutdown menu, KDE uses SVG files from the active icon set. Dark, Light and Liquid Glass builds take outlines from the same component. In Light, the `Complementary` color group keeps labels and icons light against the dimmed shutdown menu.
 
-## Стеклянный знак
+## Glass logo
 
-Контур, косые торцы и три окружности повторяют системный вектор CachyOS из `/usr/share/icons/cachyos.svg`. Шейдер строит объём с фасками и девятью треугольными гранями. Каждая грань имеет собственный наклон. Луч дважды преломляется на границе стекла, отражает мягкий свет и выбирает цвет с текущего участка обоев. Четыре выборки на пиксель сглаживают кромки.
+The outline, angled ends and three circles follow the system CachyOS vector in `/usr/share/icons/cachyos.svg`. The shader creates a beveled solid with nine triangular facets, each at a different angle. Each ray refracts twice at glass boundaries, reflects soft light and samples the underlying wallpaper. Four samples per pixel smooth the edges.
 
-Для сборки шейдера при установке нужен Qt Shader Baker из пакета `qt6-shadertools`. Скомпилированный файл остаётся на компьютере пользователя. Если сборка недоступна или используется программный рендерер Qt, отображается векторный знак. При `motion=0` сохраняется объём и останавливается движение. Экран входа и блокировка пропускают загрузку знака и его векторного варианта.
+Compiling the shader during installation requires Qt Shader Baker from `qt6-shadertools`. The compiled file stays on the user's computer. If compilation is unavailable or Qt uses software rendering, a vector logo appears instead. With `motion=0`, the logo keeps its depth and stays still. The login and lock screens skip loading both variants of the logo.
 
-На обеих поверхностях используется локальный файл обоев. Для живых обоев нужен статичный кадр в пакете. Если исходник недоступен, сохраняются штатные обои блокировки и простой вариант заставки. При отключении `splash` Saiko T1 возвращается к индикатору стадий. Управление загрузчиком и экраном входа в систему выполняется отдельно.
+The splash and lock screen use a local wallpaper file. Live wallpapers need a still frame in the package. If the source is missing, the lock screen keeps its stock wallpaper and the splash uses a simpler design. Turning off `splash` returns Saiko T1 to the stage indicator. Bootloader and system login settings are separate.
 
-## Установка и возврат
+## Install and restore
 
-Из каталога `saikot1` установщик вызывает `surfaces.install(DATA, CONFIG)` и получает словарь доступных компонентов. Это только подготовка файлов.
+From `saikot1`, the installer calls `surfaces.install(DATA, CONFIG)` and receives a dictionary of available components. This step only prepares files.
 
 ```python
 surfaces.sync(DATA, CONFIG, enabled=True, osd=True, switcher=True,
@@ -33,24 +33,28 @@ surfaces.sync(DATA, CONFIG, enabled=True, osd=True, switcher=True,
 surfaces.sync(DATA, CONFIG, enabled=False)
 ```
 
-Первый вызов синхронизирует выбранные элементы и сохраняет старые значения в `saiko-t1/surfaces.json` в каталоге настроек. Второй возвращает прежние значения, включая отсутствие ключа. Настройки, изменённые пользователем после включения, сохраняются. Аргумент `wallpaper` принимает локальный путь или URI файла. По умолчанию в активном профиле путь определяет `accent.wallpaper()`.
+The first call synchronizes selected components and saves previous settings to `saiko-t1/surfaces.json` in the configuration directory. The second restores previous values, including absent keys. Changes made manually after activation stay intact. The `wallpaper` argument accepts a local path or file URI. In an active profile, `accent.wallpaper()` supplies the default path.
 
-Plasma 6.8 загружает индикаторы из `org.kde.plasma.workspace.osd`. Если модуль доступен, собственный путь QML добавляется службе `plasma-plasmashell.service` через пользовательский файл `60-saiko-t1-osd.conf`. При первом включении служба должна запуститься с этим окружением. Применение работает со следующего входа или перезапуска Plasma. После выключения Saiko T1 в текущей оболочке сразу используется штатный OsdItem, а путь убирается из настроек службы. Сеансы с другим способом запуска оболочки сохранят штатный индикатор.
+Plasma 6.8 loads the OSD from `org.kde.plasma.workspace.osd`. If available, the `60-saiko-t1-osd.conf` user drop-in adds a custom QML path to `plasma-plasmashell.service`. On first activation the service must start with this environment. It takes effect at the next sign-in or Plasma restart. Disabling Saiko T1 immediately restores the stock OsdItem in the current shell and removes the path from the service settings. Sessions that start the shell another way keep the stock indicator.
 
-Пакет обоев `org.saiko.t1.glass` размещается в пользовательском каталоге `plasma/wallpapers`. KSplash читает `saiko-t1/glass.ini` в профиле пользователя. Этот файл удаляется при выходе из темы. Отсутствие модуля OSD не мешает остальным компонентам. Файлы в системных каталогах и код блокировщика не меняются.
+The `org.saiko.t1.glass` wallpaper package goes in the user's `plasma/wallpapers` directory. KSplash reads `saiko-t1/glass.ini` in the user profile. Leaving the theme removes this file. Other components work independently of the OSD module. The installer leaves system directories and screen locker code unchanged.
 
-При включённых анимациях обои блокировки увеличены до 125%. После разблокировки эффект Saiko T1 в KWin возвращает слой рабочего стола к исходному масштабу отдельно на каждом мониторе. В этот слой входят размещённые на рабочем столе значки и виджеты. Окна приложений, панели и док сохраняют свой размер. Если пользователь сменил обои блокировки вручную, при следующей синхронизации тема убирает эффект. При входе через Plasma Login 6.8.4-12 KWin продолжает движение фона под панелями до исходного масштаба.
+## Wallpaper transitions
 
-Крупные часы на блокировке и экране входа используют один компонент `GlassClock.qml`. Свет и преломление ограничены контурами цифр. Источник цвета — обои. Панель рабочего стола сохраняет прежние часы. При отключённой оптике или программной отрисовке время выводится обычным текстом.
+With animations enabled, the lock screen wallpaper scales to 125%. After unlocking, the Saiko T1 KWin effect restores the desktop layer to its original scale on each monitor independently. This layer includes desktop icons and widgets. Application windows, panels and the dock keep their size. If you manually change the lock screen wallpaper, the theme removes the effect at the next sync. With Plasma Login 6.8.4-12, KWin continues the wallpaper motion under the panels until it reaches its original scale.
 
-Цифры и поля входа используют общую функцию из `glass.glsl`. Вершинный шейдер `glass.vert` компилируется в тех же версиях GLSL, что и фрагментные шейдеры. Грани цифр повторяют профиль стекла KWin. В каждом пикселе шейдер рассчитывает четыре преломлённых луча по форме шрифта, направляет их в текстуру обоев и учитывает отражённый свет. На однотонном участке изгиб рисунка незаметен. Яркость цифр зависит от яркости фона, чтобы время можно было прочесть и там.
+## Clock and glass controls
 
-При блокировке часы, кнопки, поле пароля и медиаплеер читают раздел `[Clock]` в `glass.ini`. Служба передаёт в `surfaces.sync` аргумент `material` с параметрами плотности, ширины грани, преломления, размытия, отражений, блика и переключателем оптики. Отключение оформления блокировки убирает раздел. Преломление меняет положение образца обоев по всей поверхности стекла, включая середину цифр. Маски и область нажатия остаются на месте. Для такой же оптики на системном экране входа требуется [пакет Plasma Login](../plasmalogin/README.md) версии 6.8.4-13 или новее.
+The large lock and login clocks share `GlassClock.qml`. The digits confine light and refraction to their outlines and sample the underlying wallpaper. The desktop panel keeps its existing clock. With optics disabled or software rendering active, time appears as plain text.
 
-В светлой и тёмной темах общий профиль часов. При стандартных параметрах Saiko T1 выпуклость равна 53, ширина грани 43, свет на грани 13, отражения 57, прозрачность 67, преломление 90, размытие 55, яркость 46. Общие регуляторы продолжают влиять на оптику. При нулевом преломлении смещения обоев нет. Профиль часов не влияет на поля ввода и панели. Дата использует Inter Regular, до 22 пикселей и 60% непрозрачности. Цифры используют Inter SemiBold. Оба шрифта распространяются с `LICENSE.Inter` в папке часов.
+Digits and sign-in fields use a shared function in `glass.glsl`. The `glass.vert` vertex shader compiles for the same GLSL versions as the fragment shaders. Digit edges follow the KWin glass profile. For each pixel, the shader computes four refracted rays based on the font shape, samples the wallpaper texture and accounts for reflected light. Refraction is hard to see over uniform areas. Digit brightness follows background luminance to keep the time legible there.
 
-## Проверка
+On lock, the clock, buttons, password field and media player read `[Clock]` in `glass.ini`. The service passes `material` to `surfaces.sync` with density, edge width, refraction, blur, reflections, highlight and the optics switch. Disabling lock screen styling removes the section. Refraction shifts the wallpaper sample across the entire glass surface, including the centers of digits. Masks and hit areas stay fixed. Matching optics on the system login screen require [Plasma Login](../plasmalogin/README.md) package 6.8.4-13 or later.
 
-`python3 -B saikot1/surfaces/test_surfaces.py` использует временные каталоги и KConfig 6. Проверяются возврат настроек, ручные изменения, отсутствие OSD, конфликт с существующим файлом службы и ссылки на штатный модуль.
+Dark and Light share one clock profile. Saiko T1 defaults are convexity 53, edge width 43, edge light 13, reflections 57, transparency 67, refraction 90, blur 55 and brightness 46. Shared controls still affect optics. At zero refraction the wallpaper sample stays in place. The clock profile leaves input fields and panels unchanged. Dates use Inter Regular at up to 22 px and 60% opacity. Digits use Inter SemiBold. Both faces ship with `LICENSE.Inter` in the clock directory.
 
-Для визуальной проверки в отдельном сеансе Plasma используйте `ksplashqml --test --nofork org.saiko.t1.light` и `org.saiko.t1.dark`, `kwin-tabbox-preview`, тестовый режим `kscreenlocker_greet --testing` и события `org.kde.osdService`. Для проверки векторного резерва задайте `QT_QUICK_BACKEND=software`. Не запускайте проверку на активном экране блокировки.
+## Tests
+
+`python3 -B saikot1/surfaces/test_surfaces.py` uses temporary directories and KConfig 6. It tests restoration, manual changes, missing OSD support, conflicts with an existing service file and references to the stock module.
+
+For visual checks in a separate Plasma session, run `ksplashqml --test --nofork org.saiko.t1.light` and repeat with `org.saiko.t1.dark`. Use `kwin-tabbox-preview`, `kscreenlocker_greet --testing` and `org.kde.osdService` events. To check the vector fallback, set `QT_QUICK_BACKEND=software`. **Never test on an active lock screen.**

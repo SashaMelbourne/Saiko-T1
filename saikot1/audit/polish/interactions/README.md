@@ -1,31 +1,31 @@
-# Меню, док и уведомления
+# Menu, dock and notifications
 
-В приватном сеансе Wayland проверены KWin и Plasma 6.8.4, Qt 6.12.1, виртуальный экран 1920×1080, масштабы 125, 150 и 200%. Установка через `install_assets()` в отдельный профиль. Штатный `plasma-apply-lookandfeel` переключал Breeze → Dark → Light → Breeze. Вместо пользовательской службы запускалась установленная копия `profile_switch.py`. Оболочка между переключениями не перезапускалась. Снимки получены в KWin на демонстрационных данных. Размеры окон сняты с Qt, фокус — с KWin.
+The private Wayland session ran KWin and Plasma 6.8.4 with Qt 6.12.1 on a virtual 1920 × 1080 display at 125%, 150% and 200%. The test used `install_assets()` in an isolated profile. Stock `plasma-apply-lookandfeel` switched from Breeze to Dark, then Light and back to Breeze. The installed copy of `profile_switch.py` ran in place of the user service without restarting Plasma between switches. KWin captured screenshots with sample data. Qt supplied window sizes and KWin supplied focus information.
 
-## Уведомления
+## Notifications
 
-В компактном доке Plasma привязывала уведомление к скрытому трею. Предпросмотр Dolphin закрывал **78,49%** прямоугольника, включая текст. В новой стандартной раскладке без заданной позиции уведомления открываются справа вверху. При открытом трее карточка опускается на 36 логических пикселей ниже его нижнего края. Для живого обновления KConfigWatcher нужен относительный путь `plasmanotifyrc` и `--notify`. При выходе ключ снова отсутствует.
+In the compact dock layout, Plasma anchored notifications to the hidden tray. The Dolphin preview obscured **78.49%** of the notification rectangle, including its text. The new default layout places notifications at the top right unless the user has selected a position. When the tray opens, the notification moves 36 logical pixels below its lower edge. Live updates through KConfigWatcher require the relative path `plasmanotifyrc` and `--notify`. Leaving the theme removes the previously absent key.
 
-| Масштаб | До и после Breeze | Dark и Light | При раскрытом трее |
+| Scale | Breeze before and after | Dark and Light | Tray open |
 |---|---|---|---|
 | 125% | 1460, 834 | 1445, 110 | 1445, 465 |
 | 150% | 1368, 785 | 1350, 132 | 1350, 558 |
 | 200% | 1184, 686 | 1160, 176 | 1160, 712 |
 
-В таблице левый верхний угол в физических пикселях с округлением. [Исходная привязка](overlap.png) и [новая позиция](separate.png) при 150%. Отдельный цикл 125% — [Breeze](breeze.png), [Dark](dark.png), [Light с треем](tray.png), [возврат](restored.png). [Длинное имя и кнопки](actions.png) проверены на тестовых уведомлениях.
+Coordinates are the rounded top-left corner in physical pixels. Compare the [original anchor](overlap.png) and [new position](separate.png) at 150%. A separate 125% cycle shows [Breeze](breeze.png), [Dark](dark.png), [Light with the tray open](tray.png) and [restored Breeze](restored.png). Test notifications also covered [a long name and action buttons](actions.png).
 
-## Kickoff и управление
+## Kickoff and input
 
-На 960×540 логических пикселях первое открытие Kickoff занимало 513 по высоте и закрывало обе панели. Повторный запуск занимал 456. На стандартном доке доступная высота между окнами панелей равна 424. В обеих темах `AppletPopup` теперь открывается на y=52 с высотой 424 уже на первом кадре. Между меню и каждой плавающей панелью остаётся 8. [До](height-before.png) и [после](height-after.png). Один ярлык исходной панели в этом чистом профиле не разрешился и показан со знаком вопроса.
+At 960 × 540 logical pixels, Kickoff initially opened 513 px high and covered both panels. Reopening reduced the height to 456 px. The standard dock layout has 424 px between panel windows. In both themes, `AppletPopup` now opens at y=52 with a height of 424 px from the first frame, leaving 8 px above and below. Compare [before](height-before.png) and [after](height-after.png). One original panel shortcut could not resolve in this clean profile and appears as a question mark.
 
-Ограничение использует `availableScreenRect` и подсказки `Layout` только у автоматически выбранного Kickoff. Сохранённый размер учитывает смену полей рамки. Если растянуть окно мышью, помощник прекращает управлять его высотой. Проверены обе оси и отдельный профиль с уже заданным размером. В проверочном прогоне на восьми открытиях и 530 кадрах обработчик стабилизации вызывался девять раз. После первой раскладки подключение снимается.
+The height limit uses `availableScreenRect` and `Layout` hints only for the automatically selected Kickoff. Saved sizes account for frame margin changes. Manual resizing stops the helper from managing height. Tests covered both axes and a separate profile with a preset size. Across eight openings and 530 frames the stabilization handler ran nine times. It disconnects after the initial layout.
 
-Все 42 проверки Escape закрыли всплывающее окно и вернули фокус в Dolphin. Для скрытых значков проверены Tab и ↓, для меню две ↓. В [группе окон](group.png) повторное наведение вернуло карточку без сдвига, закрытие второй миниатюры оставило первую. Предпросмотр дока не забирает фокус, остаётся под указателем при Escape и скрывается при уходе.
+All 42 Escape checks closed the popup and returned focus to Dolphin. Tests used Tab and ↓ for hidden icons and two ↓ presses for the menu. In the [window group](group.png), hovering again restored the popup without moving it. Closing the second thumbnail left the first in place. The dock preview keeps focus with the active app, remains under the pointer on Escape and disappears when the pointer leaves.
 
-## Ограничения
+## Limits
 
-- На 960×540 в альтернативной раскладке с семью ярлыками [одновременные трей и предпросмотр крайнего приложения](small.png) пересекали 40,41% обычного уведомления. Для одного предпросмотра пересечения нет. Длинное уведомление высотой 175 попадало под него на 6 пикселей. При выборе BottomRight длинная карточка над треем уходила за экран.
-- В этом же размере календарь, буфер, сеть и громкость могут перекрыть до 24 пикселей дока при Inter 10 и 12. Их штатные ограничения не изменялись. В альтернативном профиле автоматическое ограничение Kickoff отключено. Проверялись карточки и управление, без проверки реального сетевого и звукового оборудования.
-- В одном из прогонов при 150% после Breeze тёмная палитра применилась с рамками Breeze. Уведомление было 332×99 вместо 344×111. При повторном чистом переключении ошибка не воспроизвелась. Таблица отражает повторную проверку.
+- At 960 × 540 in the alternate layout with seven shortcuts, the [open tray and preview of the outermost app](small.png) together covered 40.41% of a regular notification. The preview alone had no overlap with a regular notification. It overlapped a 175 px tall notification by 6 px. With BottomRight selected, the long notification above the tray extended off screen.
+- At the same size, Calendar, Clipboard, Networks and Volume can overlap up to 24 px of the dock with Inter 10 or 12 pt. Their stock limits stayed unchanged. The alternate profile disables automatic Kickoff height adjustment. The tests covered popup behavior and input, with no physical audio or network hardware checks.
+- In one 150% run after Breeze, the Dark palette appeared with Breeze frames. The notification measured 332 × 99 instead of 344 × 111. A clean repeat did not reproduce the issue. The table reports that repeat.
 
-[Положение](placement.csv), [сравнение привязок](comparison.csv), [клавиатура и зазоры](keys.csv), [док](dock.csv), [изменение размеров](sizes.csv). Поля xywh в логических пикселях. Отрицательный зазор означает пересечение. Профиль installed соответствует установленной теме. Inter10 и Inter12 относятся к дополнительной раскладке. Проверка таблиц без доступа к сеансу — `python3 -B saikot1/audit/polish/interactions/check.py`.
+See [placement](placement.csv), [anchor comparison](comparison.csv), [keyboard and gaps](keys.csv), [dock](dock.csv) and [resizing](sizes.csv). The xywh fields use logical pixels. Negative gaps indicate overlap. The installed profile corresponds to the installed theme. Inter10 and Inter12 identify the additional layout. To validate the tables offline, run `python3 -B saikot1/audit/polish/interactions/check.py`.

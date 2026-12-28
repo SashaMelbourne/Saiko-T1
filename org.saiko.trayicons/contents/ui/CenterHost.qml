@@ -7,6 +7,7 @@ import org.kde.plasma.components as PC3
 import org.kde.plasma.extras as Extras
 import org.kde.plasma.workspace.dbus as DBus
 import org.kde.kcmutils as KCM
+import "Language.js" as Lang
 
 // Stay inside the shell's AppletPopup, including its position, blur, focus,
 // pin state, built-in Escape handling and animation. Keep all tray delegates alive.
@@ -71,7 +72,7 @@ Item {
     }
     Timer { id: dismissProblem; interval: 4500; onTriggered: host.problem = "" }
     function error(text) {
-        problem = String(text).replace(/^error:?\s*/i, "") || "Команда недоступна"
+        problem = String(text).replace(/^error:?\s*/i, "") || Lang.pick("Команда недоступна", "Command unavailable")
         dismissProblem.restart()
     }
     function command(method, args) {
@@ -107,7 +108,7 @@ Item {
         if (fallback) {
             KCM.KCMLauncher.openSystemSettings(fallback)
             trayState.expanded = false
-        } else error("Буфер обмена пуст или его виджет отключён")
+        } else error(Lang.pick("Буфер обмена пуст или его виджет отключён", "The clipboard is empty or its widget is disabled"))
     }
     Connections {
         target: host.trayState
@@ -147,7 +148,7 @@ Item {
     Binding {
         target: host.arrow
         property: "subText"
-        value: "Центр управления"
+        value: Lang.pick("Центр управления", "Control Center")
         when: !!host.arrow && host.takeover
         restoreMode: Binding.RestoreBindingOrValue
     }
@@ -159,7 +160,7 @@ Item {
             ? host.nativeColumn?.children[0] ?? null : null
         visible: !!parent
         icon.name: "configure-toolbars"
-        text: "Центр управления"
+        text: Lang.pick("Центр управления", "Control Center")
         display: PC3.AbstractButton.IconOnly
         CenterTip { text: back.text }
         onClicked: host.allItems = false

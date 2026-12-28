@@ -12,6 +12,12 @@ import sys
 import threading
 import time
 
+def ui(english, russian):
+    locale = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG", "")
+    language = locale.split(".", 1)[0].split("@", 1)[0].replace("-", "_").split("_", 1)[0]
+    return russian if language.lower() == "ru" else english
+
+
 PRIORITY = re.compile(
     r"app-(?:steam|com\.valvesoftware\.steam|epic-games-launcher|net\.lutris\.lutris|"
     r"lutris|com\.heroicgameslauncher\.hgl|heroic|gamescope)(?:@|-[0-9])[^/]*\.(?:service|scope)",
@@ -45,7 +51,7 @@ class Weights:
 
     def read(self, rel):
         if not group_valid(rel):
-            raise ValueError("Unexpected group")
+            raise ValueError(ui("Unexpected group", "Неизвестная группа"))
         path = self.root / rel / "cpu.weight"
         # cgroupfs has no user-created links. Check the actual delegated controller.
         info = path.stat(follow_symlinks=False)
@@ -78,7 +84,7 @@ class Weights:
                     path.write_text(str(value))
             except OSError as error:
                 if not isinstance(error, FileNotFoundError):
-                    print(f"Skipping {rel}: {error}", file=sys.stderr)
+                    print(ui(f"Skipping {rel}: {error}", f"Пропуск {rel}: {error}"), file=sys.stderr)
 
     def restore(self, keep=frozenset()):
         for rel, (inode, before, applied) in list(self.entries.items()):
@@ -91,18 +97,18 @@ class Weights:
             except FileNotFoundError:
                 pass  # the temporary unit no longer exists
             except OSError as error:
-                print(f"Could not restore {rel}: {error}", file=sys.stderr)
+                print(ui(f"Could not restore {rel}: {error}", f"Не удалось восстановить {rel}: {error}"), file=sys.stderr)
                 continue
             del self.entries[rel]
         self.save()
         if self.entries.keys() - keep:
-            raise RuntimeError("CPU rollback incomplete")
+            raise RuntimeError(ui("CPU rollback incomplete", "Не удалось полностью восстановить настройки CPU"))
 
 
 def held(holds):
     return any(h.get("ApplicationId") == "org.kde.plasmashell"
                and h.get("Profile") == "performance"
-               and h.get("Reason") in ("Игровой режим Saiko T1", "Игровой режим SaikoT1") for h in holds)
+               and h.get("Reason") in ("Saiko T1 Game Mode", "Игровой режим Saiko T1", "Игровой режим SaikoT1") for h in holds)
 
 
 def current_theme():
@@ -158,7 +164,7 @@ def run(weights, placement, stop):
                 tmp.write_text(json.dumps({"playing": placement.playing, "games":counts[0], "background":counts[1]}))
                 tmp.replace(state)
                 if placement.cores:
-                    notify(f"CPU · игры на P-ядрах: {counts[0]} · фон на E-ядрах: {counts[1]}")
+                    notify(ui(f"CPU · Games on P-cores: {counts[0]} · Background tasks on E-cores: {counts[1]}", f"CPU · игры на P-ядрах: {counts[0]} · фон на E-ядрах: {counts[1]}"))
             stop.wait(1)
     finally:
         restore(weights, placement)
@@ -169,7 +175,7 @@ def authorize(stop, uuid, executable, offset):
     # installed privileged daemon. A closed socket revokes this single request.
     client, peer = socket.socketpair()
     with client, peer:
-        notify("GPU · запрос пароля")
+        notify(ui("GPU · Waiting for password", "GPU · запрос пароля"))
         process = subprocess.Popen([*executable, f"+{offset}MHz"], stdin=peer)
         peer.close()
         confirmed = False
@@ -186,11 +192,11 @@ def authorize(stop, uuid, executable, offset):
                             reply = client.recv(1)
                             if reply == b"1":
                                 confirmed = True
-                                notify(f"GPU · ядро +{offset} МГц")
+                                notify(ui(f"GPU · Core +{offset} MHz", f"GPU · ядро +{offset} МГц"))
                             elif reply in (b"E", b"T", b"U"):
-                                notify({b"E": "GPU · смещение уже изменено",
-                                        b"T": "GPU · высокая температура",
-                                        b"U": "GPU · смещение недоступно"}[reply])
+                                notify({b"E": ui("GPU · Offset already changed", "GPU · смещение уже изменено"),
+                                        b"T": ui("GPU · High temperature", "GPU · высокая температура"),
+                                        b"U": ui("GPU · Offset unavailable", "GPU · смещение недоступно")}[reply])
                                 return
                             else:
                                 break
@@ -210,11 +216,11 @@ def authorize(stop, uuid, executable, offset):
                 pass
         if not stop.is_set():
             if process.returncode == 126:
-                notify("GPU · разгон отменён")
+                notify(ui("GPU · Overclock canceled", "GPU · разгон отменён"))
             elif confirmed:
-                notify("GPU · проверь смещение" if process.returncode else "GPU · разгон снят")
+                notify(ui("GPU · Check the offset", "GPU · проверь смещение") if process.returncode else ui("GPU · Overclock removed", "GPU · разгон снят"))
             else:
-                notify("GPU · разгон недоступен")
+                notify(ui("GPU · Overclock unavailable", "GPU · разгон недоступен"))
 
 
 def graphics(stop):

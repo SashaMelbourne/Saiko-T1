@@ -210,7 +210,7 @@ def prepare(dest, tokens):
                 assert prefix + part in ids, (path, prefix, part)
     for name in ("preview.qml", "states.qml", "rail.qml", "radii.qml"):
         shutil.copyfile(HERE / name, dest / name)
-    for name in ("PopupStyle.qml", "PanelItems.qml", "PanelModes.qml", "PanelHighlight.qml", "CompactTip.qml"):
+    for name in ("Language.js", "PopupStyle.qml", "PanelItems.qml", "PanelModes.qml", "PanelHighlight.qml", "CompactTip.qml"):
         shutil.copyfile(PROJECT / "org.saiko.paneltype/contents/ui" / name, dest / name)
     (dest / "private").symlink_to("/usr/lib/qt6/qml/org/kde/plasma/components/private")
 

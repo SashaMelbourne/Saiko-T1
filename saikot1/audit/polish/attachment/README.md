@@ -1,16 +1,16 @@
-# Панель у края экрана
+# Panels at the screen edge
 
-Слева прежний контур при наведении на игровой режим. Справа блик совпадает с видимым краем панели. На обеих половинах показана панель над развёрнутым окном при масштабе 125%.
+The left half shows the original outline when hovering over Game Mode. On the right, the highlight follows the panel's visible edge. Both views show the panel above a maximized window at 125% scale.
 
-![Сравнение правого края при наведении](game.png)
+![Right edge on hover, before and after](game.png)
 
-Когда окно разворачивается, Plasma расширяет фон панели на ширину полей и убирает часть закруглений. Размер области виджетов сохраняется. [PanelLight](../../../templates/PanelLight.qml.in) берёт координаты, размеры и видимые грани у текущего фона. Положение указателя пересчитывается в координатах этого фона при перемещении панели.
+When a window is maximized, Plasma extends the panel background into its margins and removes some rounded corners. The widget area keeps its size. [PanelLight](../../../templates/PanelLight.qml.in) reads the current background's coordinates, dimensions and visible edges. When the panel moves, it recalculates the pointer position in background coordinates.
 
-В отдельных сеансах KWin проверены обе темы. Три верхних ряда показывают панель до разворачивания, над развёрнутым окном и после закрытия окна. Ниже показаны погода, трей и док у края экрана.
+Both themes ran in separate KWin sessions. The first three rows show the panel before maximizing the window, above the maximized window and after closing it. The lower rows show the weather widget, tray and dock at the screen edge.
 
-![Панели в тёмном и светлом оформлении](comparison.png)
+![Panels in Dark and Light](comparison.png)
 
-[Тест перехода](../../../tst_panel_light.qml) сравнивает геометрию блика и фона при изменении отступов и смене прозрачности. Запустите его из корня проекта.
+The [transition test](../../../tst_panel_light.qml) compares highlight and background geometry as margins and transparency change. Run it from the project root.
 
 ```sh
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software /usr/lib/qt6/bin/qmltestrunner -input saikot1/tst_panel_light.qml

@@ -1,36 +1,36 @@
-# Плавающие панели в обеих темах
+# Floating panels in both themes
 
-В [десяти запусках KWin](measurements.csv) проверили 208 состояний и 60 наведений. Охватили обе палитры, Full HD и 4K. В двух последних запусках повторили по 29 проверок с копиями установленных виджетов. При паузе после истечения таймера и при завершении воспроизведения ширина левой панели вернулась к исходной. [Финальная проверка плеера](../../../polish/player/README.md) включает также крайние случаи на узких панелях.
+[Ten KWin runs](measurements.csv) covered 208 states and 60 hover events across both palettes at Full HD and 4K. The final two runs each repeated 29 checks with copies of the installed widgets. The left panel returned to its original width after the pause timeout and when playback ended. The [final player review](../../../polish/player/README.md) also covers narrow panel edge cases.
 
-Ниже фрагменты реальных снимков при 125%. Слева тёмная тема, справа светлая.
+The crops below show actual captures at 125%. Dark appears on the left and Light on the right.
 
-## Зазор до подсказки
+## Tooltip spacing
 
-На верхних панелях между кромкой стекла и подсказкой **10 логических пикселей**. На доке намерили 10,2 из-за округления размеров на дробном масштабе. Сбоку до границы экрана остаётся минимум 10. У открытых карточек по-прежнему 8.
+The gap from the top panels' glass edge to the tooltip measured **10 logical pixels**. On the dock it measured 10.2 due to rounding at fractional scale. Side clearance from the screen edge was at least 10. Open cards kept their 8 px gap.
 
-![Геймпад, календарь, трей и док в обеих палитрах](panels.png)
+![Gamepad, calendar, tray and dock in both palettes](panels.png)
 
-На кнопке плеера появляется одна подсказка с текущим действием. Над названием остаются сведения о треке. На кнопке есть доступное имя.
+The player button shows one tooltip with the current action. Hovering over the title still shows track details. The button has an accessible name.
 
-![Пауза](tips.png)
-![Продолжить](resume.png)
+![Pause](tips.png)
+![Resume](resume.png)
 
-## Таймер и длинный трек
+## Timeout and long title
 
-Открыли карточку, поставили трек на паузу и закрыли карточку. Через 15 секунд плеер скрывается целиком. Внизу вид после возобновления трека.
+After opening the card, pausing the track and closing the card, the player disappeared completely after 15 seconds. The bottom crop shows playback resumed.
 
-![Скрытие и возврат плеера](recovery.png)
+![Player hiding and returning](recovery.png)
 
-Длинный трек при 200% на 1920 × 1080. Сверху исходная версия, снизу результат. При нехватке места первым скрывается исполнитель. Между левым и центральным стеклом во всех сценариях осталось минимум 24 логических пикселя.
+The next comparison uses a long title at 200% on 1920 × 1080. The original appears above the result. When space runs short, the artist disappears first. Every scenario kept at least 24 logical pixels between the glass edges of the left and center panels.
 
-![Погода и часы при крупном масштабе](large.png)
+![Weather and clock at high scale](large.png)
 
-| Масштаб при Full HD | 100% | 125% | 150% | 175% | 200% | Снова 125% |
+| Full HD scale | 100% | 125% | 150% | 175% | 200% | Back to 125% |
 |---|---:|---:|---:|---:|---:|---:|
-| Ширина плеера при длинном названии | 290 | 290 | 290 | 235 | 166 | 290 |
+| Player width with a long title | 290 | 290 | 290 | 235 | 166 | 290 |
 
-В CSV указаны ширина плеера, расстояние между кромками двух панелей, зазор до подсказки, её габариты и расстояние до ближайшего бокового края. Единица измерения — логический пиксель. Размеры окон сняты с KWin. У плавающих панелей из геометрии окна вычтено по 8 px прозрачного поля с каждой стороны.
+The CSV records player width, distance between panel edges, tooltip gap, tooltip dimensions and distance to the nearest side of the screen in logical pixels. Window geometry came from KWin. Measurements exclude the 8 px transparent margins on each side of floating panels.
 
-[Датчики и геймпад](../../left/after/README.md) · [Часы и погода](../../center/after/README.md) · [Лоток и смена значков](../../right/after/README.md) · [До изменений](../README.md)
+[Sensors and gamepad](../../left/after/README.md) · [Clock and weather](../../center/after/README.md) · [Tray and icon changes](../../right/after/README.md) · [Before changes](../README.md)
 
-Для музыки использовали тестовую службу MPRIS, для питания — обработчик нажатий. Рабочий профиль питания не меняли. В этом прогоне погода без станции, отдельно проверяли тестовые температуры. Получение прогноза по сети и точность аппаратных датчиков в проверку не входят.
+A test MPRIS service provided music data. A click handler stood in for power actions, leaving the active power profile unchanged. This run used weather without a station. A separate test supplied temperature readings. Online forecasts and hardware sensor accuracy were outside the test.

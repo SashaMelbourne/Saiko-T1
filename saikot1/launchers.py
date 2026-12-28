@@ -88,7 +88,11 @@ def upgrade(source, theme):
     previous = theme/actions/'start-here-kde.svg'
     if previous.is_file() and not previous.is_symlink():
         if hashlib.sha256(previous.read_bytes()).hexdigest() not in OLD_PLASMA:
-            raise ValueError(f'Custom Plasma icon preserved at {previous}')
+            if __package__:
+                from .distribution.language import ui
+            else:
+                from distribution.language import ui
+            raise ValueError(ui(f"Custom Plasma icon preserved at {previous}", f"Сохранён пользовательский значок Plasma в {previous}"))
         previous.unlink()
     for path in (theme/actions).glob('*.svg'):
         if path.is_symlink() and path.readlink()==Path('start-here-kde.svg'):

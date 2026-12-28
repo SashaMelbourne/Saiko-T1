@@ -1,30 +1,32 @@
-# Часы и погода на центральной панели
+# Clock and weather on the center panel
 
-В обеих темах часы не сдвигаются при смене цифр, температура помещается, календарь и окно настройки погоды открываются и закрываются по нажатию. **Самое заметное расхождение — подсветка на всю высоту панели.** В светлой теме особенно видно, как её края касаются верхней и нижней границ.
+In both themes the clock stayed in place as digits changed, temperatures fit and clicking toggled the calendar and weather settings. **The highlight covered the full panel height.** Its edges visibly touched the top and bottom borders, especially in Light.
 
-Слева Dark, справа Light. Сверху вниз идут вид без станции, короткое значение, ноль, отрицательное значение, стресс-тест, часы с секундами, открытый календарь и открытая погода.
+Dark appears on the left and Light on the right. From top to bottom the rows show no station, a short reading, zero, a negative reading, a stress test, the clock with seconds, the open calendar and the open weather popup.
 
-![Панель в восьми состояниях](compact.png)
+![Eight panel states](compact.png)
 
-## Где нарушается единообразие
+## Inconsistencies
 
-| Элемент | Наблюдение в обеих темах | Что проверить при доработке |
+| Component | Observation in both themes | Suggested check |
 |---|---|---|
-| Открытые часы и погода | Рамка Plasma `widgets/tabbar` с префиксом `north-active-tab` занимает всю высоту 36 px. У погоды правая граница заходит на 1 px в область бирюзовой точки. | Подсветка высотой 28 px с полями по 4 px, как у плеера. Сохранить исходную область нажатия. |
-| Боковые поля | От левого края стекла до контейнера облака 15 px, от конца строки часов до правого края 21,78 px. Это границы элементов QML, видимые штрихи могут отличаться. | Сравнить поля после переноса 3 px справа налево при той же ширине панели. |
-| [Подсказки](tips.png) | Обе начинаются на нижней кромке стекла, зазор 0 px. Отступ до открытого календаря и погоды — 8 px. | Оставить небольшой просвет под панелью. |
-| [Погода без станции](weather.png) | Окно «Укажите своё местонахождение» показывает буфер обмена. В обоих наборах значков `symbolic/actions/mark-location.svg` ссылается на `edit-paste-in-place.svg`. | Дать `mark-location` собственную геометку. |
+| Open clock and weather | Plasma's `widgets/tabbar` frame with the `north-active-tab` prefix filled all 36 px. The right edge of the weather highlight overlapped the teal dot by 1 px. | Try a 28 px highlight with 4 px margins, matching the player. Keep the existing hit area. |
+| Side margins | The cloud container started 15 px from the left glass edge. The clock text ended 21.78 px from the right edge. These are QML bounds. Visible strokes may differ. | Move 3 px of padding from right to left without changing panel width and compare. |
+| [Tooltips](tips.png) | Both started at the lower glass edge with a 0 px gap. Open calendar and weather popups had 8 px of clearance. | Leave a small gap below the panel. |
+| [Weather without a station](weather.png) | The location prompt showed a clipboard. In both icon sets, `symbolic/actions/mark-location.svg` pointed to `edit-paste-in-place.svg`. | Give `mark-location` a location pin of its own. |
 
-[Календарь Dark](calendar-dark.png) · [Календарь Light](calendar-light.png) · [26 замеров](metrics.csv)
+[Dark calendar](calendar-dark.png) · [Light calendar](calendar-light.png) · [26 measurements](metrics.csv)
 
-## Стабильность размеров
+## Layout stability
 
-- У времени и температуры фактически выбран Noto Sans 500, размер в Qt 13 px. По метрикам шрифта все 1440 значений от 00:00 до 23:59 занимают **33,21875 px**. У метки Plasma показания 11:11 и 20:08 дали ту же ширину. С включёнными секундами строка занимает 51,59 px.
-- Ширина видимого стекла без температуры — 105 px, с температурой — 156 px, с температурой и секундами — 174 px. Центр отклоняется от центра экрана максимум на 0,5 px. В CSV столбец `width` включает прозрачные поля по 8 px, а `face` отражает само стекло.
-- Из доступных 42,47 px метка погоды занимает 24,59 px для 7 °C и 0 °C, 36,19 px для −28 °C. При −100 °C штатный режим `Text.Fit` слегка уменьшает текст, до 40,25 px по ширине. Многоточий и наложений нет.
+- Qt selected Noto Sans 500 at 13 px for time and temperature. Font metrics gave **33.21875 px** for all 1,440 times from 00:00 through 23:59. The Plasma label measured the same at 11:11 and 20:08. With seconds, the text measured 51.59 px.
+- Visible glass measured 105 px wide without a temperature, 156 px with a temperature and 174 px with both temperature and seconds. Its center stayed within 0.5 px of screen center. The CSV column `width` includes 8 px transparent margins on each side. `face` measures the glass itself.
+- Of the available 42.47 px, the weather label used 24.59 px for 7 °C and 0 °C and 36.19 px for −28 °C. At −100 °C, the standard `Text.Fit` mode reduced the text slightly to 40.25 px wide. No ellipses or overlaps appeared.
 
-## Как проверяли
+## Method
 
-Виртуальный KWin Wayland, настоящая Plasma, одноразовые профили, отдельная шина D-Bus и отключённая сеть. Экран 1920 × 1080 при 125%, размеры выше в логических пикселях. Воспроизведена только центральная плавающая панель высотой 36 px. Порядок элементов — разделитель 4 px, `org.kde.plasma.weather`, разделитель 1 px, `org.kde.plasma.digitalclock` с Noto Sans 9 pt, разделитель 2 px и `org.saiko.paneltype`. Нажатия и наведение выполнялись в виртуальном сеансе. Фрагменты снимков сохранены в исходном масштабе.
+The test used real Plasma in a virtual KWin Wayland session with disposable profiles, a private D-Bus and networking disabled. The screen was 1920 × 1080 at 125%. All measurements above use logical pixels.
 
-**Прогноз от поставщика не проверялся.** В чистом профиле станция не выбрана. Окно настройки и подсказка погоды сняты в этом состоянии. Для проверки длины текста тестовый плагин передавал `lastObservation.temperature` и `metaData.temperatureUnit` в штатный `CompactRepresentation` KDE. Форматирование, компоновка и отрисовка остались штатными. Два контрольных времени задавались только в метке часов внутри тестового процесса. В подсказках и календаре использовано время сеанса. Совместное размещение с боковыми панелями в этот тест не входит.
+Only the 36 px floating center panel was recreated. In order, it contained a 4 px spacer, `org.kde.plasma.weather`, a 1 px spacer, `org.kde.plasma.digitalclock` with Noto Sans 9 pt, a 2 px spacer and `org.saiko.paneltype`. Clicks and pointer movements occurred inside the virtual session. Screenshot crops retain their original scale.
+
+**Live forecasts were outside the test.** The clean profile had no station selected. The weather settings and tooltip captures show this state. For text length checks, a test plugin supplied `lastObservation.temperature` and `metaData.temperatureUnit` to KDE's stock `CompactRepresentation`. Formatting, layout and rendering remained standard. Two reference times were set only on the clock label in the test process. Tooltips and the calendar used the session time. The side panels were absent from this test.

@@ -1,16 +1,16 @@
-# Saiko T1 · Погода
+# Saiko T1 · Weather
 
-Виджет для панелей KDE Plasma 6. В новой раскладке Saiko T1 он появляется рядом с часами. При первом открытии выберите город. Вручную добавленные экземпляры запоминают отдельные города. Созданная темой панель сохраняет выбор в пользовательском файле `saiko-t1/weather.ini` в каталоге настроек KDE.
+This KDE Plasma 6 panel widget appears next to the clock in a new Saiko T1 layout. Choose a city the first time you open it. Each widget you add manually remembers its own city. The panel created by the theme saves its selection in `saiko-t1/weather.ini` in your KDE configuration directory.
 
-Если виджет KDE уже использует Open-Meteo, Saiko T1 показывает свой прогноз во всплывающем окне. Город и интервал обновления задаются в штатном виджете. Если KDE показывает температуру, но не распознал значок, панель берёт его из того же прогноза. В этом случае прогноз может обновляться и при закрытом окне. Пока состояние погоды неизвестно, рядом с температурой виден термометр. При выходе из темы восстанавливаются штатные значок и окно KDE. Другие поставщики работают без изменений.
+If the KDE weather widget already uses Open-Meteo, Saiko T1 displays its forecast in the popup. Set the city and refresh interval in the KDE widget. If KDE shows a temperature but cannot identify the weather icon, the panel uses the icon from the same forecast. In that case the forecast may refresh while the popup is closed. A thermometer appears next to the temperature until weather conditions are known. Switching away from the theme restores KDE’s original icon and popup. Other providers continue to work as before.
 
-Прогноз и поиск обслуживает [Open-Meteo](https://open-meteo.com/). Поиск отправляет введённое название города по кнопке или Enter. Прогноз использует координаты выбранного города. Автоматического определения местоположения нет. Проценты за день показывают среднюю вероятность осадков. На вкладке «По часам» указана вероятность в соответствующий час. Время местное для города.
+[Open-Meteo](https://open-meteo.com/) handles city search and forecasts. The widget sends the city name when you click Search or press Enter. Forecasts use the selected city’s coordinates. The widget does not detect your location automatically. Daily percentages show the mean probability of precipitation. The Hourly tab shows the probability for each hour. All times are local to the city.
 
-## Проверка
+## Verification
 
-Снимки сделаны в изолированном окне Plasma AppletPopup с ответом Open-Meteo для Москвы. Фон тестовый, на панели его рисует Plasma.
+The screenshots show an isolated Plasma AppletPopup using an Open-Meteo response for Moscow. The test supplied the background. On a panel, Plasma draws it.
 
-[Тёмная](Dark.png) · [Светлая](Light.png) · [Часы](Hourly.png) · [Подробности](Details.png)
+[Dark](Dark.png) · [Light](Light.png) · [Hourly](Hourly.png) · [Details](Details.png)
 
 ```sh
 node saikot1/test_weather.cjs

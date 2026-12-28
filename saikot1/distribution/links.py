@@ -6,16 +6,21 @@ import shutil
 import stat
 import sys
 
+if __package__:
+    from .language import ui
+else:
+    from language import ui
+
 INDEX = "saiko-t1-links.json"
 
 
 def validate(name, target):
     if (not name or os.path.isabs(name) or os.path.normpath(name) != name or
             name in (".", "..") or name.startswith("../") or not target or os.path.isabs(target)):
-        raise ValueError(f"Invalid relative link: {name}")
+        raise ValueError(ui(f"Invalid relative link: {name}", f"Неверная относительная ссылка — {name}"))
     dest = os.path.normpath(os.path.join(os.path.dirname(name), target))
     if dest == ".." or dest.startswith("../"):
-        raise ValueError(f"Link outside release: {name}")
+        raise ValueError(ui(f"Link outside release: {name}", f"Ссылка за пределы пакета — {name}"))
 
 
 def make_index(root):
@@ -27,7 +32,7 @@ def make_index(root):
                 name, target = os.path.relpath(path, root), os.readlink(path)
                 validate(name, target)
                 if not os.path.exists(path):
-                    raise ValueError(f"Dangling link: {name}")
+                    raise ValueError(ui(f"Dangling link: {name}", f"Оборванная ссылка — {name}"))
                 links[name] = target
     (root/INDEX).write_text(json.dumps(links, sort_keys=True, ensure_ascii=False, indent=1)+"\n")
 
@@ -43,7 +48,7 @@ def prepare(root, work):
             continue
         if (not stat.S_ISREG(info.st_mode) or info.st_size != len(os.fsencode(target)) or
                 path.read_bytes() != os.fsencode(target)):
-            raise ValueError(f"Unexpected link contents: {name}")
+            raise ValueError(ui(f"Unexpected link contents: {name}", f"Неверное содержимое ссылки — {name}"))
         placeholders[path] = target
     if not placeholders:
         return
@@ -59,7 +64,7 @@ def prepare(root, work):
     shutil.copytree(root, work, symlinks=True, copy_function=copy,
                     ignore=shutil.ignore_patterns(".git", "__pycache__"))
     if placeholders:
-        raise ValueError("Incomplete link tree")
+        raise ValueError(ui("Incomplete link tree", "Неполное дерево ссылок"))
 
 
 if __name__ == "__main__":

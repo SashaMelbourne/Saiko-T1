@@ -8,6 +8,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 import "Weather"
 import "Weather/Forecast.js" as Forecast
+import "Language.js" as Lang
 
 PlasmoidItem {
     id: root
@@ -26,7 +27,7 @@ PlasmoidItem {
     Layout.preferredWidth: slot
     Layout.maximumWidth: vertical ? Infinity : slot
     Layout.fillHeight: true
-    toolTipMainText: configured ? stream.station.name : "Выбрать город"
+    toolTipMainText: configured ? stream.station.name : Lang.pick("Выбрать город", "Choose a city")
     toolTipSubText: stream.problem || (reading ? reading.condition.text + " · " + degrees : "")
     // A managed panel is recreated by KDE when a global theme is reselected.
     // Store only its explicit selection. User-placed instances keep their own city.

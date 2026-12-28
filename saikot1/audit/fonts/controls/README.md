@@ -1,49 +1,49 @@
-# Кириллица в элементах Plasma
+# Cyrillic text in Plasma controls
 
-**При 10 пт все шесть гарнитур поместились.** При 12 пт DejaVu Sans сократил надпись «Проверить звук» на кнопке с иконкой. Для неё Qt запросил 169 логических пикселей при заданных 168. Результат повторился в обеих темах при 125% и 150%.
+**All six font families fit at 10 pt.** At 12 pt, DejaVu Sans shortened the Russian label for Test Sound on the icon button. Qt requested 169 logical pixels for a button set to 168. This happened in both themes at 125% and 150%.
 
-## Что поместилось при фиксированной ширине
+## Fixed-width layout
 
-| Гарнитура | 10 пт | 12 пт | 14 пт, стресс-тест |
+| Family | 10 pt | 12 pt | 14 pt stress test |
 |---|---|---|---|
-| Inter | Всё | Всё | Многоточие в подсказке и на кнопке |
-| Noto Sans | Всё | Всё | — |
-| Adwaita Sans | Всё | Всё | — |
-| Cantarell | Всё | Всё | — |
-| DejaVu Sans | Всё | Многоточие на кнопке | Два многоточия и прокрутка поля |
-| Liberation Sans | Всё | Всё | — |
+| Inter | Fits | Fits | Ellipses in the hint and button label |
+| Noto Sans | Fits | Fits | — |
+| Adwaita Sans | Fits | Fits | — |
+| Cantarell | Fits | Fits | — |
+| DejaVu Sans | Fits | Ellipsis in the button label | Two ellipses and a scrolling text field |
+| Liberation Sans | Fits | Fits | — |
 
-Прочерк означает, что этот размер не проверяли. В основной форме все строки поместились в 36 px по высоте. Максимальная запрошенная высота составила 35 px. Переносов, наложений соседних элементов и пересечений текста со значками не обнаружено. Минимальный зазор до значка или стрелки составил 4 px.
+A dash marks an untested size. All rows fit the 36 px height of the main form. The maximum requested height was 35 px. Text stayed on one line and clear of icons, with at least 4 px between text and an icon or arrow. Adjacent controls did not overlap.
 
-## Два примера
+## Fixed and adaptive widths
 
-Слева показаны заданные размеры. Справа тестовый макет разрешает каждому элементу расшириться до `implicitWidth`. В этом варианте все строки видны целиком. Тему и шрифты системы не меняли.
+The right column lets each control expand to its `implicitWidth`. All strings then fit. The tests left the theme and system fonts unchanged.
 
-| Заданные размеры | Ширина по содержимому |
+| Fixed dimensions | Sized to content |
 |---|---|
-| ![DejaVu Sans 12 пт, тёмная тема, 125%. Кнопка сокращена](dark-125-12.png) | ![Та же кнопка после расширения на 1 px](dark-125-12-auto.png) |
-| ![DejaVu Sans 14 пт, светлая тема, 150%. Начало строки скрыто](light-150-14.png) | ![Начало строки и обе подписи видны целиком](light-150-14-auto.png) |
+| ![DejaVu Sans 12 pt, Dark, 125%. The button label ends in an ellipsis.](dark-125-12.png) | ![The same button with 1 px of extra width](dark-125-12-auto.png) |
+| ![DejaVu Sans 14 pt, Light, 150%. The start of the text is hidden.](light-150-14.png) | ![The start of the text and both labels are fully visible.](light-150-14-auto.png) |
 
-При 14 пт DejaVu Sans для «Домашние наушники» потребовалось 230 вместо 216 px. Поле прокрутило текст на 13,53 px, первая буква ушла за край. Для подсказки «Поиск устройств» и кнопки «Проверить звук» потребовалось 184 и 194 px при заданных 168. В списке «Встроенные динамики» шириной 264 px до границы текстовой области осталось 0,55 px.
+At 14 pt in DejaVu Sans, the Russian text for Home Headphones needed 230 px in a 216 px field. The field scrolled 13.53 px, hiding the first letter. The Search Devices hint and Test Sound button needed 184 and 194 px respectively, each with 168 px available. In the 264 px dropdown, the Built-in Speakers label left just 0.55 px of spare text width.
 
-## Раскрытый список
+## Open dropdown
 
-Обе строки списка помещаются при всех размерах. Их высота меняется от 31 до 39 px. После [исправления подложки](../dropdowns/README.md) буквы кнопок за списком больше не видны.
+Both entries fit at all tested sizes. Row heights ranged from 31 to 39 px. The [background fix](../dropdowns/README.md) stopped the button labels underneath from showing through.
 
-| Inter 10 пт, тёмная тема, 125% | DejaVu Sans 14 пт, светлая тема, 150% |
+| Inter 10 pt, Dark, 125% | DejaVu Sans 14 pt, Light, 150% |
 |---|---|
-| ![Список в тёмной теме](../dropdowns/verified/dark-125-10.png) | ![Список в светлой теме](../dropdowns/verified/light-150-14.png) |
+| ![Dropdown in Dark](../dropdowns/verified/dark-125-10.png) | ![Dropdown in Light](../dropdowns/verified/light-150-14.png) |
 
-Исходные кадры до исправления сохранены для сравнения. [Тёмная тема](popup-dark-125-10.png) · [Светлая тема](popup-light-150-14.png)
+Compare the original [Dark](popup-dark-125-10.png) and [Light](popup-light-150-14.png) screenshots.
 
-## Как проверяли
+## Method
 
-[Сцена Qt Quick](sample.qml) использует девять настоящих контролов Plasma и собранные SVG Saiko T1. На каждую из 14 комбинаций гарнитуры и размера пришлось восемь кадров. Проверены две палитры, два масштаба и два режима ширины. Основная форма дала 112 кадров и 1 008 замеров. В 504 замерах фиксированного макета было 20 многоточий и 4 прокрутки. При ширине по содержимому таких случаев не было. Отдельно записаны 56 кадров раскрытого списка при фиксированной ширине и 112 замеров его пунктов. Всего 168 кадров и 1 120 замеров.
+The [Qt Quick scene](sample.qml) uses nine native Plasma controls and the built Saiko T1 SVG assets. Each of the 14 font and size combinations produced eight frames across two themes, two scales and two width settings. The main form produced 112 frames and 1,008 measurements. The 504 fixed-width measurements included 20 ellipses and 4 cases of scrolling. Neither occurred at content width. Another 56 fixed-width frames covered 112 dropdown entries, bringing the totals to 168 frames and 1,120 measurements.
 
-[Тест Qt](measure.cpp) задаёт гарнитуру приложению и элементам, затем читает шрифт каждого внутреннего текстового элемента. Если задать шрифт только самому ComboBox, пункты списка в тестовом профиле сохраняют Noto Sans 10 пт. Во всех замерах `QFontInfo` и гарнитуры всех фрагментов `QTextLayout.glyphRuns()` совпали с запросом. Отсутствующих глифов нет. При 96 DPI размеры 10, 12 и 14 пт дали соответственно 13, 16 и 19 логических пикселей. Заголовок кадра и служебная подпись набраны Inter и в замеры не входят.
+The [Qt test](measure.cpp) sets the font on both the application and its controls, then reads each internal text item's font. Setting it only on the ComboBox leaves its entries in Noto Sans 10 pt in this profile. `QFontInfo` and every run in `QTextLayout.glyphRuns()` matched the requested family, with no missing glyphs. At 96 DPI, 10, 12 and 14 pt corresponded to 13, 16 and 19 logical pixels. The frame title and diagnostic caption use Inter and are excluded.
 
-Измерены ширина строки и её области, положение первого символа, многоточия, число строк, границы букв и отступы индикаторов. Это тест конкретных русских строк и ширин в Qt 6.12.1 с программным рендером вне рабочего сеанса. В других приложениях и с более длинным текстом результат может отличаться.
+The test measured text and container widths, first character position, ellipses, line count, glyph bounds and indicator spacing. Results apply to the tested Russian strings and widths in Qt 6.12.1 with software rendering outside the active session. Longer strings and other applications may differ.
 
-[Сводка по шрифтам](results.csv) · [Все замеры CSV.GZ](measurements.csv.gz) · [Скрипт](run.py)
+[Font summary](results.csv) · [Full measurements, compressed CSV](measurements.csv.gz) · [Test script](run.py)
 
-Для повтора нужны установленные гарнитуры, Plasma Components, Qt 6 Quick, C++, pkg-config и fontconfig. Из корня проекта запустите `python3 -B saikot1/audit/fonts/controls/run.py`. Скрипт создаёт временные профили и выводит путь к отдельной папке с PNG и CSV. Inter подключается к тестовому процессу из каталога, найденного через `fc-match`.
+To reproduce, install the fonts, Plasma Components, Qt 6 Quick, a C++ compiler, pkg-config and Fontconfig. Run `python3 -B saikot1/audit/fonts/controls/run.py` from the project root. The script creates temporary profiles and prints the path to a separate directory containing PNG and CSV files. The test process loads Inter from the directory located by `fc-match`.

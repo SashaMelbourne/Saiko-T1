@@ -1,21 +1,21 @@
-# Saiko T1 в Plasma 6
+# Saiko T1 in Plasma 6
 
-Проверили светлую и тёмную темы в изолированных сеансах KWin Wayland. На снимках настоящие окна и панели Plasma. Для повторяемости использовали тестовые треки, показания датчиков и значки сторонних служб. В каждом отчёте указаны условия проверки.
+The Light and Dark tests ran in isolated KWin Wayland sessions. The screenshots show real Plasma windows and panels with repeatable test tracks, sensor readings and third-party service icons. Each report documents its test conditions.
 
-![Светлый и тёмный док на шести парах фонов](system/docks.png)
+![Light and Dark docks on six pairs of backgrounds](system/docks.png)
 
-| Область | Что изменили | Проверка |
-| --- | --- | --- |
-| [Стекло](glass/README.md) | Смягчили верхнюю кромку и оставили более плотную основу светлого дока. За счёт этого у знака Cachy есть контраст и на насыщенных обоях. | [Контраст и возврат цвета](system/glass.csv) |
-| [Плеер](player/README.md) | Выровняли поля вокруг обложки и кнопки. Освободили место после скрытия, сохранили доступ к управлению с клавиатуры. | [Пороги ширины](player/width.csv) |
-| [Трей и Cachy](consistency/README.md) | Уменьшили подсветку на краях, выровняли отступы и линии, вернули лупу в пустую выдачу. Подстроили меню под крупный шрифт и тесные экраны. | [Сравнение размеров](consistency/fit.png) |
-| [Подсказки](../panels/integrated/after/README.md) | На верхних панелях и у дока до подсказки 10 px. Она уходит при открытии карточки. | [Измерения при нажатии](system/dismiss.csv) |
-| [Уведомления и клавиатура](interactions/README.md) | В новой раскладке освободили место над миниатюрами дока, сохранили явно выбранную позицию уведомлений. | [Возврат к Breeze](interactions/placement.csv) |
-| [Окна и движение](motion/README.md) | При раннем закрытии окно разворачивает движение без скачка. Прерывание сворачивания не оставляет лишних кадров. Отключённые анимации сохраняются. | [Загруженные эффекты KWin](system/effects.csv) |
-| [Установка и возврат](system/README.md) | Сохранили закреплённые приложения, исходную высоту панелей и сделанные вручную изменения. Проверили обновление модуля скруглений. | [Шесть семейств шрифтов](system/fonts.csv) |
+| Area | Changes | Evidence |
+|---|---|---|
+| [Glass](glass/README.md) | Softened the top edge and retained the denser Light dock background to keep the Cachy mark legible on saturated wallpapers. | [Contrast and color restoration](system/glass.csv) |
+| [Player](player/README.md) | Balanced margins around the artwork and button, reclaimed space when hidden and preserved keyboard controls. | [Width thresholds](player/width.csv) |
+| [Tray and Cachy](consistency/README.md) | Reduced edge highlights, aligned spacing and rules, restored the magnifier for empty results and adapted the menu for larger fonts and smaller screens. | [Size comparison](consistency/fit.png) |
+| [Tooltips](../panels/integrated/after/README.md) | Tooltips sit 10 px from the top panels and dock and disappear when a popup opens. | [Measurements on click](system/dismiss.csv) |
+| [Notifications and keyboard](interactions/README.md) | Made room above dock thumbnails in the new layout while retaining explicit notification placement. | [Return to Breeze](interactions/placement.csv) |
+| [Windows and motion](motion/README.md) | Closing a window early reverses its motion smoothly. Interrupted minimize animations leave no extra frames. Disabled animations stay disabled. | [Loaded KWin effects](system/effects.csv) |
+| [Installation and restore](system/README.md) | Preserved pinned apps, original panel heights and manual edits. Tested an update of the rounded corners plugin. | [Six font families](system/fonts.csv) |
 
-## Границы проверки
+## Limits
 
-На экране высотой 540 логических пикселей некоторые штатные карточки Plasma, в том числе календарь и громкость, могут заходить на док. В приложениях с собственной рамкой и отрисовкой элементов внешний вид определяет приложение. Без совместимого модуля KWin форма нижних углов остаётся штатной.
+On a display 540 logical pixels high, some stock Plasma popups, including Calendar and Volume, can overlap the dock. Applications that draw their own frames and controls determine their appearance. Without a compatible KWin plugin, bottom corners retain their default shape.
 
-[Открыть UI kit](../../../Saiko-T1-UI-Kit.html) · [Установка](../../../SAIKO-T1.md)
+[UI kit](../../../Saiko-T1-UI-Kit.html) · [Installation](../../../SAIKO-T1.md)

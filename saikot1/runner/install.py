@@ -18,6 +18,7 @@ MODULE = Path("org/kde/plasma/extras")
 if not __package__:
     sys.path.insert(0, str(HERE.parent))
 from runner import owned, paths, sync
+from distribution.language import ui
 
 
 def plate(source, out, tokens=None):
@@ -58,7 +59,7 @@ def plate(source, out, tokens=None):
             mask[0].set("fill-opacity", "1")
             root.append(mask)
     if len(root.findall("{%s}g[@id='mask-center']" % ns)) != 1:
-        raise ValueError(f"Unknown dock geometry in {source}")
+        raise ValueError(ui("Unknown dock geometry in {}", "Неизвестная геометрия дока в {}").format(source))
     svg.write(out, encoding="utf-8")
 
 
@@ -83,7 +84,7 @@ def plasma_extras(qt):
     lines = (native / "qmldir").read_text().splitlines()
     if "prefer :/qt/qml/org/kde/plasma/extras/" not in lines or not any(
             row.startswith("SearchField ") for row in lines):
-        raise RuntimeError("Unsupported Plasma Extras module")
+        raise RuntimeError(ui("Unsupported Plasma Extras module", "Неподдерживаемый модуль Plasma Extras"))
     return native, lines
 
 
@@ -114,7 +115,7 @@ def install(data, config):
     folder.mkdir(parents=True, exist_ok=True)
     active = owned(drop, contents)
     if qml.is_symlink() or (qml.exists() and not (qml / ".saikot1").is_file() and not active):
-        raise RuntimeError(f"Unmanaged import path {qml}")
+        raise RuntimeError(ui("Unmanaged import path {}", "Путь импорта не управляется Saiko T1: {}").format(qml))
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         stage = Path(tmp)
         build(stage / "qml")
@@ -135,7 +136,7 @@ def main():
     # Keep the old standalone command for upgrading an existing installation.
     import profile_switch as profile
     from accent import CONFIG, DATA
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=ui(__doc__, "Установка строки поиска Saiko T1 для KRunner."))
     parser.add_argument("--remove", action="store_true")
     args = parser.parse_args()
     with profile.locked():

@@ -79,7 +79,7 @@ def build(project: Path, tokens: dict):
     metadata = {
         "KPackageStructure": "Plasma/LookAndFeel",
         "KPlugin": {
-            "Id": PACKAGE, "Name": tokens["name"], "Version": "1.6.3",
+            "Id": PACKAGE, "Name": tokens["name"], "Version": "1.6.4",
             "License": "LGPL-2.0-or-later",
             "Description": "Frosted glass, dark text and matte icons for Plasma 6",
             "Description[ru]": "Молочное стекло, тёмный текст и матовые значки для Plasma 6",

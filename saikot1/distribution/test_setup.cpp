@@ -14,6 +14,8 @@ int main(int argc, char **argv) {
         else qunsetenv("SAIKOT1_DISTRO_WARNING");
         Setup dialog;
         dialog.show();
+        const bool ru = qEnvironmentVariable("LANG").startsWith("ru");
+        assert(dialog.windowTitle() == (ru ? "Установка Saiko T1" : "Install Saiko T1"));
         auto notice = dialog.findChild<QLabel *>("distributionWarning");
         if (mode == "light") assert(notice && notice->isVisible() && notice->text() == "Ubuntu is unsupported.");
         else assert(!notice);
@@ -52,6 +54,7 @@ int main(int argc, char **argv) {
         assert(values == QList<int>({0, 3, 25, 100}));
         assert(log->toPlainText().contains("::saikot1::oops invalid"));
         assert(progress->value() == 100);
+        assert(action->text() == (ru ? "Готово" : "Done"));
         if (mode == "update") assert(readFile("args") == "--update");
         else assert(readFile("args") == ("--" + mode + (mode == "light" ? " --keep-layout" : " --t1-layout")).toUtf8());
         action->click();

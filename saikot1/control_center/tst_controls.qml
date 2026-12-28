@@ -14,6 +14,9 @@ TestCase {
     visible: true
     when: windowShown
 
+    function expected(ru, en) {
+        return Qt.locale().name.startsWith("ru_") ? ru : en
+    }
     property var sent: []
     QtObject {
         id: radio
@@ -98,8 +101,8 @@ TestCase {
         wait(20)
     }
     function test_icon_highlights() {
-        for (const label of ["Настройки Saiko T1", "Выключить звук", "Назад"]) {
-            if (label === "Назад") press("Таймер")
+        for (const label of [test.expected("Настройки Saiko T1", "Saiko T1 Settings"), test.expected("Выключить звук", "Mute"), test.expected("Назад", "Back")]) {
+            if (label === test.expected("Назад", "Back")) press(test.expected("Таймер", "Timer"))
             const button = findButton(label)
             mouseMove(button, button.width / 2, button.height / 2)
             tryCompare(button, "hovered", true)
@@ -118,22 +121,22 @@ TestCase {
             mouseMove(button, button.width / 2, button.height / 2)
             tryCompare(button, "hovered", true)
         }
-        for (const label of ["Wi-Fi", "Bluetooth", "Режим", "Тема", "Таймер", "15 мин"]) {
-            if (label === "15 мин") press("Таймер")
+        for (const label of ["Wi-Fi", "Bluetooth", test.expected("Режим", "Mode"), test.expected("Тема", "Theme"), test.expected("Таймер", "Timer"), test.expected("15 мин", "15 min")]) {
+            if (label === test.expected("15 мин", "15 min")) press(test.expected("Таймер", "Timer"))
             const button = findButton(label)
             mouseMove(test, 454, 520)
             tryCompare(button, "hovered", false)
-            const base = label === "15 мин" ? .025 : label === "Таймер" ? 0 : .04
+            const base = label === test.expected("15 мин", "15 min") ? .025 : label === test.expected("Таймер", "Timer") ? 0 : .04
             checkAlpha(button, base)
             point(button)
             checkAlpha(button, base + (1 - base) * hover)
         }
-        press("Назад")
-        point(findButton("Включить Wi-Fi"))
+        press(test.expected("Назад", "Back"))
+        point(findButton(test.expected("Включить Wi-Fi", "Turn on Wi-Fi")))
         checkAlpha(findButton("Wi-Fi"), .04)
-        press("Режим")
-        const normal = findButton("Обычный")
-        const focus = findButton("Фокус")
+        press(test.expected("Режим", "Mode"))
+        const normal = findButton(test.expected("Обычный", "Normal"))
+        const focus = findButton(test.expected("Фокус", "Focus"))
         point(focus)
         checkAlpha(focus, hover)
         checkAlpha(normal, dark ? .135 : .11)
@@ -148,7 +151,7 @@ TestCase {
     function test_tile_contrast(data) {
         const tile = findButton("Bluetooth")
         const detail = locate(tile, c => c.text === tile.detail)
-        const toggle = findButton("Включить Bluetooth")
+        const toggle = findButton(test.expected("Включить Bluetooth", "Turn on Bluetooth"))
         function luminance(gray) {
             return Math.pow((gray / 255 + .055) / 1.055, 2.4)
         }
@@ -181,33 +184,33 @@ TestCase {
         }
     }
     function test_commands() {
-        press("Включить тёмную тему")
+        press(test.expected("Включить тёмную тему", "Switch to the dark theme"))
         compare(sent, ["Theme", "dark"])
         center.options = {theme: "dark"}
-        press("Включить светлую тему")
+        press(test.expected("Включить светлую тему", "Switch to the light theme"))
         compare(sent, ["Theme", "light"])
-        press("Настройки Saiko T1")
+        press(test.expected("Настройки Saiko T1", "Saiko T1 Settings"))
         compare(sent, ["OpenSettings"])
-        press("Диски")
+        press(test.expected("Диски", "Disks"))
         compare(sent, ["org.kde.plasma.devicenotifier", "kcm_device_automounter"])
-        press("Режим")
+        press(test.expected("Режим", "Mode"))
         compare(center.page, "modes")
-        press("Игровой")
+        press(test.expected("Игровой", "Gaming"))
         compare(sent, ["Mode", "game"])
         compare(center.page, "")
-        press("Режим")
-        press("Фокус")
+        press(test.expected("Режим", "Mode"))
+        press(test.expected("Фокус", "Focus"))
         compare(sent, ["Mode", "focus"])
-        press("Режим")
-        press("Назад")
+        press(test.expected("Режим", "Mode"))
+        press(test.expected("Назад", "Back"))
         compare(center.page, "")
         press("Wi-Fi")
         compare(sent, ["org.kde.plasma.networkmanagement", "kcm_networkmanagement"])
         press("Bluetooth")
         compare(sent, ["org.kde.plasma.bluetooth", "kcm_bluetooth"])
-        press("Буфер")
+        press(test.expected("Буфер", "Clipboard"))
         compare(sent, ["org.kde.plasma.clipboard", ""])
-        press("Все значки")
+        press(test.expected("Все значки", "All icons"))
         compare(sent, ["all"])
     }
     function tipOf(control) {
@@ -216,17 +219,17 @@ TestCase {
         return tip
     }
     function test_contextual_tips() {
-        for (const [label, name] of [["Буфер", "Буфер обмена"], ["Диски", "Диски и устройства"]]) {
+        for (const [label, name] of [[test.expected("Буфер", "Clipboard"), test.expected("Буфер обмена", "Clipboard")], [test.expected("Диски", "Disks"), test.expected("Диски и устройства", "Disks and devices")]]) {
             const button = locate(center, child => child.stacked && child.text === label)
             compare(button.Accessible.name, name)
             compare(tipOf(button).text, "")
         }
-        const settings = locate(center, child => child.hint === "Настройки Saiko T1")
+        const settings = locate(center, child => child.hint === test.expected("Настройки Saiko T1", "Saiko T1 Settings"))
         const tip = tipOf(settings)
         compare(tip.text, settings.hint)
         verify(tip.contentItem instanceof Controls.CompactTip)
         compare(tip.contentItem.heading, settings.hint)
-        const soundButton = locate(center, child => child.text === "Звук" && !!child.contentItem)
+        const soundButton = locate(center, child => child.text === test.expected("Звук", "Sound") && !!child.contentItem)
         verify(tipOf(soundButton).text.includes(sound.title))
         const first = locate(center, child => child.title === "Monitor")
         const label = locate(first, child => child.text === first.caption)
@@ -234,7 +237,7 @@ TestCase {
         const fullName = "Acme Electric Company Model A"
         try {
             screens.setProperty(0, "label", fullName)
-            tryCompare(tipOf(label), "text", "Яркость · " + fullName)
+            tryCompare(tipOf(label), "text", test.expected("Яркость · ", "Brightness · ") + fullName)
         } finally {
             screens.setProperty(0, "label", "Monitor")
         }
@@ -254,7 +257,7 @@ TestCase {
     }
     function test_radio_detail_tip() {
         const tile = findButton("Bluetooth")
-        const toggle = findButton("Включить Bluetooth")
+        const toggle = findButton(test.expected("Включить Bluetooth", "Turn on Bluetooth"))
         const tip = tipOf(tile)
         const original = radio.detail
         try {
@@ -280,35 +283,35 @@ TestCase {
         sound.available = false
         center.hasItems = false
         wait(20)
-        press("Звук")
+        press(test.expected("Звук", "Sound"))
         compare(sent, ["org.kde.plasma.volume", "kcm_pulseaudio"])
-        verify(!locate(center, child => child.text === "Все значки"))
+        verify(!locate(center, child => child.text === test.expected("Все значки", "All icons")))
     }
     function test_pending_mode() {
         center.options = {theme: "light", mode: "normal", gameRequest: "on-42"}
-        press("Режим")
-        press("Игровой")
+        press(test.expected("Режим", "Mode"))
+        press(test.expected("Игровой", "Gaming"))
         compare(sent, [])
         compare(center.page, "modes")
         center.options = {theme: "light", mode: "game", gameRequest: ""}
-        press("Игровой")
+        press(test.expected("Игровой", "Gaming"))
         compare(sent, [])
-        press("Режим")
-        press("Обычный")
+        press(test.expected("Режим", "Mode"))
+        press(test.expected("Обычный", "Normal"))
         compare(sent, ["Mode", "normal"])
     }
     function test_timer() {
         for (const preset of [5, 15, 25]) {
-            press("Таймер")
+            press(test.expected("Таймер", "Timer"))
             compare(center.page, "timer")
-            press(preset + " мин")
+            press(preset + test.expected(" мин", " min"))
             compare(sent, ["Timer", String(preset * 60)])
             compare(center.page, "")
         }
         center.options = {timerEnd: Math.floor(Date.now() / 1000) + 600}
         center.page = "timer"
         wait(20)
-        press("Отменить таймер · " + center.remaining)
+        press(test.expected("Отменить таймер · ", "Cancel timer · ") + center.remaining)
         compare(sent, ["Timer", "0"])
     }
     function test_hidden_center() {
@@ -329,7 +332,7 @@ TestCase {
     function test_display_rows_and_scrollbar() {
         const scroll = locate(center, child => child instanceof Flickable)
         const bar = scroll.QQC.ScrollBar.vertical
-        const footer = locate(center, child => child.text === "Все значки")
+        const footer = locate(center, child => child.text === test.expected("Все значки", "All icons"))
         const first = locate(center, child => child.title === "Monitor")
         verify(!!bar && !!footer && !!first)
         const fullHeight = center.implicitHeight
@@ -339,7 +342,7 @@ TestCase {
         try {
             screens.remove(1)
             tryVerify(() => center.height < fullHeight)
-            compare(first.caption, "Яркость")
+            compare(first.caption, test.expected("Яркость", "Brightness"))
             const shortHeight = center.height
             screens.append(second)
             tryCompare(center, "height", fullHeight)
@@ -362,8 +365,8 @@ TestCase {
         tryCompare(first, "width", fullWidth)
     }
     function test_scroll_keyboard_focus() {
-        const first = findButton("Настройки Saiko T1")
-        const last = findButton("Таймер")
+        const first = findButton(test.expected("Настройки Saiko T1", "Saiko T1 Settings"))
+        const last = findButton(test.expected("Таймер", "Timer"))
         function walk(target, reverse) {
             for (let i = 0; i < 24; ++i) {
                 keyClick(reverse ? Qt.Key_Backtab : Qt.Key_Tab)
@@ -406,16 +409,16 @@ TestCase {
         }
     }
     function test_sound_padding() {
-        const button = locate(center, child => child.text === "Звук" && !!child.contentItem)
-        const soundLabel = locate(button.contentItem, child => child.text === "Звук")
+        const button = locate(center, child => child.text === test.expected("Звук", "Sound") && !!child.contentItem)
+        const soundLabel = locate(button.contentItem, child => child.text === test.expected("Звук", "Sound"))
         const monitorLabel = locate(center, child => child.text === "Monitor")
         const inset = soundLabel.mapToItem(button, 0, 0).x
         verify(inset >= 8)
         verify(button.rightPadding >= 18)
         fuzzyCompare(soundLabel.mapToItem(center, 0, 0).x, monitorLabel.mapToItem(center, 0, 0).x, 1)
-        press("Звук")
+        press(test.expected("Звук", "Sound"))
         compare(center.page, "outputs")
-        press("Назад")
+        press(test.expected("Назад", "Back"))
         compare(center.page, "")
     }
     function test_sliders() {
@@ -425,13 +428,13 @@ TestCase {
             row.changed(40)
             compare(sent, expected)
         }
-        press("Выключить звук")
+        press(test.expected("Выключить звук", "Mute"))
         verify(sound.muted)
-        press("Включить звук")
+        press(test.expected("Включить звук", "Unmute"))
         verify(!sound.muted)
-        press("Включить Wi-Fi")
+        press(test.expected("Включить Wi-Fi", "Turn on Wi-Fi"))
         verify(radio.active)
-        press("Выключить Bluetooth")
+        press(test.expected("Выключить Bluetooth", "Turn off Bluetooth"))
         verify(!radio.active)
     }
     function test_wheel() {

@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls as QQC
 import org.kde.kirigami as K
 import "Dates.js" as Dates
+import "../Language.js" as Lang
 
 FocusScope {
     id: view
@@ -18,7 +19,6 @@ FocusScope {
     readonly property color muted: Qt.alpha(ink, .76)
     readonly property color contrast: ink.hslLightness > .5 ? "#161616" : "#fafafa"
     readonly property color marker: Qt.tint(ink, Qt.alpha(accent, .46))
-    readonly property var ru: Qt.locale("ru_RU")
     readonly property int px: Math.max(14, Math.min(18, Math.round(metrics.height * .82)))
     readonly property real scaleUnit: px / 14
     readonly property int pad: Math.min(20, Math.round(width * .036))
@@ -39,7 +39,7 @@ FocusScope {
     property int cursorYear: year
     readonly property int firstYear: Math.floor((cursorYear - 1) / 12) * 12 + 1
     readonly property string heading: page === 2 ? firstYear + " – " + Math.min(9999,firstYear+11)
-        : page === 1 ? String(cursorYear) : Dates.title(ru.standaloneMonthName(month, Locale.LongFormat))
+        : page === 1 ? String(cursorYear) : Dates.title(Lang.locale.standaloneMonthName(month, Locale.LongFormat))
     implicitWidth: Math.round(468 * scaleUnit)
     implicitHeight: Math.round(416 * scaleUnit)
     FontMetrics { id: metrics; font: K.Theme.defaultFont }
@@ -159,7 +159,7 @@ FocusScope {
         height: view.bar
         Action {
             anchors { left: parent.left; right: controls.left; rightMargin: 3 }
-            text: view.page === 0 ? "Выбрать месяц" : view.page === 1 ? "Выбрать год" : "К датам"
+            text: view.page === 0 ? Lang.pick("Выбрать месяц", "Choose month") : view.page === 1 ? Lang.pick("Выбрать год", "Choose year") : Lang.pick("К датам", "Back to dates")
             onClicked: view.overview()
             contentItem: Item {
                 Row {
@@ -202,18 +202,18 @@ FocusScope {
             anchors.right: parent.right
             spacing: 2
             Action {
-                text: view.page === 2 ? "Предыдущие годы" : view.page ? "Предыдущий год" : "Предыдущий месяц"
+                text: view.page === 2 ? Lang.pick("Предыдущие годы", "Previous years") : view.page ? Lang.pick("Предыдущий год", "Previous year") : Lang.pick("Предыдущий месяц", "Previous month")
                 glyph: "arrow-left"
                 onClicked: view.browse(-1)
             }
             Action {
                 width: todayWidth.advanceWidth + (view.small ? 12 : 22)
-                text: "Сегодня"
-                TextMetrics { id: todayWidth; font.family: K.Theme.defaultFont.family; font.weight: Font.Medium; font.pixelSize: view.px; text: "Сегодня" }
+                text: Lang.pick("Сегодня", "Today")
+                TextMetrics { id: todayWidth; font.family: K.Theme.defaultFont.family; font.weight: Font.Medium; font.pixelSize: view.px; text: Lang.pick("Сегодня", "Today") }
                 onClicked: view.reset()
             }
             Action {
-                text: view.page === 2 ? "Следующие годы" : view.page ? "Следующий год" : "Следующий месяц"
+                text: view.page === 2 ? Lang.pick("Следующие годы", "Next years") : view.page ? Lang.pick("Следующий год", "Next year") : Lang.pick("Следующий месяц", "Next month")
                 glyph: "arrow-right"
                 onClicked: view.browse(1)
             }
@@ -265,7 +265,7 @@ FocusScope {
                     width: body.col
                     height: body.cap
                     horizontalAlignment: Text.AlignHCenter
-                    text: Dates.title(view.ru.dayName((view.first+index)%7, Locale.ShortFormat))
+                    text: Dates.title(Lang.locale.dayName((view.first+index)%7, Locale.ShortFormat))
                     font.pixelSize: view.px - 1
                     font.weight: Font.Medium
                     color: view.muted
@@ -307,9 +307,9 @@ FocusScope {
                     hoverEnabled: true
                     focusPolicy: Qt.NoFocus
                     objectName: "date-" + model.yearNumber + "-" + model.monthNumber + "-" + model.dayNumber
-                    text: day.toLocaleDateString(view.ru, Locale.LongFormat)
+                    text: day.toLocaleDateString(Lang.locale, Locale.LongFormat)
                     Accessible.name: text
-                    Accessible.description: (model.subLabel || "") + (events ? " Событий " + events : "")
+                    Accessible.description: (model.subLabel || "") + (events ? Lang.pick(" Событий ", " Events ") + events : "")
                     Accessible.selected: picked
                     onClicked: view.choose(day, model.subLabel || "")
                     QQC.ToolTip.text: model.subLabel || ""
@@ -378,7 +378,7 @@ FocusScope {
                 focusPolicy: Qt.NoFocus
                 visible: view.page !== 2 || view.firstYear + index <= 9999
                 picked: view.page === 1 ? view.year === view.cursorYear && view.month === index : view.year === view.firstYear+index
-                text: view.page === 1 ? Dates.title(view.ru.standaloneMonthName(index,Locale.LongFormat)) : String(view.firstYear + index)
+                text: view.page === 1 ? Dates.title(Lang.locale.standaloneMonthName(index,Locale.LongFormat)) : String(view.firstYear + index)
                 onClicked: view.pick(index)
                 Rectangle {
                     anchors.fill: parent
@@ -405,13 +405,13 @@ FocusScope {
             spacing: 2
             Action {
                 visible: !!view.configAction?.enabled
-                text: "Настроить календарь"
+                text: Lang.pick("Настроить календарь", "Configure calendar")
                 glyph: "configure"
                 onClicked: view.configAction.trigger()
             }
             Action {
                 visible: !!view.pinConfig
-                text: picked ? "Открепить" : "Закрепить"
+                text: picked ? Lang.pick("Открепить", "Unpin") : Lang.pick("Закрепить", "Pin")
                 glyph: "window-pin"
                 picked: view.pinConfig?.pin ?? false
                 onClicked: view.pinConfig.pin = !picked
@@ -422,12 +422,13 @@ FocusScope {
             anchors { right: actions.left; rightMargin: 8; verticalCenter: parent.verticalCenter }
             font.pixelSize: view.px - (view.small ? 1 : 0)
             color: view.muted
-            text: Dates.week(view.selected) + "-я неделя"
+            text: Lang.russian ? Dates.week(view.selected) + "-я неделя" : "Week " + Dates.week(view.selected)
         }
         Label {
             anchors { left: parent.left; leftMargin: 8; right: weekLabel.left; rightMargin: 6; verticalCenter: parent.verticalCenter }
             font.weight: Font.Medium
-            text: Dates.title(view.selected.toLocaleDateString(view.ru, view.small ? "ddd, d MMMM" : "dddd, d MMMM"))
+            text: Dates.title(view.selected.toLocaleDateString(Lang.locale,
+                view.small ? Lang.pick("ddd, d MMMM", "ddd, MMM d") : Lang.pick("dddd, d MMMM", "dddd, MMMM d")))
         }
     }
 }

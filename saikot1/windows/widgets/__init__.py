@@ -83,9 +83,13 @@ def plugin_environment(config, enable):
             'export QT_PLUGIN_PATH="$HOME/.local/lib/qt6/plugins${QT_PLUGIN_PATH:+:$QT_PLUGIN_PATH}"\n')
     for path, content in files.items():
         if path.is_symlink() or (path.exists() and (not path.is_file() or path.read_bytes() != content.encode())):
+            if __package__ and __package__.endswith(".windows.widgets"):
+                from ...distribution.language import ui
+            else:
+                from distribution.language import ui
             if enable:
-                raise ValueError(f"Existing {path} preserved")
-            print(f"Keeping custom Qt environment: {path}")
+                raise ValueError(ui(f"Existing {path} preserved", f"Сохранён существующий файл {path}"))
+            print(ui(f"Keeping custom Qt environment: {path}", f"Сохранены пользовательские настройки Qt в {path}"))
             continue
         if not enable:
             path.unlink(missing_ok=True)

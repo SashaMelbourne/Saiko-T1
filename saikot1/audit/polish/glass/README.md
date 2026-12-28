@@ -1,54 +1,54 @@
-# Стекло, док и окна Saiko T1
+# Saiko T1 glass, dock and windows
 
-Снимки сделаны в изолированных KWin Wayland и Plasma, без сети и доступа к пользовательскому сеансу. Базовый кадр 1920 × 1080 при 125 %. В компактном виджете погоды зафиксировано тестовое значение, в часах — время. Аппаратные датчики на стенде показывают прочерки.
+The screenshots come from isolated KWin Wayland and Plasma sessions with networking disabled and no access to the active user session. The baseline frame was 1920 × 1080 at 125%. The compact weather widget and clock used fixed test values. Hardware sensors showed dashes on this test system.
 
-## Панели и док
+## Panels and dock
 
-В [панелях Light](light-panels.png) и [доке Light](light-dock.png) первые две строки показывают «Тишину» до и после изменений. Следующие две показывают «Послесвечение» в том же порядке. Последняя строка показывает итог на «Ноктюрне». Для [панелей Dark](dark-panels.png) и [дока Dark](dark-dock.png) приведены итоговые кадры 01, 02, 05. На снимках верхнего ряда опущены пустые промежутки между панелями.
+In the [Light panels](light-panels.png) and [Light dock](light-dock.png) comparisons, the first two rows show Silence before and after the changes. The next two show Afterglow in the same order. The last row shows the final result with Nocturne. The [Dark panels](dark-panels.png) and [Dark dock](dark-dock.png) show the final frames for 01, 02 and 05. Empty gaps between the top panels were cropped out.
 
-В Light ослаблен неподвижный блик. У плавающего дока коэффициент непрозрачности слоя KSvg теперь не ниже 0,79. Это множитель уже полупрозрачного SVG. У верхних панелей в трёх сценах он остался 0,50. В Dark рисунок стекла остался прежним.
+In this revision, Light used a softer stationary highlight. The floating dock's KSvg layer kept an opacity multiplier of at least 0.79 on the already translucent SVG. The top panels retained a multiplier of 0.50 in all three scenes. Dark kept its previous glass rendering.
 
-[Скользящий блик](gleam.png) показан попарно для Light 01, Light 05, Dark 01, Dark 05. В каждой паре указатель сначала слева, затем справа. Часы и док снимались последовательно. В [замерах](metrics.csv) координата блика оценена по центру положительных изменений яркости кадра, у дока только по кромке. После ухода указателя непрозрачность подвижного Canvas во всех случаях вернулась к нулю.
+The [moving highlight](gleam.png) appears in pairs for Light 01, Light 05, Dark 01 and Dark 05. Each pair shows the pointer first on the left and then on the right. The clock and dock were captured in sequence. The [measurements](metrics.csv) estimate the highlight position from the center of the positive changes in frame brightness, using only the rim for the dock. When the pointer left, the moving Canvas returned to zero opacity in every case.
 
-## Контраст кнопки CachyOS
+## CachyOS button contrast
 
-| Обои Still | Light до | Light после | Dark после |
-| --- | ---: | ---: | ---: |
-| 01 · Тишина | 1,56 | 3,92 | 7,57 |
-| 02 · Послесвечение | 2,52 | 4,12 | 3,63 |
-| 05 · Ноктюрн | — | 3,55 | 3,62 |
+| Still wallpaper | Light before | Light after | Dark after |
+|---|---:|---:|---:|
+| 01 · Silence | 1.56 | 3.92 | 7.57 |
+| 02 · Afterglow | 2.52 | 4.12 | 3.63 |
+| 05 · Nocturne | — | 3.55 | 3.62 |
 
-Сравнивались медианный цвет рельефного знака и ближайший свободный участок стекла справа. Координаты одинаковы во всех сценах. Блики и сглаживание по контуру дают свой локальный контраст. Результат относится к этим обоям.
+The test compared the median color of the embossed mark with the nearest clear patch of glass to its right, using the same coordinates for every scene. Highlights and antialiasing produce local variations around the edges. These results apply to the tested wallpapers.
 
-В Light пять знаков из `launchers.json` получают более тёмную краску той же тональности. При нейтральном фоне и недоступных обоях остаётся тёмная бирюза. Явный `--fallback` возвращает исходники.
+In Light, five marks listed in `launchers.json` use a darker shade of the same hue. A neutral background or unavailable wallpaper leaves them dark teal. An explicit `--fallback` restores the originals.
 
-[Light](trans-Light.png) и [Dark](trans-Dark.png) проверены без перезапуска Plasma внутри каждой серии. Порядок кадров 01 → 02 → 01 → 05 → 01 → 02 → повтор 02. При смене темы проверен отдельный вызов `profile_switch.refresh_icons`. Если при холодном старте пропустить этот шаг, закреплённые приложения иногда сохраняют старый цвет до обновления модели.
+Each [Light](trans-Light.png) and [Dark](trans-Dark.png) sequence ran without restarting Plasma. The frame order was 01 → 02 → 01 → 05 → 01 → 02 → repeat 02. Theme switching also tested a separate call to `profile_switch.refresh_icons`. Skipping it on a cold start sometimes left pinned apps in the old color until the model refreshed.
 
-На полных копиях каждой темы проверены по 7 816 PNG приложений. Вне реестра сохранились побайтово 7 157 изображений Light и 7 135 изображений Dark, включая по 300 файлов игр Steam. Первичная нейтральная окраска меняет 100 файлов Light и 0 Dark. Повтор нейтрального или цветного запроса меняет 0 файлов и не вызывает обновление панели. После восстановления исходные байты всех проверенных PNG совпали.
+Full copies of both themes each contained 7,816 application PNGs. Outside the registry, 7,157 Light and 7,135 Dark images stayed byte-identical, including 300 Steam game files per theme. The first neutral recoloring changed 100 files in Light and 0 in Dark. Repeating a neutral or colored request changed 0 files and triggered no panel refresh. After restoration, every tested PNG matched its original bytes.
 
-## Dolphin и KWin
+## Dolphin and KWin
 
-В [Light](Light-state.png) и [Dark](Dark-state.png) показаны три пары «до и после» без дополнительного эффекта скругления. На свободном месте под счётчиком подложка исчезает. При пересечении с одним из 94 файлов плотная подложка защищает надпись от просвечивания чужих букв. В полноширинном режиме убрана повторная заливка отдельной строки. Метка остаётся штатной. Пользовательские палитры и окна с собственным альфа-каналом пропускаются.
+[Light](Light-state.png) and [Dark](Dark-state.png) each show three before-and-after pairs without the extra corner effect. The item count has no background over empty space. When it overlaps one of the 94 files, a denser background stops other text from showing through. Full-width mode removes a duplicate fill on the separate row. The stock label remains. The change skips custom palettes and windows with their own alpha channel.
 
-В обеих сборках проверены изменение размера и переключение Saiko T1 → Breeze → Saiko T1 в процессе. При переходе на Breeze объект SaikoT1Chrome удаляется. Маски QWidget и QWindow оставались пустыми. При укладке окна слева клиент Qt сообщает такое же WindowNoState, как для свободного окна. За нижние углы отвечает KWin.
+Both builds covered resizing and switching Saiko T1 → Breeze → Saiko T1 within the same process. Switching to Breeze removed SaikoT1Chrome. QWidget and QWindow masks stayed empty. When tiled to the left, the Qt client reported the same WindowNoState as a floating window. KWin controls the lower corners.
 
-[Проверка с серверным эффектом](kwin.png) выполнена с собранным [saikot1corners](../../../windows/corners/README.md). Слева Light, справа Dark. Четыре фрагмента каждой строки показывают верхнюю и нижнюю пары углов. Сверху вниз видны Dolphin с выгруженным эффектом, повторная загрузка, файловый диалог, укладка слева и максимизация. У плитки верхний радиус рисует сама Aurorae, нижние углы прямые.
+The [server-side effect test](kwin.png) used a local build of [saikot1corners](../../../windows/corners/README.md). Light appears on the left and Dark on the right. Four crops in each row show both pairs of corners. From top to bottom the rows show Dolphin with the effect unloaded, the effect reloaded, a file dialog, left tiling and maximization. Aurorae draws the upper curve of a tiled window. The lower corners remain square.
 
-## Разделители меню приложений
+## Application menu separators
 
-[Заголовки в Kickoff при 125 %](lines.png) до изменений слева, после справа. Сверху Light, снизу Dark. На Wayland экран сообщал коэффициент 2 при фактическом масштабе окна 1,25. Одна из линий получала два полных пикселя вместо одного.
+[Kickoff headings at 125%](lines.png) show the original on the left and the result on the right, with Light above Dark. On Wayland, the screen reported a scale factor of 2 while the window used 1.25. One line occupied two full pixels instead of one.
 
-В Qt 6.12 разделители берут масштаб окна. На версиях без свойства окна сохранена подстановка масштаба экрана. Проверены четыре заголовка, боковой и вертикальный разделители. При 100 % получена одна полная строка пикселей, при 125 % одна полная и вторая с четвертью интенсивности, при 200 % две полные. Аналогично для столбцов вертикального разделителя.
+On Qt 6.12, separators use the window scale. Versions without that property fall back to the screen scale. The test covered four headings, a sidebar separator and a vertical separator. At 100% a line filled one pixel row. At 125% it filled one row and a quarter of the next row's intensity. At 200% it filled two rows. The vertical separator showed the same pattern across columns.
 
-| Масштаб | Кадр | Интенсивность Light | Dark |
-| --- | --- | ---: | ---: |
-| 100 % | 1536 × 864 | 10,7–10,8 % | 10,5–10,6 % |
-| 125 % | 1920 × 1080 | 13,4–13,5 % | 13,0–13,1 % |
-| 200 % | 3072 × 1728 | 21,4–21,6 % | 21,1–21,2 % |
+| Scale | Frame | Light intensity | Dark intensity |
+|---|---|---:|---:|
+| 100% | 1536 × 864 | 10.7–10.8% | 10.5–10.6% |
+| 125% | 1920 × 1080 | 13.4–13.5% | 13.0–13.1% |
+| 200% | 3072 × 1728 | 21.4–21.6% | 21.1–21.2% |
 
-На участке без букв фон оценён по соседним пикселям. Интенсивность рассчитана как доля расстояния от фона до цвета разделителя в sRGB, просуммированная по поперечному сечению штриха. Удвоение суммы при 200 % соответствует удвоению числа физических пикселей.
+The test estimated the background from adjacent pixels in a text-free area. Intensity is the fraction of the sRGB distance from background to separator color, summed across the stroke. At 200%, doubling the number of physical pixels doubled the sum.
 
-Автоматические проверки из корня проекта
+Run the automated checks from the project root.
 
 ```sh
 python3 -B -m unittest saikot1.test_dock_palette saikot1.test_material saikot1.test_launchers

@@ -1,25 +1,25 @@
-# Панели и док
+# Panels and dock
 
-Кадры сняты в Plasma 6 на виртуальном экране KWin 3840 × 2160 с масштабом 200%. Это фрагменты физического буфера без изменения размера. В доке тестового профиля закреплены одни и те же программы.
+These Plasma 6 captures use a virtual 3840 × 2160 KWin display at 200% scale. Each crop preserves the original physical pixels. The test profile had the same applications pinned to the dock throughout.
 
-## Первый гребок
+## First Stroke
 
-![Док со светлыми значками и графитовым Cachy](dock-light.png)
-![Указатель над Konsole](dock-hover.png)
-![Док с тёмными значками и бирюзовым Cachy](dock-dark.png)
+![Dock with light icons and a graphite Cachy logo](dock-light.png)
+![Pointer over Konsole](dock-hover.png)
+![Dock with dark icons and a teal Cachy logo](dock-dark.png)
 
-Верхняя и нижняя кромки отражают свет с разных сторон. При наведении максимум блика следует за мышью. Тень остаётся снаружи, обои размывает KWin. Подсветка и тень не принимают нажатия. В покое нет таймера перерисовки.
+The top and bottom edges reflect light from opposite directions. On hover, the brightest part of the highlight follows the pointer. The shadow stays outside the dock. KWin blurs the wallpaper. Highlights and shadows ignore clicks. No repaint timer runs while idle.
 
-## Алый ветер · Порыв
+## Scarlet Wind · Gust
 
-![Светлый док с тёплым красным акцентом](gust-light.png)
-![Тёмный док с красным акцентом](gust-dark.png)
+![Light dock with a warm red accent](gust-light.png)
+![Dark dock with a red accent](gust-dark.png)
 
-У этого плагина обе палитры получают оттенок из локального кадра. Для маркера система выбрала `#92282A` в светлой теме и `#FF787E` в тёмной. Для бликов на значках и обычного текста используются разные ограничения яркости. Нейтральная основа, брендовые цвета приложений и цвет системных предупреждений сохраняются.
+Both palettes sample the accent from a local frame supplied by this wallpaper plugin. The system selected `#92282A` for the Light indicator and `#FF787E` for Dark. Icon highlights and regular text use different brightness limits. The neutral base, application branding and system warning colors stay intact.
 
-## Проверки
+## Checks
 
-- Для светлой палитры проверено прохождение фона через док на ярких и тёмных участках каждого из шести сюжетов. В тёмной палитре на яркой подложке автоматически добавляется нейтральное затемнение. Положение панели берётся из настроек Plasma, изображение для расчёта общее для мониторов.
-- В `test_material.py` проверяются 360 оттенков при шести уровнях насыщенности, 216 равномерных фонов на каждую палитру и независимость верхних и нижних областей. Это расчётный тест цвета. [Проверка подписей в KWin](../controls/README.md) сделана по пикселям.
-- На экранах с масштабом 125% и 200% проверены курсор над доком, переключение светлого и тёмного вариантов и подсветка активной программы. В стандартной раскладке после возврата в Breeze остались семь исходных виджетов. На отдельной панели с заранее установленным помощником восстановилось его исходное значение.
-- При отключении композитных эффектов KWin или выборе непрозрачности в параметрах панели реального размытия может не быть. Для неизвестных вариантов компоновки Plasma сохраняет обычную отрисовку KSvg.
+- In Light, the wallpaper showed through the dock in bright and dark areas of all six scenes. In Dark, bright backgrounds dimmed automatically. The calculation uses panel positions from Plasma settings and one image across monitors.
+- `test_material.py` checks 360 hues at six saturation levels, 216 uniform backgrounds per palette and independent behavior of the top and bottom regions. These are color calculations. The [KWin label check](../controls/README.md) measured rendered pixels.
+- At 125% and 200%, checks covered dock hover, switching between Light and Dark and highlighting the active application. Switching back to Breeze kept all seven original widgets in the stock layout. A separate panel with a preinstalled helper recovered its original setting.
+- Disabling KWin compositing effects or choosing an opaque panel may remove actual blur. Plasma keeps standard KSvg rendering for unknown layouts.

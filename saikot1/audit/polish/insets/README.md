@@ -1,23 +1,25 @@
-# Верхние панели · отступы
+# Spacing on the top panels
 
-На снимках сверху вниз показаны прежняя тёмная панель и обновлённые панели Dark и Light. В примере при 125% с каждой стороны точки осталось по 17 физических пикселей. До исправления слева было 19, справа 11.
+From top to bottom, the screenshots show the original dark panel and the revised Dark and Light panels. At 125%, the example has 17 physical pixels on each side of the separator dot. Previously the left gap was 19 and the right gap was 11.
 
-![Погода и время в одинаковых условиях](center.png)
+![Weather and clock under identical conditions](center.png)
 
-Проверка в отдельных сеансах KWin с исходной раскладкой панелей и тестовыми показаниями охватила 84 снимка без наведения. Для часов с заданным размером шрифта и с подгонкой по высоте получено по 42 снимка. Обе темы проверены при 100%, 125% и 150%. Значения температуры от −100 до 15 °C, в начале времени цифры 0, 1 и 2. На 83 снимках разница между просветами составила от 0 до 1 px. Для предельной температуры −100 °C при масштабе 150% в одном из тестов с подгонкой шрифта разница составила 2 px. Для замера границ букв и точки взяты столбцы с яркостью выше 105 из 255 на тёмном фоне и ниже 150 на светлом. Без показаний точка скрыта.
+Separate KWin sessions produced 84 captures without hover using the original panel layout and test readings. The clock used a fixed font size in 42 captures and a height-fitted font in the other 42. The tests covered both themes at 100%, 125% and 150%, temperatures from −100 to 15 °C and times starting with 0, 1 or 2.
 
-При высоте панели 36 логических пикселей подсветка занимает 26. Зазор до внешнего края равен 5 со всех сторон. По горизонтали 4 пикселя добавляет сетка Plasma и ещё 1 задаёт тема. Расстояние между подсветкой и точкой меняется от 1,25 до 5 в зависимости от длины температуры и остаётся одинаковым с обеих сторон точки.
+In 83 captures the gap difference was 0–1 px. One height-fitted case at −100 °C and 150% showed a 2 px difference. To locate glyph and dot edges, the test used columns with brightness above 105 out of 255 on dark backgrounds and below 150 on light ones. The dot disappears when no reading is available.
 
-При масштабе 125% у погоды с показанием −2 °C и часов 14:57 получилось по 11 физических пикселей внутри подсветки слева и справа. У стрелки совпадают центры значка и подсветки в обоих состояниях. [Автотест](../../../tst_center.qml) проверяет центральную панель и значки на обоих концах трея.
+On a panel 36 logical pixels high, the highlight is 26 px high with a 5 px inset on every side. Horizontally, the Plasma grid contributes 4 px and the theme adds 1. Depending on the temperature string, the highlight sits 1.25–5 px from the dot, equally on both sides.
 
-![Погода, часы и стрелка при закрытом и открытом трее](balance.png)
+At 125% with −2 °C and 14:57, the left and right inner margins of each highlight measured 11 physical pixels. The tray arrow stays centered in its highlight in both states. The [automated test](../../../tst_center.qml) covers the center panel and the icons at both ends of the tray.
 
-## Скругления
+![Weather, clock and arrow with the tray closed and open](balance.png)
 
-У внешнего края подсветка повторяет форму стекла. На панели высотой 36 px обе дуги имеют общий центр и радиусы 18 и 13 px. В верхнем ряду радиус со стороны точки был 11 px, в нижнем с обеих сторон по 13 px. Слева указатель на погоде, справа на часах.
+## Corner radii
 
-![Дуги стекла и подсветки до и после правки](edges.png)
+At the outer edge, the highlight follows the glass contour. On a 36 px panel the two arcs share a center, with radii of 18 and 13 px. In the top row the radius toward the dot was 11 px. In the bottom row both sides use 13 px. The pointer is over the weather on the left and the clock on the right.
 
-При появлении плеера кнопка игрового режима переходит с края внутрь панели. Подсветка следует за границей панели в обоих состояниях. Внутренняя кнопка воспроизведения сохраняет свою форму.
+![Glass and highlight arcs before and after](edges.png)
 
-![Подсветка погоды, часов, мониторинга, игрового режима, плеера и трея](hover.png)
+When the player appears, the Game Mode button moves inward from the panel edge. The highlight follows the panel boundary in both states. The inner play button retains its own shape.
+
+![Hover highlights for weather, clock, sensors, Game Mode, player and tray](hover.png)

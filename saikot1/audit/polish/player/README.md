@@ -1,43 +1,43 @@
-# Мини-плеер 1.1.5
+# Mini player 1.1.5
 
-Проверил Dark и Light в отдельных сеансах Plasma 6 на виртуальном KWin. Физический экран 1920 × 1080, масштаб от 125 до 300 %. Все размеры ниже в логических пикселях.
+Dark and Light ran in separate Plasma 6 sessions on virtual KWin with a 1920 × 1080 physical pixel resolution and scaling from 125% to 300%. All dimensions below use logical pixels.
 
-## Ширина панели
+## Panel width
 
-На левой панели с датчиками и геймпадом ширина была 241 до старта, 421 с коротким треком и 245 после открытия карточки и выхода из плеера. Plasma восстанавливала статус виджета и оставляла межколоночный интервал. Теперь [виджет](../../../../org.saiko.player/contents/ui/main.qml) повторно синхронизирует свой статус после закрытия. В обеих темах ширина возвращается к 241. При повторном запуске все действия снова доступны.
+The left panel with sensors and the gamepad measured 241 before playback, 421 with a short track and 245 after opening the popup and quitting the player. Plasma restored the widget status but left a gap between columns. The [widget](../../../../org.saiko.player/contents/ui/main.qml) now resynchronizes its status after closing. Both themes return to 241, and all actions become available again when the player restarts.
 
-| До | После |
-| --- | --- |
-| ![Остаток интервала](closed-before.png) | ![Панель вернулась к исходной ширине](closed-after.png) |
+| Before | After |
+|---|---|
+| ![Residual gap](closed-before.png) | ![Panel back to its original width](closed-after.png) |
 
-При ширине экрана 960 без центральной панели [PanelSpace](../../../../org.saiko.player/contents/ui/PanelSpace.qml) принимал собственный край за границу часов. Каждые 80 мс ширина самой панели менялась между 535 и 417. В повторной записи после исправления она держалась на 535 все 1645 мс. [Трассировка двух панелей](width.csv) и [замеры трёх панелей](panels.csv) включают начальные и контрольные состояния.
+On a 960 px wide display without a center panel, [PanelSpace](../../../../org.saiko.player/contents/ui/PanelSpace.qml) mistook its own edge for the clock boundary. The panel width alternated between 535 and 417 every 80 ms. After the fix it held at 535 for the full 1,645 ms recording. The [two-panel trace](width.csv) and [three-panel measurements](panels.csv) include baseline and verification states.
 
-| Доступно плееру | Результат |
-| --- | --- |
-| От 89 | [Название и кнопка паузы](short-title.png), максимум 290. Сначала скрывается исполнитель, затем сокращается название |
-| 58–88 | [Обложка и пауза](actions.png) |
-| 28–57 | [Обложка](cover.png) открывает карточку. Доступное имя сохраняется |
-| Меньше 28 | Плеер скрыт, карточка закрыта. Расширение возвращает плеер, если трек продолжает играть |
+| Width available to the player | Result |
+|---|---|
+| 89 or more | [Title and pause button](short-title.png), up to 290. As space decreases, the artist disappears first and then the title shortens. |
+| 58–88 | [Artwork and pause button](actions.png) |
+| 28–57 | [Artwork](cover.png) opens the popup and retains its accessible name. |
+| Below 28 | The player hides and the popup closes. More space brings the player back if the track is still playing. |
 
-На экране шириной 698 после открытия карточки уменьшил рабочую область до 640. Прежде элементы налезали на соседнюю панель. Теперь плеер освобождает место целиком.
+After opening the popup on a 698 px wide display, the test reduced the work area to 640. Previously the controls overlapped the adjacent panel. The player now frees all the space it used.
 
-| До | После |
-| --- | --- |
-| ![Сжатые кнопки](compact-before.png) | ![Панели разделены](compact-after.png) |
+| Before | After |
+|---|---|
+| ![Compressed controls](compact-before.png) | ![Separate panels](compact-after.png) |
 
-## Название и подсказка
+## Title and tooltip
 
-Переносы, табуляция и повторяющиеся пробелы в метаданных теперь сводятся к одному пробелу. Для коротких названий берётся округлённая вверх фактическая ширина текста. Для «Лесной берег» при 82,75 нужно 83 вместо 82. В [50 замерах](labels.csv) по 25 одинаковым названиям в двух палитрах Qt не зафиксировал ни одного усечения.
+The player collapses line breaks, tabs and repeated spaces in metadata into a single space. It rounds short titles up to the next whole pixel of measured text width. The Russian title “Forest Shore” measured 82.75 px and needed 83 instead of 82. Qt reported no truncation across [50 measurements](labels.csv) of the same 25 titles in both themes.
 
-| До | После |
-| --- | --- |
-| ![Переносы из метаданных](multiline-before.png) | ![Одна строка](multiline-after.png) |
-| ![Старая подсказка за карточкой](tooltip-before.png) | ![Открытие карточки гасит подсказку плеера](tooltip-after.png) |
+| Before | After |
+|---|---|
+| ![Line breaks in metadata](multiline-before.png) | ![Single-line title](multiline-after.png) |
+| ![Old tooltip behind the popup](tooltip-before.png) | ![Opening the popup dismisses the player's tooltip](tooltip-after.png) |
 
-При клике по треку сразу скрывается только подсказка самого плеера. Отдельно проверены [наведение на паузу](pause.png) и длинное название в [Dark](dark-open-long.png) и [Light](light-open-long.png).
+Clicking the track immediately hides only the player's own tooltip. Additional checks covered [hovering over Pause](pause.png) and a long title in [Dark](dark-open-long.png) and [Light](light-open-long.png).
 
-## Проверки и границы
+## Coverage and limits
 
-* В KWin проверены горизонтальная плавающая панель у левого края, панель справа и вариант с часами по центру. В тестовой копии показания датчиков фиксированы, игровой режим заменён заглушкой, отдельный MPRIS-процесс работает без звука.
-* Системные шрифты в сериях — Inter 10, Noto Sans 12, DejaVu Sans 14, Cantarell 12 и Liberation Sans 10. У компактного названия собственный Inter Medium 12 px. Смена системного шрифта проверяет прежде всего окружение и карточку.
-* [QtTest](../../../../widgets/tests/interaction.py) отдельно проверяет точные пороги 27/28, 57/58, 88/89 в обе стороны, фокус, Tab, Enter, пробел и паузу на 15 с. При скрытии паузы фокус переходит на обложку. При скрытии всего виджета пробел больше не управляет проигрыванием. В обеих темах по 3 успешных шага, без пропусков. Клавиши направлялись в окно QtTest, глобальные сочетания KWin не проверялись.
+- KWin checks covered a horizontal floating panel on the left, a panel on the right and a layout with the clock centered. The test copy used fixed sensor readings, a mock Game Mode widget and a separate silent MPRIS process.
+- The system fonts were Inter 10 pt, Noto Sans 12 pt, DejaVu Sans 14 pt, Cantarell 12 pt and Liberation Sans 10 pt. The compact title uses its own Inter Medium at 12 px. Changing the system font primarily exercises the surrounding controls and popup.
+- [QtTest](../../../../widgets/tests/interaction.py) checked the exact 27/28, 57/58 and 88/89 thresholds in both directions, focus, Tab, Enter, Space and a 15-second pause. When Pause hides, focus moves to the artwork. When the entire widget hides, Space stops controlling playback. Each theme passed 3 steps with no skips. Key events went to the QtTest window. Global KWin shortcuts were outside the test.

@@ -1,30 +1,30 @@
-# Saiko T1 в окнах и приложениях
+# Saiko T1 windows and applications
 
-> Исходное состояние до обновления 1.4. Текущие результаты и повторные проверки см. в [сводке](README.md).
+> Baseline before 1.4. See the [summary](README.md) for subsequent results.
 
-Проверка Plasma 6.8.4 и Qt 6.12.1. Сопоставлены исходники и установленные параметры. Тестовые окна запускались изолированно, Qt при масштабе 125 %, GTK через отдельный локальный сокет. Рабочие окна, профили браузеров и экраны входа не открывались.
+We compared the sources and installed settings on Plasma 6.8.4 and Qt 6.12.1. Isolated tests used Qt at 125% and GTK on a separate local socket. We left user windows, browser profiles and login screens closed.
 
-## Подтверждено
+## Confirmed findings
 
-**P1 · Контекстные меню Qt.** В `~/.config/{plasmashellrc,dolphinrc}` выбран Union, базовый стиль в `~/.config/kdedefaults/kdeglobals` остался Breeze. Один и тот же тестовый QMenu из трёх действий с разделителем дал разные размеры и края.
+**P1 · Qt context menus**. Union was selected in `~/.config/{plasmashellrc,dolphinrc}`, while `~/.config/kdedefaults/kdeglobals` retained Breeze. A QMenu with three actions and a separator produced these results.
 
-| Стиль | Размер в физических пикселях | Фон | Край |
+| Style | Physical size | Background | Edge |
 | --- | --- | --- | --- |
-| Union Saiko T1 | 203 × 134 | #191919, 94 % | Скруглённый, без обводки |
-| Breeze | 170 × 125 | #1f1f1f, 88 % | Светлая обводка, меньший радиус |
+| Union Saiko T1 | 203 × 134 | #191919 at 94% | Rounded, no outline |
+| Breeze | 170 × 125 | #1f1f1f at 88% | Light outline, smaller radius |
 
-В первую очередь стоит проверить меню и поля в Kate, Konsole и диалогах Dolphin. Расширять список приложений в `saikot1/install.py` стоит по одному после проверки. Для меню уже есть `saikot1/templates/menus.css.in`. Общая смена стиля затронет и остальные элементы Qt Widgets.
+Check menus and fields in Kate, Konsole and Dolphin dialogs first. Add applications to `saikot1/install.py` individually after testing. Menus already have `saikot1/templates/menus.css.in`. A global style switch affects other Qt Widgets controls too.
 
-**P1 · GTK и цвет обоев.** Обе копии `~/.config/gtk-{3,4}.0/colors.css` содержат прежний цвет ссылок #79dcd2. В `~/.config/kdeglobals` на момент проверки стоял #fb9da6. GTK 3 Breeze действительно загрузил прежний цвет. У выбранной строки GtkListBox фон #363636 сохраняется при наведении, в неактивном окне становится #2b2b2b, надпись остаётся светлой. В `saikot1/accent.py` обновляются палитра KDE и значки. Стоит добавить синхронизацию ссылок через механизм KDE для GTK и тест смены обоев. Сгенерированные файлы GTK могут быть перезаписаны при смене темы.
+**P1 · GTK and wallpaper colors**. Both `~/.config/gtk-{3,4}.0/colors.css` files kept the previous link color #79dcd2 while `~/.config/kdeglobals` used #fb9da6. GTK 3 Breeze loaded the old value. A selected GtkListBox row kept #363636 on hover, changed to #2b2b2b in an inactive window and retained light text. At the time, `saikot1/accent.py` refreshed the KDE palette and icons. Add link synchronization through KDE’s GTK integration and test wallpaper changes. Switching themes can overwrite generated GTK files.
 
-**P2 · Qt Quick.** В пробном приложении Qt Quick Controls поле и переключатель загрузились из `/usr/lib/qt6/qml/org/kde/breeze/`. Включённый переключатель серый. Оформление переключателя в `saiko-t1-dock/widgets/switch.svgz` распространяется на элементы Plasma, которые используют этот SVG. Для приложений на Kirigami отдельно проверить фокус, выбранные вкладки и переключатели. Сплошное выделение KDE оставить нейтральным.
+**P2 · Qt Quick**. A Qt Quick Controls test loaded its field and switch from `/usr/lib/qt6/qml/org/kde/breeze/`. The enabled switch was gray. The style in `saiko-t1-dock/widgets/switch.svgz` applies to Plasma components using that SVG. Check focus, selected tabs and switches separately in Kirigami. Keep solid KDE selection neutral.
 
-**P2 · Рамки и переключение окон.** У Breeze обе шапки и верх панели инструментов совпадают по цвету #202020. В `saikot1/windows/__init__.py` отключён внешний контур, задана рамка `None`. Нижние углы прямые. В тесте `Tiny` вернул боковой бортик, `NoSides` оставил нижний. Пока стоит сохранить ровную грань. Для четырёх скруглённых углов потребуется отдельный вариант оформления окна. Alt+Tab уже наследует подсветку темы через `widgets/viewitem` в `/usr/share/kwin/tabbox/thumbnail_grid/contents/ui/main.qml`.
+**P2 · Decorations and window switching**. In Breeze, both title bars and the top of the toolbar matched #202020. The settings in `saikot1/windows/__init__.py` disabled the outer outline and set the border to `None`. Bottom corners stayed square. Testing `Tiny` brought back a side border while `NoSides` kept a bottom one. Keep the clean edge until a separate decoration can round all four corners. Alt+Tab inherits the theme highlight via `widgets/viewitem` in `/usr/share/kwin/tabbox/thumbnail_grid/contents/ui/main.qml`.
 
-**P3 · Вход и выход из сеанса.** В `org.saiko.t1.dark/contents/` есть только `defaults`. В `~/.config/kdedefaults/ksplashrc` указана Saiko T1, своего `splash/Splash.qml` в пакете нет. Блокировка и выход имеют штатные компоненты в `/usr/share/plasma/shells/org.kde.plasma.desktop/contents/{lockscreen,logout}/`. Для SDDM отдельно указан Breeze в `/usr/lib/sddm/sddm.conf.d/general.conf`. Сначала подготовить предпросмотр заставки и экрана выхода. Экран входа и разблокировку проверять в отдельной тестовой сессии.
+**P3 · Login and logout**. At the time, `org.saiko.t1.dark/contents/` contained only `defaults`. The setting in `~/.config/kdedefaults/ksplashrc` named Saiko T1, but the package lacked `splash/Splash.qml`. Plasma used the standard components in `/usr/share/plasma/shells/org.kde.plasma.desktop/contents/{lockscreen,logout}/`. SDDM used Breeze in `/usr/lib/sddm/sddm.conf.d/general.conf`. Preview splash and logout first. Test login and unlock in a separate session.
 
-## Требует проверки в приложениях
+## Application checks still needed at the time
 
-- **P1 · Открытие и сохранение файлов.** Системный маршрут в `/usr/share/xdg-desktop-portal/kde-portals.conf` ведёт к KDE. У портала и встроенного диалога приложения могут отличаться меню, боковая панель и поля имени. Сравнить один сценарий в Qt Widgets, Qt Quick и приложении через портал, включая клавиатурный фокус.
-- **P2 · GTK 4 и libadwaita.** В `~/.config/gtk-4.0/settings.ini` не задано имя темы. Изолированный GTK 4 выбрал Adwaita, хотя видит переменные Breeze. В рабочей сессии выбор может меняться через системные настройки. Проверить шапку, меню, ссылки и строки списка в обоих наборах виджетов.
-- **P2 · Firefox и Electron.** Проверка `saikot1/check_gtk.py` охватывает символические маски оконных кнопок GTK 3. Вкладки, адресная строка, встроенные меню и собственные заголовки приложений могут сохранить их внутренние стили. Проверить в чистой тестовой среде обычное, развёрнутое и неактивное окно. Сначала использовать поддерживаемую приложением системную тему.
+- **P1 · Open and save dialogs**. The route in `/usr/share/xdg-desktop-portal/kde-portals.conf` leads to KDE. The portal and built-in file pickers can differ in menus, sidebar and filename fields. Compare the same workflow in Qt Widgets, Qt Quick and an application using the portal. Include keyboard focus.
+- **P2 · GTK 4 and libadwaita**. The file `~/.config/gtk-4.0/settings.ini` left the theme unset. Isolated GTK 4 chose Adwaita despite seeing Breeze variables. System Settings may affect a live session. Check headers, menus, links and list rows in both toolkits.
+- **P2 · Firefox and Electron**. The test in `saikot1/check_gtk.py` covers symbolic masks for GTK 3 window buttons. Tabs, address bars, menus and custom title bars may keep application styles. Use a clean test profile and check normal, maximized and inactive windows. Start with each application’s supported system theme.

@@ -9,6 +9,17 @@ import tempfile
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.parse import urlsplit
 
+if __package__:
+    from .language import ui
+else:
+    # System Settings invokes this file with python -I. Load only its sibling.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from language import ui
+    finally:
+        sys.path.pop(0)
+
 REPO = "SashaMelbourne/Saiko-T1"
 SETUP = "Saiko-T1-Setup.sh"
 THEMES = ("org.saiko.t1.dark", "org.saiko.t1.light")
@@ -16,7 +27,7 @@ THEMES = ("org.saiko.t1.dark", "org.saiko.t1.light")
 
 def number(version):
     if not isinstance(version, str) or not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,6}){2}", version):
-        raise ValueError("Invalid Saiko T1 version")
+        raise ValueError(ui("Invalid Saiko T1 version", "Неверная версия Saiko T1"))
     return tuple(map(int, version.split(".")))
 
 
@@ -27,7 +38,7 @@ def versions(folder):
         if path.is_file():
             plugin = json.loads(path.read_text())["KPlugin"]
             if plugin["Id"] != theme:
-                raise ValueError(f"Unexpected theme in {path}")
+                raise ValueError(ui(f"Unexpected theme in {path}", f"Неожиданная тема в {path}"))
             number(plugin["Version"])
             result.append(plugin["Version"])
     return result
@@ -41,7 +52,7 @@ def installed():
 def status(root):
     package = versions(root)
     if len(package) != 2 or package[0] != package[1]:
-        raise ValueError("Incomplete Saiko T1 package. Download the full release.")
+        raise ValueError(ui("Incomplete Saiko T1 package. Download the full release.", "Неполный пакет Saiko T1. Скачайте полный архив."))
     current = installed()
     return dict(package=package[0], installed=" / ".join(dict.fromkeys(current)),
                 older=any(number(v) > number(package[0]) for v in current))
@@ -52,7 +63,7 @@ class ReleaseRedirect(HTTPRedirectHandler):
         url = urlsplit(newurl)
         if url.scheme != "https" or url.hostname not in (
                 "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com"):
-            raise ValueError("Unexpected release redirect")
+            raise ValueError(ui("Unexpected release redirect", "Неожиданное перенаправление при скачивании"))
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -69,12 +80,12 @@ def asset_url(version):
 def latest():
     current = installed()
     if len(current) != 2 or current[0] != current[1]:
-        raise ValueError("Repair the local installation first")
+        raise ValueError(ui("Repair the local installation first", "Сначала восстановите установленную версию"))
     with request(f"https://api.github.com/repos/{REPO}/releases/latest") as response:
         release = json.loads(response.read(1024 * 1024))
     tag = release["tag_name"]
     if release["draft"] or release["prerelease"] or not tag.startswith("v"):
-        raise ValueError("Unexpected release")
+        raise ValueError(ui("Unexpected release", "Неподходящий выпуск"))
     version = tag[1:]
     info = {"installed": current[0]}
     if number(version) > number(current[0]):
@@ -82,7 +93,7 @@ def latest():
         if (asset["browser_download_url"] != asset_url(version)
                 or asset["state"] != "uploaded" or not 0 < asset["size"] < 2**31
                 or not re.fullmatch(r"sha256:[0-9a-f]{64}", asset["digest"] or "")):
-            raise ValueError("Missing or invalid installer")
+            raise ValueError(ui("Missing or invalid installer", "Установщик отсутствует или повреждён"))
         info.update(version=version, digest=asset["digest"], size=asset["size"])
     return info
 
@@ -91,7 +102,7 @@ def download(version, digest, size, progress):
     # Pin all three values to the release the user accepted in System Settings.
     url = asset_url(version)
     if not 0 < size < 2**31 or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
-        raise ValueError("Invalid release data")
+        raise ValueError(ui("Invalid release data", "Неверные данные выпуска"))
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home()/".cache"))/"saiko-t1/updates"
     cache.mkdir(parents=True, mode=0o700, exist_ok=True)
     target = cache / f"Saiko-T1-{version}-Setup.sh"
@@ -102,7 +113,7 @@ def download(version, digest, size, progress):
             while chunk := response.read(1024 * 1024):
                 count += len(chunk)
                 if count > size:
-                    raise ValueError("Installer exceeds expected size")
+                    raise ValueError(ui("Installer exceeds expected size", "Размер установщика больше ожидаемого"))
                 h.update(chunk)
                 out.write(chunk)
                 percent = count * 100 // size
@@ -110,7 +121,7 @@ def download(version, digest, size, progress):
                     progress(percent)
                     previous = percent
             if count != size or "sha256:" + h.hexdigest() != digest:
-                raise ValueError("Installer checksum mismatch")
+                raise ValueError(ui("Installer checksum mismatch", "Контрольная сумма установщика не совпадает"))
             out.close()
             os.replace(out.name, target)
         finally:

@@ -2,6 +2,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QFileInfo>
+#include <QLocale>
 #include <QFontInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -13,6 +14,11 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTimer>
+
+static QString ui(const char *english, const char *russian)
+{
+    return QString::fromUtf8(QLocale().language() == QLocale::Russian ? russian : english);
+}
 
 class Store final : public QObject {
     Q_OBJECT
@@ -42,7 +48,7 @@ static QString url(const QString &path) {
 int main(int argc, char **argv) {
     QApplication app(argc, argv);
     app.setApplicationName("saiko-t1-clock-studio");
-    app.setApplicationDisplayName("Saiko T1 · Стекло часов");
+    app.setApplicationDisplayName(ui("Saiko T1 · Clock glass", "Saiko T1 · Стекло часов"));
     app.setWindowIcon(QIcon::fromTheme("preferences-system-time"));
     if (argc < 2) return 1;
     const auto args = app.arguments();
@@ -73,14 +79,14 @@ int main(int argc, char **argv) {
         const auto path = packs + id + "/contents/media/";
         add(label, url(path + "Dark." + ext), url(path + "Light." + ext));
     };
-    pack("Белый олень","whitestag","jpg");
+    pack(ui("White Stag", "Белый олень"),"whitestag","jpg");
     const auto paths = root.absoluteFilePath("wallpapers/Still/4K/");
     for (const auto &file : QDir(paths + "Тёмные").entryList({"*.png"}, QDir::Files, QDir::Name))
         add(QFileInfo(file).completeBaseName().section(" — ",-1),
             url(paths+"Тёмные/"+file),url(paths+"Светлые/"+file));
-    pack("Алый ветер", "scarlet.gust.soft", "png");
-    if (index < 0 && !url(current).isEmpty()) add("Мои обои",url(current),url(current));
-    photos.append(QVariantMap{{"name","Проверка преломления"}, {"dark",""}, {"light",""}});
+    pack(ui("Scarlet Gust", "Алый ветер"), "scarlet.gust.soft", "png");
+    if (index < 0 && !url(current).isEmpty()) add(ui("My wallpaper", "Мои обои"),url(current),url(current));
+    photos.append(QVariantMap{{"name",ui("Refraction test", "Проверка преломления")}, {"dark",""}, {"light",""}});
     profile.beginGroup("Clock");
     auto pct = [&](QString key, int fallback) {
         return qBound(0,profile.value(key, fallback).toInt(),100);

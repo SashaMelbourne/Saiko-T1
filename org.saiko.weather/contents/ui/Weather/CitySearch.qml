@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC
 import org.kde.kirigami as K
 import "Forecast.js" as Forecast
+import "../Language.js" as Lang
 
 ColumnLayout {
     id: root
@@ -33,16 +34,16 @@ ColumnLayout {
             try {
                 if (request.status !== 200) throw new Error("network")
                 places = Forecast.cities(JSON.parse(request.responseText))
-                if (!places.length) message = "Город не найден"
-            } catch (_) { message = "Поиск недоступен. Повторите позже." }
+                if (!places.length) message = Lang.pick("Город не найден", "City not found")
+            } catch (_) { message = Lang.pick("Поиск недоступен. Повторите позже.", "Search is unavailable. Try again later.") }
         }
         try {
             request.open("GET",Forecast.citiesUrl(name))
             limit.restart()
             request.send()
-        } catch (_) { cancel(); message="Поиск недоступен. Повторите позже." }
+        } catch (_) { cancel(); message=Lang.pick("Поиск недоступен. Повторите позже.", "Search is unavailable. Try again later.") }
     }
-    Timer { id: limit; interval: 12000; onTriggered: {root.cancel(); root.message="Нет ответа от Open-Meteo"} }
+    Timer { id: limit; interval: 12000; onTriggered: {root.cancel(); root.message=Lang.pick("Нет ответа от Open-Meteo", "No response from Open-Meteo")} }
     Component.onDestruction: cancel()
     Component.onCompleted: query.forceActiveFocus()
     RowLayout {
@@ -59,14 +60,14 @@ ColumnLayout {
                 color: Qt.alpha(K.Theme.textColor,.06)
                 border.color: query.activeFocus ? Qt.alpha(K.Theme.textColor,.3) : "transparent"
             }
-            placeholderText: "Название города"
+            placeholderText: Lang.pick("Название города", "City name")
             onAccepted: root.search()
             Keys.onDownPressed: if (choices.count) { choices.currentIndex=0; choices.forceActiveFocus() }
             onTextEdited: { root.cancel(); root.places=[]; root.message="" }
         }
         QQC.AbstractButton {
             id: find
-            text: "Найти"
+            text: Lang.pick("Найти", "Search")
             enabled: query.text.trim().length>=2 && !root.xhr
             onClicked: root.search()
             padding: 11
@@ -134,7 +135,7 @@ ColumnLayout {
             horizontalAlignment: Text.AlignHCenter
             color: K.Theme.textColor
             opacity: .78
-            text: root.xhr ? "Поиск…" : root.message || "Введите город и нажмите «Найти».\nЗапрос отправится в Open-Meteo."
+            text: root.xhr ? Lang.pick("Поиск…", "Searching…") : root.message || Lang.pick("Введите город и нажмите «Найти».\nЗапрос отправится в Open-Meteo.", "Enter a city and select Search.\nYour query will be sent to Open-Meteo.")
         }
         QQC.ScrollBar.vertical: QQC.ScrollBar {}
     }

@@ -1,33 +1,33 @@
-# Шрифты Cachy и системного лотка
+# Fonts in Cachy and the system tray
 
-**В нижнем ряду, меню выхода и трее наложений и усечения подписей не обнаружено.** В основном окне Cachy при 12 и 14 pt сокращается подсказка поиска. При DejaVu Sans 14 pt также обрезается вторая строка плитки «Параметры системы». В обеих темах результат одинаков.
+**The bottom row, session menu and tray showed no overlap or truncated labels.** In the main Cachy window, the search hint shortened at 12 and 14 pt. At 14 pt, DejaVu Sans also clipped the second line of the System Settings tile. Both themes behaved identically.
 
-| Размер | Нижний ряд при ширине содержимого 636 px | Подписи в Cachy |
+| Size | Bottom row at 636 px content width | Cachy labels |
 |---|---|---|
-| 10 pt | Две вкладки, «Сон», «Перезагрузка», «Выключение» и значок выхода 33 × 32 px. Перед значком 8 px | Сокращений нет |
-| 12 pt | Две вкладки и кнопка «Управление сеансами» шириной 237 px | Во всех шести гарнитурах сокращена подсказка поиска |
-| 14 pt | Кнопка управления шириной 270 px, зазор после вкладок 26 px | Подсказка сокращена в обеих гарнитурах. При DejaVu Sans видны две колонки избранного и многоточие в названии настроек |
+| 10 pt | Two tabs, Sleep, Restart, Shut Down and a 33 × 32 px leave icon with an 8 px gap before it | All labels fit |
+| 12 pt | Two tabs and a 237 px Session Management button | All six families shorten the search hint |
+| 14 pt | A 270 px session button and a 26 px gap after the tabs | Both families shorten the hint. DejaVu Sans shows two columns of favorites and an ellipsis in System Settings. |
 
-При 10 pt в меню выхода три команды, при 12 и 14 pt туда же переходят три действия питания. «Завершение сеанса» остаётся доступным. Минимальный зазор между заголовком трея и кнопкой настроек составил 20,3 px при DejaVu Sans 14 pt. Длинные подписи в пяти проверенных ячейках помещаются в две строки.
+The leave menu contains three commands at 10 pt. At 12 and 14 pt the three power actions move into that menu too. Log Out remains available. The smallest gap between the tray heading and its settings button was 20.3 px with DejaVu Sans 14 pt. Long labels in the five tested tray cells fit on two lines.
 
-## Где меняется шрифт
+## Which elements follow the system font?
 
-Шрифт категорий Cachy, заголовка трея и команд меню выхода совпал с выбранной системной гарнитурой. [PopupStyle](../../../templates/PopupStyle.qml.in) закрепляет Inter у нижних кнопок и ячеек трея. Размер кнопок следует системному, у ячеек минимальный размер 11 pt.
+Cachy categories, the tray heading and the leave menu commands used the selected system font. [PopupStyle](../../../templates/PopupStyle.qml.in) sets Inter for the bottom buttons and tray cells. Button text follows the system size. Tray cells use at least 11 pt.
 
-В двух дополнительных прогонах с Noto Sans 10 pt без установленного Inter Qt выбрал Noto Sans и для этих элементов. Внизу остались все шесть кнопок. Ячейки трея получили 11 pt, заголовок 13,5 pt.
+In two extra runs with Noto Sans 10 pt and no Inter installed, Qt used Noto Sans for those elements as well. All six bottom buttons remained visible. Tray cells used 11 pt and the heading used 13.5 pt.
 
-| Тёмная тема, Inter 10 pt | Светлая тема, DejaVu Sans 14 pt |
+| Dark, Inter 10 pt | Light, DejaVu Sans 14 pt |
 |---|---|
-| [Открытый выход](dark-Inter-10-leave.png) | [Открытый выход](light-DejaVuSans-14-leave.png) · [Поиск и плитки](light-DejaVuSans-14-menu.png) |
-| [Выход без Inter](fallback-dark-leave.png) · [Трей без Inter](fallback-dark-tray.png) | [Трей при максимальном размере](light-DejaVuSans-14-tray.png) |
+| [Leave menu](dark-Inter-10-leave.png) | [Leave menu](light-DejaVuSans-14-leave.png) · [Search and tiles](light-DejaVuSans-14-menu.png) |
+| [Leave menu without Inter](fallback-dark-leave.png) · [Tray without Inter](fallback-dark-tray.png) | [Tray at the largest size](light-DejaVuSans-14-tray.png) |
 
-## Проверка и ограничения
+## Method and limits
 
-Два изолированных профиля Plasma в bwrap, виртуальный KWin 1920 × 1080 при 125%, русский интерфейс. Настройка размера Cachy 636 × 470, окно с полями 656 × 490. В таблице приведены логические пиксели. В каждом профиле проверены Inter, Noto Sans, Adwaita Sans, Cantarell, DejaVu Sans и Liberation Sans при 10 и 12 pt, дополнительно Inter и DejaVu Sans при 14 pt.
+Two isolated Plasma profiles ran in Bubblewrap (bwrap) on a virtual 1920 × 1080 KWin display at 125% with the Russian interface. Cachy used a content size of 636 × 470 and a window size of 656 × 490 including margins. The table uses logical pixels. Each profile tested Inter, Noto Sans, Adwaita Sans, Cantarell, DejaVu Sans and Liberation Sans at 10 and 12 pt, plus Inter and DejaVu Sans at 14 pt.
 
-Для каждого варианта заново запускали Plasma, открывали Cachy, меню выхода и трей. Штатный тестовый режим KDE `PLASMA_SESSION_GUI_TEST=1` предоставил действия питания. Для прямого доступа заданы `systemFavorites=suspend,reboot,shutdown`. Команды сеанса не запускались. При другом составе действий и размере окна граница сворачивания кнопок может измениться.
+Each run started Plasma afresh and opened Cachy, the leave menu and the tray. KDE test mode `PLASMA_SESSION_GUI_TEST=1` provided the power actions. The setting `systemFavorites=suspend,reboot,shutdown` gave direct access to them. No session commands were executed. Changing the actions or window size can change when Plasma groups the buttons.
 
-[Проверочный модуль Qt](menuprobe.cpp) записал фактические гарнитуры через QFontInfo, границы элементов, признаки усечения QML и геометрию строк QMenu. Проверены [30 вариантов](results.csv) по [90 снимкам геометрии](measurements.json.gz). Пересчитать результаты без запуска Plasma можно из этой папки.
+The [Qt probe](menuprobe.cpp) recorded rendered fonts through QFontInfo, control bounds, QML truncation flags and QMenu row geometry. The [30 configurations](results.csv) produced [90 geometry snapshots](measurements.json.gz). To recalculate the results without launching Plasma, run this command from this directory.
 
 ```bash
 python3 -B measure.py | cmp - results.csv

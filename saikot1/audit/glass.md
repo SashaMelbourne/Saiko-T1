@@ -1,45 +1,45 @@
-# Стекло в Saiko T1 Dark и Light
+# Glass in Saiko T1 Dark and Light
 
-Основа у окна одна. KWin размывает то, что видно сквозь неё. У тёмной темы поверх размытия лежит `#202020` при 68%, у светлой `#F5F5F5` при 72%. У полей и кнопок меняется только собственная подложка. Цвет и непрозрачность активного текста сохраняются.
+Each window has a single base surface. KWin blurs what shows through it. Dark places `#202020` at 68% opacity over the blur. Light uses `#F5F5F5` at 72%. Fields and buttons change only their own backgrounds. Enabled text keeps its color and opacity.
 
-Обычные вложенные элементы получают от 3 до 6% белого или чёрного. Для выбранного пункта и наведения используется один слой. В окне со стандартной палитрой KDE вкладки, боковая панель, таблица и строка состояния пропускают фон общего стекла. Подписи файлов защищает дополнительный слой, плотность которого зависит от яркости обоев. Выпадающие меню внутри окна закрывают текст под собой. Документы и области с собственной палитрой сохраняют свою заливку.
+Standard nested controls add 3% to 6% white or black. Selection and hover share one layer. In a window using KDE’s standard palette, tabs, the sidebar, the table and the status bar let the underlying glass show through. An additional layer keeps filenames readable by adjusting opacity to the wallpaper’s brightness. Drop-down menus inside the window cover the text beneath them. Documents and areas with custom palettes retain their own backgrounds.
 
-## Где применяется
+## Coverage
 
-| Поверхность | Что изменилось |
+| Surface | Behavior |
 |---|---|
-| Открытие и сохранение файлов, выбор папки и портал KDE | На общий фон выходят панель, путь, список, заголовки таблицы и свободное место между строками. Поля имени и типа файла получили полупрозрачную подложку. |
-| Настройки приложений на KPageDialog | Навигация списком или деревом и обычные формы используют общее стекло. Собственные редакторы и предпросмотр сохраняют свой фон. |
-| Меню, списки и подсказки Qt Widgets | Saiko T1 поверх Union передаёт KWin область по скруглённому контуру отдельного окна. Радиус 14 px. Непрозрачность меню и штатного выбора даты 75% и 78%, подсказок 70% и 74%. |
-| Поиск KRunner и Cachy, буфер обмена, быстрый ответ | Подложка стандартного поля Plasma имеет непрозрачность 21% в тёмной теме и 18% в светлой. Это сохраняет контраст подсказки в многострочном поле. Наведение меняет заливку на 1,6%, фокус добавляет контур в 1 px. |
-| Системные параметры и модули KDE | Заголовок, навигация, форма и основание схемы мониторов в «Настройке экранов» используют одно стекло. При повторной загрузке страницы стиль учитывает смену палитры Kirigami. У кнопок, флажков, ползунков, списков и числового ввода есть отдельные состояния. |
-| Всплывающие панели, меню и заголовки GTK 3 и 4 | В профилях Breeze под управлением KDE стрелка и тело всплывающей панели имеют одинаковую заливку. У кнопок, полей и списков внутри свои лёгкие слои. Плотность панели 90% и 92%. CSS не запрашивает у KWin дополнительное размытие. |
+| Open, Save and folder selection dialogs, including the KDE portal | The toolbar, path, list, table headings and spaces between rows share one background. The filename and file type fields have translucent backgrounds. |
+| Application settings in KPageDialog | List and tree navigation and standard forms share the glass surface. Custom editors and previews keep their own backgrounds. |
+| Qt Widgets menus, lists and tooltips | With Union, Saiko T1 sends KWin a region that follows the rounded outline of each separate window. The corner radius is 14 px. Menus and the standard date picker use 75% opacity in Dark and 78% in Light. Tooltips use 70% and 74% respectively. |
+| KRunner and Cachy search, clipboard and quick reply | The standard Plasma field background uses 21% opacity in Dark and 18% in Light to maintain placeholder contrast in multiline fields. Hover changes the fill by 1.6%. Focus adds a 1 px outline. |
+| System Settings and KDE modules | The heading, navigation, form and monitor diagram background in Display Configuration share one glass surface. When the page reloads, the style accounts for Kirigami palette changes. Buttons, checkboxes, sliders, lists and numeric inputs have distinct states. |
+| GTK 3 and 4 popovers, menus and headers | In KDE-managed Breeze profiles, the popover arrow and body have the same fill. Buttons, fields and lists inside the popover add their own subtle layers. Popover opacity is 90% in Dark and 92% in Light. The CSS requests no additional blur from KWin. |
 
-## Проверка
+## Verification
 
-Снимки сделаны в отдельных сеансах KWin Wayland с двумя виртуальными выходами при 125%, Plasma 6.8.4 и Qt 6.12.1. Переключение из «Настройки экранов» в «Ночную цветовую схему» и обратно проверено отдельно. [Сравнить темы в UI kit](../../Saiko-T1-UI-Kit.html#windows).
+The screenshots come from separate KWin Wayland sessions with two virtual outputs at 125% scale, Plasma 6.8.4 and Qt 6.12.1. A separate test switched from Display Configuration to Night Light and back. [Compare the themes in the UI kit](../../Saiko-T1-UI-Kit.html#windows).
 
-| Экран | Тёмная тема | Светлая тема |
+| Screen | Dark | Light |
 |---|---|---|
-| Настройка экранов | [Снимок](../kit/examples/display-dark.png) | [Снимок](../kit/examples/display-light.png) |
-| Значки | [Снимок](../kit/examples/system-dark.png) | [Снимок](../kit/examples/system-light.png) |
-| Открытие файла | [Снимок](../kit/examples/open-dark.png) | [Снимок](../kit/examples/open-light.png) |
-| Открытие файла на контрастном фоне | [Белый фон](evidence/open-dark.png) | [Чёрный фон](evidence/open-light.png) |
-| Шрифты | [Снимок](../kit/examples/fonts-dark.png) | [Снимок](../kit/examples/fonts-light.png) |
+| Display Configuration | [Screenshot](../kit/examples/display-dark.png) | [Screenshot](../kit/examples/display-light.png) |
+| Icons | [Screenshot](../kit/examples/system-dark.png) | [Screenshot](../kit/examples/system-light.png) |
+| Open File | [Screenshot](../kit/examples/open-dark.png) | [Screenshot](../kit/examples/open-light.png) |
+| Open File on a contrasting background | [White background](evidence/open-dark.png) | [Black background](evidence/open-light.png) |
+| Fonts | [Screenshot](../kit/examples/fonts-dark.png) | [Screenshot](../kit/examples/fonts-light.png) |
 
-Контрольные подложки для текста — сплошной белый за тёмной темой и чёрный за светлой. Для каждой области брали самый частый цвет фона и заполненные пиксели букв. Числа описывают проверенные элементы. Целевой контраст обычной активной подписи от 4,5 к 1.
+Text contrast checks used solid white behind Dark and solid black behind Light. For each area, the measurement used the most common background color and fully covered pixels within the letters. The results apply to the tested components. The target contrast ratio for normal enabled text is at least 4.5 to 1.
 
-| Состояние | Dark | Light |
+| State | Dark | Light |
 |---|---:|---:|
-| Обычный текст и названия разделов | 5,02 | 7,60 |
-| Выбранная строка параметров, OpenGL | 6,72 | 6,85 |
-| Та же строка, программная отрисовка | 4,73 | 5,58 |
-| Кнопка в «Быстрой настройке» и список на странице шрифтов, OpenGL | 7,50 | 7,60 |
-| Выбранный файл, буфер окна | 4,80 | 6,08 |
-| «Точки входа» в диалоге открытия | 4,67 | 5,39 |
-| Название файла и заголовок «Имя» | 5,02 | 7,60 |
-| Отключённое действие «Применить» | 3,52 | 5,18 |
+| Normal text and section headings | 5.02 | 7.60 |
+| Selected settings row, OpenGL | 6.72 | 6.85 |
+| Same row, software rendering | 4.73 | 5.58 |
+| Quick Settings button and Fonts page list, OpenGL | 7.50 | 7.60 |
+| Selected file, window buffer | 4.80 | 6.08 |
+| Places in the Open dialog | 4.67 | 5.39 |
+| Filename and Name column heading | 5.02 | 7.60 |
+| Disabled Apply action | 3.52 | 5.18 |
 
-В «Точках входа» проверены списки из 7 и 23 мест. В обеих темах при масштабе 125% шаг обычной строки составляет 45 физических пикселей. Отдельно проверены сортировка, выбор файла, пустая папка, смена вида, открытие и сохранение через портал KDE.
+The Places tests used lists of 7 and 23 locations. At 125% scale, standard rows were spaced 45 physical pixels apart in both themes. Additional checks covered sorting, file selection, an empty folder, view switching, and opening and saving through the KDE portal.
 
-У встроенного меню над текстом формы остаётся плотный фон. В одном окне KWin размывает только содержимое за ним. Уведомления, календарь и Alt+Tab используют собственные поверхности Plasma. Снимки, содержимое редакторов, приложения с собственной отрисовкой и профили терминала сохраняют свои цвета.
+An embedded menu keeps a dense background where it covers form text. KWin blurs only what lies behind the window. Notifications, the calendar and Alt+Tab use their own Plasma surfaces. Images, editor content, applications with custom rendering and terminal profiles retain their colors.

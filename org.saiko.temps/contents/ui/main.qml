@@ -9,6 +9,7 @@ import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.ksysguard.sensors as Sensors
+import "SaikoT1/Language.js" as Lang
 
 PlasmoidItem {
     id: root
@@ -19,8 +20,8 @@ PlasmoidItem {
         heading: root.toolTipMainText
         detail: root.toolTipSubText
     }
-    toolTipMainText: "Мониторинг системы"
-    toolTipSubText: "Графики нагрузки за минуту, память и частоты"
+    toolTipMainText: Lang.pick("Мониторинг системы", "System Monitor")
+    toolTipSubText: Lang.pick("Графики нагрузки за минуту, память и частоты", "Usage over the last minute, memory and clock speeds")
 
     // Use one size and baseline for the entire compact row.
     readonly property int digitPx: Math.max(12, Math.round(8.5 / 72 * Screen.pixelDensity * 25.4))
@@ -45,8 +46,8 @@ PlasmoidItem {
     Layout.maximumWidth: rowWidth
     Layout.fillHeight: true
 
-    TextMetrics { id: cpuWidth; font: root.tabularFont; text: (888.8).toLocaleString(Qt.locale(), "f", 1) }
-    TextMetrics { id: gpuWidth; font: root.tabularFont; text: (888).toLocaleString(Qt.locale(), "f", 0) }
+    TextMetrics { id: cpuWidth; font: root.tabularFont; text: (888.8).toLocaleString(Lang.locale, "f", 1) }
+    TextMetrics { id: gpuWidth; font: root.tabularFont; text: (888).toLocaleString(Lang.locale, "f", 0) }
     TextMetrics { id: unitWidth; font: root.panelFont; text: "°C" }
     TextMetrics { id: cpuLabel; font: root.panelFont; text: "CPU" }
     TextMetrics { id: gpuLabel; font: root.panelFont; text: "GPU" }
@@ -90,7 +91,7 @@ PlasmoidItem {
         required property int decimals
         required property var reading
         readonly property string valueText: Number.isFinite(reading)
-            ? reading.toLocaleString(Qt.locale(), "f", decimals) : "—"
+            ? reading.toLocaleString(Lang.locale, "f", decimals) : "—"
         height: parent.height
 
         Text {
@@ -232,7 +233,7 @@ PlasmoidItem {
     Detail { id: vtotal; sensorId: "gpu/gpu0/totalVram" }
 
     function fmt(n, decimals, unit) {
-        return Number.isFinite(n) ? n.toLocaleString(Qt.locale(), "f", decimals) + " " + unit : "—"
+        return Number.isFinite(n) ? n.toLocaleString(Lang.locale, "f", decimals) + " " + unit : "—"
     }
     component Hairline: Rectangle {
         id: rule
@@ -328,7 +329,7 @@ PlasmoidItem {
             P.Label {
                 text: mem.capacity > 0 && Number.isFinite(mem.used)
                     ? root.fmt(mem.used / 1073741824, 1, "").trim() + "  /  " +
-                      root.fmt(mem.capacity / 1073741824, 1, "ГиБ") : "—"
+                      root.fmt(mem.capacity / 1073741824, 1, Lang.pick("ГиБ", "GiB")) : "—"
                 color: Qt.alpha(Kirigami.Theme.textColor, 0.85)
             }
         }
@@ -348,8 +349,8 @@ PlasmoidItem {
             spacing: 13
             RowLayout {
                 Layout.fillWidth: true
-                PlasmaExtras.Heading { text: "Система"; level: 2; Layout.fillWidth: true }
-                P.Label { text: "Последние 60 с"; color: card.sub; font.pixelSize: 12 }
+                PlasmaExtras.Heading { text: Lang.pick("Система", "System"); level: 2; Layout.fillWidth: true }
+                P.Label { text: Lang.pick("Последние 60 с", "Last 60 s"); color: card.sub; font.pixelSize: 12 }
             }
             Graph {
                 title: "CPU"
@@ -357,7 +358,7 @@ PlasmoidItem {
                 history: root.cpuHistory
                 percent: root.expanded ? root.sample(cpuLoad) : NaN
                 temperature: root.expanded ? root.temperature(cpu) : NaN
-                detail: "Средняя частота   " + root.fmt(root.sample(cpuHz) / 1000, 2, "ГГц")
+                detail: "Средняя частота   " + root.fmt(root.sample(cpuHz) / 1000, 2, Lang.pick("ГГц", "GHz"))
             }
             Graph {
                 title: "GPU"
@@ -365,7 +366,7 @@ PlasmoidItem {
                 history: root.gpuHistory
                 percent: root.expanded ? root.sample(gpuLoad) : NaN
                 temperature: root.expanded ? root.temperature(gpu) : NaN
-                detail: "Ядро   " + root.fmt(root.sample(gpuHz), 0, "МГц") + "     ·     " + root.fmt(root.sample(gpuPower), 0, "Вт")
+                detail: "Ядро   " + root.fmt(root.sample(gpuHz), 0, Lang.pick("МГц", "MHz")) + "     ·     " + root.fmt(root.sample(gpuPower), 0, Lang.pick("Вт", "W"))
             }
             Hairline { Layout.fillWidth: true }
             Memory { title: "RAM"; used: root.sample(ram); capacity: root.sample(total); tint: card.accent }

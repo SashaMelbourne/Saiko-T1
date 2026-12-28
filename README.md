@@ -4,9 +4,11 @@ Saiko T1 pairs Dark and Light themes with matching icons, window decorations and
 
 **[Download the installer](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh)** · [Release notes](https://github.com/SashaMelbourne/Saiko-T1/releases/latest) · [Dependencies and removal](saikot1/distribution/README.md)
 
-## New in 1.6.3
+## New in 1.6.4
 
-The installer now supports four more KDE desktops, checks that KWin is running before installation and preserves custom icons when restoring your previous theme.
+The installer, settings and widgets now use Russian for Russian locales and English for all others. The [desktop guide](SAIKO-T1.md), [UI kit](saikot1/kit/README.md) and [test reports](saikot1/audit/README.md) are in English.
+
+## Supported systems
 
 | Tested on x86-64 Wayland | Plasma | Installation |
 | --- | --- | --- |

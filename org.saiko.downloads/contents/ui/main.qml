@@ -10,6 +10,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.draganddrop as DnD
 import "SaikoT1" as P
+import "SaikoT1/Language.js" as Lang
 
 PlasmoidItem {
     id: root
@@ -24,8 +25,8 @@ PlasmoidItem {
         heading: root.toolTipMainText
         detail: root.toolTipSubText
     }
-    toolTipMainText: "Загрузки"
-    toolTipSubText: "Последние файлы · Средняя кнопка открывает папку"
+    toolTipMainText: Lang.pick("Загрузки", "Downloads")
+    toolTipSubText: Lang.pick("Последние файлы · Средняя кнопка открывает папку", "Recent files · Middle-click to open the folder")
     readonly property url folder: StandardPaths.writableLocation(StandardPaths.DownloadLocation)
     function open(url) {
         if (Qt.openUrlExternally(url)) expanded = false
@@ -45,10 +46,10 @@ PlasmoidItem {
     }
     function sizeText(bytes) {
         let n = bytes
-        const units = ["Б","КБ","МБ","ГБ","ТБ"]
+        const units = Lang.russian ? ["Б", "КБ", "МБ", "ГБ", "ТБ"] : ["B", "KB", "MB", "GB", "TB"]
         let i=0
         while (n>=1024 && i<units.length-1) { n/=1024; ++i }
-        return n.toLocaleString(Qt.locale(), "f", n < 10 && i ? 1 : 0) + " " + units[i]
+        return n.toLocaleString(Lang.locale, "f", n < 10 && i ? 1 : 0) + " " + units[i]
     }
     compactRepresentation: MouseArea {
         implicitWidth: 46
@@ -120,10 +121,10 @@ PlasmoidItem {
             spacing: 8
             RowLayout {
                 Layout.fillWidth: true
-                PlasmaExtras.Heading { Layout.fillWidth: true; text: "Загрузки"; level: 2 }
+                PlasmaExtras.Heading { Layout.fillWidth: true; text: Lang.pick("Загрузки", "Downloads"); level: 2 }
                 P.Action {
                     glyph: "document-open-folder-symbolic"
-                    hint: "Открыть папку"
+                    hint: Lang.pick("Открыть папку", "Open folder")
                     onClicked: root.open(root.folder)
                 }
             }
@@ -132,7 +133,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 color: card.sub
-                text: card.directory?.status === FolderListModel.Loading ? "Загрузка…" : "Нет загруженных файлов"
+                text: card.directory?.status === FolderListModel.Loading ? Lang.pick("Загрузка…", "Loading…") : Lang.pick("Нет загруженных файлов", "No downloads")
             }
             Column {
                 id: rows
@@ -184,7 +185,7 @@ PlasmoidItem {
                                     P.Label {
                                         Layout.fillWidth: true
                                         text: root.sizeText(file.modelData.size) + "   ·   " +
-                                            Qt.formatDateTime(file.modelData.date, "dd MMM, HH:mm")
+                                            file.modelData.date.toLocaleString(Lang.locale, Lang.pick("dd MMM, HH:mm", "MMM d, HH:mm"))
                                         color: card.sub
                                         font.pixelSize: 11
                                     }

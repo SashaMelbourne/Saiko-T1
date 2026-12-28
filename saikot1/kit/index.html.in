@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saiko T1 · UI Kit</title>
@@ -54,158 +54,158 @@ aside{scrollbar-width:none}.tile{overflow-wrap:anywhere;line-height:1.35;padding
 <body>
 <aside>
 <div class="logo">[[cachyos]]<div>saiko t1<small>UI Kit · 1.6</small></div></div>
-<nav aria-label="Разделы">
-<a href="#desktop">[[preferences-desktop-display]]Обзор</a>
-<div class="cap">Основы</div>
-<a href="#palette">[[applications-graphics]]Цвет и материал</a>
-<a href="#type">[[preferences-desktop-font]]Текст и иконки</a>
-<a href="#geometry">[[view-grid]]Размеры и ритм</a>
-<a href="#motion">[[view-refresh]]Движение</a>
-<div class="cap">Компоненты</div>
-<a href="#shell">[[view-restore]]Панели и док</a>
-<a href="#menus">[[application-menu]]Меню и трей</a>
-<a href="#windows">[[window]]Окна</a>
-<a href="#controls">[[configure]]Элементы ввода</a>
-<div class="cap">Внедрение</div>
-<a href="#tokens">[[document-edit]]Токены</a>
-<a href="#check">[[task-complete]]Проверка</a>
+<nav aria-label="Sections">
+<a href="#desktop">[[preferences-desktop-display]]Overview</a>
+<div class="cap">Foundations</div>
+<a href="#palette">[[applications-graphics]]Color and material</a>
+<a href="#type">[[preferences-desktop-font]]Text and icons</a>
+<a href="#geometry">[[view-grid]]Sizing and spacing</a>
+<a href="#motion">[[view-refresh]]Motion</a>
+<div class="cap">Components</div>
+<a href="#shell">[[view-restore]]Panels and dock</a>
+<a href="#menus">[[application-menu]]Menus and system tray</a>
+<a href="#windows">[[window]]Windows</a>
+<a href="#controls">[[configure]]Controls</a>
+<div class="cap">Implementation</div>
+<a href="#tokens">[[document-edit]]Tokens</a>
+<a href="#check">[[task-complete]]Checklist</a>
 </nav>
 <div class="foot"><p><span></span>Plasma 6.8 · Qt 6.12</p></div>
 </aside>
 <main><article>
-<header><div class="cap" id="currentPalette">Saiko T1 Dark</div><button class="btn" id="download">[[folder-download]]Скачать токены</button></header>
+<header><div class="cap" id="currentPalette">Saiko T1 Dark</div><button class="btn" id="download">[[folder-download]]Download tokens</button></header>
 <section id="desktop">
-<h1>Рабочий стол</h1>
-<p class="intro">Нейтральное стекло, мягкая глубина и один акцент из обоев. Цвет отмечает активность, а прозрачная подсветка показывает выбор.</p>
+<h1>Desktop</h1>
+<p class="intro">Neutral glass, soft shadows and a single wallpaper accent. Color marks activity. A translucent highlight shows the selection.</p>
 <div class="desktop" id="desk">
 <div class="top">
-<div class="glass temps"><small>CPU</small>48,2 °C <span class="dot"></span><small>GPU</small>42 °C</div>
+<div class="glass temps"><small>CPU</small>48.2 °C <span class="dot"></span><small>GPU</small>42 °C</div>
 <div class="glass"><span class="weather">[[weather-clear]] &nbsp; 12 °C</span><span class="dot"></span>21:47</div>
-<button class="glass sys" id="trayToggle" aria-label="Показать или скрыть системный лоток" aria-expanded="true">[[notifications]][[audio-volume-high]]ru [[network-wireless-100]][[go-down]]</button>
+<button class="glass sys" id="trayToggle" aria-label="Show or hide the system tray" aria-expanded="true">[[notifications]][[audio-volume-high]]ru [[network-wireless-100]][[go-down]]</button>
 </div>
-<div class="pop" id="popup"><div class="ph"><span>Состояние и уведомления</span>[[configure]][[pin]]</div>
-<div class="cells"><button aria-pressed="true">[[notifications]]Уведомления</button><button>[[weather-clear]]Погода</button><button>[[drive-harddisk]]Диски и устройства</button><button>[[preferences-desktop-display]]Настройка экранов</button><button>[[battery-full]]Управление питанием</button><button>[[bluetooth]]Bluetooth</button><button>[[phone]]KDE Connect</button></div></div>
-<div id="appPreview" class="miniwin" hidden><button aria-label="Закрыть пример">[[window-close]]</button><img alt=""><h3></h3><p>Образец значка · 64 × 64</p></div>
-<div class="glass dock" id="dock" aria-label="Значки приложений"></div>
+<div class="pop" id="popup"><div class="ph"><span>Status and notifications</span>[[configure]][[pin]]</div>
+<div class="cells"><button aria-pressed="true">[[notifications]]Notifications</button><button>[[weather-clear]]Weather</button><button>[[drive-harddisk]]Disks and devices</button><button>[[preferences-desktop-display]]Display configuration</button><button>[[battery-full]]Power management</button><button>[[bluetooth]]Bluetooth</button><button>[[phone]]KDE Connect</button></div></div>
+<div id="appPreview" class="miniwin" hidden><button aria-label="Close example">[[window-close]]</button><img alt=""><h3></h3><p>Sample icon · 64 × 64</p></div>
+<div class="glass dock" id="dock" aria-label="Application icons"></div>
 </div>
-<div class="examples"><div class="row"><div class="wallpapers"></div><code class="accentCode"></code></div><div class="seg" id="deskMode" role="group" aria-label="Палитра рабочего стола"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div><div class="seg" id="opacity"><button aria-pressed="true">Стекло</button><button aria-pressed="false">Плотный фон</button></div></div>
-<p class="panelhelp">Выберите обои и палитру. Проведите указателем по доку. Пример работает локально. Настройки KDE останутся прежними.</p>
-<h2>Док в Plasma</h2>
-<p>Кадры KWin в масштабе 200%. Сравните отражение на кромке и цвет деталей у Cachy, Dolphin и параметров системы.</p>
-<div class="seg" id="nativePair" role="group" aria-label="Обои на снимках дока">
-<button aria-pressed="true">Первый гребок</button><button aria-pressed="false">Алый ветер</button></div>
-<figure id="panelPair"><img data-shot="dock-light" alt="Док в светлой теме"><img data-shot="dock-dark" alt="Док в тёмной теме"><figcaption aria-live="polite">Зелёно-голубой акцент на двух подложках</figcaption></figure>
-<details><summary>Посмотреть рабочий стол в KWin</summary>
-<figure><img class="glassPair" id="desktopCapture" data-shot="desktop-dark" alt="Панели, док и домашняя папка в KWin"><figcaption>Снимок в тестовом сеансе с обоями «Первый гребок». Для сравнения выберите Dark или Light над снимком.</figcaption></figure></details>
-<h2>Принципы Saiko T1</h2>
-<div class="simple"><strong>Один фон на слой</strong><p>Панель отделяет команды от рабочего стола. Область содержимого плотнее боковых панелей. У виджета один внешний контур, который рисует Plasma.</p></div>
-<div class="simple"><strong>Общий оптический вес</strong><p>Высота иконки зависит от её формы. Сверяйте толщину прямой линии значка со штрихом вертикальной буквы. Сначала подберите размер, затем визуальный центр.</p></div>
-<div class="simple"><strong>Выбор сохраняется</strong><p>Наведение исчезает с уходом указателя. Выбор сохраняется, а клавиатурный фокус остаётся различимым поверх обоих состояний.</p></div>
-<div class="simple"><strong>Действие предсказуемо</strong><p>Частые действия располагаются рядом. Кнопки сохраняют размеры на протяжении перехода. Сворачивание указывает на место приложения в доке.</p></div>
-<h2>Что взяли из macOS</h2><p>Роль материала, группировку команд, оптическое согласование символов с текстом и обратную связь при движении. Числа и палитра ниже принадлежат Saiko T1. Раскладка, сочетания клавиш и поведение окон остаются привычными для KDE.</p>
+<div class="examples"><div class="row"><div class="wallpapers"></div><code class="accentCode"></code></div><div class="seg" id="deskMode" role="group" aria-label="Desktop palette"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div><div class="seg" id="opacity"><button aria-pressed="true">Glass</button><button aria-pressed="false">Opaque background</button></div></div>
+<p class="panelhelp">Select a wallpaper and a palette, then hover over the dock. This local demo leaves your KDE settings unchanged.</p>
+<h2>Dock in Plasma</h2>
+<p>KWin at 200% scale. Compare the reflection along the edge and the accent colors on the Cachy, Dolphin and System Settings icons.</p>
+<div class="seg" id="nativePair" role="group" aria-label="Dock screenshot wallpaper">
+<button aria-pressed="true">First Stroke</button><button aria-pressed="false">Scarlet Wind</button></div>
+<figure id="panelPair"><img data-shot="dock-light" alt="Dock in Light"><img data-shot="dock-dark" alt="Dock in Dark"><figcaption aria-live="polite">Green and blue accents on two backgrounds</figcaption></figure>
+<details><summary>View the desktop in KWin</summary>
+<figure><img class="glassPair" id="desktopCapture" data-shot="desktop-dark" alt="Panels, dock and home folder in KWin"><figcaption>Test session with the First Stroke wallpaper. Switch between Dark and Light above the screenshot.</figcaption></figure></details>
+<h2>Saiko T1 design principles</h2>
+<div class="simple"><strong>One background per layer</strong><p>The panel separates commands from the desktop. The content area is more opaque than the sidebar. Plasma draws one outer border around each widget.</p></div>
+<div class="simple"><strong>Consistent visual weight</strong><p>Adjust the icon height to its shape. Compare straight edges with vertical letter strokes. Set the size first, then align the optical center.</p></div>
+<div class="simple"><strong>Persistent selection</strong><p>The hover highlight disappears when the pointer leaves. The selection stays visible. Keyboard focus remains clear in both states.</p></div>
+<div class="simple"><strong>Predictable actions</strong><p>Group frequent actions together. Keep buttons the same size during transitions. When a window minimizes, its motion shows where to find it in the dock.</p></div>
+<h2>Influence of macOS</h2><p>We drew on its use of materials, command groups, alignment of icons with text and motion feedback. Saiko T1 defines the measurements and colors below. The layout, keyboard shortcuts and window behavior follow KDE conventions.</p>
 <div class="row wrap end" id="refs"></div>
 </section>
-<section id="palette" hidden><h1>Цвет и материал</h1><div class="seg paletteVariant" role="group" aria-label="Палитра"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div>
-<p class="intro">Поверхности ахроматические. Цвет из-под стекла даёт размытие, а цвет графиков, ссылок и индикаторов задают обои.</p>
-<div class="sheet"><div class="spread wrap"><div class="wallpapers"></div><small>Обои меняют четыре роли</small></div><br><div class="colors" id="dynamic"></div></div>
-<h2>Базовая палитра</h2><div class="colors" id="static"></div><p class="panelhelp">Нажмите на образец, чтобы скопировать значение HEX.</p>
-<h2>Прозрачность поверхностей</h2><div id="layers" class="table"></div>
-<h2>Цвет за стеклом</h2><p>На ярких обоях Saiko T1 снижает насыщенность размытия в KWin. Акцент рассчитывается отдельно. На тёмных обоях с умеренной цветностью сохраняется исходная насыщенность.</p>
-<div class="shots"><figure><img class="glassPair" data-shot="glass-dark" alt="Стекло поверх тёмного фона"><figcaption>Тёмный фон. Контраст значения громкости 8,6 к 1.</figcaption></figure>
-<figure><img class="glassPair" data-shot="glass-light" alt="Стекло на светлом фоне при исходной насыщенности"><figcaption>Светлый фон до коррекции. Контраст 5,0 к 1. Итоговый вид показан в разделе <a href="#windows">«Окна»</a>.</figcaption></figure></div>
-<h2>Как выбирается акцент</h2><p>Служба получает изображение основного экрана и уменьшает его до 220 пикселей по длинной стороне. Она группирует оттенки в 36 секторов и отдаёт больший вес насыщенным участкам. Для ссылок и текста яркость повышается. На серых обоях остаётся базовая бирюза.</p><p>В доке акцент меняется у логотипа CachyOS, обложки Dolphin и регуляторов настроек. Фирменные цвета других логотипов, предупреждения и цветовые метки папок сохраняются.</p>
+<section id="palette" hidden><h1>Color and material</h1><div class="seg paletteVariant" role="group" aria-label="Palette"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div>
+<p class="intro">Surfaces are neutral. Blur lets the background color show through the glass. The wallpaper sets the accent for charts, links and indicators.</p>
+<div class="sheet"><div class="spread wrap"><div class="wallpapers"></div><small>Wallpaper affects four color roles</small></div><br><div class="colors" id="dynamic"></div></div>
+<h2>Base palette</h2><div class="colors" id="static"></div><p class="panelhelp">Click a swatch to copy its hex value.</p>
+<h2>Surface opacity</h2><div id="layers" class="table"></div>
+<h2>Color behind glass</h2><p>On bright wallpapers, Saiko T1 reduces the saturation of KWin blur. It calculates the accent separately. Dark wallpapers with moderate color retain their original saturation.</p>
+<div class="shots"><figure><img class="glassPair" data-shot="glass-dark" alt="Glass over a dark background"><figcaption>Dark background. Text contrast is 8.6 to 1.</figcaption></figure>
+<figure><img class="glassPair" data-shot="glass-light" alt="Glass on a light background at the original saturation"><figcaption>Bright background before adjustment. Contrast is 5.0 to 1. See the final result in <a href="#windows">Windows</a>.</figcaption></figure></div>
+<h2>How Saiko T1 selects an accent</h2><p>The service scales the primary wallpaper to 220 pixels on its longest side. It groups hues into 36 sectors, giving saturated areas more weight. It increases brightness for links and text. Gray wallpapers retain the default turquoise.</p><p>The dock uses the accent on the CachyOS logo, the Dolphin folder and the sliders in System Settings. Other brand colors, warnings and folder labels keep their original colors.</p>
 </section>
-<section id="type" hidden><h1>Текст и иконки</h1><p class="intro">В паре «значок + подпись» оба элемента должны выглядеть одинаково плотными. Ориентир — вертикальный штрих буквы «П» и прямая грань значка.</p>
+<section id="type" hidden><h1>Text and icons</h1><p class="intro">An icon and its label should have equal visual weight. Compare a straight edge of the icon with the vertical stroke of a letter.</p>
 <div class="sheet">
-<div class="fontSample"><span class="big">Состояние и уведомления</span><code>Заголовок · системный</code></div>
+<div class="fontSample"><span class="big">Status and notifications</span><code>Heading · System font</code></div>
 <div class="fontSample"><div class="row" style="font:500 14.67px Inter,sans-serif;gap:9px"><i class="i i-bluetooth" style="width:22px;height:22px"></i>Bluetooth</div><code>22 px / Inter 11 pt · 500</code></div>
-<div class="fontSample"><div class="row" style="font:500 13.33px Inter,sans-serif;gap:5px"><i class="i i-applications-all" style="width:19px;height:19px"></i>Приложения</div><code>19 px / Inter 10 pt · 500</code></div>
-<div class="fontSample"><div class="row"><small>CPU</small><span class="typeDemo" id="cpu">48,2 °C</span><button class="btn" id="changeCpu" aria-label="Сменить показание">[[view-refresh]]</button></div><code>Noto Sans 9 pt · 500</code></div>
+<div class="fontSample"><div class="row" style="font:500 13.33px Inter,sans-serif;gap:5px"><i class="i i-applications-all" style="width:19px;height:19px"></i>Applications</div><code>19 px / Inter 10 pt · 500</code></div>
+<div class="fontSample"><div class="row"><small>CPU</small><span class="typeDemo" id="cpu">48.2 °C</span><button class="btn" id="changeCpu" aria-label="Change reading">[[view-refresh]]</button></div><code>Noto Sans 9 pt · 500</code></div>
 </div>
-<h2>Контроль при 125%</h2><figure><div class="figure"><img data-shot="footer" alt="Реальный нижний ряд меню приложений KDE"></div><figcaption>Снимок Plasma. Штрих сетки приложений около 1,75 физического пикселя, вертикали «П» около 1,8. Замер учитывает сглаживание.</figcaption></figure>
-<p>Размеры значка и текста задаются разными единицами. Измеряйте результат после масштабирования. Отключите привязку к стандартным размерам иконок только там, где она мешает согласованию, как в нижнем ряду Cachy.</p>
-<h2>Имена значков</h2><p>Нажмите на образец для копирования имени ресурса. Контур на сетке 24 × 24 имеет базовую толщину 1,75. При сборке контуры замыкаются для корректной перекраски в GTK.</p><br>
+<h2>Check at 125%</h2><figure><div class="figure"><img data-shot="footer" alt="Bottom row of the KDE application launcher"></div><figcaption>In this Plasma screenshot, the app grid stroke is about 1.75 physical pixels wide and the vertical letter stroke is about 1.8. Both measurements include antialiasing.</figcaption></figure>
+<p>Icons and text use different units. Measure the result after scaling. Disable standard icon sizing only where it prevents alignment, as in the bottom row of Cachy.</p>
+<h2>Icon names</h2><p>Click a sample to copy the resource name. The standard stroke width is 1.75 on a 24 × 24 grid. The build closes paths so GTK can recolor them correctly.</p><br>
 <div id="iconList" class="symbols"></div>
 </section>
-<section id="geometry" hidden><h1>Размеры и ритм</h1><p class="intro">Все размеры даны в логических пикселях KDE. Масштаб устройства применяется один раз. При дробном масштабе выровняйте суммарную яркость соседних рядов.</p>
-<div class="sheet"><div class="spread wrap"><h3>Масштаб экрана</h3><div class="seg" id="scales"><button>100%</button><button aria-pressed="true">125%</button><button>150%</button><button>200%</button></div></div><br><div id="scaled" class="table"></div></div>
-<h2>Радиусы</h2><p>У поля, строки и кнопки один радиус. Для вложенных поверхностей вычитаем отступ из внешнего радиуса. Например, у контекстного меню с радиусом 14 px и полями 6 px подсветка повторяет его угол с радиусом 8 px. У дока и верхних панелей радиус равен половине высоты.</p><div id="radii" class="table"></div>
-<h2>Расположение</h2>
-<div class="simple"><strong>Оптический центр</strong><p>Учитывайте прозрачную область внутри значка. У крайних приложений дока сравнивайте расстояния до видимого края пиктограммы. Числовые отступы могут отличаться.</p></div>
-<div class="simple"><strong>Внутренние поля</strong><p>Сначала резервируйте место под подпись, затем вокруг неё добавляйте воздух. Вкладка в Cachy имеет 13 px полей с каждой стороны, подсветка отступает внутрь на 3 px.</p></div>
-<div class="simple"><strong>Разделение групп</strong><p>Сначала используйте свободное пространство. Если граница нужна, рисуйте её один раз. На стекле разделитель рисуется белым при 10,5%, толщина 1 px. Для разделителей настроек Kirigami контраст рамки 0,09 даёт #333333 на фоне #202020.</p></div>
+<section id="geometry" hidden><h1>Sizing and spacing</h1><p class="intro">Sizes are in KDE logical pixels. Apply the display scale once. At fractional scales, match the perceived brightness of adjacent lines.</p>
+<div class="sheet"><div class="spread wrap"><h3>Display scale</h3><div class="seg" id="scales"><button>100%</button><button aria-pressed="true">125%</button><button>150%</button><button>200%</button></div></div><br><div id="scaled" class="table"></div></div>
+<h2>Radius</h2><p>Fields, rows and buttons share a radius. For nested surfaces, subtract the inset from the outer radius. A context menu with a 14 px radius and 6 px padding uses an 8 px highlight radius. The dock and top panels use half their height.</p><div id="radii" class="table"></div>
+<h2>Alignment</h2>
+<div class="simple"><strong>Optical center</strong><p>Account for transparent padding inside each icon. At the ends of the dock, measure from the visible edge of the icon. The numeric insets can differ.</p></div>
+<div class="simple"><strong>Padding</strong><p>Reserve space for the label first. Cachy tabs have 13 px of padding on each side and a 3 px inset for the highlight.</p></div>
+<div class="simple"><strong>Separating groups</strong><p>Start with spacing. Where a divider is needed, draw a single line. On glass, use a 1 px white line at 10.5% opacity. A Kirigami border contrast of 0.09 gives #333333 over #202020 in System Settings.</p></div>
 </section>
-<section id="shell" hidden><h1>Панели и док</h1><p class="intro">У верхних панелей и дока один материал. По краю мягкий перепад яркости, подложка сохраняет оттенок обоев. Нижняя часть без тёмной полосы.</p>
-<figure><div class="figure wide"><img data-shot="shell" alt="Нативные компоненты Plasma, индикаторы, шкалы и подсказки"></div><figcaption>Примеры KSvg и Plasma при 125%. Для рендера выбрана базовая палитра.</figcaption></figure>
-<h2>Подсказки панелей</h2>
-<figure><div class="figure wide"><img data-shot="panel-tips" alt="Подсказка кнопки паузы под тёмной и светлой панелями"></div><figcaption>Снимки Plasma при 125%. От кромки панели до подсказки 10 логических пикселей. Такой же зазор у дока.</figcaption></figure>
-<p>У каждой кнопки одна подсказка. Подпись плеера меняется при переходе с названия на кнопку. На панели высотой 36 px у подсветки по 5 px сверху, снизу и вдоль торцов. У стекла радиус 18 px. Оба конца подсветки закруглены одинаково, радиус 13 px. Область нажатия кнопки сохраняется. Точка между температурой и временем стоит посередине между видимыми символами.</p>
-<div class="spread wrap"><h2><label for="widgetPicker">Виджеты Plasma</label></h2><select id="widgetPicker"></select></div>
+<section id="shell" hidden><h1>Panels and dock</h1><p class="intro">The top panels and dock share one material. A subtle change in brightness defines the edge. The wallpaper tint shows through without a dark stripe along the bottom.</p>
+<figure><div class="figure wide"><img data-shot="shell" alt="Native Plasma components, indicators, progress bars and tooltips"></div><figcaption>KSvg and Plasma examples at 125%. These examples use the base palette.</figcaption></figure>
+<h2>Panel tooltips</h2>
+<figure><div class="figure wide"><img data-shot="panel-tips" alt="Hover over the pause button on Dark and Light panels"></div><figcaption>Plasma at 125%. The gap from the panel edge is 10 logical pixels. The dock uses the same gap.</figcaption></figure>
+<p>Each button has one tooltip. The player tooltip changes when the pointer moves from the title to a control. On a 36 px panel, the highlight has 5 px insets on all sides. The glass radius is 18 px and both ends of the highlight use 13 px. The hit area stays the same. Center the dot between the visible temperature and time characters.</p>
+<div class="spread wrap"><h2><label for="widgetPicker">Plasma widgets</label></h2><select id="widgetPicker"></select></div>
 <div class="shots" id="widgetPair" aria-live="polite">
-<figure><div><img class="glassPair" id="widgetDark" alt=""><span class="marker" hidden></span></div><figcaption>Тёмная тема</figcaption></figure>
-<figure><div><img class="glassPair" id="widgetLight" alt=""><span class="marker" hidden></span></div><figcaption>Светлая тема</figcaption></figure>
+<figure><div><img class="glassPair" id="widgetDark" alt=""><span class="marker" hidden></span></div><figcaption>Dark</figcaption></figure>
+<figure><div><img class="glassPair" id="widgetLight" alt=""><span class="marker" hidden></span></div><figcaption>Light</figcaption></figure>
 </div>
-<p class="panelhelp">Начальные состояния в plasmawindowed при 125%. Подложка тестового окна непрозрачная. Системные службы, сеть и личные данные в этом сеансе недоступны. Цвета игры показаны до применения профиля.</p>
-<h2>Состояния приложения</h2><div class="simple"><strong>Запуск</strong><p>Пока приложение стартует, на значок не накладывается обводка-индикатор. Счётчики остаются доступны. Белая точка отмечает запущенную задачу.</p></div>
-<div class="simple"><strong>Активность и прогресс</strong><p>Короткий маркер отмечает активное окно. У загрузки отдельная шкала с заполнением от 0 до 100%. Различайте эти сигналы формой и положением.</p></div>
-<div class="simple"><strong>Карточки виджетов</strong><p>Единая подложка и размытие принадлежат Plasma. CPU, GPU, RAM и VRAM получают один цвет ссылки из палитры. У предупреждений сохраняется смысловой цвет.</p></div>
-<div class="simple"><strong>Календарь и уведомления</strong><p>У событий сохраняется собственный цвет. Для событий без цвета и таймера уведомлений предусмотрен акцент. Критическая отметка независима.</p></div>
+<p class="panelhelp">Initial states in plasmawindowed at 125%. The test window has an opaque background. This session has no system services, network or personal data. Game colors appear before the profile applies.</p>
+<h2>Application state</h2><div class="simple"><strong>Running</strong><p>Running apps keep their icons and counters visible. A white dot marks a running task.</p></div>
+<div class="simple"><strong>Activity and progress</strong><p>A short marker identifies the active window. Downloads use a separate progress bar from 0 to 100%. The two indicators differ in shape and position.</p></div>
+<div class="simple"><strong>Widget cards</strong><p>Plasma draws a single background and blur. CPU, GPU, RAM and VRAM use the same accent. Warnings keep their own colors.</p></div>
+<div class="simple"><strong>Calendar and notifications</strong><p>Events retain their own colors. Events without a color and notification timers use the accent. Critical alerts have a separate marker.</p></div>
 </section>
-<section id="menus" hidden><h1>Меню и трей</h1><p class="intro">Вкладки, действия и системные пункты различаются компоновкой. При наведении меняется плотность фона без скачка размера.</p>
-<div class="sample" id="footer"><button aria-pressed="true">[[applications-all]]Приложения</button><button aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><path d="M17.5 6.5 14 14 6.5 17.5 10 10Z"/><path fill="currentColor" stroke="none" d="M17.5 6.5 14 14 10 10Z"/></svg>Точки входа</button><span></span><button>[[system-suspend]]Сон</button><button>[[system-reboot]]Перезагрузка</button><button>[[system-shutdown]]Выключение</button><button aria-label="Управление сеансами">[[system-log-out]]</button></div>
-<p class="panelhelp">Наведите указатель, нажмите кнопку или перейдите клавишей Tab. Все действия в примере демонстрационные.</p>
-<h2>В самой оболочке</h2><figure><div class="figure"><img data-shot="footer" alt="Нижний ряд Cachy с выбранной вкладкой"></div></figure>
-<div class="shots end"><figure><div class="figure"><img data-shot="tray" alt="Трей KDE, две колонки и семь пунктов"></div><figcaption>Сетка трея. Значок 22 px, зазор 9 px, строка от 50 px, до двух строк подписи.</figcaption></figure>
-<figure><div class="figure"><img data-shot="menu" alt="Нативное контекстное меню с выделенной командой"></div><figcaption>Контекстное меню Union. Внешний радиус 14 px, внутренний 8 px, шаг команды 28 px.</figcaption></figure></div>
-<h2>Правила поведения</h2><p>Вкладки показывают выбор компактной нейтральной подложкой. Наведение работает на вкладках, кнопках питания и дополнительном меню. Уход указателя возвращает сохранённый выбор. При наведении и выборе категории подсветка отступает от краёв колонки на 12 px с каждой стороны. Нажимать можно на всю строку.</p>
+<section id="menus" hidden><h1>Menus and system tray</h1><p class="intro">Spacing distinguishes tabs, actions and system entries. Hover changes the background opacity without resizing the item.</p>
+<div class="sample" id="footer"><button aria-pressed="true">[[applications-all]]Applications</button><button aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><circle cx="12" cy="12" r="10.25"/><path d="M17.5 6.5 14 14 6.5 17.5 10 10Z"/><path fill="currentColor" stroke="none" d="M17.5 6.5 14 14 10 10Z"/></svg>Menu entries</button><span></span><button>[[system-suspend]]Sleep</button><button>[[system-reboot]]Restart</button><button>[[system-shutdown]]Shut down</button><button aria-label="Session management">[[system-log-out]]</button></div>
+<p class="panelhelp">Hover, click or press Tab. The controls in this example only affect the demo.</p>
+<h2>In Plasma</h2><figure><div class="figure"><img data-shot="footer" alt="Bottom row of Cachy with a selected tab"></div></figure>
+<div class="shots end"><figure><div class="figure"><img data-shot="tray" alt="KDE system tray with seven items in two columns"></div><figcaption>Tray grid. Icons are 22 px wide with a 9 px gap. Rows start at 50 px and allow two lines of text.</figcaption></figure>
+<figure><div class="figure"><img data-shot="menu" alt="Native context menu with a highlighted command"></div><figcaption>Union context menu with a 14 px outer radius, an 8 px inner radius and a 28 px row height.</figcaption></figure></div>
+<h2>Interaction</h2><p>A compact neutral background marks the selected tab. Tabs, power buttons and overflow menus respond to hover. The selection remains visible when the pointer leaves. Hovered and selected categories have 12 px insets on each side. The entire row is clickable.</p>
 </section>
-<section id="windows" hidden><h1>Окна</h1><p class="intro">Заголовок и инструменты лежат на одном стекле. Под файлами фон плотнее. Оттенок приходит от того, что находится за окном.</p>
-<div class="spread wrap"><h2>Dolphin в KWin</h2><div class="seg" id="windowWall"><button aria-pressed="true" data-window="dolphin">Аметист</button><button aria-pressed="false" data-window="dolphin-sunset">Закат</button></div></div>
-<figure><div class="figure wide"><img id="windowPicture" data-shot="dolphin" alt="Dolphin с полупрозрачными заголовком, навигацией, адресом и списком папок"></div><figcaption id="windowCaption" aria-live="polite">KWin, 125%. Для фиолетовых обоев насыщенность размытия составляет 88%.</figcaption></figure>
-<details><summary>Сравнить с базовым окном Breeze</summary><figure><div class="figure wide"><img data-shot="window" alt="Тестовое окно с непрозрачными панелями"></div><figcaption>Проверочный макет Qt и KDecoration3, масштаб 125%. Файлы вымышлены.</figcaption></figure></details>
-<div class="simple"><strong>Заголовок</strong><p>Системная рамка Aurorae v2 с радиусом 12 px сверху. Зона кнопки 30 × 30 px, подсветка 24 × 24 px. До трёх внешних краёв от подсветки по 6 px. В развёрнутом окне целевую область можно нажать у самого края.</p></div>
-<div class="simple"><strong>Панель действий</strong><p>Навигация слева, путь и поиск в середине, действия с содержимым рядом. Разделяйте группы промежутками. Избегайте второй рамки вокруг области поиска.</p></div>
-<div class="simple"><strong>Боковая панель</strong><p>Минимальная ширина 220 px. Отступ по бокам 12 px, сверху и снизу 8 px. Шаг строки от 36 px. Ручка прокрутки занимает 6 px, её фон пропускает цвет подложки.</p></div>
-<div class="simple"><strong>Путь и файлы</strong><p>Поле пути затемняет стекло на 21%. Под сеткой слой #1B1B1B с непрозрачностью 42%. Контур поля и рамка плитки используют белый при 10,5%. Стык с навигацией виден по смене плотности.</p></div>
-<div class="spread wrap"><h2>Настройки виджета</h2><div class="seg" id="settingsExamples" aria-label="Пример настроек"><button aria-pressed="true" data-example="widget-settings">Тёмная</button><button aria-pressed="false" data-example="widget-light">Светлая</button><button aria-pressed="false" data-example="widget-dropdown">Список</button></div></div>
-<figure><div class="figure wide"><img data-shot="widget-settings" id="settingsPicture" alt="Настройки виджета Plasma в KWin"></div><figcaption id="settingsCaption" aria-live="polite">Тёмная Saiko T1 при 125%. Общий слой с непрозрачностью 68% объединяет шапку, боковую панель и форму. За миниатюрами продолжается стекло окна.</figcaption></figure>
-<div class="simple"><strong>Кнопки и поля выбора</strong><p>Базовая высота 32 px, радиус 8 px. Стрелка остаётся внутри поля. У кнопки действия заливка выражена чуть сильнее. При наведении меняются заливка и контур. Клавиатурный фокус заметнее наведения.</p></div>
-<div class="simple"><strong>Раскрытый список</strong><p>Внутри окна используйте плотный фон с радиусом 14 px. Вложенное меню перекрывает текст формы. Выбор обозначает полупрозрачная подложка с радиусом 8 px.</p></div>
-<div class="spread wrap"><h2>Системные окна</h2><div class="seg" id="glassViews" aria-label="Системное окно"><button aria-pressed="true" data-view="display">Экраны</button><button aria-pressed="false" data-view="system">Значки</button><button aria-pressed="false" data-view="fonts">Шрифты</button><button aria-pressed="false" data-view="open">Выбор файла</button></div><div class="seg" id="glassModes" aria-label="Оформление системного окна"><button aria-pressed="true" data-mode="dark">Тёмная</button><button aria-pressed="false" data-mode="light">Светлая</button></div></div>
-<figure><div class="figure wide"><img data-shot="display-dark" id="glassPicture" alt="Настройка экранов в тёмной теме"></div><figcaption id="glassCaption" aria-live="polite">Два монитора, масштаб 125%. За боковой панелью, схемой и формой видно одно стекло. У кнопок и полей свои полупрозрачные подложки.</figcaption></figure>
-<div class="simple"><strong>Меню и подсказки</strong><p>Для отдельного окна Qt размытие повторяет скругление 14 px. Непрозрачность меню составляет 79% в тёмной теме и 84% в светлой. Для подсказок это 75% и 82%. У всплывающей панели GTK заливка плотнее, 90% и 92%. Указатель повторяет цвет панели.</p></div>
-<div class="simple"><strong>Поиск и быстрый ответ</strong><p>В KRunner, Cachy, буфере обмена и уведомлениях поле добавляет нейтральную заливку 24%. Наведение слегка меняет её плотность. Фокус выделяется линией в 1 px.</p></div>
-<h2>Границы поддержки</h2><p>В глобальных темах KDE выберите Saiko T1 Dark или Light. KWin оформляет системные заголовки и размывает фон за окном. Стиль Qt отвечает за совместимые окна KDE, формы настроек виджетов и типовые страницы системных параметров. В Konsole фон терминала задаёт активный профиль. Собственные рамки программ и нестандартные страницы могут отличаться. GTK использует полупрозрачную заливку без отдельного запроса размытия.</p>
+<section id="windows" hidden><h1>Windows</h1><p class="intro">The title bar and toolbar share one glass surface. The file area is more opaque. Colors behind the window tint the glass.</p>
+<div class="spread wrap"><h2>Dolphin in KWin</h2><div class="seg" id="windowWall"><button aria-pressed="true" data-window="dolphin">Amethyst</button><button aria-pressed="false" data-window="dolphin-sunset">Sunset</button></div></div>
+<figure><div class="figure wide"><img id="windowPicture" data-shot="dolphin" alt="Dolphin with a translucent title bar, navigation, address bar and folders"></div><figcaption id="windowCaption" aria-live="polite">KWin at 125%. Blur saturation is 88% on the purple wallpaper.</figcaption></figure>
+<details><summary>Compare with the default Breeze window</summary><figure><div class="figure wide"><img data-shot="window" alt="Test window with opaque panels"></div><figcaption>Qt and KDecoration3 test window at 125%.</figcaption></figure></details>
+<div class="simple"><strong>Title bar</strong><p>Aurorae v2 rounds the top corners to 12 px. Each 30 × 30 px hit area contains a 24 × 24 px highlight. The three outer edges have 6 px insets. Buttons on maximized windows respond at the screen edge.</p></div>
+<div class="simple"><strong>Toolbar</strong><p>Place navigation on the left, the path and search in the middle, and file actions close to the content. Use spacing between groups. Give the search field a single border.</p></div>
+<div class="simple"><strong>Sidebar</strong><p>Use a minimum width of 220 px, 12 px horizontal padding and 8 px vertical padding. Rows start at 36 px. The scrollbar thumb is 6 px wide and the track is transparent.</p></div>
+<div class="simple"><strong>Path and files</strong><p>The path field darkens the glass by 21%. The file grid sits on #1B1B1B at 42% opacity. Field and tile borders use white at 10.5%. The opacity change separates navigation from the file area.</p></div>
+<div class="spread wrap"><h2>Widget settings</h2><div class="seg" id="settingsExamples" aria-label="Settings example"><button aria-pressed="true" data-example="widget-settings">Dark</button><button aria-pressed="false" data-example="widget-light">Light</button><button aria-pressed="false" data-example="widget-dropdown">List</button></div></div>
+<figure><div class="figure wide"><img data-shot="widget-settings" id="settingsPicture" alt="Plasma widget settings in KWin"></div><figcaption id="settingsCaption" aria-live="polite">Saiko T1 Dark at 125%. The header, sidebar and form share one layer at 68% opacity. The window glass continues behind the thumbnails.</figcaption></figure>
+<div class="simple"><strong>Buttons and combo boxes</strong><p>The base height is 32 px and the radius is 8 px. Keep arrows inside fields. Action buttons have a slightly stronger fill. Hover changes the fill and outline. Keyboard focus is more prominent.</p></div>
+<div class="simple"><strong>Expanded list</strong><p>Inside a window, use an opaque background with a 14 px radius to cover the form text underneath. Give the translucent selection highlight an 8 px radius.</p></div>
+<div class="spread wrap"><h2>System windows</h2><div class="seg" id="glassViews" aria-label="System window"><button aria-pressed="true" data-view="display">Displays</button><button aria-pressed="false" data-view="system">Icons</button><button aria-pressed="false" data-view="fonts">Fonts</button><button aria-pressed="false" data-view="open">File picker</button></div><div class="seg" id="glassModes" aria-label="System window appearance"><button aria-pressed="true" data-mode="dark">Dark</button><button aria-pressed="false" data-mode="light">Light</button></div></div>
+<figure><div class="figure wide"><img data-shot="display-dark" id="glassPicture" alt="Display configuration in Dark"></div><figcaption id="glassCaption" aria-live="polite">Two monitors at 125%. The sidebar, diagram and form share one glass surface. Buttons and fields have their own translucent backgrounds.</figcaption></figure>
+<div class="simple"><strong>Menus and tooltips</strong><p>For a separate Qt window, the blur follows the 14 px corners. Menu opacity is 79% in Dark and 84% in Light. Tooltips use 75% and 82%. GTK popovers use 90% and 92%. The arrow matches the popover.</p></div>
+<div class="simple"><strong>Search and quick reply</strong><p>Search and reply fields in KRunner, Cachy, Clipboard and Notifications use a neutral fill at 24% opacity. Hover changes it slightly. A 1 px line indicates focus.</p></div>
+<h2>Support and limitations</h2><p>Choose Saiko T1 Dark or Light in Global Themes. KWin draws system title bars and blurs the background. The Qt style covers compatible KDE windows, widget settings and standard System Settings pages. Konsole uses the active profile for its terminal background. Custom frames and settings pages may differ. GTK uses a translucent fill without requesting blur.</p>
 </section>
-<section id="controls" hidden><h1>Элементы ввода</h1><p class="intro">Каждая граница описывает одно состояние. Указатель, нажатие и фокус не создают стопку рамок.</p>
-<figure><div class="figure wide"><img data-shot="controls" alt="Нативные кнопки, выбор, шкалы и поля Saiko T1"></div><figcaption>Нативные компоненты Plasma при масштабе 125%.</figcaption></figure>
-<h2>Проверка состояний</h2><div class="sheet"><div class="row wrap"><input class="demoInput" aria-label="Поиск по примеру" placeholder="Поиск по папкам"><button class="btn" id="sampleOK">Применить</button><button class="btn" disabled>Недоступно</button></div><p class="panelhelp">Переместите фокус в поле клавишей Tab, затем наведите на него указатель.</p></div>
+<section id="controls" hidden><h1>Controls</h1><p class="intro">Use one outline for each state. Hover, press and focus must never stack borders.</p>
+<figure><div class="figure wide"><img data-shot="controls" alt="Native Saiko T1 buttons, selectors, sliders and fields"></div><figcaption>Native Plasma controls at 125%.</figcaption></figure>
+<h2>Test interaction states</h2><div class="sheet"><div class="row wrap"><input class="demoInput" aria-label="Search example" placeholder="Search folders"><button class="btn" id="sampleOK">Apply</button><button class="btn" disabled>Disabled</button></div><p class="panelhelp">Press Tab to focus the field, then move the pointer over it.</p></div>
 <div class="table" id="states"></div>
-<h2>Контраст и смысл</h2><p>У обычной кнопки и поля радиус 8 px. Флажок показывает выбор галочкой, переключатель — положением ручки. Ошибку обозначайте также значком или текстом. Для обычной надписи целевое отношение контраста к фактическому фону составляет не менее 4,5 к 1.</p>
+<h2>Contrast and meaning</h2><p>Standard buttons and fields use an 8 px radius. Checkboxes show a check mark and switches move their handle. Pair errors with an icon or text. Aim for a contrast ratio of at least 4.5 to 1 against the actual background for normal text.</p>
 </section>
-<section id="motion" hidden><h1>Движение</h1><p class="intro">Движение объясняет, откуда появилось окно и куда оно свернулось. Короткие переходы не должны задерживать повторный клик.</p>
+<section id="motion" hidden><h1>Motion</h1><p class="intro">Motion shows where a window came from and where it goes when minimized. Keep controls responsive to repeated clicks.</p>
 <div class="motion-stage">
-<div id="motionWin" class="miniwin"><img alt="Dolphin"><h3>Dolphin</h3><button aria-label="Закрыть окно" id="motionX">[[window-close]]</button></div>
+<div id="motionWin" class="miniwin"><img alt="Dolphin"><h3>Dolphin</h3><button aria-label="Close window" id="motionX">[[window-close]]</button></div>
 <div class="launcherDemo" id="motionMenu" aria-hidden="true" hidden>
-<strong>Приложения</strong>
-<div class="active">[[applications-all]]Все приложения</div>
-<div>[[user-home]]Домашняя папка</div>
-<div>[[configure]]Параметры системы</div>
-<div>[[system-suspend]]Сон</div>
+<strong>Applications</strong>
+<div class="active">[[applications-all]]All applications</div>
+<div>[[user-home]]Home folder</div>
+<div>[[configure]]System Settings</div>
+<div>[[system-suspend]]Sleep</div>
 </div>
-<div class="glass dock"><button aria-label="Меню Cachy" aria-expanded="false" aria-controls="motionMenu" id="motionLauncher"><img alt=""></button><button aria-label="Восстановить Dolphin" id="motionDock"><img alt=""></button></div></div>
-<div class="examples"><div class="row wrap"><button class="btn" data-act="open">Открыть</button><button class="btn" data-act="min">Свернуть</button><button class="btn" data-act="restore">Вернуть</button><button class="btn" data-act="close">Закрыть</button></div><label class="row"><input type="checkbox" id="reduce">Меньше движения</label></div>
-<p class="panelhelp">Нажмите значок Cachy в доке, чтобы открыть и закрыть меню. В рабочей среде переходы выполняет KWin.</p>
+<div class="glass dock"><button aria-label="Cachy menu" aria-expanded="false" aria-controls="motionMenu" id="motionLauncher"><img alt=""></button><button aria-label="Restore Dolphin" id="motionDock"><img alt=""></button></div></div>
+<div class="examples"><div class="row wrap"><button class="btn" data-act="open">Open</button><button class="btn" data-act="min">Minimize</button><button class="btn" data-act="restore">Restore</button><button class="btn" data-act="close">Close</button></div><label class="row"><input type="checkbox" id="reduce">Reduce motion</label></div>
+<p class="panelhelp">Click the Cachy icon in the dock to toggle the menu. KWin handles transitions on the desktop.</p>
 <div id="durations" class="table"></div>
-<h2>Правила</h2><p>Окно появляется с небольшим увеличением до 100% и плавным затуханием скорости. При закрытии оно чуть уменьшается. При сворачивании окно сохраняет пропорции и оставляет 10 px до границы дока. Меню Cachy, лоток, календарь, погода и другие виджеты раскрываются целиком. Ближайшая к панели кромка остаётся на месте, поэтому подписи и скругления видны в движении.</p><p>При отключении анимаций итоговое состояние должно быть видно сразу. Не полагайтесь на движение как на единственное объяснение результата действия.</p>
-<h2>Запуск сеанса</h2><figure><div class="figure"><img data-shot="splash" alt="Заставка Cachy с тремя активными точками"></div><figcaption>Три точки отражают фактические стадии загрузки Plasma. Цвет берётся из палитры KDE.</figcaption></figure>
+<h2>Rules</h2><p>Windows open by scaling up gently to 100% and easing to a stop. They shrink slightly on close. A minimizing window keeps its proportions and stops 10 px from the dock. Cachy, the tray, calendar, weather and other widgets open as a whole. The edge closest to the panel stays anchored so labels and rounded corners remain visible.</p><p>With animations off, show the final state immediately. Make the outcome clear even without motion.</p>
+<h2>Session startup</h2><figure><div class="figure"><img data-shot="splash" alt="Cachy splash screen with three active dots"></div><figcaption>The dots track three actual Plasma startup stages. Their color comes from the KDE palette.</figcaption></figure>
 </section>
-<section id="tokens" hidden><h1>Токены</h1><div class="seg paletteVariant" role="group" aria-label="Палитра"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div><p class="intro">Исходные значения для генератора темы. Для Dark используется saikot1/tokens.json, для Light — saikot1/light/tokens.json. Акцент здесь базовый, он меняется после запуска службы обоев.</p><div class="row wrap"><input type="search" class="demoInput" id="filter" placeholder="Например, footerIcon" aria-label="Фильтр по имени или значению"><button class="btn" id="copyTokens">[[edit-copy]]Скопировать JSON</button></div><pre id="json"></pre>
-<h2>Как внести изменение</h2><ol><li>Измените значение в <code>saikot1/tokens.json</code> или нужный шаблон в <code>saikot1/templates/</code>.</li><li>Из корня проекта запустите <code>python3 -B saikot1/build.py</code>. Пересоберите нативные примеры затронутых компонентов.</li><li>Проверьте состояния при 100, 125, 150 и 200%. Запустите <code>python3 -B saikot1/kit/build.py</code> и соберите архив командой <code>bash saikot1/package.sh</code>.</li></ol></section>
-<section id="check" hidden><h1>Проверка</h1><p class="intro">Пройдите сценарии на тёмных и ярких обоях. Список предназначен для ручной проверки нового компонента.</p>
-<div class="spread"><div class="row"><progress id="done" value="0" max="9"></progress><span id="counter"></span></div><button class="btn" id="clear">Сбросить</button></div><br><div class="sheet checks" id="checks"></div>
-<h2>Совместимость</h2><p>Проверены Plasma 6.8.4 и Qt 6.12.1. При обновлении Plasma повторите проверку внутренних элементов меню, календаря и уведомлений. Свободные окна и диалоги получают радиус 12 px, если в системе собран модуль Saiko T1 Window Corners. Без него Aurorae скругляет верхние углы. Встроенной рамкой обзора KWin и макетами входа, блокировки и выхода управляет система.</p>
-<h2>Источники и материалы</h2><p>Основные подходы взяты из Apple Human Interface Guidelines. В справочнике используются собственные значки Saiko T1, типографика Inter и Noto Sans, компоненты KDE. Список разделов Apple доступен в <a href="#desktop">обзоре</a>.</p><details><summary>Демонстрационные обои и лицензия</summary><p>Metal, OrangeFeathers, GreenFeathers, PurpleFeathers из <a href="https://github.com/cachyos/cachyos-wallpapers" target="_blank" rel="noopener">CachyOS Wallpapers</a>, версия пакета r23.964263e-1. Для руководства подготовлены уменьшенные копии WebP. Лицензия пакета GPL-1.0-only.</p><pre>%%LICENSE%%</pre></details>
+<section id="tokens" hidden><h1>Tokens</h1><div class="seg paletteVariant" role="group" aria-label="Palette"><button aria-pressed="true">Dark</button><button aria-pressed="false">Light</button></div><p class="intro">The theme generator reads saikot1/tokens.json for Dark and saikot1/light/tokens.json for Light. The wallpaper service replaces the base accent shown here when it starts.</p><div class="row wrap"><input type="search" class="demoInput" id="filter" placeholder="Try footerIcon" aria-label="Filter by name or value"><button class="btn" id="copyTokens">[[edit-copy]]Copy JSON</button></div><pre id="json"></pre>
+<h2>How to make a change</h2><ol><li>Change the value in <code>saikot1/tokens.json</code> the template in <code>saikot1/templates/</code>.</li><li>From the project root, run <code>python3 -B saikot1/build.py</code>Rebuild native examples for the affected components.</li><li>Check each state at 100%, 125%, 150% and 200% <code>python3 -B saikot1/kit/build.py</code> and build the archive with <code>bash saikot1/package.sh</code>.</li></ol></section>
+<section id="check" hidden><h1>Checklist</h1><p class="intro">Run through this checklist on both dark and bright wallpapers when adding a component.</p>
+<div class="spread"><div class="row"><progress id="done" value="0" max="9"></progress><span id="counter"></span></div><button class="btn" id="clear">Reset</button></div><br><div class="sheet checks" id="checks"></div>
+<h2>Compatibility</h2><p>Tested with Plasma 6.8.4 and Qt 6.12.1. After upgrading Plasma, check the internal menu, calendar and notification controls again. Floating windows and dialogs use a 12 px radius when Saiko T1 Window Corners is available. Otherwise, Aurorae rounds the top corners. KDE controls the KWin overview frame and the login, lock and logout layouts.</p>
+<h2>Sources and credits</h2><p>The design draws on the Apple Human Interface Guidelines. This reference uses Saiko T1 icons, Inter, Noto Sans and KDE components. See the list of Apple references in the <a href="#desktop">overview</a>.</p><details><summary>Sample wallpapers and license</summary><p>Metal, OrangeFeathers, GreenFeathers, PurpleFeathers from <a href="https://github.com/cachyos/cachyos-wallpapers" target="_blank" rel="noopener">CachyOS Wallpapers</a>, package version r23.964263e-1. This guide includes smaller WebP copies. Package license is GPL-1.0-only.</p><pre>%%LICENSE%%</pre></details>
 </section>
 </article></main><div hidden role="status" class="toast" id="toast"></div>
 <script>
@@ -215,18 +215,18 @@ const t=%%THEME%%, shots=%%SHOTS%%, apps=%%APPS%%, walls=%%WALLS%%;
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const body=document.body, style=document.documentElement.style, alpha=t.alpha,m=t.motion;
 for(const name of ['panel','dock','popup']) style.setProperty('--'+name+'-alpha',alpha[name]);
-const pct=v=>(v*100).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';
+const pct=v=>(v*100).toLocaleString('en-US',{maximumFractionDigits:2})+'%';
 const table=(id,head,rows)=>{$(id).innerHTML='<table><thead><tr>'+head.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>'};
 let timer;
 function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#toast').hidden=true,1900)}
-async function copy(value){try{await navigator.clipboard.writeText(value)}catch(e){let input=document.createElement('textarea');input.value=value;body.append(input);input.select();let ok=document.execCommand('copy');input.remove();if(!ok)return toast('Выделите значение и нажмите Ctrl+C')}toast('Скопировано')}
+async function copy(value){try{await navigator.clipboard.writeText(value)}catch(e){let input=document.createElement('textarea');input.value=value;body.append(input);input.select();let ok=document.execCommand('copy');input.remove();if(!ok)return toast('Select the value and press Ctrl+C')}toast('Copied')}
 function route(){const hash=location.hash.substring(1),selected=$$('section').find(el=>el.id===hash)||$('#desktop');
 $$('section').forEach(el=>el.hidden=el!==selected);$$('nav a').forEach(a=>{if(a.hash==='#'+selected.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=selected.querySelector('h1').textContent+' · Saiko T1';window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 $$('[data-shot]').forEach(img=>img.src=shots[img.dataset.shot]);
 const widgetSamples=%%WIDGETS%%, widgetPicker=$('#widgetPicker');
-for (const [key,[name]] of Object.entries(widgetSamples).sort((a,b)=>a[1][0].localeCompare(b[1][0],'ru'))) {
+for (const [key,[name]] of Object.entries(widgetSamples).sort((a,b)=>a[1][0].localeCompare(b[1][0],'en'))) {
   widgetPicker.add(new Option(name,key));
 }
 const widgetNote=$('#widgetPair').nextElementSibling, initialNote=widgetNote.textContent;
@@ -234,21 +234,21 @@ function showWidget() {
   const [name,dark,light]=widgetSamples[widgetPicker.value];
   const shell=Array.isArray(dark), strip=shell && !dark[0].startsWith('shell-desktop');
   $('#widgetPair').classList.toggle('strip',strip);
-  for (const [img,src,variant] of [[$('#widgetDark'),dark,'тёмной'],[$('#widgetLight'),light,'светлой']]) {
+  for (const [img,src,variant] of [[$('#widgetDark'),dark,'Dark'],[$('#widgetLight'),light,'Light']]) {
     img.src=shell?shots[src[0]]:src;
-    img.alt=name+' в '+variant+' теме';
+    img.alt=name+' in '+variant+' mode';
     const mark=img.nextElementSibling;
     mark.hidden=!strip;
     if(strip) Object.assign(mark.style,{left:src[1]+'%', top:src[2]+'%', width:src[3]+'%', height:src[4]+'%'});
   }
   const note={
-    panelspacer:'Разделитель занимает свободное место между виджетами.',
-    marginsseparator:'У разделителя полей нет видимого значка. Отмечено его положение.',
-    kimpanel:'Для панели метода ввода использованы два тестовых значка.',
-    weather:'Показано состояние без прогноза.'
+    panelspacer:'The spacer fills the gap between widgets.',
+    marginsseparator:'The margins separator has no visible icon. The marker shows its position.',
+    kimpanel:'The input method panel uses two test icons.',
+    weather:'This example shows the widget without a forecast.'
   };
-  widgetNote.textContent=shell ? 'Plasma при масштабе 125% в изолированном сеансе без размытия KWin. '+
-    (strip?'Рамка показывает границы виджета на снимке. ':'')+(note[widgetPicker.value]||'') : initialNote;
+  widgetNote.textContent=shell ? 'Plasma at 125% in an isolated session with KWin blur disabled. '+
+    (strip?'The frame marks the widget bounds in the screenshot. ':'')+(note[widgetPicker.value]||'') : initialNote;
 }
 widgetPicker.addEventListener('change',showWidget);
 widgetPicker.value='analogclock';
@@ -256,8 +256,8 @@ showWidget();
 const settingButtons=$$('#settingsExamples button');
 const captions=[
   $('#settingsCaption').textContent,
-  'Светлая Saiko T1 при 125%. Нейтральная основа #F5F5F5 при 72%, тёмные значки и текст. У кнопок поверх изображений есть своя защитная подложка.',
-  'Вложенный список в Plasma. У него нет отдельного размытия, поэтому фон непрозрачен. Скругление выделения повторяет внутреннюю кромку меню.'
+  'Saiko T1 Light at 125%. The neutral #F5F5F5 base is 72% opaque. Icons and text are dark. Buttons over images use a separate background for contrast.',
+  'A list inside a Plasma window uses an opaque background because it has no separate blur. The selection follows the inside curve of the menu.'
 ];
 settingButtons.forEach((b,i)=>b.onclick=()=>{
   select(settingButtons,b);
@@ -267,10 +267,10 @@ settingButtons.forEach((b,i)=>b.onclick=()=>{
 const wallButtons=$$('#windowWall button');
 const glassViews=$$('#glassViews button'), glassModes=$$('#glassModes button');
 const views={
-  display:['Настройка экранов',$('#glassCaption').textContent],
-  system:['Значки','Галерея лежит на том же стекле, что шапка и навигация. Карточки предпросмотра сохраняют свой фон.'],
-  fonts:['Шрифты','Поля, кнопки и выпадающие списки используют нейтральный тон. Стрелки остаются внутри полей.'],
-  open:['Выбор файла','Панель, путь и список лежат на одном стекле. В боковой панели значки по 20 px, в панели действий — по 18 px. Отступы разделяют группы, стрелка у названия колонки показывает порядок сортировки.']
+  display:['Display configuration',$('#glassCaption').textContent],
+  system:['Icons','The gallery shares the glass surface with the header and navigation. Preview cards retain their own backgrounds.'],
+  fonts:['Fonts','Fields, buttons and drop-down lists use neutral colors. Arrows stay inside fields.'],
+  open:['File picker','The toolbar, path and list share one glass surface. Sidebar icons are 20 px and toolbar icons are 18 px. Spacing separates groups. The arrow beside a column name indicates the sort order.']
 };
 for(const group of [glassViews,glassModes]) group.forEach(button=>button.onclick=()=>{
   select(group,button);
@@ -278,12 +278,12 @@ for(const group of [glassViews,glassModes]) group.forEach(button=>button.onclick
   const mode=$('#glassModes [aria-pressed="true"]').dataset.mode;
   const pic=$('#glassPicture');
   pic.src=shots[view+'-'+mode];
-  pic.alt=views[view][0]+(mode==='dark'?' в тёмной теме':' в светлой теме');
+  pic.alt=views[view][0]+(mode==='dark'?' in Dark':' in Light');
   $('#glassCaption').textContent=views[view][1];
 });
 wallButtons.forEach(b=>b.onclick=()=>{
   select(wallButtons,b);$('#windowPicture').src=shots[b.dataset.window];
-  $('#windowCaption').textContent=b.dataset.window==='dolphin'?'KWin, 125%. Для фиолетовых обоев насыщенность размытия составляет 88%.':'KWin, 125%. На оранжевых обоях насыщенность размытия снижается до 20%.';
+  $('#windowCaption').textContent=b.dataset.window==='dolphin'?'KWin at 125%. Blur saturation is 88% on the purple wallpaper.':'KWin at 125%. Blur saturation drops to 20% on orange wallpaper.';
 });
 function select(items,active){items.forEach(el=>el.setAttribute('aria-pressed',el===active))}
 function colors(el,labels,data){$(el).replaceChildren();for(const [key,name] of Object.entries(labels)){let c=document.createElement('button');const value=data[key];c.className='chip';c.innerHTML='<span style="background:'+value+'"></span><b>'+name+'</b><code>'+value.toUpperCase()+'</code>';c.onclick=()=>copy(value);$(el).append(c)}}
@@ -303,7 +303,7 @@ const pairModes=$$('#nativePair button');
 pairModes.forEach((b,i)=>b.onclick=()=>{
   select(pairModes,b);
   $$('#panelPair img').forEach((img,q)=>{img.src=shots[(i?'gust':'dock')+(q?'-dark':'-light')]});
-  $('#panelPair figcaption').textContent=i?'Красный акцент из живых обоев «Алый ветер · Порыв»':'Зелёно-голубой акцент на двух подложках';
+  $('#panelPair figcaption').textContent=i?'Red accent from the Scarlet Wind · Gust live wallpaper':'Green and blue accents on two backgrounds';
 });
 function changeWall(idx){
 currentWall=idx;
@@ -324,33 +324,33 @@ $('#motionWin img').src=w.adaptive.dolphin||apps.dolphin;
 if (!$('#appPreview img').getAttribute('src')) $('#appPreview img').src=apps.dolphin;
 $('#motionLauncher img').src=w.adaptive.cachyos||apps.cachyos;
 $$('.accentCode').forEach(c=>c.textContent=(c.closest('#desktop')?pal:w).accent.toUpperCase());$$('.wallpapers').forEach(group=>select([...group.children],group.children[idx]));
-colors('#dynamic',{accent:'Маркер',link:'Ссылка',accentText:'Активный текст',visited:'Посещённая'},pal);setPaletteTable(tokens)}
+colors('#dynamic',{accent:'Marker',link:'Link',accentText:'Active text',visited:'Visited'},pal);setPaletteTable(tokens)}
 $$('.wallpapers').forEach(group=>walls.forEach((w,i)=>{const b=document.createElement('button');b.title=w.title;b.setAttribute('aria-label',w.title);b.style.backgroundImage='url("'+w.url+'")';b.onclick=()=>changeWall(i);group.append(b)}));changeWall(0);
 function setPaletteTable(t){
 const alpha=t.alpha;
-colors('#static',{canvas:'Содержимое',window:'Окно',panel:'Панель',popup:'Меню',selection:'Выбор KDE',text:'Текст',secondary:'Подпись',success:'Успех',warning:'Внимание',danger:'Ошибка'},t.color);
-table('#layers',['Слой','Непрозрачность','Роль'],[['Док',pct(alpha.dock),'Нижняя панель, 48 px'],['Верхние панели',pct(alpha.panel),'Строка состояния, 36 px'],['Карточка',pct(alpha.popup),'Отдельная плавающая поверхность'],['Подсказка',pct(alpha.tooltip),'Короткий текст на стекле'],['Меню Qt',pct(alpha.menu),'Команды поверх окна'],['Заголовок и панели окна',pct(t.window.chrome),'Стекло поверх фона'],['Сетка файлов',pct(t.window.contentLayer),'Дополнительный слой поверх стекла'],['Поле пути',pct(t.window.fieldLayer),'Затемнение поверх стекла']]);
+colors('#static',{canvas:'Content',window:'Window',panel:'Panel',popup:'Menus',selection:'KDE selection',text:'Text',secondary:'Caption',success:'Success',warning:'Warning',danger:'Error'},t.color);
+table('#layers',['Layer','Opacity','Role'],[['Dock',pct(alpha.dock),'Bottom panel, 48 px'],['Top panels',pct(alpha.panel),'Status bar, 36 px'],['Card',pct(alpha.popup),'Separate floating surface'],['Tooltip',pct(alpha.tooltip),'Short text on glass'],['Qt menu',pct(alpha.menu),'Commands over a window'],['Title bar and toolbars',pct(t.window.chrome),'Glass over the background'],['File grid',pct(t.window.contentLayer),'Additional layer on top of glass'],['Path field',pct(t.window.fieldLayer),'Darkening over glass']]);
 }
 const toggle=$('#trayToggle'),app=$('#appPreview'),pop=$('#popup');
 function openTray(show){app.hidden=true;pop.hidden=!show;toggle.setAttribute('aria-expanded',show);select($$('#dock button'),null)}
 toggle.onclick=()=>openTray(pop.hidden);
-const names=['CachyOS','Dolphin','Firefox','Konsole','ChatGPT','Steam','Telegram','Spotify','Параметры системы'];
+const names=['CachyOS','Dolphin','Firefox','Konsole','ChatGPT','Steam','Telegram','Spotify','System Settings'];
 Object.values(apps).forEach((src,i)=>{const b=document.createElement('button');b.title=names[i];b.setAttribute('aria-label',names[i]);b.innerHTML='<img alt="">';b.firstChild.src=src;b.onclick=()=>{const was=b.getAttribute('aria-pressed')==='true';openTray(false);if(was)return;select($$('#dock button'),b);app.hidden=false;app.querySelector('img').src=b.firstChild.src;app.querySelector('h3').textContent=names[i]};$('#dock').append(b)});
 $('#appPreview button').onclick=()=>openTray(true);document.addEventListener('keydown',e=>{if(e.key==='Escape')openTray(false)});
 $$('#opacity button').forEach((b,i)=>b.onclick=()=>{select($$('#opacity button'),b);$('#desk').dataset.opaque=!!i});
 $$('.cells button').forEach(b=>b.onclick=()=>select($$('.cells button'),b));
-const refs={'designing-for-macos':'macOS','materials':'Материалы','toolbars':'Панели','typography':'Типографика','sf-symbols':'Символы','menus':'Меню','focus-and-selection':'Фокус','motion':'Движение','accessibility':'Доступность'};
+const refs={'designing-for-macos':'macOS','materials':'Materials','toolbars':'Panels','typography':'Typography','sf-symbols':'Symbols','menus':'Menus','focus-and-selection':'Focus','motion':'Motion','accessibility':'Accessibility'};
 for(const [slug,name] of Object.entries(refs)){const a=document.createElement('a');a.textContent=name;a.href='https://developer.apple.com/design/human-interface-guidelines/'+slug+'/';a.target='_blank';a.rel='noopener';a.style.fontSize='14px';$('#refs').append(a)}
-let reading=0;$('#changeCpu').onclick=()=>$('#cpu').textContent=['48,2 °C','51,7 °C','99,1 °C','100,0 °C'][++reading%4];
+let reading=0;$('#changeCpu').onclick=()=>$('#cpu').textContent=['48.2 °C','51.7 °C','99.1 °C','100.0 °C'][++reading%4];
 for(const name of ['applications-all','application-menu','configure','notifications','network-wireless-100','system-suspend','system-reboot','system-shutdown','edit-find','window-close','window-maximize','window-minimize','go-home','user-home','drive-harddisk','bluetooth']){
  const b=document.createElement('button');b.className='tile';b.innerHTML='<i class="i i-'+name+'"></i>'+name.replace('network-wireless-100','Wi-Fi');b.onclick=()=>copy(name+'-symbolic');b.title=name+'-symbolic';$('#iconList').append(b)}
-function scales(scale){const s=t.space;table('#scaled',['Элемент','Логические px','Физические px'],[['Граница',t.outline.width],['Зазор в Cachy',s.footerGap],['Значок в Cachy',s.footerIcon],['Значок в трее',s.trayIcon],['Подсветка кнопки',s.footerHeight],['Ячейка трея',s.trayRow],['Верхняя панель',36],['Док',48]].map(([k,v])=>[k,v,(v*scale).toLocaleString('ru-RU')]))}
+function scales(scale){const s=t.space;table('#scaled',['Element','Logical px','Physical px'],[['Border',t.outline.width],['Cachy gap',s.footerGap],['Cachy icon',s.footerIcon],['Tray icon',s.trayIcon],['Button highlight',s.footerHeight],['Tray cell',s.trayRow],['Top panel',36],['Dock',48]].map(([k,v])=>[k,v,(v*scale).toLocaleString('en-US')]))}
 scales(1.25);$$('#scales button').forEach(b=>b.onclick=()=>{select($$('#scales button'),b);scales(parseInt(b.textContent)/100)});
-const radiusNames={header:'Верх окна',dock:'Док',top:'Панели',popup:'Карточка',tooltip:'Подсказка',item:'Строка и вкладка',field:'Поля и кнопки',menu:'Меню Qt'};
-table('#radii',['Группа','Радиус','Где используется'],Object.entries(t.radius).map(([k,v])=>[k,v+' px',radiusNames[k]]));
-const buttons=$$('#footer button');buttons.forEach((b,i)=>b.onclick=()=>{if(i<2)select(buttons.slice(0,2),b);else toast('Пример · '+(b.textContent||b.getAttribute('aria-label')))});
-table('#states',['Состояние','Строка или вкладка','Контур кнопки'],[['Покой','Прозрачная',t.outline.normal],['Наведение',pct(alpha.highlight)+' белого',t.outline.hover],['Выбрано',pct(alpha.selected)+' белого',t.outline.hover],['Выбор + указатель',pct(alpha.selectedHover)+' в Cachy',t.outline.hover],['Нажатие',pct(alpha.pressed)+' в Cachy','По типу элемента'],['Фокус с клавиатуры','Независимый признак',t.outline.focus]]);
-$('#sampleOK').onclick=()=>toast('Образец активной кнопки');
+const radiusNames={header:'Window top',dock:'Dock',top:'Panels',popup:'Card',tooltip:'Tooltip',item:'Row and tab',field:'Fields and buttons',menu:'Qt menu'};
+table('#radii',['Group','Radius','Usage'],Object.entries(t.radius).map(([k,v])=>[k,v+' px',radiusNames[k]]));
+const buttons=$$('#footer button');buttons.forEach((b,i)=>b.onclick=()=>{if(i<2)select(buttons.slice(0,2),b);else toast('Example · '+(b.textContent||b.getAttribute('aria-label')))});
+table('#states',['State','Row or tab','Button outline'],[['Idle','Transparent',t.outline.normal],['Hover',pct(alpha.highlight)+' white',t.outline.hover],['Selected',pct(alpha.selected)+' white',t.outline.hover],['Selection + hover',pct(alpha.selectedHover)+' in Cachy',t.outline.hover],['Pressed',pct(alpha.pressed)+' in Cachy','Depends on control'],['Keyboard focus','Independent indicator',t.outline.focus]]);
+$('#sampleOK').onclick=()=>toast('Sample active button');
 style.setProperty('--enter',m.windowDuration+'ms');style.setProperty('--inScale',m.openScale);
 const win=$('#motionWin');changeWall(0);
 const reduce=$('#reduce');reduce.checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -395,11 +395,11 @@ function runMotion(action){
  animation.onfinish=()=>{win.hidden=!showing}
 }
 $$('[data-act]').forEach(b=>b.onclick=()=>runMotion(b.dataset.act));$('#motionDock').onclick=()=>runMotion('restore');$('#motionX').onclick=()=>runMotion('close');
-table('#durations',['Состояние','Время','Изменение'],[['Подсветка Cachy','До '+m.feedback+' мс','Только прозрачность'],['Открытие',m.windowDuration+' мс',pct(m.openScale)+' → 100%'],['Закрытие',m.windowDuration+' мс','100% → '+pct(m.closeScale)],['Свернуть',m.minimizeDuration+' мс','К значку в доке с сохранением пропорций'],['Вернуть',m.restoreDuration+' мс','От значка с замедлением'],['Показать меню',m.launcherOpen+' мс',pct(m.launcherScale)+' → 100%'],['Скрыть меню',m.launcherClose+' мс','100% → '+pct(m.launcherScale)]]);
+table('#durations',['State','Duration','Change'],[['Cachy highlight','Up to '+m.feedback+' ms','Opacity only'],['Opening',m.windowDuration+' ms',pct(m.openScale)+' → 100%'],['Closing',m.windowDuration+' ms','100% → '+pct(m.closeScale)],['Minimize',m.minimizeDuration+' ms','Toward the dock icon, preserving proportions'],['Restore',m.restoreDuration+' ms','From the icon, easing out'],['Show menu',m.launcherOpen+' ms',pct(m.launcherScale)+' → 100%'],['Hide menu',m.launcherClose+' ms','100% → '+pct(m.launcherScale)]]);
 const tokenText=()=>JSON.stringify(desktopLight?day:t,null,2);const json=tokenText();$('#json').textContent=json;
-$('#filter').oninput=e=>{const q=e.target.value.toLowerCase().trim(),rows=[];for(const [k,v] of Object.entries(desktopLight?day:t)){if(typeof v==='object'){for(const [key,val]of Object.entries(v))rows.push(k+'.'+key+' = '+JSON.stringify(val))}else rows.push(k+' = '+JSON.stringify(v))}$('#json').textContent=q?(rows.filter(row=>row.toLowerCase().includes(q)).join('\n')||'Совпадений нет'):tokenText()};
+$('#filter').oninput=e=>{const q=e.target.value.toLowerCase().trim(),rows=[];for(const [k,v] of Object.entries(desktopLight?day:t)){if(typeof v==='object'){for(const [key,val]of Object.entries(v))rows.push(k+'.'+key+' = '+JSON.stringify(val))}else rows.push(k+' = '+JSON.stringify(v))}$('#json').textContent=q?(rows.filter(row=>row.toLowerCase().includes(q)).join('\n')||'No matches'):tokenText()};
 $('#copyTokens').onclick=()=>copy(tokenText());$('#download').onclick=()=>{const a=document.createElement('a');a.download=desktopLight?'Saiko-T1-Light-tokens.json':'Saiko-T1-Dark-tokens.json';a.href=URL.createObjectURL(new Blob([tokenText()],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-const checks=['Штрих иконки и прямой штрих подписи выглядят одинаково плотными.','При наведении работают центр и края всех кнопок, включая выбранную вкладку.','После ухода указателя остаётся только выбранное состояние.','Клавиатурный фокус различим поверх наведения и выбора.','У карточки одна рамка, нет второго фона, жёсткого блика и тёмного шва.','При 100, 125, 150 и 200% текст помещается, линии сохраняют одинаковый контраст.','Длинная подпись переносится, числа не меняют положение соседних единиц.','После смены обоев акцент обновляется. Текст читается в плотном и прозрачном режимах.','При быстром повторном действии и отключённой анимации сохраняется верный результат.'];
-function count(){const n=$$('#checks input:checked').length;$('#done').value=n;$('#counter').textContent=n+' из '+checks.length}
+const checks=['Straight strokes on icons and labels have the same visual weight.','Hover works at the center and edges of every button, including the selected tab.','Only the selection remains when the pointer leaves.','Keyboard focus remains visible over hover and selection.','Cards have one border, a single background, a soft highlight and no dark seam.','Text fits and lines retain their contrast at 100%, 125%, 150% and 200%.','Long labels wrap. Changing numbers keep neighboring controls in place.','The accent updates when the wallpaper changes. Text stays legible in opaque and translucent modes.','Repeated actions work correctly with animations on or off.'];
+function count(){const n=$$('#checks input:checked').length;$('#done').value=n;$('#counter').textContent=n+' of '+checks.length}
 checks.forEach(text=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox">';l.append(text);$('#checks').append(l)});$('#checks').onchange=count;$('#clear').onclick=()=>{$$('#checks input').forEach(i=>i.checked=false);count()};count();
 </script></body></html>

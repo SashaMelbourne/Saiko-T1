@@ -1,69 +1,67 @@
-# Saiko T1 для Plasma Login
+# Saiko T1 for Plasma Login
 
-Компонент рассчитан на Plasma Login Manager 6.8.4 под CachyOS и Arch Linux. Общий экран входа показывает обои основного монитора выбранной учётной записи. Это видят все, кто подходит к компьютеру до входа. У живых обоев используется статичный кадр, если его предоставляет пакет.
+This component targets Plasma Login Manager 6.8.4 on CachyOS and Arch Linux. The shared login screen displays the selected account's primary monitor wallpaper. **Anyone at the computer can see it before signing in.** For live wallpapers, the greeter uses a still frame if the package provides one.
 
-## Подключение
+## Setup
 
-Сначала установите рабочую тему Saiko T1. В каталоге готового пакета запустите от обычного пользователя
+Install the Saiko T1 desktop theme first. In the directory containing the prebuilt login package, run these commands as your regular user.
 
 ~~~bash
 bash setup.sh --check
 bash setup.sh --install
 ~~~
 
-Первая команда выполняет предварительную проверку. Вторая устанавливает локальный пакет через pacman и назначает текущую учётную запись источником оформления. Для этого нужны права администратора. Установщик не завершает сеанс, не перезапускает менеджер входа и не переключает активную тему. Изменения видны при следующем запуске Plasma Login.
+The first command checks compatibility. The second installs the local package through pacman and designates the current account as the source of appearance settings. This step requires administrator privileges. The installer leaves your session open, the login manager running and your active theme unchanged. Changes appear the next time Plasma Login starts.
 
-Версия 6.8.4-17 заменяет прежний пакет оформления через pacman. При обновлении установщик переносит существующий каталог сцены только после проверки владельца и прав доступа. Текущий сеанс остаётся открытым.
+To update an earlier 6.8.4 build, run the same commands from the new directory under the same account. Leave the previous version installed. The update preserves wallpaper, profile selection and glass settings. The `--check` command verifies package compatibility with KDE. Rendering also depends on the graphics driver.
 
-Версия 6.8.4-16 получает общую насыщенность стекла из настроек Saiko T1. Значение от 0 до 160 применяется к преломлению и отражениям внутри часов, поля пароля и кнопок. Настройки обоев и цвета текста сохраняются. Новая служба отправляет расширенный профиль только при наличии файла `glass-saturation` в установленном системном пакете. Для старого пакета она сохраняет прежний формат.
+Open **System Settings → Colors & Themes → Saiko T1 → Windows** and use the Plasma Login appearance switch in either palette. Login shares the desktop settings for density, optics, edge width, refraction, blur, reflections, highlight and transition duration. The form uses its own Qt Quick shaders. Translucent backgrounds remain available without shader support. A subtle brightness change indicates focus.
 
-В версии 6.8.4-14 поле пароля, кнопки и аватар используют профиль стекла дока. Короткие блики повторяют скругления, а яркие участки обоев под белыми символами приглушаются. Настройки часов остаются независимыми.
+The clock shader uses the Cutefish optical model. The license is in `LICENSE.cutefish` beside the installer and `saikot1/optics/LICENSE.cutefish` in the source archive. Installation places it in `/usr/share/licenses/saiko-t1-login/LICENSE.cutefish`.
 
-В версии 6.8.4-13 фон преломляется по всей площади кнопок и поля пароля, а также внутри цифр часов. Размытие сохраняется до края. В обеих темах при запуске экран входа получает последние сохранённые общие настройки стекла Saiko T1. Менять настройки отдельно для экрана входа или устанавливать пакет после каждого изменения не нужно.
+## Build history
 
-В версии 6.8.4-12 после входа дата и часы уходят вверх, а форма и кнопки опускаются. Они гаснут одновременно за 210 мс. В это время обои начинают плавно отдаляться со 125% до 121%. На заставке остаётся индикатор загрузки. Фон продолжает движение, сохраняя минимум 111% до закрытия заставки.
+- **6.8.4-17** replaces the previous appearance package through pacman. During an update, the installer migrates the existing scene directory only after checking ownership and permissions. The current session stays open.
+- **6.8.4-16** reads the shared glass saturation setting from Saiko T1. Values from 0 to 160 apply to refraction and reflections inside the clock, password field and buttons. Wallpaper and text color settings stay intact. The new service sends the extended profile only when the installed system package contains `glass-saturation`. Older packages receive the previous format.
+- **6.8.4-14** uses the dock glass profile for the password field, buttons and avatar. Short highlights follow the rounded corners. Bright wallpaper areas beneath white symbols dim. Clock settings stay independent.
+- **6.8.4-13** refracts the background across the entire button and password field surfaces and inside the clock digits. Blur extends to the edge. At startup, both themes load the latest shared Saiko T1 glass settings. You can change them without configuring login separately or reinstalling the package.
+- **6.8.4-12** introduces the login-to-desktop transition described below.
+- **6.8.4-7** reduces clock spacing by 0.022 em. The time stays centered as digits change. Glass and date settings stay intact.
+- **6.8.4-6** applies the clock profile selected in the studio to both palettes. On large screens, the date uses 22 px Inter Regular at 60% opacity. Digits use Inter SemiBold. Both faces are embedded in the Plasma Login client, so system-wide font installation is optional. See `LICENSE.Inter`.
+- **6.8.4-5** includes built-in Saiko T1 outline icons for both palettes. The snowflake indicates hibernation, the crescent indicates sleep and the silhouette with an arrow means signing in under another name. The layout button shows a language code or a globe if the code is unavailable. The password field retains KDE's standard show and hide action. The desktop icon theme can stay as it is.
+- **6.8.4-4** fixes rendering of the clock, Cachy logo and glass buttons under OpenGL ES 3. Digits and the password field use the same opacity formula. With optics disabled the clock remains legible as plain text.
 
-В момент появления панелей KWin синхронно меняет масштаб заставки и слоя рабочего стола. При обычной скорости обои возвращаются к 100% за 760 мс с начала выезда панелей. У каждого монитора свой переход. Масштаб окон и панелей сохраняется. Значки и виджеты на самом рабочем столе двигаются вместе с фоном.
+### Login transition in 6.8.4-12
 
-Чтобы переход работал через границу сеансов, нужны обновлённая тема рабочего стола, часы в Plasma Login, заставка Saiko T1, эффект окон Saiko T1 в KWin и включённые анимации. При отключении движения фон остаётся в масштабе 100%. Анимация не задерживает запуск сеанса. При переключении видеорежима возможна короткая пауза. Ранняя загрузка Plymouth не меняется.
+After sign-in, the date and clock move up while the form and buttons move down. Both groups fade out together in 210 ms. The wallpaper begins zooming out from 125% to 121%. The splash retains the loading indicator as the wallpaper keeps moving, staying at or above 111% until the splash closes.
 
-В версии 6.8.4-7 интервал в часах уменьшен на 0,022 em. Время остаётся по центру при смене цифр. Настройки стекла и даты сохранены.
+When the panels appear, KWin scales the splash and desktop layers together. At normal speed, the wallpaper returns to 100% within 760 ms of the panels starting to slide in. Each monitor has its own transition. Windows and panels retain their scale. Desktop icons and widgets move with the wallpaper.
 
-Версия 6.8.4-6 переносит выбранный в студии профиль часов в обе палитры. На больших экранах дата выводится шрифтом Inter Regular размером 22 пикселя с непрозрачностью 60%. Цифры используют Inter SemiBold. Оба начертания встроены в клиент Plasma Login. Устанавливать их системно не требуется. Лицензия на шрифты находится в `LICENSE.Inter`.
+The transition across sessions requires the updated desktop theme, the Plasma Login clock, the Saiko T1 splash, the Saiko T1 window effect in KWin and enabled animations. With motion disabled the wallpaper stays at 100%. Animation does not delay session startup. A display mode change may cause a short pause. Plymouth early boot stays unchanged.
 
-Версия 6.8.4-5 содержит встроенные контурные значки Saiko T1 для обеих палитр. Снежинка обозначает гибернацию, полумесяц — сон, силуэт со стрелкой — вход под другим именем. У кнопки раскладки отображается код языка или глобус, когда код недоступен. Поле пароля сохраняет штатное действие KDE для показа и скрытия пароля. Менять тему значков рабочего стола не требуется.
+## Restore
 
-В версии 6.8.4-4 исправлена отрисовка часов, знака Cachy и стеклянных кнопок в OpenGL ES 3. Цифры и поле пароля используют одну формулу прозрачности. При отключении оптики часы сохраняют обычную разборчивую надпись.
+Turn off the switch or choose a different global theme. The Saiko T1 service removes the published data. The next launch uses the stock screen with its previous system settings. Returning to Saiko T1 reactivates the appearance if the switch is on.
 
-Для обновления с предыдущей сборки 6.8.4 запустите те же команды из нового каталога под той же учётной записью. Предыдущую версию удалять не нужно. Обои, выбор профиля и параметры стекла сохраняются. Команда `--check` проверяет совместимость пакета с версией KDE. Результат отрисовки зависит также от графического драйвера.
-
-В шейдере часов используется оптическая модель Cutefish. Текст лицензии лежит в `LICENSE.cutefish` рядом с установщиком и в `saikot1/optics/LICENSE.cutefish` внутри архива исходников. При установке он попадает в `/usr/share/licenses/saiko-t1-login/LICENSE.cutefish`.
-
-В «Параметрах системы → Цвета и темы → Saiko T1 → Окна» появится переключатель «Оформление Plasma Login». Он действует в светлой и тёмной темах. Доступны те же параметры плотности, оптики, ширины грани, преломления, размытия, отражений, блика и длительности переходов. Форма использует собственные шейдеры Qt Quick. Без поддержки шейдеров сохраняются полупрозрачные подложки. Фокус выделяется мягким изменением яркости.
-
-## Возврат
-
-Отключите переключатель или выберите другую глобальную тему. Служба Saiko T1 уберёт опубликованные данные. Следующий запуск использует штатный экран с прежними системными настройками. При возврате на Saiko T1 оформление подключается снова, если переключатель включён.
-
-Для полного удаления дополнительного пакета выполните
+To remove the additional package completely, run the following command.
 
 ~~~bash
 bash setup.sh --remove
 ~~~
 
-Для восстановления штатного запуска из текстовой консоли можно удалить пакет напрямую с помощью команды `sudo pacman -R saiko-t1-login`. Файлы текущей учётной записи, PAM, конфигурация автологина и системный пакет Plasma Login остаются на месте.
+To restore the stock startup from a text console, remove the package directly with `sudo pacman -R saiko-t1-login`. Your account files, PAM, automatic login configuration and the system Plasma Login package stay in place.
 
-## Как это работает
+## How it works
 
-В теме KDE отсутствует настройка замены интерфейса Plasma Login. Сборка использует [исходники KDE 6.8.4](https://github.com/KDE/plasma-login-manager/tree/v6.8.4/src/frontend/greeter). Изменения касаются графики и компоновки QML. Штатные C++-модули, обработка входа, выбор пользователя, стандартное поле пароля, модель сеансов и менеджер отображения остаются кодом KDE.
+The KDE theme has no option to replace the Plasma Login interface. The build uses [KDE 6.8.4 sources](https://github.com/KDE/plasma-login-manager/tree/v6.8.4/src/frontend/greeter) with changes to graphics and QML layout. KDE supplies the original C++ modules, login handling, user selection, standard password field, session model and display manager.
 
-Устанавливаются отдельный клиент, переключатель запуска и файл `/usr/lib/systemd/user/plasma-login.service.d/80-saikot1.conf`. Перед стартом клиент выбирается в контексте учётной записи plasmalogin. Если исполняемый файл KDE обновлён, данные недоступны или некорректны, запускается стандартный клиент. После обновления сверяйте версию и устанавливайте совместимую сборку. Программа не подменяет файлы пакета plasma-login-manager.
+The package installs a separate greeter, a startup selector and `/usr/lib/systemd/user/plasma-login.service.d/80-saikot1.conf`. The selector runs as the `plasmalogin` account before startup. It uses the stock client if the KDE executable has changed or the scene data is unavailable or invalid. After updates, check the version and install a compatible build. The package leaves `plasma-login-manager` files intact.
 
-В `/var/lib/saiko-t1-login/scene` передаются только 13 байт параметров и ограниченное по размеру изображение RGB без метаданных. Публикация происходит в пользовательском сеансе. Для передачи не нужны права администратора. Служба входа не обращается к домашнему каталогу за настройками темы, не исполняет пользовательские скрипты или QML и не загружает оттуда плагины.
+Only 13 bytes of settings and a size-limited RGB image without metadata go to `/var/lib/saiko-t1-login/scene`. The user session publishes this data without administrator privileges. The login service does not read theme settings from your home directory, execute user scripts or QML, or load user plugins.
 
-## Сборка из проекта
+## Build from source
 
-Выполните из корня проекта в Linux с установленными инструментами сборки Arch, CMake, Ninja, extra-cmake-modules и Qt Shader Tools. Выберите новый каталог для каждой сборки.
+Run from the project root on Linux with Arch build tools, CMake, Ninja, extra-cmake-modules and Qt Shader Tools installed. Use fresh directories for each build.
 
 ~~~bash
 bash saikot1/plasmalogin/package.sh build-login
@@ -72,4 +70,4 @@ bash saikot1/plasmalogin/bundle.sh build-login/saiko-t1-login-*.pkg.tar.zst Saik
 python3 -B saikot1/plasmalogin/test_sync.py
 ~~~
 
-Проверка логики не требует системных изменений. Визуальные проверки выполнялись только с тестовым клиентом KDE в изолированном окружении. Для проверки внешнего вида не вводите настоящий пароль.
+The logic test requires no system changes. Visual checks used only the KDE test client in an isolated environment. Never enter a real password during a visual check.

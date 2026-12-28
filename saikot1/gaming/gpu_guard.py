@@ -18,6 +18,12 @@ MODEL = "NVIDIA GeForce RTX 4070 Ti"
 UUID = re.compile(r"GPU-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 
 
+def ui(english, russian):
+    locale = os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG", "")
+    language = locale.split(".", 1)[0].split("@", 1)[0].replace("-", "_").split("_", 1)[0]
+    return russian if language.lower() == "ru" else english
+
+
 class Clock(C.Structure):
     # nvmlClockOffset_v1_t, graphics domain and performance state 0.
     _fields_ = [("version", C.c_uint), ("type", C.c_uint), ("pstate", C.c_uint),
@@ -34,14 +40,14 @@ class Board:
             count = C.c_uint()
             self.call("nvmlDeviceGetCount_v2", C.byref(count))
             if count.value != 1:
-                raise RuntimeError("Expected one NVIDIA GPU")
+                raise RuntimeError(ui("Expected one NVIDIA GPU", "Требуется одна видеокарта NVIDIA"))
             self.call("nvmlDeviceGetHandleByIndex_v2", 0, C.byref(self.device))
         else:
             self.call("nvmlDeviceGetHandleByUUID", uuid.encode(), C.byref(self.device))
         self.uuid = self.text("nvmlDeviceGetUUID")
         if (not UUID.fullmatch(self.uuid) or (uuid and uuid != self.uuid)
                 or self.text("nvmlDeviceGetName") != MODEL):
-            raise RuntimeError("Unexpected NVIDIA device")
+            raise RuntimeError(ui("Unexpected NVIDIA device", "Неизвестное устройство NVIDIA"))
 
     def call(self, name, *args):
         result = getattr(self.lib, name)(*args)
@@ -62,13 +68,13 @@ class Board:
         value = Clock((1 << 24) | C.sizeof(Clock), 0, 0, mhz)
         self.call("nvmlDeviceSetClockOffsets", self.device, C.byref(value))
         if self.clock().offset != mhz:
-            raise RuntimeError("Driver did not confirm the offset")
+            raise RuntimeError(ui("Driver did not confirm the offset", "Драйвер не подтвердил смещение частоты"))
 
     def temperature(self):
         value = C.c_uint()
         self.call("nvmlDeviceGetTemperature", self.device, 0, C.byref(value))
         if not 0 < value.value < 130:
-            raise RuntimeError("Temperature unavailable")
+            raise RuntimeError(ui("Temperature unavailable", "Температура недоступна"))
         return value.value
 
 
@@ -77,18 +83,18 @@ def restore(board, marker):
         return
     record = marker.read_text().split()
     if not record or record[0] != board.uuid:
-        raise RuntimeError("Pending change for a different GPU")
+        raise RuntimeError(ui("Pending change for a different GPU", "Есть незавершённое изменение для другой видеокарты"))
     # Older helpers journalled only the UUID and always applied +30.
     if len(record) == 1:
         offset = 30
     elif len(record) == 2 and record[1] in PROFILES:
         offset = PROFILES[record[1]]
     else:
-        raise RuntimeError("Unknown offset in rollback record")
+        raise RuntimeError(ui("Unknown offset in rollback record", "Неизвестное смещение в записи отката"))
     # We never start from a nonzero offset. Preserve changes from other tools.
     if board.clock().offset == offset:
         board.write(0)
-        print("GPU offset restored", flush=True)
+        print(ui("GPU offset restored", "Смещение частоты GPU восстановлено"), flush=True)
     marker.unlink()
 
 
@@ -169,24 +175,25 @@ def supervise(client, folder, profile, factory=Board):
                         raise
                     time.sleep(1)
         if status:
-            raise RuntimeError("GPU helper interrupted")
+            raise RuntimeError(ui("GPU helper interrupted", "Работа службы GPU прервана"))
 
 
 def main():
     if sys.argv[1:] == ["check"]:
         board = Board()
         clock = board.clock()
-        print(MODEL, f"P0 {clock.offset:+} MHz ({clock.low}…{clock.high}), {board.temperature()} °C")
+        unit = ui("MHz", "МГц")
+        print(MODEL, f"P0 {clock.offset:+} {unit} ({clock.low}…{clock.high}), {board.temperature()} °C")
     elif len(sys.argv) == 2 and sys.argv[1] in PROFILES and os.geteuid() == 0 and "PKEXEC_UID" in os.environ:
         os.umask(0o077)
         folder = Path("/run/saiko-t1-gpu")
         folder.mkdir(mode=0o700, exist_ok=True)
         if folder.is_symlink() or folder.stat().st_uid or folder.stat().st_mode & 0o077:
-            raise RuntimeError("Unsafe state directory")
+            raise RuntimeError(ui("Unsafe state directory", "Небезопасный каталог состояния"))
         with socket.socket(fileno=0) as client:
             supervise(client, folder, sys.argv[1])
     else:
-        raise SystemExit("Use the Saiko T1 game button or run with check")
+        raise SystemExit(ui("Use the Saiko T1 game button or run with check", "Используйте кнопку игрового режима Saiko T1 или запустите с параметром check"))
 
 
 if __name__ == "__main__":

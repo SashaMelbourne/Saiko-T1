@@ -1,61 +1,61 @@
-# Настройки Saiko T1
+# Saiko T1 settings
 
-Откройте **Параметры системы → Цвета и темы → Saiko T1**. Найти модуль можно также по слову Saiko T1 в меню приложений или через шестерёнку в правой панели. Команда `kcmshell6 kcm_saikot1` открывает его в отдельном окне. Обе темы используют один модуль KDE и общий набор настроек.
+Open **System Settings → Colors & Themes → Saiko T1**. You can also search for Saiko T1 in the application launcher or click the gear icon on the right panel. Run `kcmshell6 kcm_saikot1` to open the module in a separate window. Both themes share the same KDE module and settings.
 
-| Раздел | Тёмная тема | Светлая тема |
+| Section | Dark | Light |
 | --- | --- | --- |
-| Оформление | [Превью, стекло и движение](app-dark.png) | [Превью, стекло и движение](app-light.png) |
-| Панели | [Часы, центр управления и док](app-panels-dark.png) | [Часы, центр управления и док](app-panels-light.png) |
-| Окна | [Системные элементы и мониторы](app-windows-dark.png) | [Системные элементы и мониторы](app-windows-light.png) |
+| Appearance | [Preview, glass and motion](app-dark.png) | [Preview, glass and motion](app-light.png) |
+| Panels | [Clock, Control Center and dock](app-panels-dark.png) | [Clock, Control Center and dock](app-panels-light.png) |
+| Windows | [System components and displays](app-windows-dark.png) | [System components and displays](app-windows-light.png) |
 
-Изменения вступают в силу сразу. Кнопка «По умолчанию» запрашивает подтверждение. Выбор общей темы, обоев и списка закреплённых программ сохраняется. Между Light и Dark можно переключаться прямо в модуле. Автоматический режим использует расписание KDE. Парные обои выбирают дневной или ночной кадр. Одиночная фотография сохраняется.
+Changes take effect immediately. The Defaults button asks for confirmation. Your global theme, wallpaper and pinned applications are preserved. Switch between Light and Dark directly in the module or use automatic mode to follow KDE’s schedule. Paired wallpapers switch between day and night images. A single photo stays in place.
 
-## Управление
+## Controls
 
-- По стрелке в трее открывается [центр управления](../../control_center/README.md). Нажмите на подпись сети или Bluetooth для подробностей. Кнопка «Все значки» возвращает штатную сетку Plasma.
-- Рядом с часами видны таймер и [короткие события](../polish/moments/README.md). Колесо над плеером регулирует его громкость. В доке колесо над группой окон переключает активное окно. Виджет «Последние загрузки» добавляется только по вашему выбору.
-- В Dolphin нажмите пробел для просмотра одного выбранного локального файла. Закройте просмотр клавишей Esc или повторным пробелом. После установки перезапустите Dolphin. Просмотр требует совместимой версии Dolphin 6, KIO и модулей Qt для конкретного типа файла.
-- Клавиши Meta + Shift + ↑ и Meta + Shift + ↓ переносят окно на экран сверху или снизу. При переподключении монитора Saiko T1 учитывает его масштаб и расположение. Позиции хранятся в памяти до завершения сеанса.
-- [Системные элементы](../../surfaces/README.md) включают индикаторы, Alt + Tab, экран блокировки и заставку запуска сеанса. Для живых обоев используется доступный статичный кадр. Установщик собирает шейдер локально через qsb. На заставке запуска Plasma [знак CachyOS](crystal.png) остаётся неподвижным при отключении движения.
+- Click the tray arrow to open the [Control Center](../../control_center/README.md). Click the network or Bluetooth label for details. All icons returns to Plasma’s standard tray grid.
+- The timer and [brief activity updates](../polish/moments/README.md) appear next to the clock. Scroll over the player to adjust its volume. Scroll over a group of dock windows to switch the active window. Enable Recent downloads in the dock to add the widget.
+- In Dolphin, select one local file and press Space to preview it. Press Esc or Space again to close the preview. Restart Dolphin after installation. Preview requires a compatible version of Dolphin 6, KIO and the Qt modules for the file type.
+- Meta + Shift + ↑ and Meta + Shift + ↓ move the window to the display above or below. When a monitor reconnects, Saiko T1 accounts for its scale and position. Window positions stay in memory until the session ends.
+- [System components](../../surfaces/README.md) include on-screen indicators, Alt + Tab, the lock screen and the session splash screen. For live wallpapers, they use an available still frame. The installer compiles the shader locally with qsb. With motion disabled, the [CachyOS logo](crystal.png) stays still on the Plasma splash screen.
 
-## Режимы
+## Modes
 
-В «Фокусе» автоматически скрывается док и приглушаются уведомления. В «Кино» скрываются также верхние панели. Если KDE однозначно распознал второй монитор и доступно управление яркостью, экран затемняется до 14 % или сохраняет меньшую яркость. «Ночной» включает Dark, тёплый свет 3900 K и сокращает длительность переходов. Выберите «Обычный» для отмены временных изменений. Ручная правка яркости во время сеанса сохраняется.
+Focus automatically hides the dock and quiets notifications. Cinema also hides the top panels. If KDE can identify the second monitor unambiguously and control its brightness, Cinema dims it to 14% or keeps the current brightness if it is already lower. Night enables Dark, sets a warm color temperature of 3900 K and shortens transitions. Select Normal to undo temporary changes. Manual brightness adjustments made during the session are preserved.
 
-Игровой режим доступен при наличии виджета с геймпадом. Запрос авторизации для отдельно разрешённого профиля видеокарты обслуживает Polkit. Установка модуля и выбор темы сами по себе не запускают разгон. Для паузы анимации установщик добавляет обратимый обработчик в поддерживаемые локальные пакеты живых обоев Saiko. После обновления самих обоев повторите установку темы.
+Gaming requires the gamepad widget. Polkit handles authorization for the optional GPU profile when you have explicitly enabled it. Installing the module or selecting the theme alone does not overclock the GPU. To pause animation, the installer adds a reversible handler to supported local Saiko live wallpaper packages. Reinstall the theme after updating those wallpapers.
 
-Сводка последней сессии сохраняется локально. Показатели зависят от доступных датчиков. Для FPS понадобится журнал MangoHud. Пример параметров запуска отдельной игры в Steam
+The latest session summary stays on this computer. Available metrics depend on your sensors. FPS tracking requires a MangoHud log. For an individual Steam game, add the following to its launch options.
 
 ```sh
 ~/.local/bin/saiko-t1-log %command%
 ```
 
-Журналы находятся в `~/.local/share/saiko-t1/mangologs`. Средняя частота кадров вычисляется по длительности всех кадров, 1% Low — по средней длительности самого медленного процента. Эти значения появляются при наличии как минимум ста измерений за период игры.
+Logs are stored in `~/.local/share/saiko-t1/mangologs`. Average FPS uses the duration of all frames. The 1% low uses the mean duration of the slowest one percent of frames. Both figures appear once the game session has at least one hundred measurements.
 
-## Экран блокировки и запуск
+## Lock screen and startup
 
-| Состояние | Тёмная тема | Светлая тема |
+| State | Dark | Light |
 | --- | --- | --- |
-| Дата и часы | [В ожидании](idle-dark.png) | [В ожидании](idle-light.png) |
-| Пароль, плеер, действия сеанса | [Форма входа](lock-dark.png) | [Форма входа](lock-light.png) |
+| Date and clock | [Idle](idle-dark.png) | [Idle](idle-light.png) |
+| Password, player and session actions | [Unlock form](lock-dark.png) | [Unlock form](lock-light.png) |
 
-В режиме ожидания на обоях видны дата и время. При движении мыши или вводе с клавиатуры появляется форма пароля. У профиля без фото появляются инициалы. Вверху справа находятся виртуальная клавиатура и переключатель раскладки. Наведите указатель на значок питания внизу справа или выберите его клавишей Tab, чтобы прочитать название действия. Луна обозначает сон, снежинка — гибернацию.
+The idle lock screen shows the date and time over the wallpaper. Move the mouse or use the keyboard to reveal the password form. If your profile has no photo, it shows your initials. The virtual keyboard and layout switcher are at the top right. Hover over a power icon at the bottom right or focus it with Tab to read its action name. The moon means sleep and the snowflake means hibernate.
 
-[Оформление входа в сеанс и блокировки](../../surfaces/README.md) входит в тему. [Ранняя загрузка Plymouth](../../boot/README.md) устанавливается отдельно.
+The theme includes [session startup and lock screen styling](../../surfaces/README.md). Install the [Plymouth boot screen](../../boot/README.md) separately.
 
-## До начала сеанса
+## Before login
 
-После установки [компонента Plasma Login](../../plasmalogin/README.md) в разделе «Окна» появляется переключатель «Оформление Plasma Login». Вместе с рабочей темой меняются палитра, статичный кадр обоев и восемь параметров стекла и анимации. При отключении или выборе другой темы следующий запуск Plasma Login использует штатное оформление. Для [SDDM](../../sddm/README.md) действует отдельный экспорт.
+After you install the [Plasma Login component](../../plasmalogin/README.md), the Windows section gains a Plasma Login appearance switch. The palette, wallpaper still frame and eight glass and animation settings follow the desktop theme. If you turn the switch off or choose another theme, Plasma Login uses its default appearance the next time it starts. [SDDM](../../sddm/README.md) has a separate export.
 
-| Экран | Тёмная тема | Светлая тема |
+| Screen | Dark | Light |
 | --- | --- | --- |
-| SDDM с тестовыми пользователями | [Форма входа](sddm-dark.png) | [Форма входа](sddm-light.png) |
+| SDDM with test users | [Login form](sddm-dark.png) | [Login form](sddm-light.png) |
 
-Снимки сделаны в изолированном SDDM на виртуальном экране 1600 × 900. Шейдеры Qt Quick выполнялись через OpenGL на процессоре. Пароли реальных пользователей и системная служба входа в проверке не участвовали.
+The screenshots come from an isolated SDDM instance on a virtual 1600 × 900 display. Qt Quick shaders ran through OpenGL on the CPU. The test used neither real user passwords nor the system login service.
 
-## Проверка
+## Verification
 
-Снимки сделаны в изолированном KWin при масштабе 125 %. Для блокировки использовался тестовый режим KDE без настоящего пароля. Проверены обе палитры с медиаплеером, без него и при смене раскладки. Для каждой палитры проигрыватель перезапустили пять раз. Проверены клики по вкладкам, изменение параметров по D-Bus, смена палитры, отмена и подтверждение сброса. Для теста игрового режима использованы тестовые службы питания. Переход на Breeze вернул положение дока, убрал добавленные загрузки, восстановил переключатель окон и длительность анимаций. При повторном выборе Saiko T1 сохранились выбранные пользователем параметры.
+The desktop screenshots were captured in isolated KWin at 125% scale. Lock screen checks used KDE’s test mode without a real password. Both palettes were tested with and without a media player and during keyboard layout changes. The player was restarted five times per palette. Checks covered tab clicks, settings changes over D-Bus, palette switching, and canceling and confirming a reset. Gaming used test power services. Switching to Breeze restored the dock position, removed the added Downloads widget and restored the window switcher and animation duration. Reapplying Saiko T1 preserved the user’s preferences.
 
 ```sh
 python3 -B saikot1/desktop/test_desktop.py

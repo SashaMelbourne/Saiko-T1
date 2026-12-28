@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.workspace.dbus as DBus
+import "Language.js" as Lang
 
 PlasmaCore.ToolTipArea {
     id: modes
@@ -19,12 +20,15 @@ PlasmaCore.ToolTipArea {
     readonly property bool busy: !!settings.gameRequest || !!pending
     property var pending: null
     property string failure: ""
+    // Older services send only a localized error message.
+    readonly property bool modeError: settings.errorKey === "game" ||
+        (settings.errorKey === undefined && /режим|mode/i.test(settings.error ?? ""))
     property string registeredPanel: ""
     readonly property color ink: Kirigami.Theme.textColor
     readonly property alias menu: popup
     location: PlasmaCore.Types.TopEdge
     active: !popup.visible
-    mainText: busy ? "Переключение режима…" : "Режимы · " + (options[current]?.[1] ?? "")
+    mainText: busy ? Lang.pick("Переключение режима…", "Switching mode…") : Lang.pick("Режимы · ", "Modes · ") + (options[current]?.[1] ?? "")
     subText: failure || (options[current]?.[2] ?? "")
     mainItem: CompactTip { heading: modes.mainText; detail: modes.subText }
 
@@ -52,7 +56,7 @@ PlasmaCore.ToolTipArea {
             const reply = pending
             pending = null
             const value = String(reply.value?.value ?? reply.value ?? "")
-            if (reply.isError) failure = "Служба Saiko T1 недоступна"
+            if (reply.isError) failure = Lang.pick("Служба Saiko T1 недоступна", "Saiko T1 service unavailable")
             else if (value.startsWith("error:")) failure = value.slice(6).trim()
             else popup.hide()
         }
@@ -104,7 +108,7 @@ PlasmaCore.ToolTipArea {
     // for tagged applet popups, just like the adjacent tray.
     PlasmaCore.AppletPopup {
         id: popup
-        title: "Режимы · Saiko T1"
+        title: Lang.pick("Режимы · Saiko T1", "Modes · Saiko T1")
         visualParent: button
         popupDirection: Qt.BottomEdge
         floating: false
@@ -138,14 +142,14 @@ PlasmaCore.ToolTipArea {
             Text {
                 id: measure
                 visible: false
-                text: "Настроить режимы…"
+                text: Lang.pick("Настроить режимы…", "Configure modes…")
                 font: Kirigami.Theme.defaultFont
             }
             QQC2.Label {
                 leftPadding: 12
                 topPadding: 6
                 bottomPadding: 6
-                text: "Режимы"
+                text: Lang.pick("Режимы", "Modes")
                 font.weight: Font.DemiBold
                 color: modes.ink
                 opacity: .76
@@ -163,7 +167,7 @@ PlasmaCore.ToolTipArea {
                     hoverEnabled: true
                     padding: 0
                     enabled: !modes.busy
-                    text: option?.[1] ?? "Настроить режимы…"
+                    text: option?.[1] ?? Lang.pick("Настроить режимы…", "Configure modes…")
                     Accessible.name: text
                     Accessible.role: option ? Accessible.RadioButton : Accessible.Button
                     Accessible.checked: selected
@@ -216,7 +220,7 @@ PlasmaCore.ToolTipArea {
                 width: list.width
                 padding: 10
                 visible: !!text
-                text: modes.failure || (modes.settings.error?.includes("режим") ? modes.settings.error : "")
+                text: modes.failure || (modes.modeError ? (modes.settings.error ?? "") : "")
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.negativeTextColor
             }

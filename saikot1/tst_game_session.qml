@@ -61,6 +61,9 @@ TestCase {
     function start() {
         instance = factory.createObject(test)
         verify(instance !== null)
+        const reason = Qt.locale().name.startsWith("ru_") ? "Игровой режим Saiko T1" : "Saiko T1 Game Mode"
+        compare(instance.reason, reason)
+        for (const action of instance.actions) compare(action.args[1], reason)
     }
     function stop() {
         instance.destroy()
@@ -147,7 +150,7 @@ TestCase {
     function test_failureIsNotRemembered() {
         start()
         bus.failures = 1
-        ignoreWarning(/Профиль питания.*unavailable/)
+        ignoreWarning(Qt.locale().name.startsWith("ru_") ? /Профиль питания.*unavailable/ : /Power profile.*unavailable/)
         instance.toggle()
         compare(bus.held.length, 0)
         compare(config.activeSession, "")

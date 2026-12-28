@@ -1,26 +1,28 @@
-# Исходные знаки Saiko T1 Dark
+# Saiko T1 icon sources
 
-Файл ../linux.json связывает каждый дополнительный значок приложения с исходным файлом и именами для KDE. Ссылки на проекты, версии и сведения о лицензиях из пакетов указаны в sources.json. Самостоятельные проекты и товарные знаки принадлежат их авторам. Эта тема не является их официальным изданием.
+`../linux.json` maps each additional application icon to its source file and KDE names. `sources.json` lists upstream projects, versions and license information from the packages. Independent projects and trademarks belong to their respective owners. This theme is an unofficial adaptation.
 
-* В каталоге Arch находятся значки из пакетов приложений Arch Linux, в частности OBS Studio, GIMP, Inkscape и программ GNOME. Список лицензий соответствующего пакета приведён для справки. Индивидуальные условия и указания авторства следует смотреть также в самих SVG и у разработчиков.
-* Papirus Development Team, Papirus 20260801, GPL 3.0. Использованы векторные версии знаков из Papirus/64x64/apps.
-* В Devicon сохранены исходники из Devicon 2.18.0 и файл LICENSE. В Tela-circle находятся знаки проекта vinceliuice. В Breeze сохранены значки KDE и исходники знаков папок. Для папок из KDE взят только внутренний символ.
-* Flatpak Project, https://flatpak.org/press/ . Для синего объёмного значка взята геометрия куба из файла logo-black.svg. Лицензия приведена в метаданных исходника. Значок Pamac взят из проекта Manjaro, https://github.com/manjaro/pamac .
+- `Arch` contains icons from Arch Linux application packages, including OBS Studio, GIMP, Inkscape and GNOME applications. The package license lists are provided for reference. See the SVG files and upstream projects for individual terms and attribution.
+- Papirus Development Team, Papirus 20260801, GPL 3.0. The theme uses vector marks from `Papirus/64x64/apps`.
+- `Devicon` contains sources from Devicon 2.18.0 and its `LICENSE` file. `Tela-circle` contains marks from vinceliuice's project. `Breeze` contains KDE icons and folder artwork sources. The theme uses only the inner symbol from each KDE folder.
+- The blue three-dimensional [Flatpak Project](https://flatpak.org/press/) icon uses the cube geometry from `logo-black.svg`. See the source metadata for the license. The Pamac icon comes from [Manjaro](https://github.com/manjaro/pamac).
 
-Варианты для Saiko T1 Dark собраны локально. Для них изменены материалы, освещение, оптический размер и глубина слоёв. Исходные знаки, модифицированные версии и сопроводительные уведомления сохраняют условия соответствующих проектов. Код построения рельефа доступен в ../relief.cpp и ../grid.h. Экспорт размеров описан в ../export.cpp. Программа рендеринга принимает путь к linux.json, путь к этому каталогу и каталог вывода. Ей нужны C++20, OpenMP, Qt 6 Gui, Qt 6 Xml и librsvg.
+The Saiko T1 Dark variants were built locally with changes to materials, lighting, optical size and layer depth. The original marks, modified versions and accompanying notices retain their respective projects' terms. See `../relief.cpp` and `../grid.h` for relief rendering and `../export.cpp` for size export. The renderer takes the path to `linux.json`, this directory and the output directory. It requires C++20, OpenMP, Qt 6 Gui, Qt 6 Xml and librsvg.
 
 ## KDE Plasma
 
-В Breeze/apps и Breeze/controls находятся исходные SVG из локального пакета KDE breeze-icons 6.33.0-1.1. Авторы — участники KDE и авторы, указанные в файлах. Условия пакета LGPL-3.0-or-later и LGPL-2.1-only приведены в каталоге licenses. Исходный проект доступен на https://invent.kde.org/frameworks/breeze-icons .
+`Breeze/apps` and `Breeze/controls` contain original SVG files from the local KDE breeze-icons 6.33.0-1.1 package. Credits go to KDE contributors and the authors named in the files. The `licenses` directory includes the package terms LGPL-3.0-or-later and LGPL-2.1-only. See the [upstream project](https://invent.kde.org/frameworks/breeze-icons).
 
-Варианты для Saiko T1 собраны из неизменённых исходников. Для приложений использованы слои, освещение и материалы relief.cpp. Для одноцветных команд redraw.cpp выделяет контуры и полупрозрачные слои, выравнивает оптический размер и толщину линий, скругляет углы. В kde-controls.json указаны соответствия файлов и команд. Записи с @ ссылаются на существующие рисунки Saiko T1. Собственные рисунки интерфейса находятся в outline.mjs, system.mjs, tray.mjs и kde.mjs.
+Saiko T1 variants build from unmodified sources. Application icons use the layers, lighting and materials in `relief.cpp`. For monochrome actions, `redraw.cpp` extracts outlines and translucent layers, aligns optical size and line weight and rounds corners. `kde-controls.json` maps files to actions. Entries with `@` refer to existing Saiko T1 artwork. Original interface drawings live in `outline.mjs`, `system.mjs`, `tray.mjs` and `kde.mjs`.
 
-## Браузер и ИИ
+## Browser and AI
 
-В Clients собраны исходные знаки [Helium](https://helium.computer/brand), [Claude](https://claude.com/), [OpenCode](https://opencode.ai/brand), [DeepSeek](https://www.deepseek.com/) и [Алисы](https://alice.yandex.ru/), а также варианты с подложками. Пути из пакета [Lobe Icons](https://github.com/lobehub/lobe-icons) входят в каталог Lobe. Приложен файл [MIT](licenses/Lobe-icons-MIT.txt). Контуры трея нарисованы отдельно на сетке 24 × 24.
+`Clients` contains original marks for [Helium](https://helium.computer/brand), [Claude](https://claude.com/), [OpenCode](https://opencode.ai/brand), [DeepSeek](https://www.deepseek.com/) and [Alice](https://alice.yandex.ru/) along with variants on backplates. `Lobe` contains paths from [Lobe Icons](https://github.com/lobehub/lobe-icons) under the included [MIT license](licenses/Lobe-icons-MIT.txt). The tray outlines were drawn separately on a 24 × 24 grid.
 
-## Игры Steam
+## Steam games
 
-Данные о 15 играх из [чарта Valve для Steam Deck](https://store.steampowered.com/charts/steamdecktopplayed/pastmonth?l=english) за 27 ноября — 26 декабря 2026 года сохранены в [chart.json](Steam/chart.json). Позиции относятся к Steam Deck. Для каждой игры указаны Steam AppID, название и адрес исходного ICO в сети Steam. Идентификаторы файлов получены из поля clienticon через [SteamCMD API](https://steamcmd.net/). В набор входят 14 векторных адаптаций и один портрет. Автоматически обрабатываемые PNG в комплект не входят. Для Disco Elysium использован фрагмент официальной обложки из Steam. Иллюстрации и товарные знаки сохраняют права их владельцев.
+[chart.json](Steam/chart.json) records 15 games from [Valve's Steam Deck chart](https://store.steampowered.com/charts/steamdecktopplayed/pastmonth?l=english) for November 27 through December 26, 2026. Rankings apply to Steam Deck. Each entry includes the Steam AppID, title and original ICO URL on Steam's network. File identifiers came from the `clienticon` field through the [SteamCMD API](https://steamcmd.net/).
 
-В game.h определяются силуэт и оптический размер, а material.h создаёт мягкий рельеф. При установке игр пользовательский обработчик берёт изображения с диска и не загружает файлы из сети.
+The set includes 14 vector adaptations and one portrait. Automatically processed PNG files are excluded. The Disco Elysium icon uses a detail from the official cover on Steam. Rights to artwork and trademarks remain with their owners.
+
+`game.h` defines silhouette and optical size. `material.h` creates the soft relief. When games are installed, the user service reads local images without downloading files.

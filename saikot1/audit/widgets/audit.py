@@ -60,7 +60,7 @@ def inventory():
         info = meta.get("KPlugin", {})
         tray = meta.get("X-Plasma-NotificationAreaCategory")
         entry = {
-            "id": key, "name": info.get("Name[ru]", info.get("Name", key)),
+            "id": key, "name": info.get("Name", key),
             "group": group(key, tray),
             "source": "+".join(source for source, mapping in (("Qt", plugins), ("KPackage", packages))
                               if key in mapping),

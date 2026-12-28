@@ -8,7 +8,7 @@ Item {
     width: 1600
     height: 900
     focus: true
-    readonly property bool russian: Qt.locale().name.startsWith("ru")
+    readonly property bool russian: Qt.locale().name.split("_")[0] === "ru"
     readonly property bool light: config.Palette === "Light"
     function bounded(value, fallback, low, high) {
         const numeric = Number(value)
