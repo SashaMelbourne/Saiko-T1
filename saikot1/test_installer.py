@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from distribution import links
+from distribution import compatibility, links
 
 HERE = Path(__file__).resolve().parent
 DIST = HERE/"distribution"
@@ -83,6 +83,20 @@ class InstallerTest(unittest.TestCase):
         self.assertNotEqual(broken.returncode, 0)
         self.assertEqual((self.root/"result").read_text(), "--dark\n")
 
+    def test_distribution_notice(self):
+        release = "platform.freedesktop_os_release"
+        for distro in ("cachyos", "arch"):
+            with patch(release, return_value={"ID": distro}):
+                self.assertEqual(compatibility.distribution_notice(), "")
+                self.assertIn(distro, compatibility.distribution_notice(check=True))
+        ubuntu = {"ID": "ubuntu", "PRETTY_NAME": "Ubuntu 26.04 LTS"}
+        with patch(release, return_value=ubuntu):
+            self.assertIn("Ubuntu 26.04 LTS is unsupported", compatibility.distribution_notice())
+        with patch(release, return_value={"ID": "other", "ID_LIKE": "arch"}):
+            self.assertIn("unsupported", compatibility.distribution_notice(check=True))
+        with patch(release, side_effect=OSError):
+            self.assertIn("Could not identify", compatibility.distribution_notice())
+
     def test_dialog(self):
         flags = subprocess.check_output(["pkg-config", "--cflags", "--libs", "Qt6Widgets", "Qt6Test"], text=True).split()
         subprocess.run(["g++", "-std=c++20", "-fPIC", DIST/"test_setup.cpp", "-o", self.root/"check", *flags], check=True)
@@ -93,7 +107,13 @@ class InstallerTest(unittest.TestCase):
         (self.root/"saikot1/install.py").write_text("""
 from pathlib import Path
 import sys
-print("::saikot1::25 test", flush=True)
+print("::saikot1::3 Checking dependencies", flush=True)
+print("::saikot1::")
+print("::saikot1::oops invalid")
+print("::saikot1::101 out of range")
+print("::saikot1::-1 negative")
+print("::saikot1::42")
+print("::saikot1::25 Copying files")
 if not Path("args").exists():
     Path("args").touch()
     sys.exit("failed")
@@ -140,7 +160,10 @@ def cli():
             patch.object(app, "install_assets") as assets, \
             patch.object(app, "watch"), patch.object(profile, "selected", return_value=profile.LIGHT), \
             patch.object(app, "run") as run:
-        app.main(["--check"])
+        with patch("platform.freedesktop_os_release", return_value={"ID": "ubuntu"}), \
+                patch("sys.stdout", new_callable=io.StringIO) as out:
+            app.main(["--check"])
+            assert "ubuntu is unsupported" in out.getvalue()
         assets.assert_not_called()
         probe.assert_called_once_with()
         assert not app.STATE.exists()

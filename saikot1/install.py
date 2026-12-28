@@ -687,6 +687,10 @@ def main(argv=None):
     layout.add_argument("--t1-layout", dest="keep", action="store_false", help="use the Saiko T1 dock on a stock Plasma layout")
     layout.add_argument("--saikot1-layout", dest="keep", action="store_false", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
+    if not args.restore and os.environ.get("SAIKOT1_SETUP") != "1":
+        from distribution.compatibility import distribution_notice
+        if notice := distribution_notice(check=args.check):
+            print(notice, flush=True)
     if args.check:
         preflight()
         print(check_plasma_dialog())

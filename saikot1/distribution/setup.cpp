@@ -120,12 +120,18 @@ class Setup : public QDialog {
         worker.start("/usr/bin/python3", args);
     }
     void output() {
+        constexpr QLatin1StringView prefix("::saikot1::");
         while (worker.canReadLine() || (worker.state() == QProcess::NotRunning && worker.bytesAvailable())) {
             QString line = QString::fromUtf8(worker.readLine()).trimmed();
-            if (line.startsWith("::saikot1::")) {
-                progress->setValue(line.section(' ', 0, 0).sliced(13).toInt());
-                line = line.section(' ', 1);
-                subtitle->setText(line);
+            if (line.startsWith(prefix)) {
+                bool ok = false;
+                const int percent = line.section(' ', 0, 0).mid(prefix.size()).toInt(&ok);
+                const QString message = line.section(' ', 1).trimmed();
+                if (ok && percent >= 0 && percent <= 100 && !message.isEmpty()) {
+                    line = message;
+                    subtitle->setText(line);
+                    progress->setValue(percent);
+                }
             }
             if (line.startsWith("Saiko T1 Glass needs vulkan-headers"))
                 warning = "Используется штатное размытие KWin. Для Saiko T1 Glass нужен пакет vulkan-headers.";
@@ -209,6 +215,15 @@ public:
         heading->addWidget(subtitle);
         header->addLayout(heading, 1);
         layout->addLayout(header);
+        const QString notice = qEnvironmentVariable("SAIKOT1_DISTRO_WARNING");
+        if (!notice.isEmpty()) {
+            auto *label = new QLabel(notice);
+            label->setObjectName("distributionWarning");
+            label->setTextFormat(Qt::PlainText);
+            label->setWordWrap(true);
+            label->setStyleSheet("color:#ffd492");
+            layout->addWidget(label);
+        }
         layout->addSpacing(6);
         auto cards = new QHBoxLayout;
         cards->setSpacing(16);

@@ -2,6 +2,8 @@
 
 Saiko T1 pairs Dark and Light themes with matching icons, window decorations, and a glass effect for KWin. Keep your existing panels or switch to a floating dock and three top panels. The installer keeps your wallpaper and pinned apps.
 
+**Compatibility.** Saiko T1 targets **CachyOS and Arch Linux** with KDE Plasma 6. Ubuntu and other distributions are unsupported. The installer warns you on these systems and lets you check dependencies with `--check`.
+
 **[Download the installer](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh)** · [Release notes](https://github.com/SashaMelbourne/Saiko-T1/releases/latest) · [Installation and removal](https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/distribution/README.md)
 
 ## On the desktop
@@ -19,7 +21,7 @@ A [Python service](https://github.com/SashaMelbourne/Saiko-T1/blob/main/saikot1/
 
 ## Install
 
-Tested on CachyOS with Plasma 6.8.4, Qt 6.12.1, and Wayland. Run these commands in your download folder as your regular user.
+Tested on CachyOS with Plasma 6.8.4, Qt 6.12.1, and Wayland. Run these commands in your download folder as your regular user. Resolve any missing dependencies before the second command.
 
 ```bash
 bash Saiko-T1-Setup.sh --check

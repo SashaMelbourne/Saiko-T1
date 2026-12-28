@@ -6,23 +6,29 @@ if [[ ! -f saikot1/install.py && -f ../../saikot1/install.py ]]; then
 fi
 
 fail() {
-    printf '%s\n' "$1" >&2
+    local message="${notice:+$notice$'\n\n'}$1"
+    printf '%s\n' "$message" >&2
     if [[ $gui == yes && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v kdialog >/dev/null; then
-        kdialog --title 'Saiko T1' --error "$1" || :
+        kdialog --title 'Saiko T1' --error "$message" || :
     fi
     exit 1
 }
 
 gui=no
+notice=
 if (( $# == 0 )) || [[ $# == 1 && $1 == --gui ]]; then gui=yes; fi
 [[ $EUID -ne 0 ]] || fail 'Запустите установщик из своего сеанса Plasma без sudo.'
 [[ -f saikot1/install.py ]] || fail 'Распакуйте весь архив перед запуском install.sh.'
+[[ -x /usr/bin/python3 ]] || fail 'Saiko T1 requires /usr/bin/python3.'
+if [[ ${1:-} != --restore ]]; then
+    notice=$(/usr/bin/python3 -B saikot1/distribution/compatibility.py)
+fi
 if [[ $gui == yes && -z ${DISPLAY:-}${WAYLAND_DISPLAY:-} && ${QT_QPA_PLATFORM:-} != offscreen ]]; then
     fail 'Откройте установщик в сеансе Plasma 6. Для проверки в терминале используйте bash install.sh --check.'
 fi
 # Only offer distribution packages in interactive Arch sessions. The terminal
 # owns authentication and pacman's confirmation. Never elevate the installer.
-if [[ $gui == yes && -f /etc/arch-release && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} &&
+if [[ $gui == yes && -z $notice && -f /etc/arch-release && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} &&
       -x /usr/bin/pacman && -x /usr/bin/kdialog && -x /usr/bin/konsole && -x /usr/bin/sudo ]]; then
     packages=(gcc pkgconf python python-pillow python-dbus python-gobject qt6-base
               qt6-tools qt6-declarative kwindowsystem kcmutils kirigami-addons libnotify
@@ -69,5 +75,5 @@ else
     printf '%s\n' 'Запускаю установщик Saiko T1…'
     g++ -std=c++20 -fPIC saikot1/distribution/setup.cpp -o "$work/setup" $(pkg-config --cflags --libs Qt6Widgets) ||
         fail 'Не удалось собрать установщик. Проверьте зависимости командой bash install.sh --check.'
-    "$work/setup"
+    SAIKOT1_DISTRO_WARNING="$notice" "$work/setup"
 fi

@@ -1,10 +1,13 @@
 # Saiko T1 for KDE Plasma 6
 
+**Platform support.** Saiko T1 targets CachyOS and Arch Linux with KDE Plasma 6. Ubuntu and other distributions are unsupported. The installer warns you before installation. Passing `--check` on another distribution does not guarantee compatibility.
+
 ## Install
 
 Download [Saiko-T1-Setup.sh](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh). In the download folder, run the installer as your regular user.
 
 ```bash
+bash Saiko-T1-Setup.sh --check
 bash Saiko-T1-Setup.sh
 ```
 
@@ -18,7 +21,7 @@ Both scripts accept the same options.
 
 | Option | Action |
 | --- | --- |
-| `--check` | Check dependencies, your Plasma session, and the Qt dialog warning without installing. |
+| `--check` | Identify the distribution and check dependencies, the Plasma session, and the Qt dialog warning without installing. |
 | `--install-only` | Install or update both themes without switching themes. |
 | `--dark` or `--light` | Install both themes and apply the selected one. |
 | `--keep-layout` | Keep the stock panel on first activation. |

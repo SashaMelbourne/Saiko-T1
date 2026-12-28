@@ -9,10 +9,22 @@ int main(int argc, char **argv) {
     configureStyle(app);
     if (!QFile::exists("stub-backend")) return 2;
     for (QString mode : {"dark", "light", "install-only"}) {
+        if (mode == "light") qputenv("SAIKOT1_DISTRO_WARNING", "Ubuntu is unsupported.");
+        else qunsetenv("SAIKOT1_DISTRO_WARNING");
         Setup dialog;
         dialog.show();
+        auto notice = dialog.findChild<QLabel *>("distributionWarning");
+        if (mode == "light") assert(notice && notice->isVisible() && notice->text() == "Ubuntu is unsupported.");
+        else assert(!notice);
         auto action = dialog.findChild<QPushButton *>("action");
         auto progress = dialog.findChild<QProgressBar *>();
+        auto subtitle = dialog.findChild<QLabel *>("subtitle");
+        QList<int> values;
+        QObject::connect(progress, &QProgressBar::valueChanged, &dialog, [&](int value) {
+            values.append(value);
+            if (value == 3) assert(subtitle->text() == "Checking dependencies");
+            if (value == 25) assert(subtitle->text() == "Copying files");
+        });
         auto log = dialog.findChild<QPlainTextEdit *>();
         if (mode == "light") {
             dialog.findChild<QAbstractButton *>("Light")->click();
@@ -27,9 +39,13 @@ int main(int argc, char **argv) {
         assert(QTest::qWaitFor([&]{ return action->isEnabled(); }, 5000));
         if (mode == "dark") {
             assert(log->isVisible() && log->toPlainText().contains("failed"));
+            assert(values == QList<int>({0, 3, 25}));
+            values.clear();
             action->click();
             assert(QTest::qWaitFor([&]{ return action->isEnabled(); }, 5000));
         }
+        assert(values == QList<int>({0, 3, 25, 100}));
+        assert(log->toPlainText().contains("::saikot1::oops invalid"));
         assert(progress->value() == 100);
         assert(readFile("args") == ("--" + mode + (mode == "light" ? " --keep-layout" : " --t1-layout")).toUtf8());
         action->click();
