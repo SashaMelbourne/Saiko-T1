@@ -37,9 +37,6 @@ if [[ ${1:-} == --github ]]; then
     mkdir "$web"
     split -b 19M -a 3 -d "$archive" "$web/saiko-t1.part"
     cp saikot1/distribution/upload.sh "$web/install.sh"
-    sed -e 's@^2\. Распакуйте весь архив в домашнюю папку\.@2. Распакуйте весь ZIP в домашнюю папку. Оставьте все части `saiko-t1.partNNN` и `SHA256SUMS` рядом с `install.sh`.@' \
-        -e 's@^-[[:space:]]*\[KRunner\](saikot1/runner/README.md)@- KRunner@' \
-        -e '/^## Вход и ранняя загрузка/,/^## Что меняется при выборе темы/{ /^## Что меняется при выборе темы/!d; }' \
-        -e '/^\[Устройство темы\]/,$d' saikot1/distribution/README.md > "$web/README.md"
+    cp saikot1/distribution/README.md "$web/README.md"
     (cd "$web"; sha256sum saiko-t1.part??? > SHA256SUMS)
 fi
