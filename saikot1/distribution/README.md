@@ -12,7 +12,16 @@ Starting with 1.6.4, Saiko T1 uses Russian for Russian locales and English every
 
 ### Arch Linux and CachyOS
 
-The graphical installer can offer to install missing packages through pacman. Only the package manager needs administrator privileges.
+The installer needs system Python, Pillow and dbus-python before it can open. On Arch Linux and CachyOS the graphical launcher can offer missing packages through KDialog and Konsole when pacman and sudo are available. In Konsole, sudo handles authentication and pacman asks for confirmation. Command-line actions such as `--check`, `--update`, `--install-only` and `--restore` do not offer to install packages.
+
+If the launcher reports missing Python packages, run this in a terminal or ask your administrator to install them.
+
+```sh
+sudo pacman -S --needed python python-pillow python-dbus
+/usr/bin/python3 -B -c 'import PIL, dbus'
+```
+
+Retry the installer as your regular user. If the imports still fail, check the system Python installation even if pacman reports that all three packages are installed.
 
 ### Fedora KDE 45
 

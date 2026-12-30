@@ -84,7 +84,7 @@ def desktop():
     shutil.copyfile(here/'kit/examples/desktop-dark.png', dest/'contents/previews/preview.png')
     render('Splash.qml.in', dest/'contents/splash/Splash.qml')
     metadata={'KPackageStructure':'Plasma/LookAndFeel','KPlugin':{
-        'Id':ident,'Name':t['name'],'Version':'1.6.4','License':'LGPL-2.0-or-later',
+        'Id':ident,'Name':t['name'],'Version':'1.6.5','License':'LGPL-2.0-or-later',
         'Description':'Blurred black surfaces, matte icons and wallpaper accents for Plasma 6',
         'Description[ru]':'Чёрное стекло, матовые значки и акценты в тон обоев для Plasma 6'}}
     (dest/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')

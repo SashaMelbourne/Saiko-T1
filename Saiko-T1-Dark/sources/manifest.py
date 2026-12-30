@@ -168,7 +168,7 @@ def write_index():
     h=cf['Icon Theme']
     h['Comment']='Matte application icons and symbolic controls for Plasma'
     h['Comment[ru]']='Матовые объёмные значки и контурные элементы интерфейса Plasma'
-    h['Inherits']='breeze-dark,breeze,Tela-circle-dark,hicolor'
+    h['Inherits']='breeze-dark,breeze,hicolor'
     for k,c in [('actions','Actions'),('panel','Status'),('status','Status'),('devices','Devices'),('places','Places')]:
         cf['symbolic/'+k]={'Size':'22','MinSize':'8','MaxSize':'512','Type':'Scalable','Context':c}
     for g,context in sections.items():

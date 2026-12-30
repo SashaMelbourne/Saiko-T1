@@ -3,7 +3,7 @@
   "KPlugin": {
     "Id": "org.saiko.t1.dark",
     "Name": "Saiko T1 Dark",
-    "Version": "1.6.4",
+    "Version": "1.6.5",
     "License": "LGPL-2.0-or-later",
     "Description": "Blurred black surfaces, matte icons and wallpaper accents for Plasma 6",
     "Description[ru]": "Чёрное стекло, матовые значки и акценты в тон обоев для Plasma 6"

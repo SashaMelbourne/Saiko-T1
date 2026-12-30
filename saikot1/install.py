@@ -506,6 +506,9 @@ def install_assets(*, updating=False):
     # A ZIP extraction on platforms without symlink support breaks icon aliases.
     if not (ROOT/"Saiko-T1-Dark/48x48/apps/distributor-logo-cachyos.png").is_symlink():
         raise SystemExit(ui("Broken icon links. Extract Desktop.tar.gz on Linux.", "Повреждены ссылки значков. Распакуйте архив Desktop.tar.gz в Linux."))
+    index = DATA/"icons"/TOKENS["icons"]/"index.theme"
+    if index.parent.is_symlink() or index.is_symlink():
+        raise ValueError(ui(f"Custom icon link preserved: {index}", f"Сохранена пользовательская ссылка — {index}"))
     progress(12, ui("Copying icons, panels and widgets", "Копирую значки, панели и виджеты"))
     original = installed_palette()
     install_effects(DATA)
@@ -524,10 +527,10 @@ def install_assets(*, updating=False):
         shutil.copytree(ROOT/folder,target/folder,dirs_exist_ok=True,ignore=ignore)
     icons = TOKENS["icons"]
     import launchers
-    from icon_accent import upgrade_name
+    from icon_accent import migrate_parents, upgrade_name
     for theme in (icons, "Saiko-T1"):
         upgrade_name(DATA/"icons"/theme)
-    if not (DATA/"icons"/icons/"index.theme").exists() and (ROOT/icons).exists():
+    if not index.exists() and (ROOT/icons).exists():
         shutil.copytree(ROOT/icons,DATA/"icons"/icons,symlinks=True,dirs_exist_ok=True)
     elif (DATA/"icons"/icons/"index.theme").is_file() and (ROOT/icons).is_dir():
         from icon_accent import upgrade_session_icons, upgrade_location_icon, upgrade_symbolic
@@ -537,6 +540,8 @@ def install_assets(*, updating=False):
         upgrade_symbolic(ROOT/icons, DATA/"icons"/icons)
         import applets
         applets.install(ROOT/icons, DATA/"icons"/icons)
+    migrate_parents(DATA/"icons"/icons)
+    migrate_parents(DATA/"icons"/"Saiko-T1", dock_icons=ROOT/icons)
     launchers.configure(DATA/"icons"/icons)
     (DATA/"color-schemes").mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/(SCHEME+".colors"),DATA/"color-schemes")

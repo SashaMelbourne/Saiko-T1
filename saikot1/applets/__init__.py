@@ -143,7 +143,13 @@ def install(source,root):
     with TemporaryDirectory(dir=root.parent,prefix='.saikot1-widgets.') as tmp:
         work=Path(tmp)
         shutil.copytree(source/'widgets',work/'widgets',symlinks=True)
-        with (work/'index.theme').open('w') as stream:cfg.write(stream,space_around_delimiters=False)
+        # Keep the original icon index byte-for-byte when no widget
+        # directory changed. Serializing it would discard user comments.
+        if cfg == index(root):
+            shutil.copy2(root/'index.theme', work/'index.theme')
+        else:
+            with (work/'index.theme').open('w') as stream:cfg.write(stream,space_around_delimiters=False)
+            shutil.copymode(root/'index.theme', work/'index.theme')
         swap(root,work)
     validate(root,live=True)
 

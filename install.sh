@@ -16,7 +16,7 @@ ui() {
 fail() {
     local message="${notice:+$notice$'\n\n'}$1"
     printf '%s\n' "$message" >&2
-    if [[ $gui == yes && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v kdialog >/dev/null; then
+    if [[ $gui == yes && -z ${CI:-} && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] && command -v kdialog >/dev/null; then
         kdialog --title 'Saiko T1' --error "$message" || :
     fi
     exit 1
@@ -38,14 +38,25 @@ if [[ $bootstrap == nixos || -e /etc/NIXOS || -e /run/current-system/nixos-versi
 else
     unset SAIKOT1_NIX_TOOLS
 fi
-[[ -x $python ]] || fail "$(ui 'Saiko T1 requires Python 3.' 'Для Saiko T1 нужен Python 3.')"
+# Do not require Python to identify a supported Arch desktop. ID_LIKE
+# alone must never opt a derivative or immutable image into pacman.
+arch=no
+release=/etc/os-release
+[[ -f $release ]] || release=/usr/lib/os-release
+if [[ -z $bootstrap && -z ${SAIKOT1_NIX_TOOLS:-} ]]; then
+    # Match the entire result so conflicting ID lines fail closed.
+    case "$(grep '^ID=' "$release" 2>/dev/null || :)" in
+        ID=arch|ID=cachyos|'ID="arch"'|'ID="cachyos"'|"ID='arch'"|"ID='cachyos'") arch=yes ;;
+    esac
+fi
+[[ -x $python || $arch == yes ]] || fail "$(ui 'Saiko T1 requires Python 3.' 'Для Saiko T1 нужен Python 3.')"
 if [[ $bootstrap == bazzite && ${1:-} != --restore ]]; then
     exec bash saikot1/distribution/bazzite.sh "$@"
 fi
-if [[ ${1:-} != --restore ]]; then
+if [[ ${1:-} != --restore && $arch != yes ]]; then
     notice=$("$python" -B saikot1/distribution/compatibility.py)
 fi
-if [[ $gui == yes && ${SAIKOT1_BAZZITE_BUILD:-} != 1 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] &&
+if [[ $gui == yes && $arch != yes && ${SAIKOT1_BAZZITE_BUILD:-} != 1 && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]] &&
    "$python" -c 'import platform,sys; sys.exit(platform.freedesktop_os_release().get("ID")!="bazzite")'; then
     command -v kdialog >/dev/null || fail "$(ui 'Run the installer with --bazzite to download the temporary build tools.' 'Для загрузки временных инструментов сборки запустите установщик с параметром --bazzite.')"
     kdialog --title 'Saiko T1' --yesno "$(ui 'Download signed Fedora build tools for this installation? The temporary files will be removed afterwards. The system image will stay unchanged.' 'Скачать подписанные инструменты сборки Fedora для этой установки? Временные файлы будут удалены после установки. Образ системы останется без изменений.')" || exit 1
@@ -56,7 +67,7 @@ if [[ $gui == yes && -z ${DISPLAY:-}${WAYLAND_DISPLAY:-} && ${QT_QPA_PLATFORM:-}
 fi
 # Only offer distribution packages in interactive Arch sessions. The terminal
 # owns authentication and pacman's confirmation. Never elevate the installer.
-if [[ $gui == yes && -z $notice && -f /etc/arch-release && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} &&
+if [[ $gui == yes && $arch == yes && -z ${CI:-} && -f /etc/arch-release && -n ${DISPLAY:-}${WAYLAND_DISPLAY:-} &&
       -x /usr/bin/pacman && -x /usr/bin/kdialog && -x /usr/bin/konsole && -x /usr/bin/sudo ]]; then
     packages=(gcc pkgconf python python-pillow python-dbus python-gobject qt6-base
               qt6-tools qt6-declarative kwindowsystem kcmutils kirigami-addons libnotify
@@ -80,7 +91,19 @@ $(ui 'Open Konsole to install with pacman? Only system packages require administ
     fi
 fi
 # Use the interpreter that will run the installed user services, even in a venv.
-if ! "$python" -c 'import PIL, dbus' 2>/dev/null; then
+if [[ ! -x $python ]] || ! "$python" -B -c 'import PIL, dbus' 2>/dev/null; then
+    if [[ $arch == yes ]]; then
+        missing=()
+        if [[ ! -x $python ]] || ! "$python" -B -c 'import sys' 2>/dev/null; then
+            missing+=(python)
+        else
+            "$python" -B -c 'import PIL' 2>/dev/null || missing+=(python-pillow)
+            "$python" -B -c 'import dbus' 2>/dev/null || missing+=(python-dbus)
+        fi
+        command_line='pacman -S --needed python python-pillow python-dbus'
+        if [[ -x /usr/bin/sudo ]]; then command_line="sudo $command_line"; fi
+        fail "$(ui 'Check system Python packages' 'Проверьте системные пакеты Python') — ${missing[*]:-python python-pillow python-dbus}"$'\n'"$(ui 'Run as administrator, then retry the installer as your regular user.' 'Выполните с правами администратора, затем повторите запуск установщика от обычного пользователя.')"$'\n'"$command_line"$'\n'"$guide"
+    fi
     fail "$(ui 'Saiko T1 needs Python 3, Pillow and dbus-python. See the packages for your desktop at' 'Для Saiko T1 нужны Python 3, Pillow и dbus-python. Список пакетов для вашей системы')"$'\n'"$guide"
 fi
 cache=${XDG_CACHE_HOME:-"$HOME/.cache"}

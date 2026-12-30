@@ -372,13 +372,13 @@ def symbolic(source, detail, accent, key, *, detail_ink=None):
     return svg + f"<!--SaikoT1Original={key}-->\n".encode()
 
 
-def write_atomic(path, data):
+def write_atomic(path, data, *, mode=0o644):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
         temp = Path(stream.name)
         try:
             stream.write(data)
             stream.flush()
-            temp.chmod(0o644)
+            temp.chmod(mode)
             temp.replace(path)
         finally:
             temp.unlink(missing_ok=True)
@@ -420,6 +420,74 @@ def update_size_variants(variants, path, previous, current):
             write_atomic(variant, data.replace(old, base64.b64encode(current), 1))
 
 
+def _install_dock_fallbacks(theme, source):
+    """Keep the original eight-icon pack independent of the full tray theme."""
+    import launchers
+    folder = theme/"22x22/apps"
+    if not folder.parent.is_symlink() and not folder.is_symlink() and folder.is_dir():
+        for alias, name in (("bluetooth-active-symbolic", "bluetooth"),
+                            ("weather-wind-symbolic", "weather-wind")):
+            data = (source/"symbolic/status"/(name+".svg")).read_bytes()
+            # Link a complete file exclusively. Never replace user files or links.
+            with tempfile.NamedTemporaryFile(dir=folder) as temp:
+                temp.write(data)
+                temp.flush()
+                os.fchmod(temp.fileno(), 0o644)
+                try:
+                    os.link(temp.name, folder/(alias+".svg"))
+                except FileExistsError:
+                    pass
+    names = launchers.generic_names()
+    for folder in theme.glob("*x*/apps"):
+        if folder.is_symlink() or folder.parent.is_symlink() or not folder.is_dir():
+            continue
+        for key, name in names.items():
+            target = folder/(name+".png")
+            if target.is_symlink() or not target.is_file():
+                continue
+            try:
+                (folder/(key+".png")).symlink_to(target.name)
+            except FileExistsError:
+                pass
+
+
+def migrate_parents(theme, *, dock_icons=None):
+    """Remove external parents from unmodified legacy chains only."""
+    stock = {
+        "Saiko-T1-Dark": ("Saiko T1 Dark", "breeze-dark,breeze,Tela-circle-dark,hicolor"),
+        "Saiko-T1": ("Saiko T1", "Saiko-Prism,Tela-circle-dark,breeze-dark,breeze,hicolor"),
+    }
+    index = theme/"index.theme"
+    if theme.name not in stock or theme.is_symlink() or index.is_symlink() or not index.is_file():
+        return False
+    name, legacy = stock[theme.name]
+    before = index.read_bytes()
+    # Restrict the migration to unambiguous original entries. Preserve all
+    # other sections, including local compatibility aliases, byte for byte.
+    header, _, rest = before.partition(b"\n")
+    if header != b"[Icon Theme]" or re.search(rb"(?m)^\s*\[Icon Theme\]", rest):
+        return False
+    group = re.split(rb"(?m)^[ \t]*\[", rest, maxsplit=1)[0]
+    def single(key, expected):
+        rows = [line for line in group.splitlines() if re.match(rb"^\s*"+key+rb"\s*=", line)]
+        return rows == [key+b"="+expected.encode()]
+    portable = "breeze-dark,breeze,hicolor"
+    candidates = [legacy]
+    if theme.name == "Saiko-T1":
+        candidates += ["Saiko-Prism,"+portable, "Tela-circle-dark,"+portable]
+    original = next((value for value in candidates if single(b"Inherits", value)), None)
+    if not original or not single(b"Name", name):
+        return False
+
+    if theme.name == "Saiko-T1" and dock_icons:
+        _install_dock_fallbacks(theme, dock_icons)
+    if index.is_symlink() or index.read_bytes() != before:
+        return False
+    changed = before.replace(b"\nInherits="+original.encode(), b"\nInherits="+portable.encode(), 1)
+    write_atomic(index, changed, mode=index.stat().st_mode & 0o777)
+    return True
+
+
 def upgrade_name(theme):
     """Relabel only the original icon pack, retaining local aliases and extra sections."""
     index = theme / "index.theme"
@@ -442,7 +510,7 @@ def upgrade_name(theme):
     lines[lines.index(old)] = b"Name=Saiko T1" + suffix
     if index.is_symlink() or index.read_bytes() != before:
         return False
-    write_atomic(index, head + section + b"\n".join(lines) + separator + other)
+    write_atomic(index, head + section + b"\n".join(lines) + separator + other, mode=index.stat().st_mode & 0o777)
     return True
 
 

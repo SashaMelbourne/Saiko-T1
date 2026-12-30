@@ -2,7 +2,7 @@
 Name=Saiko T1
 Comment=Eight Saiko T1 icons for the Plasma dock
 Comment[ru]=Восемь значков Saiko T1 для дока Plasma
-Inherits=Saiko-Prism,Tela-circle-dark,breeze-dark,breeze,hicolor
+Inherits=breeze-dark,breeze,hicolor
 Example=org.kde.dolphin
 DisplayDepth=32
 DesktopDefault=48

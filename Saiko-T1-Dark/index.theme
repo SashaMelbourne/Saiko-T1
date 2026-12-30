@@ -2,7 +2,7 @@
 Name=Saiko T1 Dark
 Comment=Matte application icons and symbolic controls for Plasma
 Comment[ru]=Матовые объёмные значки и контурные элементы интерфейса Plasma
-Inherits=breeze-dark,breeze,Tela-circle-dark,hicolor
+Inherits=breeze-dark,breeze,hicolor
 Example=org.kde.dolphin
 DisplayDepth=32
 DesktopDefault=48
