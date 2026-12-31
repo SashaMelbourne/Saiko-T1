@@ -27,12 +27,20 @@ The installer, settings and widgets now use Russian for Russian locales and Engl
 
 ## Install or update
 
-Run as your regular user in Plasma. On Bazzite and NixOS, insert the option from the table immediately after the filename in each command.
+Run as your regular user in Plasma. You can install directly from GitHub with curl:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash
+```
+
+Or download the installer and run it locally. On Bazzite and NixOS, insert the option from the table immediately after the filename in each command.
 
 ```bash
 bash Saiko-T1-Setup.sh --check
 bash Saiko-T1-Setup.sh
 ```
+
+To pass options to the curl installer, add `bash -s --` after the pipe, for example `curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash -s -- --check`.
 
 To update both themes while keeping your current layout and settings, run `bash Saiko-T1-Setup.sh --update` with the latest installer. From 1.6.2 you can also use **System Settings → Saiko T1 → Appearance → Check for updates**. Sign out and back in after installing or updating.
 
