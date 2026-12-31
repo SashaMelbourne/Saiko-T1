@@ -62,7 +62,7 @@ Run `python3 saikot1/accent.py` to recalculate the accent. To preview an image w
 
 Read the [platform instructions](saikot1/distribution/README.md) first. Use an x86-64 Plasma 6 Wayland session and run the installer as your regular user. Starting with 1.6.4, Saiko T1 uses Russian for Russian locales and English for other locales.
 
-For a direct install from GitHub, run the curl installer. It downloads the latest release installer, checks its SHA-256 digest and runs it.
+For a direct install from GitHub, run the curl installer. It detects your system, installs missing packages with your package manager after a sudo prompt, selects the Bazzite or NixOS mode when needed, downloads the latest release installer, checks its SHA-256 digest and runs it.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash

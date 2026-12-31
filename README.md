@@ -33,6 +33,8 @@ Run as your regular user in Plasma. You can install directly from GitHub with cu
 curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash
 ```
 
+The curl script detects your system. It installs the missing packages with your package manager after a sudo prompt, selects the Bazzite or NixOS mode when needed, and then starts the installer.
+
 Or download the installer and run it locally. On Bazzite and NixOS, insert the option from the table immediately after the filename in each command.
 
 ```bash
