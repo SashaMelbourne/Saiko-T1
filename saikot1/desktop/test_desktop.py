@@ -54,7 +54,13 @@ class DesktopTest(unittest.TestCase):
             if value == "new":
                 self.assertEqual(e.read(self.changes.path)["test"][key], ["old", "new"])
             actual[key] = value
-        with patch.object(e, "put", wraps=e.put) as save:
+        config = {}
+        with patch.object(e, "put", wraps=e.put) as save, \
+             patch.object(e, "config_get", side_effect=config.get), \
+             patch.object(e, "config_set", side_effect=lambda k, v: config.__setitem__(k, v)), \
+             patch.object(e, "call"), patch.object(e.subprocess, "run"):
+            self.changes.native(self.pref, "normal", True)
+            save.reset_mock()
             for _ in range(10):
                 self.changes.native(self.pref, "normal", True)
                 self.changes.panels(lambda _: "[]", self.pref, "normal", True)
@@ -74,10 +80,9 @@ class DesktopTest(unittest.TestCase):
         night=e.desired_config(self.pref,"night")
         self.assertEqual(night["kwinrc/NightColor/NightTemperature"],"3900")
         self.assertEqual(night["kdeglobals/KDE/AnimationDurationFactor"],"0.75")
+        self.assertEqual(night["kdeglobals/KDE/AutomaticLookAndFeel"], "true")
         self.pref["motion"]=0
         self.assertEqual(e.desired_config(self.pref,"night")["kdeglobals/KDE/AnimationDurationFactor"],"0.0")
-        self.assertEqual(night["kdeglobals/KDE/DefaultLightLookAndFeel"],e.THEME+"light")
-        self.assertEqual(night["kdeglobals/KDE/DefaultDarkLookAndFeel"],e.THEME+"dark")
 
     def test_panel_transitions(self):
         helper=[50,"org.saiko.paneltype"]

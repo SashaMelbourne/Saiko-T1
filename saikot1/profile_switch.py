@@ -20,6 +20,9 @@ from motion import OUTLINE
 DARK = app.PACKAGE
 LIGHT = "org.saiko.t1.light"
 THEMES = (DARK, LIGHT)
+AUTO_LIGHT = ("kdeglobals", "KDE", "DefaultLightLookAndFeel")
+AUTO_DARK = ("kdeglobals", "KDE", "DefaultDarkLookAndFeel")
+AUTO_PAIR = {AUTO_LIGHT: LIGHT, AUTO_DARK: DARK}
 MENU_OPACITY = ("breezerc", "Style", "MenuOpacity")
 OLD_MENU = {DARK: "79", LIGHT: "84"}
 ACTIVE = app.STATE / "active.json"
@@ -301,6 +304,32 @@ def apply_outline(state):
     app.set_values({key: OUTLINE})
 
 
+def apply_auto_pair(state):
+    """Keep KDE's automatic light and dark themes on Saiko T1 while active.
+
+    KDE uses this pair for its day and night schedule and for the Quick
+    Settings dark mode toggle. The saved baseline restores the previous pair
+    when another global theme becomes active.
+    """
+    rows = {tuple(row[:3]): row for row in state["settings"]}
+    current = values(AUTO_PAIR)
+    todo, added = {}, False
+    for key, wanted in AUTO_PAIR.items():
+        row = rows.get(key)
+        if row is None:
+            row = [*key, current[key], wanted]
+            state["settings"].append(row)
+            rows[key] = row
+            added = True
+        row[4] = wanted
+        if current[key] != wanted:
+            todo[key] = wanted
+    if added:
+        put(ACTIVE, state)
+    if todo:
+        app.set_values(todo)
+
+
 def apply_terminal(state, name):
     """Follow the desktop only for Konsole's built-in default."""
     from windows import terminal
@@ -335,6 +364,7 @@ def apply(state, name):
     """Keep the original baseline across Dark ↔ Light, even across logins."""
     upgrade_scale(state, name)
     apply_outline(state)
+    apply_auto_pair(state)
     switching = state["variant"] != name
     if not switching and not state.get("pending"):
         # Existing sessions can update just the owned menu opacity. Keep

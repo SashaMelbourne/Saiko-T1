@@ -8,7 +8,7 @@ Open **System Settings → Colors & Themes → Saiko T1**. You can also search f
 | Panels | [Clock, Control Center and dock](app-panels-dark.png) | [Clock, Control Center and dock](app-panels-light.png) |
 | Windows | [System components and displays](app-windows-dark.png) | [System components and displays](app-windows-light.png) |
 
-Changes take effect immediately. The Defaults button asks for confirmation. Your global theme, wallpaper and pinned applications are preserved. Switch between Light and Dark directly in the module or use automatic mode to follow KDE’s schedule. Paired wallpapers switch between day and night images. A single photo stays in place.
+Changes take effect immediately. The Defaults button asks for confirmation. Your global theme, wallpaper and pinned applications are preserved. Switch between Light and Dark directly in the module or use automatic mode to follow KDE’s schedule. While Saiko T1 is active, KDE’s light and dark themes for automatic switching are Saiko T1 Light and Saiko T1 Dark, not the stock Breeze pair. Paired wallpapers switch between day and night images. A single photo stays in place.
 
 ## Controls
 

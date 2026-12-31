@@ -30,11 +30,13 @@ def exercise():
     marker = app.CONFIG/"kdedefaults/package"
     marker.parent.mkdir()
     menu = ("breezerc","Style","MenuOpacity")
+    auto_light, auto_dark = s.AUTO_LIGHT, s.AUTO_DARK
+    breeze = {auto_light:"org.kde.breeze.desktop", auto_dark:"org.kde.breezedark.desktop"}
     icon = ("kdeglobals","Icons","Theme")
     duration = ("kwinrc","Effect-scale","Duration")
     places = ("kdeglobals","KFileDialog Settings","Places Icons Static Size")
     outline = ("kwinrc", "Outline", "QmlPath")
-    app.set_values({menu:"61",icon:"personal",duration:"300"})
+    app.set_values({menu:"61",icon:"personal",duration:"300", **breeze})
     with patch.object(s, "load_config", wraps=s.load_config) as load:
         keys = [menu, icon, duration, s.FRAME]
         assert s.values(iter(keys)) == {menu:"61", icon:"personal", duration:"300", s.FRAME:None}
@@ -62,6 +64,8 @@ def exercise():
         switch(s.DARK)
         assert drop.read_text() == unit and reload_runner.call_count == 1
         assert get(menu)==str(app.TOKENS["window"]["menuOpacity"]) and get(places)=="20"
+        # KDE's automatic day/night switch uses the Saiko pair, not Breeze.
+        assert get(auto_light) == s.LIGHT and get(auto_dark) == s.DARK
         assert get(terminal.DEFAULT) == "Saiko T1 Dark.profile"
         assert "Name=Saiko T1 Dark\n" in (s.DATA/"konsole"/get(terminal.DEFAULT)).read_text()
         # A running worker from the previous release owns the old value.
@@ -115,6 +119,7 @@ def exercise():
         switch(s.DARK)
         assert packs.call_count == 2 and panels.call_count == 1
         switch(s.LIGHT)
+        assert get(auto_light) == s.LIGHT and get(auto_dark) == s.DARK
         assert get(menu)==str(light.TOKENS["window"]["menuOpacity"]) and panels.call_count==1
         assert drop.read_text() == unit and reload_runner.call_count == 1
         assert get(terminal.DEFAULT) == "Saiko T1 Light.profile"
@@ -122,6 +127,10 @@ def exercise():
         app.set_values({terminal.DEFAULT:"Personal.profile"})
         switch(s.LIGHT)
         assert get(terminal.DEFAULT) == "Personal.profile"
+        # An old or manual pair returns to Saiko T1 while the theme is active.
+        app.set_values({auto_light:"other.light", auto_dark:"other.dark"})
+        switch(s.LIGHT)
+        assert get(auto_light) == s.LIGHT and get(auto_dark) == s.DARK
         assert get(outline) == s.OUTLINE
         app.set_values({duration:"411"})
         switch("previous")
@@ -137,6 +146,7 @@ def exercise():
         assert get(terminal.DEFAULT) == "Personal.profile"
         assert [c.args[0] for c in icons.call_args_list] == [s.DARK, s.LIGHT, "previous"]
         assert get(menu)=="61" and get(duration)=="411" and get(icon)=="personal"
+        assert get(auto_light)==breeze[auto_light] and get(auto_dark)==breeze[auto_dark]
         assert get(places) is None and not s.ACTIVE.exists() and panels.call_count==2
         app.set_values({menu:"36",places:"32",outline:"kwin/outline/custom.qml"})
         switch("previous")
