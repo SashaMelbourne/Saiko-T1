@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "familyToken": "type.uiSans",
+  "monoFamilyToken": "type.uiMono",
+  "fallbackFamilyToken": "type.label",
+  "compactMonoResultSize": 14,
+  "searchOpacity": {
+    "dark":  {"title": 0.76, "detail": 0.68, "activeDetail": 0.80, "section": 0.70, "hint": 0.77},
+    "light": {"title": 0.90, "detail": 0.86, "activeDetail": 0.94, "section": 0.86, "hint": 0.86}
+  },
+  "clockFamilyToken": "type.digits",
+  "units": "logical-px",
+  "columns": ["size", "weight", "line"],
+  "roles": {
+    "micro":          [11, 400, 14],
+    "caption":        [12, 400, 16],
+    "section":        [12, 500, 16],
+    "navigation":     [13, 400, 18],
+    "action":         [13, 500, 18],
+    "measurement":    [14, 600, 18],
+    "badge":          [14, 700, 18],
+    "body":           [15, 400, 20],
+    "result":         [15, 400, 20],
+    "resultDetail":   [13, 400, 16],
+    "selectedResult": [15, 600, 20],
+    "title":          [15, 500, 20],
+    "calendar":       [15, 500, 20],
+    "editor":         [16, 400, 22],
+    "heading":        [19, 500, 24],
+    "queryCompact":   [19, 400, 24],
+    "query":          [23, 400, 28]
+  },
+  "tabular": ["measurement", "badge", "calendar"],
+  "clock": {"sizeLimit": 128, "weight": 800, "axis": 810, "layout": "ClockBlock.qml"},
+  "studies": {
+    "regular": {},
+    "lightQuery": {
+      "query": [24, 300, 30],
+      "caption": [13, 400, 16],
+      "section": [12, 400, 16],
+      "result": [15, 500, 20]
+    }
+  }
+}

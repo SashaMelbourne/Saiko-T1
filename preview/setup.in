@@ -1,0 +1,32 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0-or-later
+set -euo pipefail
+export LC_ALL=C.UTF-8
+case "$*" in
+    --help|-h|'')
+        printf '%s\n' 'Saiko T1 2.0.0-rc.1 opt-in preview for Plasma 6.8' \
+        '  --check                      check dependencies and compile locally' \
+        '  --dark|--light --t1-layout   install on stock Plasma' \
+        '  --dark|--light --keep-layout install and retain current layout' \
+        '  --update                     upgrade an unmodified 1.6.5 installation' \
+        '  --update --left              opt in to Left on the Saiko layout' \
+        '  --status                     check the staged RC' \
+        '  --rollback                   return to 1.6.5, keeping the layout'
+        printf '%s\n' 'Local game statistics are off by default.' \
+            'Enable explicitly in Settings. Up to 20 local summaries remain after rollback.'
+        exit 0 ;;
+    --check|--update|'--update --left'|--rollback|--status|'--dark --t1-layout'|'--light --t1-layout'|'--dark --keep-layout'|'--light --keep-layout') ;;
+    *) echo 'Unknown mode. Run with --help.' >&2; exit 2 ;;
+esac
+[[ $EUID -ne 0 && $HOME == /* && -d $HOME ]] || { echo 'Run as your Plasma user without sudo.' >&2; exit 1; }
+command -v python3 >/dev/null || { echo 'Python 3 is required.' >&2; exit 1; }
+tmp=$(mktemp -d -- "$HOME/.saiko-rc1.XXXXXXXX")
+trap 'rm -rf -- "$tmp"' EXIT
+self=$(realpath -- "$0")
+tail -c @SIZE@ -- "$self" > "$tmp/payload.tar"
+cd -- "$tmp"
+echo '@SHA@  payload.tar' | sha256sum --check --quiet - || exit 1
+tar --no-same-owner -xf payload.tar
+rm payload.tar
+python3 -IB preview/port.py "$@"
+exit 0

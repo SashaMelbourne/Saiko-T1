@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<circle cx="64" cy="64" r="52" stroke="#648cbe" stroke-width="8" fill="none"/>
+<path fill="#648cbe" fill-rule="evenodd" d="M92 28 72 73 32 98 52 54ZM64 53a11 11 0 1 0 .1 22A11 11 0 0 0 64 53Z"/>
+</svg>

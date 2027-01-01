@@ -1,0 +1,12 @@
+{
+  ".local/share/plasma/plasmoids/org.saiko.paneltype/contents/ui/PanelBanner.qml": "7fa359d16e5ccc9895c657f2193356fe8b5d95f1d65c1c139a01b159c02595b8",
+  ".local/share/plasma/plasmoids/org.saiko.paneltype/contents/ui/PanelPreferences.qml": "c31d617b143b9a4c93e9e44b6931348d2560521804b817418b7f7e3bbd4c31fd",
+  ".local/share/plasma/plasmoids/org.saiko.paneltype/contents/ui/PopupStyle.qml": "9da68501d45b35a8323b339bac1425aabf4f3a17e1af10ac1e3fcc060ce10e67",
+  ".local/share/plasma/plasmoids/org.saiko.paneltype/contents/ui/main.qml": "49627a83e76451a0e1b06727e61c2cfa0ae23544e7ef4e513a62437e21bb97ac",
+  ".local/share/saiko-t1/desktop/desktop.py": "af62fd66c3ea02d2b231033661341903a27e4a5b6ef5231cae5786cd01b3d1c2",
+  ".local/share/saiko-t1/desktop/engine.py": "423b7e7f7811b402bdbb842346b1eec3b48f11017a8a41afdc18069ef084dcdd",
+  ".local/share/saiko-t1/desktop/optics.py": "5be37a5a79aff48a8b75dc58542c4cb2d368cd43ad61535aac5664e47a6ca2b3",
+  ".local/share/saiko-t1/desktop/stats.py": "24aadab4221eee0a598c4e1b6009460f3fcbcd86a64d8c5d8b6853cd06e338d8",
+  ".local/share/saiko-t1/desktop/update.py": "8ed39292edce8eedfa54676954531eaf84ded47ec4570753ef3b273cd896ea2d",
+  ".local/share/saiko-t1/gaming/cores.py": "a58a93269d3b9a19fbcafa4ba677a4b778e2d884cc899e0a89463245179af789"
+}

@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Name": "Saiko T1 Glass",
+        "Name[ru]": "Оптическое стекло Saiko T1",
+        "Description": "Refract the scene under translucent Saiko T1 surfaces",
+        "Description[ru]": "Преломление фона под прозрачными поверхностями Saiko T1",
+        "Category": "Appearance",
+        "License": "GPL-2.0-or-later",
+        "EnabledByDefault": false
+    }
+}

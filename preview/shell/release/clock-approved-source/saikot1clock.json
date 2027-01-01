@@ -1,0 +1,9 @@
+{
+    "KPlugin": {
+        "Name": "Saiko T1 Clock Scene",
+        "Description": "Compositor-local refraction restricted to the registered panel clock",
+        "Category": "Appearance",
+        "License": "GPL-2.0-or-later",
+        "EnabledByDefault": false
+    }
+}
