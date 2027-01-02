@@ -116,11 +116,14 @@ def config_set(key, value):
 
 
 def desired_config(prefs, mode):
-    result = {}
+    # Own the Saiko Light/Dark pair here. This keeps the engine as the single
+    # owner and preserves the saved baseline on upgrades.
+    result = {
+        "kdeglobals/KDE/DefaultLightLookAndFeel": THEME + "light",
+        "kdeglobals/KDE/DefaultDarkLookAndFeel": THEME + "dark",
+    }
     if prefs["autoTheme"]:
-        result.update({"kdeglobals/KDE/DefaultLightLookAndFeel": THEME+"light",
-                       "kdeglobals/KDE/DefaultDarkLookAndFeel": THEME+"dark",
-                       "kdeglobals/KDE/AutomaticLookAndFeel": "true"})
+        result["kdeglobals/KDE/AutomaticLookAndFeel"] = "true"
     speed = min(75, prefs["motion"]) if mode == "night" else prefs["motion"]
     if speed != 100:
         result["kdeglobals/KDE/AnimationDurationFactor"] = str(speed/100)

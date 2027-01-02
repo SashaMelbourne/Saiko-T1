@@ -30,11 +30,13 @@ def exercise():
     marker = app.CONFIG/"kdedefaults/package"
     marker.parent.mkdir()
     menu = ("breezerc","Style","MenuOpacity")
+    auto_light, auto_dark = s.AUTO_LIGHT, s.AUTO_DARK
+    breeze = {auto_light:"org.kde.breeze.desktop", auto_dark:"org.kde.breezedark.desktop"}
     icon = ("kdeglobals","Icons","Theme")
     duration = ("kwinrc","Effect-scale","Duration")
     places = ("kdeglobals","KFileDialog Settings","Places Icons Static Size")
     outline = ("kwinrc", "Outline", "QmlPath")
-    app.set_values({menu:"61",icon:"personal",duration:"300"})
+    app.set_values({menu:"61",icon:"personal",duration:"300", **breeze})
     with patch.object(s, "load_config", wraps=s.load_config) as load:
         keys = [menu, icon, duration, s.FRAME]
         assert s.values(iter(keys)) == {menu:"61", icon:"personal", duration:"300", s.FRAME:None}
@@ -62,6 +64,7 @@ def exercise():
         switch(s.DARK)
         assert drop.read_text() == unit and reload_runner.call_count == 1
         assert get(menu)==str(app.TOKENS["window"]["menuOpacity"]) and get(places)=="20"
+        # KDE's automatic day/night switch uses the Saiko pair, not Breeze.
         assert get(terminal.DEFAULT) == "Saiko T1 Dark.profile"
         assert "Name=Saiko T1 Dark\n" in (s.DATA/"konsole"/get(terminal.DEFAULT)).read_text()
         # A running worker from the previous release owns the old value.

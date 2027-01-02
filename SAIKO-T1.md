@@ -62,6 +62,14 @@ Run `python3 saikot1/accent.py` to recalculate the accent. To preview an image w
 
 Read the [platform instructions](saikot1/distribution/README.md) first. Use an x86-64 Plasma 6 Wayland session and run the installer as your regular user. Starting with 1.6.4, Saiko T1 uses Russian for Russian locales and English for other locales.
 
+For a direct install from GitHub, run the curl installer. It detects your system, installs missing packages with your package manager after a sudo prompt, selects the Bazzite or NixOS mode when needed, downloads the latest release installer, checks its SHA-256 digest and runs it.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash
+```
+
+Pass options after `bash -s --`, for example `bash -s -- --check` or `bash -s -- --update`.
+
 For the single file from GitHub Releases, run `bash Saiko-T1-Setup.sh` in your download folder. For the Desktop archive or repository ZIP, extract everything, open the folder containing `install.sh` in Dolphin, press F4 and run the following command.
 
 ```sh
@@ -78,7 +86,7 @@ The installer adds both global themes and icon sets to your user directories. Th
 
 The installer registers plugins for the current Qt version through `environment.d`. Sign out and back in after installing or updating. Restart open applications that still show their old style.
 
-Choose **Saiko T1 Dark** or **Saiko T1 Light** later under **Global Theme**. A user service watches selection changes through `systemd.path` and saves the original settings in `~/.local/state/saiko-t1-desktop/`. When you select another global theme, the service restores settings that still match the last values written by Saiko T1. Returning to the original theme also restores its custom icons and application style. KDE handles the new theme's appearance.
+Choose **Saiko T1 Dark** or **Saiko T1 Light** later under **Global Theme**. A user service watches selection changes through `systemd.path` and saves the original settings in `~/.local/state/saiko-t1-desktop/`. When you select another global theme, the service restores settings that still match the last values written by Saiko T1. Returning to the original theme also restores its custom icons and application style. KDE handles the new theme's appearance. While Saiko T1 is active, KDE's automatic day and night switch and the Quick Settings dark mode toggle use Saiko T1 Light and Saiko T1 Dark instead of the Breeze pair. Leaving Saiko T1 restores the previous pair.
 
 A stock bottom Plasma panel with seven standard widgets becomes a dock. The clock, indicators and tray appear at the top. Original widgets stay in place and reappear when you switch back. To keep the stock panel, pass `--keep-layout` before first activation. Other layouts keep their panel positions. Favorites, weather, sensors and pinned applications depend on the profile and hardware.
 

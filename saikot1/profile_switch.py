@@ -20,6 +20,11 @@ from motion import OUTLINE
 DARK = app.PACKAGE
 LIGHT = "org.saiko.t1.light"
 THEMES = (DARK, LIGHT)
+AUTO_LIGHT = ("kdeglobals", "KDE", "DefaultLightLookAndFeel")
+AUTO_DARK = ("kdeglobals", "KDE", "DefaultDarkLookAndFeel")
+AUTO_PAIR = {AUTO_LIGHT: LIGHT, AUTO_DARK: DARK}
+# The Saiko Light/Dark pair is owned by desktop/engine.py; this worker no
+# longer records a second baseline for those keys.
 MENU_OPACITY = ("breezerc", "Style", "MenuOpacity")
 OLD_MENU = {DARK: "79", LIGHT: "84"}
 ACTIVE = app.STATE / "active.json"

@@ -2,7 +2,17 @@
 
 Use a Wayland session with Plasma, KWin and a systemd user manager. The tested systems below are x86-64. The Ubuntu target is **Kubuntu 26.04 LTS** with Plasma. GNOME and Plasma 5 are unsupported.
 
-Download [Saiko-T1-Setup.sh](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh). Run it as your regular user from the download folder. For the extracted Desktop archive or source ZIP, use `bash install.sh` with the same options. Keep split archive parts and `SHA256SUMS` together.
+Install directly from GitHub with curl. The command detects your system, installs missing packages with your package manager after a sudo prompt, selects the Bazzite or NixOS mode when needed, downloads the latest release installer, checks its SHA-256 digest and runs it as your regular user:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash
+```
+
+Supported package managers are pacman for Arch Linux and CachyOS, dnf for Fedora KDE 45, and apt for Kubuntu 26.04. Other systems with the same package manager families are tried with a warning. Bazzite and NixOS need no extra packages and use their own temporary or Nix toolchains.
+
+To pass options, add `bash -s --` after the pipe, for example `bash -s -- --check` or `bash -s -- --update`.
+
+Or download [Saiko-T1-Setup.sh](https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download/Saiko-T1-Setup.sh). Run it as your regular user from the download folder. For the extracted Desktop archive or source ZIP, use `bash install.sh` with the same options. Keep split archive parts and `SHA256SUMS` together.
 
 ## Language
 
