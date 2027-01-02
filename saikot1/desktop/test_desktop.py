@@ -75,12 +75,16 @@ class DesktopTest(unittest.TestCase):
             self.assertFalse(e.read(self.changes.path)["test"])
 
     def test_native_auto_day_night(self):
-        self.assertFalse(e.desired_config(self.pref,"normal"))
+        self.assertEqual(e.desired_config(self.pref,"normal"),
+                         {"kdeglobals/KDE/DefaultLightLookAndFeel": e.THEME+"light",
+                          "kdeglobals/KDE/DefaultDarkLookAndFeel": e.THEME+"dark"})
         self.pref["autoTheme"]=True
         night=e.desired_config(self.pref,"night")
         self.assertEqual(night["kwinrc/NightColor/NightTemperature"],"3900")
         self.assertEqual(night["kdeglobals/KDE/AnimationDurationFactor"],"0.75")
         self.assertEqual(night["kdeglobals/KDE/AutomaticLookAndFeel"], "true")
+        self.assertEqual(night["kdeglobals/KDE/DefaultLightLookAndFeel"], e.THEME+"light")
+        self.assertEqual(night["kdeglobals/KDE/DefaultDarkLookAndFeel"], e.THEME+"dark")
         self.pref["motion"]=0
         self.assertEqual(e.desired_config(self.pref,"night")["kdeglobals/KDE/AnimationDurationFactor"],"0.0")
 

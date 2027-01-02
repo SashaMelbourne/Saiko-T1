@@ -24,12 +24,20 @@ command -v sha256sum >/dev/null || fail "$(ui 'The sha256sum command is required
 
 restore=no
 help=no
+check=no
 for arg in "$@"; do
     case $arg in
         --restore) restore=yes ;;
+        --check) check=yes ;;
         -h|--help) help=yes ;;
     esac
 done
+
+if [[ $help == yes ]]; then
+    printf '%s\n' "$(ui 'Usage: curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash -s -- [options]' 'Использование: curl -fsSL https://raw.githubusercontent.com/SashaMelbourne/Saiko-T1/main/curl.sh | bash -s -- [параметры]')"
+    printf '%s\n' "$(ui 'Options: --check, --restore, --dark, --light, --keep-layout, --bazzite, --nixos, --update, --install-only' 'Параметры: --check, --restore, --dark, --light, --keep-layout, --bazzite, --nixos, --update, --install-only')"
+    exit 0
+fi
 
 field() {
     sed -n "s/^$1=//p" "$release" 2>/dev/null | head -n 1 | tr -d "\"'" || :
@@ -122,6 +130,25 @@ if [[ $tested == no ]]; then
     printf '%s\n' "$(ui 'This system is not in the tested list. The installer will try the matching package set.' 'Система не входит в список проверенных. Установщик попробует подходящий набор пакетов.')"
 fi
 
+base='https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download'
+cache=${XDG_CACHE_HOME:-"$HOME/.cache"}
+mkdir -p -- "$cache"
+work=$(mktemp -d -- "$cache/saikot1-curl.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+
+printf '%s\n' "$(ui 'Downloading the latest Saiko T1 installer…' 'Скачиваю последний установщик Saiko T1…')"
+curl -fsSL --retry 3 -o "$work/Saiko-T1-SHA256SUMS" "$base/Saiko-T1-SHA256SUMS" ||
+    fail "$(ui 'Could not download the installer checksum. Check your network connection.' 'Не удалось скачать контрольную сумму установщика. Проверьте подключение к сети.')"
+curl -fsSL --retry 3 -o "$work/Saiko-T1-Setup.sh" "$base/Saiko-T1-Setup.sh" ||
+    fail "$(ui 'Could not download the installer. Check your network connection and free disk space.' 'Не удалось скачать установщик. Проверьте подключение к сети и свободное место на диске.')"
+
+expected=$(awk '$2 == "Saiko-T1-Setup.sh" {print $1}' "$work/Saiko-T1-SHA256SUMS")
+[[ $expected =~ ^[0-9a-f]{64}$ ]] ||
+    fail "$(ui 'The release checksum is missing or damaged. Try again later.' 'Контрольная сумма выпуска отсутствует или повреждена. Повторите попытку позже.')"
+actual=$(sha256sum "$work/Saiko-T1-Setup.sh")
+[[ ${actual%% *} == "$expected" ]] ||
+    fail "$(ui 'The downloaded installer failed the checksum check. Try again.' 'Скачанный установщик не прошёл проверку контрольной суммы. Повторите попытку.')"
+
 missing=()
 find_missing() {
     local status
@@ -144,55 +171,40 @@ find_missing() {
     esac
 }
 
-if [[ -n $pm && $help == no ]]; then
+if [[ -n $pm ]]; then
     if [[ $restore == yes ]]; then
         packages=("${runtime[@]}")
     fi
     find_missing
     if (( ${#missing[@]} )); then
-        command -v sudo >/dev/null ||
-            fail "$(ui 'sudo is required to install missing system packages.' 'Для установки недостающих системных пакетов нужен sudo.')"
-        printf '%s\n' "$(ui "Installing missing packages: ${missing[*]}" "Устанавливаю недостающие пакеты: ${missing[*]}")"
-        case $pm in
-            pacman)
-                sudo pacman -S --needed --noconfirm -- "${missing[@]}" ||
-                    fail "$(ui 'Package installation failed. Install the missing packages and run the command again.' 'Не удалось установить пакеты. Установите недостающие пакеты и повторите команду.')"
-                ;;
-            dnf)
-                sudo dnf install -y -- "${missing[@]}" ||
-                    fail "$(ui 'Package installation failed. Install the missing packages and run the command again.' 'Не удалось установить пакеты. Установите недостающие пакеты и повторите команду.')"
-                ;;
-            apt-get)
-                sudo apt-get update ||
-                    fail "$(ui 'Could not refresh the package lists.' 'Не удалось обновить списки пакетов.')"
-                sudo apt-get install -y -- "${missing[@]}" ||
-                    fail "$(ui 'Package installation failed. Install the missing packages and run the command again.' 'Не удалось установить пакеты. Установите недостающие пакеты и повторите команду.')"
-                ;;
-        esac
-        find_missing
-        (( ${#missing[@]} == 0 )) ||
-            fail "$(ui "These packages are still missing: ${missing[*]}" "Эти пакеты всё ещё отсутствуют: ${missing[*]}")"
+        if [[ $check == yes ]]; then
+            printf '%s\n' "$(ui "Missing packages: ${missing[*]}" "Отсутствуют пакеты: ${missing[*]}")"
+        else
+            command -v sudo >/dev/null ||
+                fail "$(ui 'sudo is required to install missing system packages.' 'Для установки недостающих системных пакетов нужен sudo.')"
+            printf '%s\n' "$(ui "Installing missing packages: ${missing[*]}" "Устанавливаю недостающие пакеты: ${missing[*]}")"
+            case $pm in
+                pacman)
+                    sudo pacman -S --needed --noconfirm -- "${missing[@]}" ||
+                        fail "$(ui 'Package installation failed. Install the missing packages and run the command again.' 'Не удалось установить пакеты. Установите недостающие пакеты и повторите команду.')"
+                    ;;
+                dnf)
+                    sudo dnf install -y -- "${missing[@]}" ||
+                        fail "$(ui 'Package installation failed. Install the missing packages and run the command again.' 'Не удалось установить пакеты. Установите недостающие пакеты и повторите команду.')"
+                    ;;
+                apt-get)
+                    sudo apt-get update ||
+                        fail "$(ui 'Could not refresh the package lists.' 'Не удалось обновить списки пакетов.')"
+                    sudo apt-get install -y -- "${missing[@]}" ||
+                        fail "$(ui 'Package installation failed. Install the missing packages and run the command again.' 'Не удалось установить пакеты. Установите недостающие пакеты и повторите команду.')"
+                    ;;
+            esac
+            find_missing
+            (( ${#missing[@]} == 0 )) ||
+                fail "$(ui "These packages are still missing: ${missing[*]}" "Эти пакеты всё ещё отсутствуют: ${missing[*]}")"
+        fi
     fi
 fi
-
-base='https://github.com/SashaMelbourne/Saiko-T1/releases/latest/download'
-cache=${XDG_CACHE_HOME:-"$HOME/.cache"}
-mkdir -p -- "$cache"
-work=$(mktemp -d -- "$cache/saikot1-curl.XXXXXXXX")
-trap 'rm -rf -- "$work"' EXIT
-
-printf '%s\n' "$(ui 'Downloading the latest Saiko T1 installer…' 'Скачиваю последний установщик Saiko T1…')"
-curl -fsSL --retry 3 -o "$work/Saiko-T1-SHA256SUMS" "$base/Saiko-T1-SHA256SUMS" ||
-    fail "$(ui 'Could not download the installer checksum. Check your network connection.' 'Не удалось скачать контрольную сумму установщика. Проверьте подключение к сети.')"
-curl -fsSL --retry 3 -o "$work/Saiko-T1-Setup.sh" "$base/Saiko-T1-Setup.sh" ||
-    fail "$(ui 'Could not download the installer. Check your network connection and free disk space.' 'Не удалось скачать установщик. Проверьте подключение к сети и свободное место на диске.')"
-
-expected=$(awk '$2 == "Saiko-T1-Setup.sh" {print $1}' "$work/Saiko-T1-SHA256SUMS")
-[[ $expected =~ ^[0-9a-f]{64}$ ]] ||
-    fail "$(ui 'The release checksum is missing or damaged. Try again later.' 'Контрольная сумма выпуска отсутствует или повреждена. Повторите попытку позже.')"
-actual=$(sha256sum "$work/Saiko-T1-Setup.sh")
-[[ ${actual%% *} == "$expected" ]] ||
-    fail "$(ui 'The downloaded installer failed the checksum check. Try again.' 'Скачанный установщик не прошёл проверку контрольной суммы. Повторите попытку.')"
 
 args=()
 if [[ -n $platform && $restore == no ]]; then
